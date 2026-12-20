@@ -348,6 +348,16 @@ assert.match(
   'Manual execution must be able to acquire the canonical Drive source by sourceFileId instead of requiring pasted transcript content',
 )
 assert.match(
+  manualRoute,
+  /if \(!sourceFileId\)[\s\S]*canonical_drive_source_required/,
+  'Manual execution must reject requests without a canonical Drive source ID',
+)
+assert.doesNotMatch(
+  manualRoute,
+  /parseTranscriptPayload/,
+  'Manual execution must never accept caller-assembled transcript payloads',
+)
+assert.match(
   driveReconciliation,
   /drive_source_not_in_canonical_folder/,
   'Manual Drive acquisition must fail closed when the source is outside the canonical monitored folder',
