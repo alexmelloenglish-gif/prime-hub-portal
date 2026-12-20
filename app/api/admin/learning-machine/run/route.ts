@@ -3,7 +3,6 @@ import { NextResponse } from 'next/server'
 import { authOptions } from '@/lib/auth'
 import { executeSharedLearningMachine } from '@/lib/learning-machine/shared-runner'
 import { prepareDriveTranscriptPayload } from '@/lib/drive-reconciliation'
-import { parseTranscriptPayload } from '@/lib/pipeline/run'
 import { isAdminUser } from '@/lib/student-data'
 import { rejectCrossOriginMutation } from '@/lib/request-security'
 
@@ -26,9 +25,12 @@ export async function POST(request: Request) {
   try {
     const body = await request.json() as Record<string, unknown>
     const sourceFileId = typeof body.sourceFileId === 'string' ? body.sourceFileId.trim() : ''
-    const transcript = sourceFileId
-      ? await prepareDriveTranscriptPayload(sourceFileId, { ingestionMode: 'manual-drive-source-v1' })
-      : parseTranscriptPayload(body)
+    if (!sourceFileId) {
+      return NextResponse.json({ error: 'canonical_drive_source_required' }, { status: 400 })
+    }
+    const transcript = await prepareDriveTranscriptPayload(sourceFileId, {
+      ingestionMode: 'manual-drive-source-v1',
+    })
     const result = await executeSharedLearningMachine({
       triggerOrigin: 'manual',
       requestedBy: session.user.email || session.user.id || 'admin',
