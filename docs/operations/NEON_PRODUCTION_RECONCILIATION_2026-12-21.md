@@ -121,3 +121,51 @@ AUTHORITY TABLES PRESENT ≠ TEACHER DECISION VERIFIED
 CI SUCCESS ≠ PRODUCTION RUNTIME / E2E
 PR MERGED ≠ DEPLOYED ≠ READ-BACK VERIFIED
 ```
+
+## 8. Read-only recheck — authority schema and lifecycle state
+
+**Additional inspection:** 2026-12-21, after the initial reconciliation snapshot.  
+**Target:** the same Neon Production project/branch/database identified in section 1.  
+**Scope:** physical schema descriptions, row counts, and enabled user-defined triggers only. No row payloads, student identifiers, or secret values were retrieved.
+
+### 8.1 Physical schema compared with the recovered historical Prisma models
+
+The four physical tables were independently described again through Neon. Their column names, PostgreSQL types, nullability, defaults, primary keys, unique constraints, secondary indexes, check constraints and foreign keys match the four model definitions recovered from the historical branch `codex/candidate-review-firewall` and migration `20260912031500_add_intelligence_authority_firewall`.
+
+The recheck confirms the earlier structural finding: Production contains the four authority tables, while the current `main` Prisma schema does not model them. The historical schema is a source for these four models only; it must not replace the current `main` schema.
+
+### 8.2 Row-count snapshot
+
+| Physical table / measure | Rows |
+|---|---:|
+| `intelligence_candidate_records` | 1 |
+| `intelligence_review_transitions` | 0 |
+| `intelligence_canonicalizations` | 0 |
+| `intelligence_authorized_projections` | 0 |
+| `transcripts.pipelineRunId IS NOT NULL` | 10 |
+| `transcripts.pipelineRunId IS NULL` | 0 |
+
+The single candidate is in the aggregate state `authorityStatus=candidate`, `requiresReview=true`, `generatedBy=ai`. No review transition, canonicalization or authorized projection row exists in this snapshot. This is a persisted candidate, **not** evidence of teacher review, canonicalization, publication or a completed Learning Machine lifecycle.
+
+### 8.3 Trigger enforcement re-read
+
+Five non-internal triggers were returned for the four authority tables; all were enabled (`tgenabled = O`):
+
+| Table | Trigger | Function |
+|---|---|---|
+| `intelligence_candidate_records` | `intelligence_candidate_immutable` | `prevent_intelligence_authority_history_mutation` |
+| `intelligence_review_transitions` | `intelligence_review_transition_immutable` | `prevent_intelligence_authority_history_mutation` |
+| `intelligence_canonicalizations` | `intelligence_canonicalization_authority_guard` | `enforce_intelligence_canonicalization_authority` |
+| `intelligence_canonicalizations` | `intelligence_canonicalization_immutable` | `prevent_intelligence_authority_history_mutation` |
+| `intelligence_authorized_projections` | `intelligence_projection_authority_guard` | `enforce_intelligence_projection_authority` |
+
+The read-back confirms that the physical authority guards are installed and enabled. It does not test their behavior by attempting writes, and no such test was performed against Production.
+
+### 8.4 Consequence for reconciliation
+
+1. The historical authority migration is present in the Production ledger with checksum `3ef0165f49dc48806f5375b731853b8ed4ba2d84bcba06ac637a11526477822e`; its source remains recoverable from the historical branch.
+2. The four authority tables are not merely empty schema remnants: one candidate record is persisted, while the downstream teacher-review and projection lifecycle has no rows in this snapshot.
+3. The Prisma reconciliation must preserve the candidate-only, teacher-review, canonicalization and projection boundaries encoded by the physical checks, foreign keys and triggers.
+4. No schema write, data mutation, manual review, retry, ingest, or pipeline execution is authorized by this recheck.
+
+**Evidence boundary:** this is a bounded read-only Production snapshot. It strengthens the PERSIST/schema evidence; it does not close T2, prove a real teacher-authorized lifecycle, or satisfy Issue #112 runtime/source-to-dashboard gates.
