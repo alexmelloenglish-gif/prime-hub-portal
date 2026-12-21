@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "teacher-intelligence:self-test": "node scripts/teacher-intelligence-self-test.mjs && node scripts/pipeline-attempts-self-test.mjs",
-    "student-dashboard:self-test": "node --experimental-strip-types scripts/student-facing-language-policy-self-test.mjs && node scripts/student-dashboard-contract-self-test.mjs && node scripts/canonical-dashboard-projection-self-test.mjs && node scripts/canonical-student-consistency-audit.mjs && node scripts/student-dashboard-contract-regression-self-test.mjs",
+    "student-dashboard:self-test": "node --experimental-strip-types scripts/student-facing-language-policy-self-test.mjs && node scripts/firebase-dashboard-runtime-self-test.mjs && node scripts/student-dashboard-contract-self-test.mjs && node scripts/canonical-dashboard-projection-self-test.mjs && node scripts/canonical-student-consistency-audit.mjs && node scripts/student-dashboard-contract-regression-self-test.mjs",
     "portfolio:truth-audit": "node scripts/portfolio-class-report-truth-audit.mjs",
     "verify:student-dashboard": "npm run student-dashboard:self-test && npm run canonical:validate:strict",
     "eligibility:self-test": "node scripts/eligibility-boundary-self-test.mjs",
@@ -38,7 +38,8 @@
     "shared-learning-machine:self-test": "node scripts/shared-learning-machine-self-test.mjs && node --experimental-strip-types scripts/shared-learning-machine-behavioral-self-test.mjs",
     "drive-transcript:self-test": "node --experimental-strip-types scripts/drive-transcript-tab-self-test.mjs",
     "status-color:self-test": "node scripts/status-color-contract-self-test.mjs",
-    "model-provider:self-test": "node scripts/model-provider-pool-self-test.mjs"
+    "model-provider:self-test": "node scripts/model-provider-pool-self-test.mjs",
+    "firebase:dashboard-runtime:self-test": "node scripts/firebase-dashboard-runtime-self-test.mjs"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",
