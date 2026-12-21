@@ -624,3 +624,9 @@ Awareness makes information usable: it supports learner agency, teacher decision
 Gustavo's five-lesson Family Journey is the Golden Witness/reference implementation for semantic evaluation. Manual creation demonstrates a useful output, not machine reproducibility. A separate executor must produce an equivalent truthful narrative from authorized canonical input and the Family Journey contract alone, without receiving the reference prose as a hidden crutch. Evaluate semantic architecture, evidence fidelity, uncertainty, audience separation and pedagogical meaning; identical wording or pixels are not required.
 
 **Implementation boundary:** these principles define product requirements. They do not assert that parent notification, authenticated view events, `PARENT_AWARE` state, teacher follow-up tasks or independent executor portability are implemented. Verify and build those separately; do not unfreeze automation or send production notifications merely by adopting this thesis.
+
+## 19. Unified Lesson & Portfolio semantic baseline
+
+The product requirements in sections 16–18 are consolidated and governed by the [PRIME Unified Lesson & Portfolio Contract vNext](../architecture/UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md), frozen on 21 December 2026. That contract unifies identity, source authority, evidence, applicability, teacher review, canonicalization, complete Portfolio memory, audience projections, publication, communication, awareness and the Gustavo Golden Witness portability obligation.
+
+The freeze is semantic. It does not certify implementation or runtime behavior, authorize production writes/migrations/deployment, send family communications or unfreeze automation.
