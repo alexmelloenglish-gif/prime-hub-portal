@@ -55,3 +55,10 @@ Do not create a second WIF pool/provider or a second Drive worker identity. Reus
 - Never approve PRIME human review automatically from the webhook.
 - Never bypass `PRIME_PIPELINE_INGEST_SECRET`.
 - Treat Pub/Sub redelivery as normal; rely on existing `sourceFileId`/idempotency protection.
+
+
+---
+
+## 2026-12-21 — TRIGGER CONFIGURATION / EXECUTION SUPERSESSION
+
+This document describes a proposed/implemented event-trigger architecture and contains historical Production configuration and witness steps. Statements that a daily cron remains enabled, that a webhook/cron should be configured, or that an event should be delivered to `/api/pipeline/ingest` are not current authorization or proof of current activation. The current return point states `PIPELINE_AUTOMATION_FROZEN=true`; no Drive event, cron, webhook, ingest, retry/resume, or real-learner trigger may be activated or exercised until the current blockers are closed and explicit authorization is recorded. Do not change Vercel/Google Cloud secrets or subscriptions based on this document alone.
