@@ -369,3 +369,12 @@ O read-back dos quatro documentos de controle foi concluído na `main` após as 
 A nota anterior que dizia faltar read-back está supersedida por esta confirmação. D0 fecha somente a consistência dos quatro documentos de controle; **não** fecha D1, D2, D3, T1, T2, T3 nem a reconciliação integral do repositório.
 
 **D1 — auditoria de links internos — IN PROGRESS.** A árvore recursiva da main foi obtida. A extração e validação dos links será registrada no Audit Register com escopo e cobertura explícitos. Nenhum link será alterado sem comprovação de destino incorreto.
+
+### D1 — primeiro lote de links verificado — 2026-12-21
+
+- D0 permanece VERIFIED para a sincronização dos quatro documentos de controle.
+- A árvore recursiva `main` foi relida; Tree SHA observado: `e9eb7bfafbb857a09b8f0a99da72aa4c4993d209` antes desta atualização.
+- Foram verificados 16 documentos prioritários (README, controles operacionais, handoff, recuperação de acesso, ADR-004, governança, GL-003, Gemini, runtime e runbook). Nenhum destino relativo ausente foi encontrado na árvore para os links Markdown extraídos.
+- Cobertura parcial: 16 de 112 arquivos Markdown/MDX. Excluídos os 12 arquivos de `docs/student-portfolios/` nesta amostra inicial. Links HTML, referências Markdown, âncoras externas e validação HTTP não foram cobertos.
+- D1 continua IN PROGRESS. Não declarar links globais validados.
+- Registro completo de escopo/limites: `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.
