@@ -596,3 +596,13 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - The 100 general documents had prior local relative-target resolution coverage and zero local fragment references/failures. No file was modified. The 12 learner artifacts remain excluded from pedagogical/semantic analysis.
 - D2 — duplication and canonicity — is now IN PROGRESS on the general documentation corpus only. Classify documents by function/authority and identify overlaps without moving, deleting or rewriting files. Do not include individual learner artifacts in semantic comparison.
 - D3 remains blocked until D2 is completed. T1/T2/T3 remain under their existing blocked states. Production, Neon, migrations, deployment, OAuth and automation remain untouched; `PIPELINE_AUTOMATION_FROZEN=true`.
+
+
+### 2026-12-21 — D2 first semantic pass recorded
+
+- D2 IN PROGRESS. The 100-document general corpus inventory has been reviewed by path/title/headings/size; the 12 individual learner artifacts remain excluded from semantic comparison.
+- Dedicated matrix: `docs/operations/PRIME_D2_DUPLICATION_CANONICITY_MATRIX_2026-12-21.md`, created at commit `87d327b65c399d340b80f8ca95916942868cdee2`, read-back verified.
+- Documentation Index updated at commit `1250e43833ee19cbc6503cf84d0ade3fda1f7daf`, read-back verified. It distinguishes adopted system governance from the proposed pedagogical constitution and preserves pending-adoption status for v1.1/v1.2 contracts.
+- Confirmed proposal/adoption boundaries for Class Report, Portfolio/Template and Dashboard presentation versions; confirmed ADR-004 + traceability matrix as complementary artifacts; found similar-name governance files with distinct scopes. Dashboard contract-layer precedence remains unresolved.
+- Next D2 work: five overlap reviews (recovery/runbooks; product narrative; pipeline/trigger/GL-003; dashboard precedence; current-state/proof/handoff) and full role/authority matrix. Do not delete, move or rename documents. D3 waits for D2 closure.
+- No student artifact changes or semantic review; no Production, Neon, migration, OAuth, deployment or automation mutation. `PIPELINE_AUTOMATION_FROZEN=true`.
