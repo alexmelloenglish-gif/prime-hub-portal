@@ -95,3 +95,10 @@ A validação real de ponta a ponta exige um ambiente de staging com `DATABASE_U
 [1]: https://developers.google.com/workspace/drive/api/guides/events-overview "Google Drive API — Events overview"
 
 [2]: https://developers.google.com/workspace/events/guides/events-drive "Google Workspace Events — Subscribe to Google Drive events"
+
+
+---
+
+## 2026-12-21 — AUTOMATION FREEZE OVERRIDE
+
+This document describes scanner behavior and historical integration instructions. `--submit`, endpoint calls and staging/Production test steps are not current permission to submit real sources. `PIPELINE_AUTOMATION_FROZEN=true` remains in force. Use only code inspection and authorized dry-run/synthetic disposable tests until the current return point and Issue #112 permit otherwise. Never run the scanner in submit mode, ingest, retry or process a real learner based on this document alone.
