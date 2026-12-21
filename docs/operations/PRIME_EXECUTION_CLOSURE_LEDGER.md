@@ -540,3 +540,10 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - All 100 eligible documents were re-read in batches of 10. Markdown inline, Markdown reference-style and HTML `href` destinations were inspected outside fenced code. No local destination containing a fragment (`#...`) was found: 0 local fragment references to validate, 0 local anchor failures detected, 0 files changed.
 - External HTTP/browser anchors were not tested. The 12 individual learner artifacts were not read or modified. No code, learner data, DB, migration, Neon, Production, OAuth, deployment or automation changes; `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged.
 - **D1 remains IN PROGRESS** pending the separate explicit authorization decision for navigation-only review of the 12 preserved learner artifacts. No D1 closure is inferred.
+
+
+### 2026-12-21 — D1 fechado; D2 iniciado
+
+- D1 CLOSED — internal navigation, covering the original 112-file scope: 100 general documentation files plus 12 preserved learner artifacts reviewed only for navigation. The 12 yielded 29 external-link occurrences / 23 unique destinations, zero local links, zero missing local targets and zero broken local anchors. External HTTP/authenticated reachability was not tested.
+- The 100-file general-document pass had already confirmed local relative targets and found no local fragment-bearing references or anchor failures. No document was changed. The 12 learner artifacts remain excluded from semantic/content review and untouched.
+- D2 — duplication and canonicity — is now IN PROGRESS, restricted to the general documentation corpus. The 12 individual learner artifacts remain outside semantic analysis.
