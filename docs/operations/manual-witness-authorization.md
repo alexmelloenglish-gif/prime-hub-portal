@@ -27,7 +27,7 @@ Keep the plaintext token only in the operator's secure ephemeral secret store. C
 node -e "const c=require('crypto'); console.log(c.createHash('sha256').update(process.argv[1]).digest('hex'))" "$TOKEN"
 ```
 
-After the migration has been explicitly authorized and applied, insert exactly one row using a parameterized SQL client. Set `authorized_by` to the approving account-owner identity, `source_file_id` to the exact approved Drive file ID, and `expires_at` to a short expiry appropriate to the approved execution window. Store only the SHA-256 digest in `token_hash`.
+After the migration has been explicitly authorized and applied, insert exactly one row using a parameterized SQL client. Set `authorized_by` to the approving account-owner identity, `source_file_id` to the exact approved Drive file ID, and `expires_at` no later than 15 minutes after `authorized_at`. The database rejects blank/future authorization metadata and any expiry window longer than 15 minutes. Store only the SHA-256 digest in `token_hash`.
 
 Do not paste tokens into GitHub issues, PR comments, source files, logs, or chat.
 
