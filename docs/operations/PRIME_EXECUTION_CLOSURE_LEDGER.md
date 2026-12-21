@@ -331,3 +331,19 @@ Nenhuma ingestão foi executada; nenhum dado de learner foi alterado; nenhuma Te
 ### Safety invariants
 
 `PIPELINE_AUTOMATION_FROZEN` remains unchanged. No Production secrets/config, deploy, merge, DB mutation, migration, learner replay, Teacher Authority action, attendance mutation, deletion or anonymization was performed in this checkpoint. Issue #58 remains OPEN.
+
+
+---
+
+## 2026-12-21 — CANONICAL STATE POINTER / HISTORICAL SNAPSHOT WARNING
+
+Este ledger continua ACTIVE CONTROL RECORD para critérios de encerramento. Seus checkpoints e filas anteriores são evidência histórica, não uma fila automaticamente vigente. A única porta de entrada e resumo do estado corrente é docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md.
+
+- Issue #112 permanece OPEN; Gates A/B/C permanecem BLOCKED / NOT STARTED conforme a última leitura integral do corpo em 21/12. Não inferir autorização de execução, merge, deploy, OAuth, mutação Production ou unfreeze.
+- PR #90 está MERGED (merge SHA de676a5998be2f376885316e78166c0d25aea5cb); a menção PR #90 OPEN em snapshots anteriores está supersedida.
+- PR #113 está MERGED (ece0911eb1b85f49b4adcd30affbfa843c5812a8); ADR-004 é baseline arquitetural incorporada.
+- PR #194 permanece OPEN / DRAFT / UNMERGED; documentação de reconciliação Neon nela não está incorporada à main.
+- Neon read-only foi executado com sucesso nesta sessão em 21/12 para holy-block-04720208 / br-cold-cloud-anwml3lu / neondb. Isso não autoriza escrita e não encerra a reconciliação de migrations/schema descrita no ponto único.
+- PIPELINE_AUTOMATION_FROZEN=true permanece preservado. Nenhuma operação proibida pela Issue #112 foi realizada nesta reconciliação documental.
+
+Não apagar nem reescrever snapshots antigos; registrar correções por apêndices datados. Em caso de divergência, consultar o ponto único e as evidências atuais identificadas nele. Para qualquer tarefa documental, o fechamento exige read-back dos artefatos alterados e sincronização do ponto único.
