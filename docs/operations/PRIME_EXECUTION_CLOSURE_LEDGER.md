@@ -507,3 +507,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Resultado acumulado de resolução estática: nenhum destino relativo ficou sem arquivo correspondente na árvore observada. Isso não comprova existência de âncoras, disponibilidade HTTP externa ou comportamento de navegação no navegador.
 - Nenhum documento foi corrigido ou reescrito neste lote; nenhum artefato individual de aluno, código, banco, automação ou configuração foi alterado.
 - Próxima ação única: executar verificação de fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos excluídos até autorização explícita para auditoria estritamente de navegação.
+
+
+### 2026-12-21 — reconciliação de evidência CI de PR #194 com Issue #112
+
+- Releitura do head da PR #194: `202ea8da5682020bc785a6aec7131714fcc9ae53`; estado OPEN / DRAFT / UNMERGED; mergeable=true no instante da consulta; um único arquivo alterado, `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`.
+- Checks no head exato: Vercel Preview Comments, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness SUCCESS; status Vercel SUCCESS. Runs de witness: #50732102985 e #50732102929.
+- Os logs dos dois witnesses mostram execução em schema isolado e PostgreSQL descartável; o Golden registra explicitamente migrations aplicadas somente ao banco descartável. Evidência de CI/disposable runtime, não de Neon Production, fonte real, OAuth real, teacher authority ou dashboard autenticado em Production.
+- Issue #112 continua OPEN; comentário de reconciliação publicado e relido: ID `7903888598`, timestamp `2026-12-21T06:35:39Z`, corpo idêntico ao enviado. Gates A/B/C permanecem BLOCKED / NOT STARTED.
+- PR #194 não foi merged; nenhuma autorização operacional foi inferida. Nenhuma escrita Neon, migration Production, DDL, ingestão, retry, OAuth, deployment, secret change ou unfreeze foi executada.
