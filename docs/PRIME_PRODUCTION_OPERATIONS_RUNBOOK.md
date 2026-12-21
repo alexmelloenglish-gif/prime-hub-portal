@@ -522,3 +522,14 @@ Until these conditions are met, the correct status is **contained but not fully 
 ---
 
 **Operational instruction:** When in doubt, stop the publication, preserve the current data, inspect the authoritative source, and record the decision. A visible failure is safer than a successful-looking dashboard showing the wrong student.
+
+
+---
+
+## 2026-12-21 — OPERATIONAL AUTHORITY OVERRIDE
+
+This runbook is a dated operational baseline from 2026-08-17. It preserves historical recovery procedures and product-safety principles, but it is NOT the current execution authority. Any command, credential procedure, Firebase/Firestore/WIF step, deployment instruction, migration procedure, or status in this document must be checked against the current return point and current approved source before use.
+
+**Current mandatory entry point:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+Until the current return point explicitly records otherwise: `PIPELINE_AUTOMATION_FROZEN=true`; no Production DB write, DDL, `db push`, `migrate deploy`, `migrate resolve`, ingestion/retry/resume, manual/admin pipeline execution, Teacher Authority action, attendance mutation, OAuth/secret change, deployment or merge without applicable explicit authorization. This override supersedes conflicting operational commands in this historical runbook. Preserve its dated procedures as history.
