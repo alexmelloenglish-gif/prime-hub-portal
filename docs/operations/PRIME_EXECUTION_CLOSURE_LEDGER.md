@@ -572,3 +572,13 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Operational records classified by job: Return Point (sole current state), Audit Register (audit queue/status), Closure Ledger (chronological closure evidence), Documentation Index (navigation/precedence), README (repository entrypoint), DO_NOT_REINVESTIGATE (anti-rework guardrail), and dated TODO/executive/proof/snapshot records (historical context/evidence, not current operational authority).
 - D2 matrix updated and read-back verified: commit `f34613ad3c219619a398df7ad531d39e6384d780`, blob `548f21d506d03683a503d26d7f0da22dc6efaf04`.
 - D2 remains IN PROGRESS pending full role/authority matrix for 100 documents, review of remaining audit/reconnection/implementation families, and owner decision for any canonicalization. No source docs moved/deleted/renamed.
+
+
+### 2026-12-21 — PR reconciliation against current main (execution supervisor)
+- Baseline checked: main `a924f8b94922f39b77ed10c3e1102e0d2a130658` before the Return Point update; Return Point update commit: `a924f8b94922f39b77ed10c3e1102e0d2a130658`; read-back blob: `28e04cdf68bef929608a6875467ef075b4ff62d1`.
+- #113 is merged (merge commit `ece0911eb1b85f49b4adcd30affbfa843c5812a8`); it is no longer open work.
+- Current main still contains Firebase Admin imports/runtime in `lib/student-data.ts` and `firebase-admin` in package.json. #169/#170 are not incorporated. Current main package.json also lacks the Lot H versions/overrides and explicit Prisma CLI declaration proposed in #168; #168/#177 are not incorporated.
+- Privacy retention/inventory artifacts proposed in #100/#107 are not present at their proposed paths on current main; both PRs remain open and overlap on the same four paths.
+- #108/#109/#110 and #171 are open, diverged historical branches. Their whole-branch merge is not justified; only independently missing, source-backed changes may be extracted after focused comparison against current main and Issue #112.
+- No PR merged/closed, no code/dependency/schema/data/Production/automation change. `PIPELINE_AUTOMATION_FROZEN=true` remains.
+- Next implementation candidates: (1) Lot H dependency remediation, fresh branch from current main with lockfile/CI verification; (2) Firebase runtime removal plus historical/current data availability behavior, one reviewed implementation from #169/#170; (3) bounded privacy inventory and policy review, without deletion; (4) targeted witness/contract reconciliation from #108–#110. All remain pending implementation and tests.
