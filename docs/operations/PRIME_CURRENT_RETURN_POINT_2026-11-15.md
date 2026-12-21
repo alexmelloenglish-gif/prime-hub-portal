@@ -927,3 +927,15 @@ Direct GitHub read confirms PR #62 `Portfolio: supervised family editions for al
 That implementation is not equivalent to the new five-part Family Journey projection and does not establish parent-awareness lifecycle. The new contract explicitly adds a distinct versioned projection, while leaving the complete legacy Portfolio intact. The four labels remain legacy Portfolio behavior until separately reviewed; they are not the narrative structure for Family Journey.
 
 **Concrete next engineering action:** inspect the exact current-main files/tests introduced by PR #62 and their call sites; identify reusable generator and supervision code; design the new Family Journey projection alongside it; add Golden Witness semantic tests. Separately verify whether any existing authenticated dashboard read/view event can be safely reused. Current code search did not surface explicit `FamilyJourneyProjection`, parent-view/acknowledgement state or notification workflow symbols; this is a search result, not proof no adjacent implementation exists.
+
+### Code-level reconnaissance — merged family edition (21 Dec 2026)
+
+Inspected current-main files introduced by merged PR #62:
+- `scripts/generate-family-portfolios.mjs` — deterministic repository family-edition generator; contains per-student `FAMILY_COPY_OVERRIDES`, including a Gustavo-specific hardcoded narrative override (`stu_4c4da6c04ac4`).
+- `scripts/student-family-portfolio-supervision-self-test.mjs` — validates nine active learners, 19 required Portfolio sections, forbidden internal vocabulary and the frozen four progress labels.
+- `docs/student-portfolios/family-edition/gustavo-drummond-de-andrade-salgado-family-edition.md` — current repository family edition summarizes **six** lessons and includes 29 September evidence; it is not the same scope as the original five-lesson September PDF or the manually authored five-lesson Family Journey prototype.
+- `lib/canonical-portfolio-projection.ts` — canonical portfolio memory projection (`canonical-portfolio-v1`) contains structured authorized fields, but inspection of its type alone does not establish a narrative Family Journey projection.
+
+**Interpretation:** PRIME already has a supervised family Portfolio generator and a Gustavo-specific narrative. This is meaningful prior implementation, not a blank slate. But its 19-section output, progress tracker and per-learner copy overrides are not the same thing as a portable, first-class Family Journey projection generated from canonical history by a separate executor. The new contract therefore adds a distinct projection type and portability test; it does not claim that no family presentation exists.
+
+**Remaining verified gap:** code searches for `FamilyJourneyProjection`, parent view/acknowledgement/awareness and parent notification did not return matching implementation symbols. This is bounded search evidence only. Inspect the complete dashboard/auth/event model before deciding whether to extend an existing view event or add a new one.
