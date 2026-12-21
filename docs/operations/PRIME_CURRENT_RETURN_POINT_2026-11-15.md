@@ -623,3 +623,31 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Operational record roles clarified: current return point is sole current-state source; Audit Register is task/status control; Closure Ledger is execution closure evidence; Documentation Index is navigation/precedence; README is entrypoint; DO_NOT_REINVESTIGATE is guardrail; dated TODO, executive and proof records are historical context/evidence.
 - D2 matrix commit `f34613ad3c219619a398df7ad531d39e6384d780`, read-back blob `548f21d506d03683a503d26d7f0da22dc6efaf04`.
 - D2 remains IN PROGRESS. Next: complete role/authority matrix for all 100 general documents and review remaining audit/reconnection/implementation families. No D3 until D2 is closed.
+
+
+## 2026-12-21 — PR RECONCILIATION AGAINST CURRENT MAIN (EXECUTION SUPERVISOR)
+
+**Verified main HEAD at checkpoint:** `6576e3fb30b21fc00e74b51afc71ca6c16511dd6`. This is the repository source baseline for the checks below; it is not a Production deployment SHA. PRs listed below remain separate from main unless explicitly marked merged.
+
+### Confirmed current code state
+- Current `package.json` still declares `@vercel/oidc: 3.8.4`, `postcss: ^8.4.32`, `@prisma/client: ^5.8.0`; it does not declare Prisma CLI explicitly and does not contain the Lot H overrides shown in PR #168. Therefore Lot H is **not incorporated** in current main.
+- Current `lib/student-data.ts` still imports `firebase-admin/firestore` and `@/lib/firebase-admin`; `firebase-admin` remains a dependency. Therefore Firebase Admin dashboard runtime removal is **not incorporated** in current main. Do not infer that PR #169 or #170 completed this work.
+- Current main does not yet contain the PR #100/#107 retention policy and privacy-inventory implementation at their proposed paths. Neither PR is merged.
+- Main still has the existing canonical dashboard/projection/self-test build chain; this does not substitute for the missing Firebase runtime removal or dependency remediation.
+
+### PR-by-PR disposition
+- **#113 — MERGED** (merge commit `ece0911eb1b85f49b4adcd30affbfa843c5812a8`). Remove from open-work queues.
+- **#168 and #177 — OPEN, NOT MERGED.** Both carry Lot H package/lockfile changes and audit documentation; current main still lacks those dependency changes. #168 compares as 7 commits ahead / 111 behind; #177 as 3 ahead / 110 behind. They are stale/diverged candidates, not completed remediation. Reconcile their package-lock diffs and CI evidence before selecting one; do not merge both.
+- **#169 and #170 — OPEN, NOT MERGED.** Current main still uses Firebase Admin in the dashboard runtime. #169 compares as 37 ahead / 111 behind; #170 as 3 ahead / 111 behind. Their overlapping removal work is not a safe whole-PR merge: both are diverged, and #170 contains a separate student-data availability layer. Extract/rebase and test the required behavior as one reviewed change; preserve repository snapshots and student data.
+- **#100 and #107 — OPEN, NOT MERGED.** Their proposed privacy-retention policy and inventory scripts are not present in current main. They overlap on the same four paths; choose one reconciled implementation after reviewing exact differences and validating that retention periods are proposals, not approved policy. Do not activate deletion/retention jobs.
+- **#108, #109 and #110 — OPEN, NOT MERGED.** Current main has moved far beyond their November bases (respectively 82/121, 25/121 and 38/121 ahead/behind against the checked main). Their file-level overlap is substantial but not identical. Treat as historical feature sources only; extract specific missing contracts/tests against current main rather than merging any whole branch.
+- **#171 — OPEN, NOT MERGED.** Documentation-only branch, 24 commits ahead / 110 behind. Its content includes dated GL-003/runtime/handoff/ledger snapshots based on an older authority state. The current Return Point is the sole entry point; inspect only unique evidence not already captured before any adoption.
+- **#194 — remains OPEN / DRAFT / UNMERGED** per the last verified checkpoint; its Neon report remains on its PR branch, not main.
+
+### Immediate safe next actions
+1. Prepare a focused Lot H dependency remediation against current main, using #168/#177 only as source candidates; validate lockfile reproducibility and run the repository's dependency audit/CI before proposing merge.
+2. Reconcile Firebase removal from #169/#170 into one fresh, narrowly scoped branch; do not delete historical snapshots or learner artifacts. Require the existing dashboard contract and student-data availability tests plus a build before merge.
+3. Compare #100/#107 file-by-file and validate privacy inventory scope; retention periods remain proposed and no deletion/TTL execution is authorized.
+4. Reconcile the unique runtime witnesses/contracts from #108–#110 against current main and Issue #112; no real learner/Production witness or unfreeze is authorized by this checkpoint.
+
+**Safety boundary unchanged:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production writes, DDL, migrations, ingestion, retries, Teacher Authority action, OAuth change, deployment, data deletion, or unfreeze was performed by this reconciliation. No PR was merged or closed.
