@@ -556,3 +556,11 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Updated Documentation Index to distinguish the adopted system governance canon from the proposed pedagogical constitution and to preserve proposed/pending adoption status for presentation-contract v1.1/v1.2 artifacts. Commit `1250e43833ee19cbc6503cf84d0ade3fda1f7daf`, read-back blob `1127ce95a5969cf4f485587cd01921ee0a1e2372`.
 - Confirmed explicit version/supersession relationships for Class Report, Portfolio/Template and Dashboard presentation contracts; adoption remains pending where stated by the source artifacts. ADR-004 and its traceability matrix are complementary. D2 remains IN PROGRESS pending five additional overlap reviews and the full 100-file role/authority matrix.
 - No source documents moved, deleted, renamed or rewritten; no student-specific semantic content reviewed; no Production/Neon/migration/OAuth/deployment/automation action.
+
+
+### 2026-12-21 — D2 second overlap pass
+
+- Recovery documents reviewed: broad access recovery, current infrastructure recovery and detailed Neon access recovery are complementary scopes, not duplicates; the 2026-08-17 Production Operations Runbook is historical, not current execution authority.
+- Product documents reviewed: broad PRIME Digital Hub product narrative and PRIME Learning OS v0.1 discovery thesis serve different purposes; no exact duplicate established.
+- Six pipeline/trigger/validation/execution documents reviewed as complementary roles. Their 2026-12-21 overrides consistently preserve `PIPELINE_AUTOMATION_FROZEN=true` and withdraw any implied current authorization for trigger, submit, ingest, retry, GL-003 or Gemini E2E execution.
+- D2 matrix updated and read-back verified: commit `c78c7da4dac5f0507caccf9d85e493e7b10ce565`, blob `50b8d94d5e07ad604551c0baebf009d59279a9ff`. D2 remains IN PROGRESS; dashboard precedence, current-state/proof/handoff overlap and full 100-file role/authority matrix remain.
