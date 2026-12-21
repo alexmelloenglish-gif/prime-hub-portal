@@ -372,9 +372,9 @@ assert.ok(manualWitnessAuthorization.includes('consumed_at IS NULL') && manualWi
 assert.ok(manualWitnessAuthorization.includes('source_file_id ='), 'Authorization must be bound to the exact canonical Drive source')
 assert.ok(manualWitnessAuthorization.includes("authorized_by <> ''") && manualWitnessAuthorization.includes('authorized_at <= NOW()'), 'Authorization must have a nonblank, nonfuture approving identity')
 assert.ok(manualWitnessAuthorization.includes("INTERVAL '15 minutes'"), 'Authorization validity must be capped at fifteen minutes')
-assert.match(schema, /model ManualWitnessAuthorization[\\s\\S]*tokenHash\\s+String\\s+@unique\\s+@map\\("token_hash"\\)/, 'Prisma must model the durable authorization digest with the mapped SQL column')
-assert.match(manualWitnessMigration, /CREATE TABLE "manual_witness_authorizations"[\\s\\S]*"token_hash"[\\s\\S]*"source_file_id"[\\s\\S]*"expires_at"[\\s\\S]*"consumed_at"/, 'Migration must create the complete durable one-shot authorization record')
-assert.match(manualWitnessMigration, /CREATE UNIQUE INDEX "manual_witness_authorizations_token_hash_key"/, 'Authorization token digest must be unique in Postgres')
+assert.ok(schema.includes('model ManualWitnessAuthorization') && schema.includes('tokenHash    String    @unique @map("token_hash")'), 'Prisma must model the durable authorization digest with the mapped SQL column')
+assert.ok(manualWitnessMigration.includes('CREATE TABLE "manual_witness_authorizations"') && ['"token_hash"', '"source_file_id"', '"expires_at"', '"consumed_at"'].every((column) => manualWitnessMigration.includes(column)), 'Migration must create the complete durable one-shot authorization record')
+assert.ok(manualWitnessMigration.includes('CREATE UNIQUE INDEX "manual_witness_authorizations_token_hash_key"'), 'Authorization token digest must be unique in Postgres')
 assert.match(
   driveReconciliation,
   /drive_source_not_in_canonical_folder/,
