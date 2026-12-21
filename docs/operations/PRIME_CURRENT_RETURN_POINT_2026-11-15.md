@@ -268,3 +268,10 @@ Foram acrescentados avisos/overrides datados, preservando conteúdo histórico, 
 O índice documenta que a revisão de 21/12 foi de inventário e classificação com correções de alto risco, não leitura integral de todos os contratos, auditorias, documentos de produto e artefatos de alunos. Não houve exclusão, movimentação ou renomeação de arquivos. Não houve alteração de código, merge, deploy, escrita Neon, migration, ingestão, retry, OAuth ou unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado. Issue #112 continua OPEN; PR #194 continua OPEN/DRAFT/UNMERGED.
 
 **Próxima etapa documental:** auditoria direcionada dos documentos de governança e arquitetura ainda não lidos integralmente, validação dos links internos quebrados/renomeados e classificação de documentos duplicados/superseded. Qualquer limpeza destrutiva exige inventário específico e autorização; não apagar artefatos de alunos.
+
+
+### 2026-12-21 — TERCEIRA PASSADA: CONTRADIÇÕES DE TRIGGER, REGISTRY E RUNTIME
+
+Busca textual dirigida encontrou autorizações antigas de GL-003, configuração de Drive cron/webhook, `--submit`, recomendações de trigger Google Meet, gates antigos e estados históricos de Production READY. Foram neutralizadas por avisos append-only nos sete documentos listados no índice `PRIME_DOCUMENTATION_INDEX.md` (seção 9), com commits registrados ali. Isso não removeu código nem desligou infraestrutura: apenas impediu que documentos antigos fossem interpretados como autorização atual. Nenhuma chamada de trigger, cron, webhook, scanner submit, ingestão ou runtime foi executada.
+
+Índice documental atualizado em commit `INDEX_COMMIT_PLACEHOLDER` (read-back pendente nesta sequência). A auditoria de links internos e a leitura integral de todos os arquivos permanecem abertas. Manter o freeze e não fazer limpeza destrutiva.
