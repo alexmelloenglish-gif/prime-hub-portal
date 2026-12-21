@@ -532,3 +532,11 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Production confirms legacy column nullable, unique index and FK to `pipeline_runs(id)` ON DELETE CASCADE; 10 non-null / 0 null in this snapshot.
 - Current main migration does not set `pipeline_runs.transcriptId` or `evidence_candidates.pipelineRunId` NOT NULL after backfill/check, despite Prisma required fields. No such tightening or legacy-column contraction appears in current main's migration directory.
 - This resolves the field's semantic classification but not the whole T2: historical contraction source and physical nullability drift still need reconciliation. No write, DDL or migration was performed.
+
+
+### 2026-12-21 — D1 validação de fragmentos/âncoras locais nos 100 documentos elegíveis
+
+- D1 anchor pass: corpus reconfirmed as 100 eligible files in `README.md` + `docs/**` (112 total in that scope minus 12 preserved learner artifacts); 9 Markdown/MDX files under `work/**` are outside the original D1 corpus. Source tree SHA: `aa521f138981d97cdf5696536be2379f2385efa3`.
+- All 100 eligible documents were re-read in batches of 10. Markdown inline, Markdown reference-style and HTML `href` destinations were inspected outside fenced code. No local destination containing a fragment (`#...`) was found: 0 local fragment references to validate, 0 local anchor failures detected, 0 files changed.
+- External HTTP/browser anchors were not tested. The 12 individual learner artifacts were not read or modified. No code, learner data, DB, migration, Neon, Production, OAuth, deployment or automation changes; `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged.
+- **D1 remains IN PROGRESS** pending the separate explicit authorization decision for navigation-only review of the 12 preserved learner artifacts. No D1 closure is inferred.
