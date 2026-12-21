@@ -193,3 +193,11 @@ Próximas etapas permitidas, em ordem:
 **Reconciliação Neon detalhada:** `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` na PR #194 (ainda não incorporada à `main`).  
 **Arquitetura normativa:** os dois ADR-004 acima.  
 **Aceitação operacional:** Issue #112 e `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`.
+
+
+### 2026-12-21 — organização dos documentos de retomada
+
+- `PRIME_AGENT_HANDOFF_2026-11-05.md` foi classificado explicitamente como **registro histórico detalhado**, não como ponto de retomada concorrente. Seus checkpoints de 05–15/11 permanecem preservados como histórico.
+- Foi acrescentada ao handoff uma seção de orientação que direciona todos os agentes para este ponto único, define a função de cada documento e registra o estado operacional vigente em 21/12.
+- Commit do handoff: `45ddfa83fb4fd91ca0cd936aac6feb17fb8e1fc2`; blob SHA: `94c8947b4bf209074710ac2545c683f900ed04b4`.
+- Regra: manter o ponto único atualizado após toda mudança material; atualizar handoff apenas para preservar histórico/corrigir interpretação, e atualizar os documentos especializados/Closure Ledger quando aplicável.
