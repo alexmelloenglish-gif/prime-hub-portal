@@ -1,7 +1,19 @@
 # PRIME infrastructure access recovery
 
-Status: canonical operational recovery note
-Date: 2026-10-10
+Status: canonical operational recovery note  
+Date: 2026-10-10  
+Latest Neon checkpoint: [NEON_ACCESS_RECOVERY_2026-12-21.md](./NEON_ACCESS_RECOVERY_2026-12-21.md) — OPEN; Console UI visibility was reported by the owner, but automated Neon management access is not yet restored.
+
+## Current status — 2026-12-21
+
+The exact Production Neon project and branch are now documented in the dated checkpoint linked above:
+- Project: `holy-block-04720208` (`neon-sky-forest`)
+- Branch: `br-cold-cloud-anwml3lu` (`main`)
+- Database: `neondb`
+- Region: AWS US East 1 (N. Virginia)
+- PostgreSQL 17; compute was shown inactive in the owner's Console UI inspection.
+
+The owner can see this project in the Neon Console UI. The separate Neon management connector still has not demonstrated project enumeration or direct read-only DB access. **Do not mark access recovery complete.** Read the dated checkpoint for the 20-row migration ledger snapshot, the five unmatched migration names, recovery sequence, and safety invariants.
 
 ## Principle
 
@@ -51,9 +63,11 @@ On 2026-10-10:
 - the Vercel project still contained all Postgres/Neon environment bindings;
 - Vercel integration-configuration enumeration returned HTTP 403.
 
+On 2026-12-21, the owner supplied fresh Console UI evidence for the exact project, Production branch, database, region, Postgres version, and compute status. This confirms owner-side Console visibility, but does not restore the separate management connector/API path. The dated checkpoint records exact identifiers and the migration ledger snapshot.
+
 Therefore the correct diagnosis is:
 
-**production database binding present; Neon management visibility unavailable through the current management connection.**
+**Production database binding present; owner-side Neon Console visibility reported; automated Neon management visibility and direct read-only DB access remain unresolved.**
 
 Do not call this a database disconnect without runtime evidence.
 
@@ -61,13 +75,14 @@ Do not call this a database disconnect without runtime evidence.
 
 When database access is needed:
 
-1. Verify the production deployment is READY.
-2. Verify Vercel still contains the expected database environment key names.
-3. Use the application's existing runtime path when a safe read can answer the question.
-4. Check the Neon management connection for project visibility.
-5. Check Vercel integration metadata if authorized.
-6. If management visibility is unavailable but runtime binding remains healthy, record an access-layer blocker; do not ask Alexandre to remember credentials.
-7. Never copy secret values into GitHub issues, PR comments, chat, docs, or source files.
+1. Read `NEON_ACCESS_RECOVERY_2026-12-21.md` first and reuse its exact project/branch/database identifiers.
+2. Verify the production deployment is READY.
+3. Verify Vercel still contains the expected database environment key names; do not print secret values.
+4. Use the application's existing runtime path only when a safe read can answer the question.
+5. Check the Neon management connection for exact project visibility and account/organization scope.
+6. Check Vercel integration metadata if authorized.
+7. If management visibility is unavailable but runtime binding remains healthy, record an access-layer blocker; do not ask Alexandre to remember credentials.
+8. Never copy secret values into GitHub issues, PR comments, chat, docs, or source files.
 
 ## User-burden rule
 
@@ -83,4 +98,4 @@ If a credential is truly missing or invalid, create or rotate it in the owning p
 
 ## Closure evidence
 
-This document stores recovery locations and identifiers only. It intentionally stores no secret material.
+This document stores recovery locations and identifiers only. It intentionally stores no secret material. Access recovery is not complete until the dated Neon checkpoint's closure criteria are met.
