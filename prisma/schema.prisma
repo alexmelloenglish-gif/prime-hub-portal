@@ -635,3 +635,18 @@ model AgentCoordinationEvent {
   @@index([repo, issueNumber, createdAt])
   @@map("agent_coordination_events")
 }
+
+model ManualWitnessAuthorization {
+  id           String    @id @default(cuid())
+  tokenHash    String    @unique
+  sourceFileId String
+  authorizedBy String
+  authorizedAt DateTime  @default(now())
+  expiresAt    DateTime
+  consumedAt   DateTime?
+  consumedBy   String?
+  createdAt    DateTime  @default(now())
+
+  @@index([sourceFileId, consumedAt, expiresAt])
+  @@map("manual_witness_authorizations")
+}
