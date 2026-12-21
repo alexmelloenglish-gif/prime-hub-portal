@@ -121,3 +121,11 @@ Equivalent means semantic and pedagogical fidelity, not identical wording, page 
 ## 10. Implementation status boundary
 
 This document defines the required product and workflow semantics. It does not assert that the current application has a Family Journey projection type, parent-awareness event store, authenticated view tracking, notification integration, teacher follow-up queue or independent-executor portability test. Each must be verified and implemented separately. Do not activate production notifications or alter automation freeze as part of adopting this contract.
+
+## 11. Compatibility with the existing supervised Portfolio implementation
+
+PR #62 (`Portfolio: supervised family editions for all active learners`) was merged on 2026-09-26 as merge commit `e6ddd7b10d7702720b2d5dbd5b629a5d6ac1bd12`. It established a deterministic family Portfolio presentation layer with nineteen sections, four normalized labels (`Strong / Improving / Needs Focus / Not Assessed`), preservation of represented Class Reports, and a drift/supervision gate. This is real prior implementation and must not be discarded or rebuilt from zero.
+
+This contract adds a distinct **Family Journey Projection** and awareness/communication lifecycle. It does not silently rewrite the existing nineteen-section Portfolio, erase its evidence archive, or assume PR #62's current generator already implements the five-part journey or parent-awareness states. The older four-label normalization remains part of that legacy Portfolio contract until a separately reviewed compatibility change is made; those labels must not be reused as the default narrative structure of the new Family Journey.
+
+Implementation must inspect PR #62's merged generator, tests and current-main call sites; reuse compatible provenance, supervision and history-preservation logic; then add the new projection as a separate versioned output. Any eventual replacement or migration must preserve historical editions and have explicit regression tests.
