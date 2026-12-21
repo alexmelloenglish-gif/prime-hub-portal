@@ -78,3 +78,18 @@
 ## 8. Limite desta primeira reconciliação
 
 O inventário da árvore `docs/` foi enumerado recursivamente na `main` em 21/12/2026. Foram identificadas e corrigidas contradições de alto risco em README, runbook, GL-003, execução Gemini E2E, governance control center, auditor prompt, canonical current state, backlog histórico e Neon recovery. **Nem todos os arquivos de produto, auditoria, governança e contratos foram revisados linha a linha.** Eles foram classificados por função; a auditoria de conteúdo e de links permanece uma próxima etapa. Não declarar o repositório inteiro documentalmente perfeito.
+
+
+## 9. Segunda passada de conflitos operacionais — 2026-12-21
+
+Busca textual no repositório encontrou instruções antigas com potencial de conflitar com o freeze e com o estado atual. Foram acrescentados overrides datados, sem remover os procedimentos históricos:
+
+- `docs/PRIME_CANONICAL_PROJECT_REGISTRY.md` — identidade/estado de 31/08 é histórico; não autoriza provisionamento/cleanup. Commit `a0d1541fd45a57fc8af1777b42f34da90dec661a`.
+- `docs/PRIME_CANONICAL_MIGRATION_ARCHITECTURE_CHECKPOINT_2026-09-11.md` — gates antigos e permissão para automação não autorizam os gates/execução atuais. Commit `589ec9990debe1cb4cee0c46619990f14cedadee`.
+- `docs/PRIME_RUNTIME_VERIFICATION_REGISTER.md` — status GL-003/READY histórico, sem autorização atual. Commit `479e808d3827691da951d53d9bd101fba9f57e48`.
+- `docs/drive-event-trigger.md` — configuração/witness de trigger e cron não autorizam ativação. Commit `6669c47e01ec0d83636d29e7c98b47cc4a9e55a8`.
+- `docs/google-drive-transcript-automation.md` — `--submit` e ingestão real congelados. Commit `a295392286edc5fd28e4ddef24d9d413049e35fd`.
+- `docs/google-meet-pipeline-validator.md` — recomendação de trigger Meet não autoriza teste/ingestão Production. Commit `ecaeaa9d180fab1b7c5c5225b2ee261fb49d5838`.
+- `docs/continuous-pipeline-architecture.md` — baseline Firestore/stack antiga explicitamente classificada como proposta histórica. Commit `bf588c48daa1480f08bee61950ac851207124886`.
+
+Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e buscas textuais dirigidas; não equivale a revisão integral de todos os 90+ arquivos de documentação. Permanecem fora de escopo nesta etapa a validação de todos os links e a leitura linha a linha de todos os contratos, auditorias, documentos de produto e artefatos de alunos.
