@@ -547,3 +547,16 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Audit Register lote 12: commit `8f0e6696195917a20bb27495987c00fa36a0e3a0`, blob `b7c03a255626663f462c26e06ed4f20195645b29`, read-back idêntico.
 - Nenhum artefato individual de aluno, código, schema, banco, automação, secret ou configuração foi alterado. Nenhuma operação Production foi executada.
 - Próxima ação única: verificar fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos fora do escopo até autorização explícita.
+
+
+### 2026-12-21 — checkpoint de aceitação e CI de PR #194
+
+- HEAD de `main` antes desta atualização: `340c1c42c5f5a535437d92490772506811cf3e9e`.
+- D1: os 100/100 documentos elegíveis foram examinados em 12 lotes; 12 arquivos Markdown/MDX individuais em `docs/student-portfolios/` permanecem excluídos e intocados. Nenhum destino relativo ficou sem arquivo correspondente na árvore observada. D1 segue IN PROGRESS porque fragmentos/âncoras locais ainda não foram validados semanticamente e a navegação dos 12 arquivos preservados requer decisão/autorização separada.
+- PR #194 revalidada: OPEN / DRAFT / UNMERGED; head `202ea8da5682020bc785a6aec7131714fcc9ae53`; mergeable=true no momento da consulta; alteração limitada ao relatório Neon. Checks exatos SUCCESS: Vercel Preview Comments, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness; status Vercel SUCCESS.
+- Os dois runtime witnesses concluíram em ambiente isolado/descartável. O job Golden aplicou migrations somente ao PostgreSQL descartável; isso não comprova Neon Production, fonte real, OAuth real, teacher authority ou dashboard autenticado em Production.
+- Issue #112 continua OPEN. Comentário de evidência CI/disposable witness publicado e relido: ID `7903888598`, timestamp `2026-12-21T06:35:39Z`. Gates A/B/C permanecem BLOCKED / NOT STARTED.
+- Closure Ledger — reconciliação PR #194: commit `982cc2bc622587fa4edbcc081ff8907a1d61d905`, blob `9d5a3c0f7cab7fb32defb403c97c8a4f28c839d0`, read-back idêntico.
+- Audit Register — reconciliação PR #194: commit `340c1c42c5f5a535437d92490772506811cf3e9e`, blob `a328cf26b140aa4529c38a13348288acfdc1f5b9`, read-back idêntico.
+- Nenhuma migration/DDL/SQL de escrita, ingestão, retry, OAuth, deployment, secret change, execução Production ou unfreeze foi realizada. PR #194 permanece Draft; merge não autorizado nem executado.
+- Próxima ação única: verificar fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos fora do escopo até autorização explícita.
