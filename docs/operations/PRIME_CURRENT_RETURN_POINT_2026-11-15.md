@@ -1,14 +1,15 @@
 # PRIME Digital Hub — ponto único de retomada
 
-**Atualizado em:** 15 de novembro de 2026
+**Documento-base:** 15 de novembro de 2026  
+**Última atualização operacional:** 21 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **Último `main` verificado:** `fa2e0282af9d358a8580f5316e619023977de772`
 **Produção:** [www.primedigitalhub.com.br](https://www.primedigitalhub.com.br)
 
-## Como usar este documento
+## Como usar este documento — porta única de entrada
 
-Este é o lugar para voltar quando o projeto for retomado. Antes de criar código, abrir uma nova branch ou repetir uma investigação, leia este arquivo, o [handoff operacional completo](./PRIME_AGENT_HANDOFF_2026-11-05.md) e o [ledger de encerramento](./PRIME_EXECUTION_CLOSURE_LEDGER.md). A regra é simples: **não refazer o que está marcado como comprovado; não promover para concluído o que está marcado como aberto ou não verificado**.
+**Todo agente começa por este arquivo e por nenhum outro.** Não comece pelo handoff, por issue, PR, backlog, relatório Neon ou conversa anterior. Depois de ler este ponto único, siga esta sequência: (1) [registro único de auditoria e fila anti-retrabalho](./PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md), para identificar o item ativo e não repetir trabalho; (2) [índice documental](./PRIME_DOCUMENTATION_INDEX.md), para localizar a fonte especializada correta; (3) [Closure Ledger](./PRIME_EXECUTION_CLOSURE_LEDGER.md), para critérios de prova e encerramento; (4) Issue #112 e ADRs aplicáveis, quando a tarefa afetar aceitação ou arquitetura; (5) documento especializado indicado pela fila. O [handoff de 05/11](./PRIME_AGENT_HANDOFF_2026-11-05.md) é exclusivamente histórico e só deve ser consultado quando a fila ou este ponto único indicar necessidade de contexto histórico — nunca é leitura obrigatória de entrada nem fonte de estado concorrente. **Não refaça trabalho comprovado; não promova para concluído o que está aberto ou não verificado.**
 
 ## Estado executivo em uma frase
 
