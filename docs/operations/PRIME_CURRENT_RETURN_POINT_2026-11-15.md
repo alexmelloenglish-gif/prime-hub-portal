@@ -4,7 +4,7 @@
 **Última atualização operacional:** 21 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
-**Último `main` verificado:** `fa2e0282af9d358a8580f5316e619023977de772`
+**HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`
 **Produção:** [www.primedigitalhub.com.br](https://www.primedigitalhub.com.br)
 
 ## Como usar este documento — porta única de entrada
@@ -383,3 +383,47 @@ A nota anterior que dizia faltar read-back está supersedida por esta confirmaç
 ### Ledger live-state correction — 2026-12-21
 
 O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincronização dos quatro controles); D1 **IN PROGRESS** (16/112 arquivos, zero links Markdown relativos não resolvidos na amostra); D2/D3 ainda não iniciados; T1/T2/T3 bloqueados. O Ledger que continha D0 IN PROGRESS foi corrigido por apêndice, sem apagar o registro anterior. Commit da correção: `4533c1e81551d0d93161d1420a936fc1f685eac1`; blob: `dc0878b0664e950b0151da04c21cc189660313b9`.
+
+
+---
+
+## 2026-12-21 — retomada operacional verificada / D0 sincronizado / D1 lote 2
+
+### HEAD e proveniência
+
+- Repositório confirmado via GitHub: `alexmelloenglish-gif/prime-hub-portal`; default branch `main`; permissão conectada inclui pull/push/admin.
+- HEAD de `main` no início desta retomada: `af99e65d29a072fd63a4ce1852c799cf9eec4c86`, commit `docs: remove conflicting PRIME handoff entry instructions`, 21/12/2026 05:40:43Z. A referência antiga `fa2e0282af9d358a8580f5316e619023977de772` estava desatualizada como HEAD. O campo acima foi renomeado explicitamente como baseline de entrada desta retomada; não representa o commit servido em Production.
+- Árvore recursiva lida: Tree SHA `5530a8a14ef011d7ebf3b7fcf11dbb3f6a7ac1d7`, 586 entradas, resposta não truncada, 112 arquivos Markdown/MDX entre README e docs.
+
+### D0 — controle documental e precedência: VERIFIED
+
+- Ponto único, Audit Register, índice e Closure Ledger foram lidos na `main`.
+- Divergência corrigida: o índice listava Closure Ledger antes do Audit Register, divergindo da ordem normativa do ponto único. O índice agora apresenta ponto único → Audit Register → índice → Closure Ledger → Issue #112/ADRs → documento especializado → handoff histórico somente se necessário.
+- Índice: commit `09ac58f17a33eb9609be0950505f531b8a1008dd`, blob `f2c3dbb642071e503e343e7359c336f8c6140668`; read-back idêntico.
+- Closure Ledger: commit `4b68ae6f23f60e179bb8b73ecc9d43d51fe4a1f8`, blob `028f16eb24a3e70191a0b20fcce0a65d4a9c649d`; read-back idêntico.
+- Audit Register: commit `aa7e03f6f3be5e6c6b44c51f60c8735cfb8e64ea`, blob `d3250f0325d3b4dc30b8b9c4fa86b91932465da4`; read-back idêntico.
+- D0 fecha a sincronização dos quatro controles quanto à hierarquia, fila e critérios de encerramento. Os checkpoints históricos foram preservados por apêndices; não foram removidos nem reescritos silenciosamente.
+
+### D1 — auditoria de links internos: IN PROGRESS
+
+- A amostra prioritária original de 16 documentos foi preservada, sem reinício.
+- Lote 2 acrescentou 8 documentos não pertencentes a artefatos individuais de alunos: `AGENT_D_LESSON_INTELLIGENCE_SCOPE`, `DO_NOT_REINVESTIGATE`, `LEGACY_PIPELINE_FREEZE`, `PRIME_CANONICAL_CURRENT_STATE`, `PRIME_CANONICAL_MIGRATION_ARCHITECTURE_CHECKPOINT`, `PRIME_CANONICAL_PROJECT_REGISTRY`, `PRIME_DIGITAL_HUB_PORTFOLIO` e `PRIME_FORENSIC_SNAPSHOT`.
+- Cobertura acumulada: **24/112** Markdown/MDX. Doze arquivos individuais de `docs/student-portfolios/` permanecem excluídos e intocados; o índice de canonicalização da pasta permanece elegível. Restam **76 arquivos elegíveis** não examinados.
+- No lote 2: 3 destinos Markdown relativos extraídos fora de blocos de código; 3 resolvidos contra a árvore e 0 não resolvidos. Nenhum HTML href, referência Markdown ou URL externa foi detectado nesse lote. Não houve validação HTTP nem de âncoras externas.
+- Evidências por arquivo e blob SHA estão no Audit Register, lote 2. D1 permanece IN PROGRESS; não declarar auditoria global concluída.
+- Próxima ação: examinar o próximo lote controlado de 8 documentos elegíveis, mantendo os artefatos individuais de alunos fora do escopo.
+
+### Estado operacional confirmado nesta retomada
+
+- Issue #112: OPEN; seu corpo conserva SHAs e estados antigos de novembro. Gates A/B/C permanecem não fechados; nenhum comentário de reconciliação concede autorização para operação Production.
+- PR #194: OPEN / DRAFT / UNMERGED; merge não autorizado. A PR continua sendo documentação de reconciliação Neon fora da `main`; preview READY, se reportado, não é prova de Production/runtime.
+- ADR-004 Integration e Traceability estão presentes na `main`; PR #113 foi merged conforme comentário de reconciliação na Issue #112 (merge SHA `ece0911eb1b85f49b4adcd30affbfa843c5812a8`).
+- Neon: os achados de 21/12 descritos acima permanecem como evidência histórica read-only; esta retomada não executou nova consulta SQL nem escrita. Reconciliação de migrations/schema continua aberta.
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece como invariante documental. Nenhuma execução de pipeline, OAuth, deployment, migration, DDL, ingestão, retry, Teacher Authority ou mutação de learner foi realizada nesta retomada.
+
+### Registro de alterações desta retomada
+
+- Índice documental corrigido e relido: commit `09ac58f17a33eb9609be0950505f531b8a1008dd`; blob `f2c3dbb642071e503e343e7359c336f8c6140668`.
+- Closure Ledger atualizado append-only com D1 lote 2 e relido: commit `4b68ae6f23f60e179bb8b73ecc9d43d51fe4a1f8`; blob `028f16eb24a3e70191a0b20fcce0a65d4a9c649d`.
+- Audit Register sincronizado com D0/D1 e relido: commit `aa7e03f6f3be5e6c6b44c51f60c8735cfb8e64ea`; blob `d3250f0325d3b4dc30b8b9c4fa86b91932465da4`.
+- Este ponto único foi atualizado por último nesta sequência; seu commit/blob serão registrados após o read-back.
