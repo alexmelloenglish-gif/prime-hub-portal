@@ -1,0 +1,80 @@
+# PRIME — Índice documental e regras de precedência
+
+**Criado:** 2026-12-21  
+**Status:** ÍNDICE OPERACIONAL / primeira reconciliação  
+**Repositório:** `alexmelloenglish-gif/prime-hub-portal`
+
+> **Regra absoluta:** todo agente começa por `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Este índice organiza a navegação; não substitui o ponto único e não declara implementação, runtime ou gates concluídos.
+
+## 1. Ordem obrigatória de leitura
+
+1. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — única fonte de estado corrente resumido, bloqueios e próxima ação.
+2. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — evidências e critérios de encerramento; checkpoints antigos precisam ser reconciliados.
+3. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
+4. ADRs aplicáveis — decisões arquiteturais e contratos.
+5. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governance etc.
+6. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
+
+## 2. Documentos de coordenação e operações
+
+| Documento | Papel / regra |
+|---|---|
+| `PRIME_CURRENT_RETURN_POINT_2026-11-15.md` | **Ponto único.** Atualizar após toda mudança material. |
+| `PRIME_AGENT_HANDOFF_2026-11-05.md` | Histórico de transição; não é fonte corrente concorrente. |
+| `PRIME_EXECUTION_CLOSURE_LEDGER.md` | Critérios de prova/encerramento; manter sincronizado quando o estado de closure mudar. |
+| `NEON_ACCESS_RECOVERY_2026-12-21.md` | Identificadores e recuperação de acesso; management API/CLI não presumidos recuperados. |
+| `NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` | Relatório detalhado na PR #194; OPEN/DRAFT/UNMERGED, não incorporado à main. |
+| `INFRA_ACCESS_RECOVERY.md` | Índice de recuperação de acesso; apêndice 21/12 corrige a prova read-only desta sessão. |
+| `PRIME_TODO_AND_HANDOFF_2026-09-21.md` | Backlog histórico; checkboxes e instruções não são atribuições atuais. |
+| `AGENT_COORDINATION_BUS_PHASE1.md`, `AGENT_COORDINATION_BUS_PHASE2_ACTIVE.md` | Contratos de coordenação; não conferem autoridade para merge, release, Teacher Authority ou mutação Production. |
+| `DO_NOT_REINVESTIGATE.md` | Guardrail anti-retrabalho histórico; não é ponto de retomada. |
+
+## 3. Arquitetura, contratos e gates
+
+- `architecture/ADR-001` a `ADR-004`: decisões arquiteturais; verificar status/escopo e não confundir decisão com implementação.
+- `architecture/IMPLEMENTATION-GATE-G1` a `G6`: contratos e critérios por gate; não assumir aprovação atual apenas por status em documentos de setembro.
+- `architecture/G6-*`: identidade, relação conta-aluno, refinamentos e reconciliação de implementação.
+- `architecture/CLASS-REPORT-*`, `STUDENT-LEARNING-PORTFOLIO-*`, `LEARNING-NARRATIVE-MACHINE-*`: contratos de apresentação e narrativa.
+- `architecture/PRODUCTION-CHECKPOINT-TEACHING-ACTIONS-RESOLUTION-G3-HANDOFF_2026-09-18.md`: handoff histórico G2/G3; não substitui a prova corrente.
+- `PRIME_GL003_EXECUTION_PROTOCOL.md`, `PRIME_RUNTIME_VERIFICATION_REGISTER.md`, `EXECUTION_ORDER_GEMINI_E2E.md`: registros de runtime e protocolo. Autorizações históricas de trigger/execução estão supersedidas pelo ponto único e Issue #112; não executar com base nesses documentos isoladamente.
+
+## 4. Governança
+
+- `governance/PRIME-GOVERNANCE-CONTROL-CENTER_v1.md`: mapa de governança, com override de leitura 21/12.
+- `governance/PRIME_MASTER_GOVERNANCE_AUDITOR_PROMPT_v1.md`: instrução para agentes, com override de entrada 21/12.
+- `governance/PRIME-SYSTEM-GOVERNANCE-CANON.md`, `PRIME-LEARNING-MACHINE-CANON.md`, `PRIME_SYSTEM_GOVERNANCE_CANON_v1.md`: princípios e contratos propostos/adotados conforme o status interno de cada arquivo. Não equivalem a enforcement runtime.
+- `governance/SOURCE_BOUND_PROOF_CHECKLIST_v1.md`: checklist de prova.
+- `governance/LEARNING-JOURNEY-AMENDMENT-2026-09-19.md`: amendment e compatibilidade; ler junto da auditoria correspondente.
+
+## 5. Produto, auditoria e evidências históricas
+
+- `audits/*`, `audit/*`, `implementation/*`: auditorias e evidências datadas; cada relatório prova apenas seu escopo e data.
+- `product/*`, `PRIME_DIGITAL_HUB_PORTFOLIO.md`, `PRIME_STUDENT_*`, `student-dashboard-*`, `student-learning-portfolio-*`: contratos, tese de produto, apresentação e padrões. Preservar contratos congelados; mudanças exigem decisão de produto e validação.
+- `reconnection/*` e `strategy/RECONNECTION-NETWORK-OPERATING-CHARTER.md`: continuidade e estratégia de relacionamento; não são autoridade de execução técnica.
+- `student-portfolios/*`: artefatos de alunos. Não mover, editar, expor ou usar como fixture sem autorização e necessidade legítima.
+- `PRIME_MODE_POLICY_2026-09-25.md`: política do agente local/Command Center, não estado do backend.
+- `PRIME_PRODUCTION_OPERATIONS_RUNBOOK.md`: baseline de 17/08; comandos e instruções antigos estão sujeitos ao override de 21/12.
+
+## 6. Arquivos legados que exigem cautela
+
+- Raiz `README.md`: descrição antiga de bootstrap; comandos `prisma db push`, Firebase/Firestore e seed não são instruções atuais de Production.
+- `PRIME_CANONICAL_CURRENT_STATE.md`: checkpoint de 11/09; explicitamente supersedido pelo ponto único.
+- `PRIME_TODO_AND_HANDOFF_2026-09-21.md`: backlog histórico, não executar checkboxes sem reconciliação.
+- `PRIME_PRODUCTION_OPERATIONS_RUNBOOK.md`: procedimentos datados, não executar sem validação e autorização atuais.
+- `PRIME_GL003_EXECUTION_PROTOCOL.md` e `EXECUTION_ORDER_GEMINI_E2E.md`: permissões antigas de trigger/execução não estão vigentes.
+- `PRIME_RUNTIME_VERIFICATION_REGISTER.md`: prova ladder e runtime histórico; não confundir deployment READY com E2E atual.
+
+## 7. Regras de manutenção documental
+
+1. Toda mudança material: atualizar o documento especializado e **sempre** este ponto único na `main`.
+2. Atualizar o Closure Ledger e Issue #112 quando houver impacto em gates, aceitação ou encerramento.
+3. Handoff histórico só recebe correções de proveniência/contexto; nunca vira segundo ponto de retomada.
+4. Preservar snapshots datados por apêndices de supersession; não reescrever a história silenciosamente.
+5. Antes de editar ou arquivar documentos, verificar referências cruzadas, links, owners, status e se o arquivo contém dados/artefatos de alunos.
+6. Nunca excluir, mover, renomear ou arquivar em massa sem inventário e autorização explícita.
+7. Toda alteração deve ser confirmada por commit, blob SHA e read-back.
+8. Documentação não prova código, deploy, runtime, persistência ou autoridade pedagógica.
+
+## 8. Limite desta primeira reconciliação
+
+O inventário da árvore `docs/` foi enumerado recursivamente na `main` em 21/12/2026. Foram identificadas e corrigidas contradições de alto risco em README, runbook, GL-003, execução Gemini E2E, governance control center, auditor prompt, canonical current state, backlog histórico e Neon recovery. **Nem todos os arquivos de produto, auditoria, governança e contratos foram revisados linha a linha.** Eles foram classificados por função; a auditoria de conteúdo e de links permanece uma próxima etapa. Não declarar o repositório inteiro documentalmente perfeito.
