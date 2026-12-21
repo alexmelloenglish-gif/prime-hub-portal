@@ -579,3 +579,12 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincronizaÃ
 - New unresolved drift: migration backfills and checks the new `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId` fields but never sets them NOT NULL; physical Production columns remain nullable while Prisma requires them. No later tightening or legacy contraction migration is present in current `main` migration directory.
 - Updated the Neon reconciliation report on PR #194 branch with this source trace; PR remains OPEN / DRAFT / UNMERGED. T2 is narrowed, not closed: historical contraction provenance and nullability reconciliation remain. No Production write, DDL, migration, ingest, retry or manual execution occurred.
 - Next independent action: trace the two nullability mismatches and search historical refs/PRs for the missing contraction migration; do not draft or apply schema changes until source chronology is established.
+
+
+### 2026-12-21 â€” D1 local anchor validation completed; authorization boundary remains
+
+- Reconciled the current tree: 121 Markdown/MDX files total; the original D1 corpus is `README.md` + `docs/**` (112 files), excluding 12 individual learner artifacts = **100 eligible documents**. Nine `work/**` files are outside this original corpus. Tree SHA examined: `aa521f138981d97cdf5696536be2379f2385efa3`.
+- Re-read all 100 eligible documents in batches of 10. Outside fenced code, inspected Markdown inline links, reference-style destinations and HTML `href` values. No local fragment-bearing destination (`#...`) was found; therefore zero local anchors were pending validation and zero local anchor failures were detected. No document was modified.
+- External URLs/anchors were not tested by HTTP or browser. The 12 individual learner artifacts remain excluded, unread and untouched. No code, database, migration, Neon, Production, OAuth, deployment or automation action was taken; `PIPELINE_AUTOMATION_FROZEN=true` remains intact.
+- **Current D1 status: IN PROGRESS**, pending the separate explicit authorization decision for navigation-only review of the 12 preserved learner artifacts. Do not start D2 until D1 is formally closed under the approved scope.
+- **Next action:** obtain that authorization decision; until then preserve the 12 artifacts and keep D1 open.
