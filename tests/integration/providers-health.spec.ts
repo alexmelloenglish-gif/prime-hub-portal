@@ -48,6 +48,55 @@ test('provider health: reports healthy, unhealthy and not_configured without ext
   })
 })
 
+test('provider health: reports not_configured when no provider is configured', async () => {
+  await withEnv(
+    {
+      PRIME_MODEL_PROVIDER_ORDER: 'gemini,openai',
+      GOOGLE_AI_STUDIO_API_KEY: undefined,
+      PRIME_GEMINI_MODEL: undefined,
+      PRIME_PIPELINE_MODEL: undefined,
+      OPENAI_API_KEY: undefined,
+    },
+    async () => {
+      let fetchCalls = 0
+      const report = await checkProviderHealth({
+        fetchImpl: (async () => {
+          fetchCalls += 1
+          return new Response('{}', { status: 200 })
+        }) as typeof fetch,
+      })
+
+      assert.equal(report.overallStatus, 'not_configured')
+      assert.equal(fetchCalls, 0)
+      assert.deepEqual(
+        report.providers.map((provider) => provider.status),
+        ['not_configured', 'not_configured'],
+      )
+    },
+  )
+})
+
+test('provider health: reports degraded when only part of the provider pool is configured', async () => {
+  await withEnv(
+    {
+      PRIME_MODEL_PROVIDER_ORDER: 'gemini,openai',
+      GOOGLE_AI_STUDIO_API_KEY: 'test-gemini-key',
+      PRIME_GEMINI_MODEL: 'test-gemini-model',
+      PRIME_PIPELINE_MODEL: undefined,
+      OPENAI_API_KEY: undefined,
+    },
+    async () => {
+      const report = await checkProviderHealth({
+        fetchImpl: (async () => new Response('{}', { status: 200 })) as typeof fetch,
+      })
+
+      assert.equal(report.overallStatus, 'degraded')
+      assert.equal(report.providers[0].status, 'healthy')
+      assert.equal(report.providers[1].status, 'not_configured')
+    },
+  )
+})
+
 test('provider fallback: failed Gemini is recorded and OpenAI completes the request', async () => {
   await withEnv(BASE_ENV, async () => {
     const originalFetch = globalThis.fetch

@@ -13,7 +13,7 @@ export type ProviderHealthResult = {
 
 export type ProviderHealthReport = {
   checkedAt: string
-  overallStatus: 'healthy' | 'degraded' | 'unhealthy'
+  overallStatus: 'healthy' | 'degraded' | 'unhealthy' | 'not_configured'
   providers: ProviderHealthResult[]
 }
 
@@ -120,13 +120,16 @@ export async function checkProviderHealth(input?: {
 
   const healthyCount = providers.filter((item) => item.status === 'healthy').length
   const configuredCount = providers.filter((item) => item.status !== 'not_configured').length
+  const notConfiguredCount = providers.length - configuredCount
 
   const overallStatus: ProviderHealthReport['overallStatus'] =
-    healthyCount === 0 && configuredCount > 0
-      ? 'unhealthy'
-      : healthyCount < configuredCount
-        ? 'degraded'
-        : 'healthy'
+    providers.length === 0 || configuredCount === 0
+      ? 'not_configured'
+      : healthyCount === 0
+        ? 'unhealthy'
+        : healthyCount < configuredCount || notConfiguredCount > 0
+          ? 'degraded'
+          : 'healthy'
 
   return { checkedAt, overallStatus, providers }
 }

@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 
 const provider = readFileSync('lib/pipeline/model-provider.ts', 'utf8')
 const geminiHealthcheck = readFileSync('app/api/admin/gemini-healthcheck/route.ts', 'utf8')
+const providerHealthRoute = readFileSync('app/api/health/providers/route.ts', 'utf8')
+const providerHealth = readFileSync('lib/pipeline/provider-health.ts', 'utf8')
 const prompts = readFileSync('lib/pipeline/prompts.ts', 'utf8')
 const contracts = readFileSync('lib/pipeline/contracts.ts', 'utf8')
 const qualityGate = readFileSync('lib/pipeline/quality-gate.ts', 'utf8')
@@ -21,6 +23,11 @@ assert.match(provider, /outcome: 'failed'/, 'Provider failures must be persisted
 assert.match(provider, /outcome: 'success'/, 'Successful provider must be explicit in attempt provenance')
 assert.match(provider, /attempts,/, 'Successful provenance must include provider attempt history')
 assert.match(provider, /all_providers_failed/, 'The stage may fail only after configured providers are exhausted')
+assert.match(providerHealthRoute, /if \(!requiredToken\)/, 'Provider health endpoint must fail closed when its token is missing')
+assert.match(providerHealthRoute, /report\.overallStatus === 'healthy' \? 200 : 503/, 'Provider health endpoint must fail readiness for every non-healthy aggregate state')
+assert.match(providerHealth, /overallStatus: 'healthy' \| 'degraded' \| 'unhealthy' \| 'not_configured'/, 'Provider health must represent an entirely unconfigured pool explicitly')
+assert.match(providerHealth, /providers\.length === 0 \|\| configuredCount === 0/, 'An empty provider configuration must not be reported as healthy')
+assert.match(providerHealth, /notConfiguredCount > 0/, 'A partially configured provider pool must not be reported as healthy')
 
 assert.match(prompts, /generateStructuredJson/, 'Prompt stages must use the provider-neutral model gateway')
 assert.doesNotMatch(prompts, /generativelanguage\.googleapis\.com/, 'Prompt stages must not call Gemini directly')
