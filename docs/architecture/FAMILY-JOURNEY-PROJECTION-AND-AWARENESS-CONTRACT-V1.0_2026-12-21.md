@@ -129,3 +129,7 @@ PR #62 (`Portfolio: supervised family editions for all active learners`) was mer
 This contract adds a distinct **Family Journey Projection** and awareness/communication lifecycle. It does not silently rewrite the existing nineteen-section Portfolio, erase its evidence archive, or assume PR #62's current generator already implements the five-part journey or parent-awareness states. The older four-label normalization remains part of that legacy Portfolio contract until a separately reviewed compatibility change is made; those labels must not be reused as the default narrative structure of the new Family Journey.
 
 Implementation must inspect PR #62's merged generator, tests and current-main call sites; reuse compatible provenance, supervision and history-preservation logic; then add the new projection as a separate versioned output. Any eventual replacement or migration must preserve historical editions and have explicit regression tests.
+
+## 12. Governing contract relationship
+
+On 21 December 2026, the [PRIME Unified Lesson & Portfolio Contract vNext](UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md) was frozen as the unified semantic baseline. This Family Journey contract remains the audience-specific detailed contract for its projection and awareness lifecycle, and is subordinate to vNext. Where a semantic requirement conflicts, vNext governs; this document supplies the Family Journey-specific detail and does not independently authorize implementation, production communication or automation activation.
