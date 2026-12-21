@@ -461,3 +461,10 @@ If implementation conflicts with this checkpoint, resolve the conflict explicitl
 **Legacy pipeline reactivation:** FORBIDDEN
 
 This document is the **single canonical migration/architecture checkpoint** for this state of PRIME Digital Hub. Do not create a competing canonical document for the same boundary.
+
+
+---
+
+## 2026-12-21 — HISTORICAL GATE / AUTHORIZATION OVERRIDE
+
+This 2026-09-11 checkpoint is a historical architecture/migration snapshot. Its statements that Gates A/B/C/D/H are CLOSED, that new review-gated automation is allowed to begin, or that this is the single canonical checkpoint apply only to the evidence and authority boundary documented at that time. They do NOT close current Issue #112 Gates A/B/C and do NOT authorize present Production execution. Current operational state and permissions are governed solely by `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`, current Issue #112 and current evidence. Preserve this checkpoint as historical provenance.
