@@ -190,7 +190,8 @@ function promptThreeFixture(input) {
     student_id: context.student_id,
     base_projection_version: context.projection_version,
     expected_projection_version: context.projection_version + 1,
-    idempotency: {
+    manualWitnessAuthorization: manualWitnessAuthorizationEvidence,
+  idempotency: {
       strategy: 'operation_key',
       duplicate_behavior: 'return_noop_without_reapplying_operations',
     },
@@ -339,6 +340,96 @@ const [
 ])
 
 const prisma = getPrismaClient()
+
+const { consumeManualWitnessAuthorization } = await import('../lib/learning-machine/manual-witness-authorization.ts')
+const authorizationTestRows: string[] = []
+async function createAuthorization(token: string, sourceFileId: string, expiresAt: Date) {
+  const row = await prisma.manualWitnessAuthorization.create({
+    data: {
+      tokenHash: createHash('sha256').update(token).digest('hex'),
+      sourceFileId,
+      authorizedBy: 'golden-runtime-account-owner',
+      expiresAt,
+    },
+  })
+  authorizationTestRows.push(row.id)
+  return token
+}
+
+const concurrentToken = await createAuthorization(
+  'synthetic-golden-manual-witness-concurrency-token',
+  'synthetic-golden-manual-witness-source-concurrent',
+  new Date(Date.now() + 5 * 60 * 1000),
+)
+const concurrentResults = await Promise.all([
+  consumeManualWitnessAuthorization({
+    token: concurrentToken,
+    sourceFileId: 'synthetic-golden-manual-witness-source-concurrent',
+    requestedBy: 'golden-runtime-admin-a',
+  }),
+  consumeManualWitnessAuthorization({
+    token: concurrentToken,
+    sourceFileId: 'synthetic-golden-manual-witness-source-concurrent',
+    requestedBy: 'golden-runtime-admin-b',
+  }),
+])
+assert.equal(concurrentResults.filter(Boolean).length, 1, 'Concurrent requests must consume a one-shot token exactly once')
+assert.equal(await consumeManualWitnessAuthorization({
+  token: concurrentToken,
+  sourceFileId: 'synthetic-golden-manual-witness-source-concurrent',
+  requestedBy: 'golden-runtime-admin-replay',
+}), false, 'A consumed token must reject replay')
+
+const sourceBoundToken = await createAuthorization(
+  'synthetic-golden-manual-witness-source-binding-token',
+  'synthetic-golden-manual-witness-source-approved',
+  new Date(Date.now() + 5 * 60 * 1000),
+)
+assert.equal(await consumeManualWitnessAuthorization({
+  token: sourceBoundToken,
+  sourceFileId: 'synthetic-golden-manual-witness-source-wrong',
+  requestedBy: 'golden-runtime-admin',
+}), false, 'A token must reject a different sourceFileId')
+assert.equal(await consumeManualWitnessAuthorization({
+  token: sourceBoundToken,
+  sourceFileId: 'synthetic-golden-manual-witness-source-approved',
+  requestedBy: 'golden-runtime-admin',
+}), true, 'The token must remain usable for its exact approved source')
+
+const expiredToken = await createAuthorization(
+  'synthetic-golden-manual-witness-expired-token',
+  'synthetic-golden-manual-witness-source-expired',
+  new Date(Date.now() - 60 * 1000),
+)
+assert.equal(await consumeManualWitnessAuthorization({
+  token: expiredToken,
+  sourceFileId: 'synthetic-golden-manual-witness-source-expired',
+  requestedBy: 'golden-runtime-admin',
+}), false, 'Expired authorizations must fail closed')
+
+const overlongToken = await createAuthorization(
+  'synthetic-golden-manual-witness-overlong-token',
+  'synthetic-golden-manual-witness-source-overlong',
+  new Date(Date.now() + 16 * 60 * 1000),
+)
+assert.equal(await consumeManualWitnessAuthorization({
+  token: overlongToken,
+  sourceFileId: 'synthetic-golden-manual-witness-source-overlong',
+  requestedBy: 'golden-runtime-admin',
+}), false, 'Authorizations with more than fifteen minutes validity must fail closed')
+
+const manualWitnessAuthorizationEvidence = {
+  concurrentConsumptionTrueCount: concurrentResults.filter(Boolean).length,
+  replayRejected: true,
+  wrongSourceRejected: true,
+  exactSourceAccepted: true,
+  expiredRejected: true,
+  overlongExpiryRejected: true,
+  rawTokensPersisted: false,
+}
+await prisma.manualWitnessAuthorization.deleteMany({
+  where: { id: { in: authorizationTestRows } },
+})
 const teacher = await prisma.user.upsert({
   where: { email: TEACHER_EMAIL },
   update: { role: 'teacher', name: 'Golden Runtime Teacher' },
