@@ -108,3 +108,88 @@ PR aberto não é implementação concluída. Antes de escolher uma frente, veri
 - Não chamar um problema de resolvido sem commit, deployment e evidência runtime/read-back compatíveis com o tipo de tarefa.
 
 **Ponto de retorno:** este arquivo. **Registro detalhado:** `PRIME_AGENT_HANDOFF_2026-11-05.md`. **Critério de fechamento:** `PRIME_EXECUTION_CLOSURE_LEDGER.md`.
+
+---
+
+## 2026-12-21 — CHECKPOINT ATUALIZADO / NEON, ADR-004 E PR #194
+
+**Este checkpoint é a atualização operacional mais recente deste ponto único de retomada.** Ele complementa e, nos assuntos abaixo, prevalece sobre as fotografias históricas de 15/11 e 06/11. Os registros anteriores permanecem preservados como histórico.
+
+### Estado documental e arquitetura
+
+- PR #113 — ADR-004 Automation × Learning Machine — está **MERGED**, merge commit `ece0911eb1b85f49b4adcd30affbfa843c5812a8`.
+- Os dois documentos ADR-004 incorporados à `main` são:
+  - `docs/architecture/ADR-004-AUTOMATION-LEARNING-MACHINE-INTEGRATION_2026-11-09.md`
+  - `docs/architecture/ADR-004-AUTOMATION-LEARNING-MACHINE-TRACEABILITY_2026-11-09.md`
+- A ADR-004 preserva a separação entre Source Orchestration/Automation e PRIME Learning Machine. Fonte, processamento/run, tentativa de provider, revisão humana e projeção têm ciclos de vida distintos. AI propõe; a autoridade pedagógica continua humana.
+- A Issue #112 continua indicada como controle operacional de aceitação e Gates A/B/C. O corpo atualmente lido da Issue contém referências de estado de 07/11 e SHAs antigos; portanto, esses campos não devem ser tratados como fotografia atual sem reconciliação explícita. Nenhum gate é considerado fechado por inferência.
+
+### Neon Production — leitura read-only de 21/12/2026
+
+**Alvo confirmado:** projeto `holy-block-04720208`, branch `main`, database `neondb`, Postgres 17, AWS US East 1. A conexão disponível permitiu inspeção read-only. Nenhuma escrita foi executada.
+
+#### Ledger de migrations
+
+- `public._prisma_migrations`: 20 registros; 20 com `finished_at`; zero rollback e zero unresolved.
+- 16/20 checksums foram comprovados contra arquivos-fonte recuperados.
+- Migration recuperada em branch histórica `codex/candidate-review-firewall`: `20260912031500_add_intelligence_authority_firewall`; SHA-256 `3ef0165f49dc48806f5375b731853b8ed4ba2d84bcba06ac637a11526477822e`, correspondente ao checksum Production.
+- Quatro fontes e hashes permanecem sem recuperação:
+  1. `20260817000000_init_schema_baseline`
+  2. `20260817160000_complete_pipeline_contract`
+  3. `20260819070000_reconcile_legacy_schema`
+  4. `20260826090000_adopt_pipeline_schema`
+- A busca histórica por branches não foi exaustiva; não afirmar inexistência em todos os branches, PRs, artifacts ou arquivos locais.
+
+#### Schema e drift observados
+
+- Production: 31 tabelas da aplicação (32 incluindo `_prisma_migrations`) e 424 colunas de aplicação.
+- Prisma da `main` inspecionada: 27 modelos e 373 campos escalares.
+- Quatro tabelas físicas de autoridade sem modelos na versão atual do Prisma:
+  - `intelligence_candidate_records`
+  - `intelligence_review_transitions`
+  - `intelligence_canonicalizations`
+  - `intelligence_authorized_projections`
+- As quatro tabelas somam 50 colunas. O schema histórico em `codex/candidate-review-firewall` contém modelos correspondentes aos 50 campos comparados. Usar como fonte de recuperação aditiva, não como substituto integral do schema atual.
+- `transcripts.pipelineRunId` existe em Production, mas não está declarado no Prisma da `main`; há índice único associado. Origem, semântica e consumidores ainda precisam ser rastreados.
+- Divergências de nulabilidade: `pipeline_runs.transcriptId` é nullable no banco e required no Prisma; `evidence_candidates.pipelineRunId` também é nullable no banco e required no Prisma. A consulta agregada encontrou zero valores nulos nas colunas verificadas, mas isso não elimina o drift estrutural.
+- 98/98 índices esperados pelo Prisma da `main` estão presentes; 117 índices físicos foram observados, incluindo 19 adicionais.
+- Constraints/FKs das quatro tabelas de autoridade estão instaladas e validadas. Três funções de proteção e cinco triggers físicos de autoridade foram observados; os cinco triggers estavam habilitados.
+
+### PR #194 — registro documental da reconciliação
+
+- PR: [#194 — docs: record Neon Production reconciliation](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/194)
+- Estado verificado nesta atualização: **OPEN / DRAFT / UNMERGED**.
+- Branch: `docs/neon-reconciliation-2026-12-21`.
+- Head SHA: `202ea8da5682020bc785a6aec7131714fcc9ae53`.
+- O documento `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` registra os achados acima e sua relação com a ADR-004 e a matriz de evidências.
+- O preview Vercel associado à PR foi reportado READY por comentário do bot. Isso é preview da PR, não deployment Production nem prova de runtime/E2E.
+- A PR não foi mergeada. Nenhuma autorização para mudança em Production decorre dela.
+
+### Decisão operacional atual
+
+**NEON RECONCILIATION: OPEN / READ-ONLY.** Não avançar para migration, DDL, `prisma migrate deploy`, `prisma db push`, `migrate resolve`, mutação de dados, ingestão, retry, resume, webhook, cron, execução manual/admin ou Teacher Authority.
+
+Próximas etapas permitidas, em ordem:
+
+1. Recuperar os quatro arquivos de migration e verificar os quatro checksums restantes em fontes históricas adicionais.
+2. Rastrear a introdução e os consumidores de `transcripts.pipelineRunId`, incluindo semântica do índice.
+3. Preparar diff aditivo e revisável do Prisma, preservando os modelos atuais e recuperando os quatro modelos de autoridade.
+4. Explicar e documentar as duas divergências de nulabilidade sem alterar Production.
+5. Atualizar a Issue #112 e o Closure Ledger com evidências compatíveis, reconciliando os estados antigos antes de declarar qualquer gate fechado.
+6. Submeter qualquer proposta de escrita a revisão separada e aprovação explícita antes de execução.
+
+### Invariantes de continuidade
+
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado.
+- Não criar outro projeto, branch, database, user ou role Neon como atalho para a reconciliação.
+- Não alterar secrets, OAuth, Production, schema ou dados durante esta investigação.
+- Não confundir migration ledger concluído com hashes de todas as fontes verificados.
+- Não confundir tabelas/triggers de autoridade presentes com decisão real de professor.
+- Não confundir CI ou preview READY com runtime/E2E em Production.
+- Não executar witness real de learner antes de resolver os bloqueios de schema/migrations e obter as autorizações próprias.
+- O ponto único de retomada deve ser atualizado a cada mudança material, junto dos registros especializados. Nenhum agente deve depender do proprietário como sincronizador de estado.
+
+**Ponto único de retomada:** este arquivo.  
+**Reconciliação Neon detalhada:** `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` na PR #194 (ainda não incorporada à `main`).  
+**Arquitetura normativa:** os dois ADR-004 acima.  
+**Aceitação operacional:** Issue #112 e `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`.
