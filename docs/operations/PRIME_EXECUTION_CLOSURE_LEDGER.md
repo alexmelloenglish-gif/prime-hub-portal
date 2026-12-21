@@ -486,3 +486,13 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Cobertura D1 acumulada: **88/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **12** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
 - Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
 - Próxima ação única: lote 11 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
+
+
+### 2026-12-21 — D1 lote 11 (reconexão, runtime e contratos de apresentação)
+
+- Oito documentos examinados: `docs/reconnection/PHASE_4_CONTACT_MAP_v1.md`, `docs/runtime/YOUNG_LEARNER_ACCESS_PROVISIONING_2026-09-21.md`, `docs/snapshot-apps-script-prompt1-gemini-2026-08-31.md`, `docs/strategy/RECONNECTION-NETWORK-OPERATING-CHARTER.md`, `docs/student-dashboard-presentation-contract-v1.1.md`, `docs/student-dashboard-presentation-contract-v1.md`, `docs/student-dashboard-system-standard.md`, `docs/student-learning-portfolio-template-v1.0.md`.
+- Extração fora de fenced code: 3 links Markdown inline, todos relativos e resolvidos na árvore da `main`; 0 definições reference-style, 0 HTML href, 0 externos e 0 destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Blobs de origem: `docs/reconnection/PHASE_4_CONTACT_MAP_v1.md` — `1de6281f98284e5514b80ee584876303bf4a7fe5`; `docs/runtime/YOUNG_LEARNER_ACCESS_PROVISIONING_2026-09-21.md` — `fa575f6e02388e684c9de74fa3138c05ffd1c956`; `docs/snapshot-apps-script-prompt1-gemini-2026-08-31.md` — `c0d504c59fccbfcc8ac65e010283687db3ea8207`; `docs/strategy/RECONNECTION-NETWORK-OPERATING-CHARTER.md` — `4a48e0d1d47b633b81c58991857f69cdb03842b6`; `docs/student-dashboard-presentation-contract-v1.1.md` — `0e480201e6659da91ad79e70295f2106afbb4e98`; `docs/student-dashboard-presentation-contract-v1.md` — `49b55366777277b9a62c4999cc63549270fdd292`; `docs/student-dashboard-system-standard.md` — `2a93ec82aaca3b65ee649b7228f6f86c7ead0af7`; `docs/student-learning-portfolio-template-v1.0.md` — `02b215a9344e0c47185a2af50fb21e927817a8aa`.
+- Cobertura D1 acumulada: **96/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **4** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: lote 12, últimos 4 documentos elegíveis, seguindo a ordem da árvore da `main`; manter os 12 artefatos individuais de alunos fora do escopo.
