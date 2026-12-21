@@ -227,3 +227,23 @@ A failure is not permission to create a replacement architecture. Repair/rerun t
 
 Do not treat READY as CLOSED. Use the proof chain in the execution closure ledger.
 
+
+
+---
+
+## 12. CANONICAL OVERRIDE — 2026-12-21
+
+Este arquivo é um guardrail anti-retrabalho histórico, NÃO é o ponto único de retomada. Os checkpoints das seções anteriores e o override de 05/10 são fotografias históricas. Não usar suas filas, SHAs, deploys ou status como estado atual.
+
+Antes de qualquer ação, ler nesta ordem: (1) docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md; (2) docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md; (3) Issue #112; (4) ADR-004 e matriz de traceabilidade; (5) handoff de 05/11 apenas para contexto histórico; (6) documento especializado e evidência GitHub/Neon/Vercel atual.
+
+### Correções de interpretação
+
+- A afirmação PR #90 provider pool = OPEN no override de 05/10 está supersedida: PR #90 foi registrada como merged em 10/10, merge SHA de676a5998be2f376885316e78166c0d25aea5cb.
+- A fila de setembro/outubro não deve ser executada sem reconciliação contra o ponto único, Issue #112 e estado atual de PRs.
+- READY, CI verde, merge ou existência de triggers não provam runtime/E2E.
+- PIPELINE_AUTOMATION_FROZEN=true permanece obrigatório até decisão explícita separada.
+- Em 21/12, Neon read-only foi comprovado nesta sessão para projeto holy-block-04720208 / branch br-cold-cloud-anwml3lu / database neondb. Isso não autoriza escrita, migrations, DDL ou operação de learner.
+- PR #194 é OPEN/DRAFT/UNMERGED; não tratar seu conteúdo como incorporado à main.
+
+Se este arquivo divergir do ponto único, prevalece o ponto único e as fontes atuais nele referenciadas. Não iniciar auditoria do zero; reabrir apenas a afirmação contradita por nova evidência.
