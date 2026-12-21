@@ -20,7 +20,10 @@ export async function consumeManualWitnessAuthorization(input: {
      WHERE token_hash = ${tokenHash}
        AND source_file_id = ${input.sourceFileId}
        AND consumed_at IS NULL
+       AND authorized_by <> ''
+       AND authorized_at <= NOW()
        AND expires_at > NOW()
+       AND expires_at <= authorized_at + INTERVAL '15 minutes'
     RETURNING id
   `
   return consumed.length === 1
