@@ -72,3 +72,10 @@ Mandatory status semantics:
 
 This rule exists to prevent thought/decision/implementation drift and parallel rework between autonomous executors.
 
+
+
+## 2026-12-21 — CURRENT ENTRY-POINT OVERRIDE
+
+This control center remains a governance map, but its 2026-09-21 reading order is superseded for operational continuity. Every agent MUST first read `../operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Then read the current `../operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`, Issue #112, applicable ADR/domain contract, and specialized current evidence. The old sequence's references to canonical current state, DO_NOT_REINVESTIGATE and September TODO are historical navigation, not competing state authorities.
+
+The control center's 2026-10-05 instruction to update Issue #58 + canonical handoff + ledger on every delta is superseded: update the specialized record and ALWAYS update the single current return point; update Closure Ledger / Issue #112 when acceptance or closure is affected. Do not treat the historical handoff as a second return point.
