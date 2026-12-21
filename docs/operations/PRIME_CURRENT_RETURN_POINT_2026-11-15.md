@@ -729,3 +729,28 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+---
+
+## 2026-12-21 — retomada do Execution Supervisor: reconciliação da rota manual (read-only)
+
+**Baseline de leitura:** `main` em `8957c2a964db157fd3070524ee127daf900eaec8` (confirmado no registro operacional #58; esta atualização é documental e não altera a baseline de Production).
+
+### Achado confirmado em código atual
+- Arquivo `app/api/admin/learning-machine/run/route.ts`, blob `997340f5c20000fe58288e280ba14ec5726f41bf`.
+- O código de `main` AINDA contém o fallback `parseTranscriptPayload(body)` quando `sourceFileId` não é fornecido. Portanto, a rota atual aceita uma origem de transcript fornecida pelo chamador e ainda não satisfaz o contrato de fonte canônica Drive.
+
+### Reconciliação dos candidatos contra o mesmo baseline
+- PR #192: OPEN / DRAFT / UNMERGED; head `c3a22c549e1977edf7c32251353bf9a564972b2d`; compare com main: 2 commits exclusivos, 131 commits atrás; altera somente a rota manual e o self-test. Remove o fallback, mas não inclui a autorização one-shot.
+- PR #193: OPEN / DRAFT / UNMERGED; head `72974f525d5cccc9a5fbd30d53ef37c78d9b3388`; compare com main: 25 commits exclusivos, 131 atrás; alterações em 11 arquivos, incluindo rota, retry, UI, autorização persistida, schema/migration e witnesses. Inclui o comportamento de #192 e acrescenta token one-shot vinculado à fonte, hash SHA-256 e consumo atômico. A migration não foi aplicada e nenhum token/registro foi provisionado.
+- PR #178: permanece OPEN / UNMERGED; sua linha ampla de dashboard/histórico/dependências não deve ser importada integralmente. A intenção específica de freeze manual/retry está refletida em #193; a revisão de propriedade/overlap ainda é necessária.
+- Comparação dos PRs #194–#197 também foi refeita: todos OPEN / DRAFT / UNMERGED. #194 tem 4 commits exclusivos / 129 atrás; #195 5 / 9 atrás; #196 8 / 9 atrás; #197 17 / 9 atrás. Nenhum foi integrado por esta retomada.
+
+### Validação e bloqueios
+- O status combinado consultado para o SHA `8957c2a...` não substitui Preview ou Production read-back; o último checkpoint #58 registra Vercel rate-limit e ausência de prova atual de Production served-SHA/aliases/runtime.
+- Neon: o último read-back Production registrado continua sendo #7903957714; esta retomada não fez nova leitura no Neon. Preservar os achados e limites daquele comentário como histórico atribuído, não como nova observação.
+- Issue #112 permanece o tracker de aceitação. Gates A/B/C continuam BLOCKED / NOT STARTED; `PIPELINE_AUTOMATION_FROZEN=true` permanece. Nenhuma migration, token, source execution, retry, Teacher Authority, OAuth, merge, release ou alteração Production foi executada.
+
+### Próxima ação única
+**Revisão humana de ownership/diff da rota #192/#193 contra main atual e #178, antes de qualquer rebase ou nova implementação.** A revisão deve decidir qual único candidato será mantido e como reaplicar somente o delta aprovado sobre main; não abrir uma terceira rota concorrente. Até essa decisão: não rebasear, não fazer merge, não aplicar migration, não provisionar token e não acionar Gustavo.
