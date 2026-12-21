@@ -238,6 +238,7 @@ const automaticRoute = readFileSync('app/api/pipeline/ingest/route.ts', 'utf8')
 const driveEventRoute = readFileSync('app/api/webhooks/drive-events/route.ts', 'utf8')
 const driveCronRoute = readFileSync('app/api/cron/drive-transcripts/route.ts', 'utf8')
 const manualRoute = readFileSync('app/api/admin/learning-machine/run/route.ts', 'utf8')
+const manualAction = readFileSync('app/dashboard/admin/intelligence/machine/actions.ts', 'utf8')
 const manualWitnessAuthorization = readFileSync('lib/learning-machine/manual-witness-authorization.ts', 'utf8')
 const driveReconciliation = readFileSync('lib/drive-reconciliation.ts', 'utf8')
 const retryRoute = readFileSync('app/api/admin/pipeline/retry/route.ts', 'utf8')
@@ -341,7 +342,12 @@ assert.doesNotMatch(
 assert.doesNotMatch(
   manualRoute,
   /PIPELINE_AUTOMATION_FROZEN/,
-  'Explicit administrator-triggered execution must remain usable while automation is frozen',
+  'The dedicated one-shot witness API must remain independent of the automatic-ingestion freeze',
+)
+assert.match(
+  manualAction,
+  /PIPELINE_AUTOMATION_FROZEN/,
+  'The ordinary UI server action must remain frozen and cannot bypass one-shot witness authorization',
 )
 assert.match(
   manualRoute,
@@ -373,10 +379,10 @@ assert.match(
   /manual-drive-source-v1/,
   'Manual Drive acquisition must persist a distinct trigger/acquisition provenance mode while using the same Learning Machine',
 )
-assert.doesNotMatch(
+assert.match(
   retryRoute,
   /PIPELINE_AUTOMATION_FROZEN/,
-  'Explicit administrator retry must remain usable while automation is frozen',
+  'Administrator retry must remain frozen until its separate authorization gate is satisfied',
 )
 assert.match(
   retryRoute,
