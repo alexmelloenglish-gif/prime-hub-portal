@@ -466,3 +466,13 @@ Evidence — fetched source blob SHAs:
 ### Errata — D1 lote 8, contagem de destinos
 
 Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, compostos por **22 links Markdown inline + 3 definições reference-style**. Destes, **18 eram relativos e resolveram** na árvore da `main`, e **7 eram externos**. Zero HTML href e zero destinos internos não resolvidos. A expressão anterior “22 destinos no total” estava incorreta; os contadores individuais estavam corretos.
+
+
+### 2026-12-21 — D1 lote 9 (governança, validação e coordenação)
+
+- Oito documentos examinados: `docs/governance/PRIME-SYSTEM-GOVERNANCE-CANON.md`, `docs/governance/PRIME_SYSTEM_GOVERNANCE_CANON_v1.md`, `docs/governance/SOURCE_BOUND_PROOF_CHECKLIST_v1.md`, `docs/governance/STUDENT_DASHBOARD_CONTRACT_FREEZE_v1.0.md`, `docs/implementation/AUTOMATED_OPERATIONAL_VALIDATION_2026-09-15.md`, `docs/operations/AGENT_COORDINATION_BUS_PHASE1.md`, `docs/operations/AGENT_COORDINATION_BUS_PHASE2_ACTIVE.md`, `docs/operations/PRIME_TODO_AND_HANDOFF_2026-09-21.md`.
+- Extração fora de fenced code: 6 links Markdown inline — 2 relativos, ambos resolvidos na árvore da `main`, e 4 externos; 0 definições reference-style, 0 HTML href e 0 destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Blobs de origem: `docs/governance/PRIME-SYSTEM-GOVERNANCE-CANON.md` — `178e9573af3315f83738ea72857a4877e914414a`; `docs/governance/PRIME_SYSTEM_GOVERNANCE_CANON_v1.md` — `c603b844b37f47dcd2c0d00d4ef93705322900ab`; `docs/governance/SOURCE_BOUND_PROOF_CHECKLIST_v1.md` — `7bf14cc0c141f1f1b6683a95180356c35bf82f76`; `docs/governance/STUDENT_DASHBOARD_CONTRACT_FREEZE_v1.0.md` — `d5c827a1274b38751ebb82b1ab059b666a245ef3`; `docs/implementation/AUTOMATED_OPERATIONAL_VALIDATION_2026-09-15.md` — `b32ebe6bb05632a00b1a82bb1c486a58a56675b3`; `docs/operations/AGENT_COORDINATION_BUS_PHASE1.md` — `23361aecd90bf2b8ef7e194fa44fec580bcbbd91`; `docs/operations/AGENT_COORDINATION_BUS_PHASE2_ACTIVE.md` — `ad1f464b02855314aa0d316028a3589cecdf1491`; `docs/operations/PRIME_TODO_AND_HANDOFF_2026-09-21.md` — `a29a1a8083f576193b69d8c26ee96388935aa2c5`.
+- Cobertura D1 acumulada: **80/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **20** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: lote 10 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
