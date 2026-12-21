@@ -882,3 +882,24 @@ Esta decisão NÃO cria uma arquitetura paralela nem substitui princípios já r
 - Esta atualização do ponto único registra a decisão e direciona os agentes ao Product Thesis atualizado.
 - A alteração é documental e normativa para produto; não afirma que toda a experiência esteja implementada no runtime. Implementação, testes, publicação e validação learner-facing precisam ser verificados separadamente.
 - Não altera `PIPELINE_AUTOMATION_FROZEN=true`, gates, autoridade docente, Production, Neon, migrations, dados de alunos, deployment ou permissões.
+
+## 2026-12-21 — GUSTAVO: PROTÓTIPO DE PORTFÓLIO COMO LEARNING JOURNEY
+
+Decisão de produto incorporada à seção 17 de `docs/product/PRIME-LEARNING-OS-PRODUCT-THESIS.md` (commit `e9d2b18184ca7a2349c2d42549cd42bbc6ac6ba0`). Gustavo, Portfolio de setembro/2026, é o primeiro caso de teste do modelo.
+
+**Preservar:** o Portfolio completo como Lesson Archive + Cumulative Learning Memory: cinco Class Reports, datas, attendance, linguagem produzida, correções, bancos cumulativos, contextos e suporte. Não reescrever nem descartar os registros factuais.
+
+**Mudar:** a camada Parent Edition. Nova ordem: WHERE WE'RE GOING → THE JOURNEY SO FAR → WHAT THE EVIDENCE SHOWS → WHAT THE LEARNER CAN NOTICE → WHERE WE WALK NEXT. Remover labels amplos como Strong / Active growth / Developing como narrativa padrão. `No specific correction was recorded` significa somente ausência de correção registrada. A frase `Progress means needing less help across similar activities` está aposentada como definição de progresso.
+
+**Narrativa factual a preservar no protótipo:** 18 Aug experiências pessoais e primeiras tentativas com passado; 25 Aug contexto escolar e leitura/escuta sobre viagem; 1 Sep revisão e `Did you rode? → Did you ride?`; 8 Sep Science (nutrição/digestão) com imagens, matching, gap-fill, sequência e apoio; 15 Sep retorno a Science e inglês geral, `I don't` → `No, I didn't`, uso de `went` e `drank` em frases pessoais e recuperação de parte do conteúdo de Science. Isso permite narrar uso, retomada e noticing; não prova mastery, independência generalizada ou retenção durável.
+
+**Três artefatos informados como primeiro protótipo:**
+- `Gustavo_5_Lesson_Journey_Report_Family.docx` — Family Journey Report.
+- `Gustavo_My_English_Journey_5_Lessons.docx` — experiência Young Learner.
+- `Gustavo_Journey_Check_In_Google_Forms_Blueprint.docx` — retrieval + self-awareness + self-assessment sem pontuação total.
+
+Os nomes e funções foram registrados a partir do handoff do usuário. Os binários não estavam disponíveis neste contexto para inspeção; portanto, conteúdo, layout, implementação Google Forms e usabilidade ainda não foram auditados nem certificados. Não declarar como entregues, publicados ou validados até revisão dos arquivos e teste com usuário.
+
+**Regra conceitual:** erro = evidência de tentativa + oportunidade de noticing/recuperação; nunca garantia automática de progresso. Autopercepção do aluno é uma perspectiva distinta da evidência docente. Suporte (independente/pista/modelo etc.) deve ser registrado como condição do evento, não como definição universal de progresso.
+
+**Limite de execução:** atualização documental do modelo de produto; não altera dados do aluno, UI, geração de Portfolio, Google Forms, automação, produção ou autoridade docente. Próximo passo operacional: inspecionar os três DOCX reais, conferir cada afirmação contra os cinco Class Reports e testar o fluxo de check-in antes de integrar à geração do produto.
