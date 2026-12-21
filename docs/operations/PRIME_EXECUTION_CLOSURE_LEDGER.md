@@ -613,3 +613,13 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - No Production deployment, database change or learner-data mutation.
 
 **Current disposition:** #195/#196/#197 are implementation PRs, not completed/merged work. Do not merge until their exact latest heads pass required checks and review. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged; no Production writes, migrations, ingestion, retries, Teacher Authority action, data deletion or unfreeze occurred.
+
+
+### 2026-12-21 — latest validation and data-freshness extension
+
+- **PR #195 exact head `b0c92c89d838ce67b97d7ed2f2f79bea35049ba4`: all four GitHub Actions checks PASSED** — Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness and Dependency Audit Report. The audit job completed `npm ci` successfully and reported **8 moderate, 0 high, 0 critical** production vulnerability entries. Remaining moderate findings are in the retained legacy Firebase Admin dependency chain (including firebase-admin 13.x); no high/critical findings remain on this candidate. The Vercel preview status remains blocked by its deployment rate limit. PR remains Draft/Unmerged; no Production deploy.
+- **PR #196 latest head `acc304bc54e7e4607576bdb448157dbfaba55d61`:** inventory command is documented as direct Node invocation (no package-manifest change); its self-test is included in the Student Dashboard Contract workflow. CI is running. The retention durations remain proposals only; no deletion/TTL behavior.
+- **PR #197 latest head `ca809284dc347a70ab33d836bdaccda93dd3858c`:** expanded the focused Firebase runtime removal with explicit data-source status and a learner-facing notice. The dashboard now distinguishes (a) current Neon-backed projections, (b) historical repository snapshots, and (c) temporarily unavailable Neon state. A self-test covers these states and is included in the existing dashboard workflow. CI is running on this exact head.
+- The first PR #197 TypeScript run failed because some `DocumentData` casts remained after removing the Firebase type import. All remaining casts were changed to `Record<string, unknown>`; a later dashboard contract run on the corrected head is in progress. Do not count the earlier failed run as a pass.
+- **Vercel** continues to report preview deployment rate limiting on all three PRs; this is separate from the GitHub Actions results and does not constitute a successful preview or Production deployment.
+- All three PRs remain OPEN / DRAFT / UNMERGED. No code has been merged to main from these branches. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged. No Production writes, DDL, migrations, ingestion, retries, Teacher Authority action, learner-data deletion, or unfreeze occurred.
