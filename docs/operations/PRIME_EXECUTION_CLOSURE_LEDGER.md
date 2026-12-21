@@ -461,3 +461,8 @@ Evidence — fetched source blob SHAs:
 - Cobertura D1 acumulada: **72/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **28** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
 - Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
 - Próxima ação única: lote 9 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
+
+
+### Errata — D1 lote 8, contagem de destinos
+
+Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, compostos por **22 links Markdown inline + 3 definições reference-style**. Destes, **18 eram relativos e resolveram** na árvore da `main`, e **7 eram externos**. Zero HTML href e zero destinos internos não resolvidos. A expressão anterior “22 destinos no total” estava incorreta; os contadores individuais estavam corretos.
