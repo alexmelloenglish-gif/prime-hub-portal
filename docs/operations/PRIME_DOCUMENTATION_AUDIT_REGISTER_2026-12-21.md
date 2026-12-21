@@ -76,3 +76,18 @@ Ao pausar, atualizar a tabela de fila e registrar:
 6. uma próxima ação executável.
 
 Não encerrar com “continuar auditoria” genérico.
+
+### 2026-12-21 — D0 read-back concluído; D1 amostra prioritária
+
+**D0 — VERIFIED (escopo: sincronização dos quatro controles).** Read-back na `main` confirmou:
+- Ponto único blob `f34fdb8c5f98e19b565ea4c9983196ef8f01e4b0` antes da nota de confirmação final.
+- Índice blob `62993c41e9dfb060f9c2bd4f678201de1055fb5f`.
+- Este Audit Register blob `03ecbdba79979b2f2ae4cf781635e555fe67b0b9`.
+- Closure Ledger blob `c9b17643220f94b6b4efa59b54375ef2d8775f4f`.
+- Tree SHA antes da última atualização do ponto único: `43d164984e1b7ad969e742b41be6807b4d5d752c`. A árvore foi relida depois e retornou `e9eb7bfafbb857a09b8f0a99da72aa4c4993d209`.
+
+**D1 — IN PROGRESS.** A árvore recursiva da `main` contém 586 entradas e 112 arquivos Markdown/MDX entre README e docs (12 arquivos de `docs/student-portfolios/` foram excluídos desta amostra inicial para preservar os artefatos de alunos). Foram lidos e inspecionados 16 arquivos prioritários: README, ponto único, índice, Audit Register, Closure Ledger, handoff, dois documentos de acesso Neon/infra, dois ADR-004, dois documentos de governança e quatro documentos operacionais GL-003/Gemini/runtime/runbook.
+
+Resultado da validação de links Markdown relativos nos 16 arquivos: **0 destinos internos não resolvidos** na árvore observada. Blobs de origem foram registrados no read-back da sessão; a lista de 16 paths está no ponto único/relatório da sessão. A verificação ignorou links externos, âncoras sem caminho, conteúdo dentro de blocos de código e não cobriu HTML puro, links de referência Markdown nem os 96 arquivos restantes. Portanto, isto é uma amostra prioritária sem quebras detectadas, não uma auditoria completa nem prova de que todos os links do repositório funcionam.
+
+**Próxima ação D1:** continuar em lotes menores nos demais documentos não pertencentes a artefatos de alunos; depois fazer revisão separada e autorizada dos links de navegação em student-portfolios sem ler/alterar o conteúdo pedagógico. Manter a distinção entre link não resolvido na árvore e URL/âncora que falha no navegador.
