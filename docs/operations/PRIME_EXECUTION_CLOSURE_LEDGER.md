@@ -547,3 +547,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - D1 CLOSED — internal navigation, covering the original 112-file scope: 100 general documentation files plus 12 preserved learner artifacts reviewed only for navigation. The 12 yielded 29 external-link occurrences / 23 unique destinations, zero local links, zero missing local targets and zero broken local anchors. External HTTP/authenticated reachability was not tested.
 - The 100-file general-document pass had already confirmed local relative targets and found no local fragment-bearing references or anchor failures. No document was changed. The 12 learner artifacts remain excluded from semantic/content review and untouched.
 - D2 — duplication and canonicity — is now IN PROGRESS, restricted to the general documentation corpus. The 12 individual learner artifacts remain outside semantic analysis.
+
+
+### 2026-12-21 — D2 first semantic pass
+
+- D2 started after D1 closure. Inventory/title/heading review covered all 100 general documents; the 12 individual learner artifacts were excluded from semantic analysis.
+- Created `docs/operations/PRIME_D2_DUPLICATION_CANONICITY_MATRIX_2026-12-21.md`, commit `87d327b65c399d340b80f8ca95916942868cdee2`, read-back blob `24d0e5157b00227a6718e0698c77567ba1094374`.
+- Updated Documentation Index to distinguish the adopted system governance canon from the proposed pedagogical constitution and to preserve proposed/pending adoption status for presentation-contract v1.1/v1.2 artifacts. Commit `1250e43833ee19cbc6503cf84d0ade3fda1f7daf`, read-back blob `1127ce95a5969cf4f485587cd01921ee0a1e2372`.
+- Confirmed explicit version/supersession relationships for Class Report, Portfolio/Template and Dashboard presentation contracts; adoption remains pending where stated by the source artifacts. ADR-004 and its traceability matrix are complementary. D2 remains IN PROGRESS pending five additional overlap reviews and the full 100-file role/authority matrix.
+- No source documents moved, deleted, renamed or rewritten; no student-specific semantic content reviewed; no Production/Neon/migration/OAuth/deployment/automation action.
