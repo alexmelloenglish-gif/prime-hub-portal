@@ -250,3 +250,13 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - PR #194 não foi merged; nenhuma autorização operacional foi inferida. Nenhuma escrita Neon, migration Production, DDL, ingestão, retry, OAuth, deployment, secret change ou unfreeze foi executada.
 
 **Closure Ledger PR #194 read-back:** commit `982cc2bc622587fa4edbcc081ff8907a1d61d905`, blob `9d5a3c0f7cab7fb32defb403c97c8a4f28c839d0`, read-back blob `9d5a3c0f7cab7fb32defb403c97c8a4f28c839d0`, conteúdo idêntico `true`.
+
+### 2026-12-21 — T2 supplemental read-only evidence (authority lifecycle)
+
+- Independent Neon Production read-only recheck was performed separately from D1 link/anchor work; it does not duplicate or alter the D1 corpus.
+- Re-described all four physical authority tables and compared columns, types, nullability, defaults, primary/unique/secondary indexes, checks and foreign keys with the four recovered models in historical branch `codex/candidate-review-firewall` and migration `20260912031500_add_intelligence_authority_firewall`.
+- Row-count snapshot: `intelligence_candidate_records=1`; `intelligence_review_transitions=0`; `intelligence_canonicalizations=0`; `intelligence_authorized_projections=0`. The single candidate aggregate is `authorityStatus=candidate`, `requiresReview=true`, `generatedBy=ai`; no student identifiers or row payloads were read.
+- `transcripts.pipelineRunId`: 10 non-null, 0 null in this snapshot. This does not establish the column's semantic lineage or justify adding it to Prisma without tracing its origin and consumers.
+- Re-read five user-defined authority triggers; all five enabled. The read did not attempt writes or exercise trigger behavior.
+- Specialized report updated on PR #194 branch, commit `339afd4552c25a9593a643df1b7f268439cd8c79`, blob `5f6f04aa72d307e77f51d0d21ec21eb09dcae725`; read-back verified. PR #194 remains OPEN / DRAFT / UNMERGED.
+- T2 remains BLOCKED/OPEN for reconciliation: current `main` Prisma still omits the four models and transcript lineage/nullability drift remains unexplained. No schema patch, migration, SQL write, manual review, ingest, retry or runtime execution was performed.
