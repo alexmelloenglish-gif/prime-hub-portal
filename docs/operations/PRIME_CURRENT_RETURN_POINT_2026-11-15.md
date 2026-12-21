@@ -427,3 +427,18 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Closure Ledger atualizado append-only com D1 lote 2 e relido: commit `4b68ae6f23f60e179bb8b73ecc9d43d51fe4a1f8`; blob `028f16eb24a3e70191a0b20fcce0a65d4a9c649d`.
 - Audit Register sincronizado com D0/D1 e relido: commit `aa7e03f6f3be5e6c6b44c51f60c8735cfb8e64ea`; blob `d3250f0325d3b4dc30b8b9c4fa86b91932465da4`.
 - Este ponto único foi atualizado por último nesta sequência; seu commit/blob serão registrados após o read-back.
+
+
+### 2026-12-21 — checkpoint final da retomada desta sessão
+
+- HEAD de `main` consultado após os lotes documentais: `5cca6397ce5d1db2a4c62b873dc99bab3ee0ea79`. O SHA é o HEAD no instante da consulta; o commit final deste ponto único será seu sucessor documental.
+- D1 lote 3 concluído: 8 arquivos adicionais examinados; nenhum destino Markdown/reference/HTML foi extraído nesses arquivos; 0 unresolved. Blobs e escopo estão no Audit Register.
+- Cobertura D1 acumulada: **32/112** arquivos; 12 artefatos individuais de alunos permanecem fora da auditoria e intocados; restam **68** arquivos elegíveis. D1 segue IN PROGRESS.
+- Closure Ledger lote 3: commit `23a64ce37814030153e01e580bbfa2634a3020d9`, blob `d32f3c12946b4a44c32d81e7c87db239f47b0146`, read-back idêntico.
+- Audit Register lote 3: commit `5cca6397ce5d1db2a4c62b873dc99bab3ee0ea79`, blob `6cfcca5cc30bf0a155e8e9f0c1e4abf1afb8f1d0`, read-back idêntico.
+- A correção de precedência no índice permanece confirmada: commit `09ac58f17a33eb9609be0950505f531b8a1008dd`, blob `f2c3dbb642071e503e343e7359c336f8c6140668`, read-back idêntico. D0 permanece VERIFIED.
+- Issue #112 foi relida: OPEN; Gates A/B/C não fechados. PR #194 foi relida: OPEN / DRAFT / UNMERGED, head `202ea8da5682020bc785a6aec7131714fcc9ae53`; merge não realizado.
+- ADR-004 Integration e Traceability estão presentes na `main`. A PR #113 consta como merged no comentário da Issue #112, merge SHA `ece0911eb1b85f49b4adcd30affbfa843c5812a8`.
+- Neon: os achados read-only anteriores de 21/12 permanecem como baseline histórico, não reexecutados nesta sessão. Uma tentativa de consulta read-only pelo conector exigiu aprovação/entrada do usuário e foi recusada pelo host; não houve execução SQL. Não tentar novamente por esse caminho sem nova autorização.
+- Nenhuma migration, DDL, escrita de banco, ingestão, retry, execução manual, OAuth, deployment, Teacher Authority, alteração de secret ou dado de aluno foi realizada. `PIPELINE_AUTOMATION_FROZEN=true` permanece como invariante; esta sessão não alterou a configuração.
+- Próxima ação única: lote 4 de D1, 8 documentos elegíveis, seguido de read-back e atualização deste ponto único.
