@@ -560,3 +560,14 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Audit Register — reconciliação PR #194: commit `340c1c42c5f5a535437d92490772506811cf3e9e`, blob `a328cf26b140aa4529c38a13348288acfdc1f5b9`, read-back idêntico.
 - Nenhuma migration/DDL/SQL de escrita, ingestão, retry, OAuth, deployment, secret change, execução Production ou unfreeze foi realizada. PR #194 permanece Draft; merge não autorizado nem executado.
 - Próxima ação única: verificar fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos fora do escopo até autorização explícita.
+
+### 2026-12-21 — independent T2 Neon read-only advancement
+
+- This work advanced T2 independently of the other agent's D1 link/anchor audit; no D1 batch was repeated and no student portfolio artifact was accessed.
+- Neon Production re-read: all four authority tables' physical definitions match the recovered four historical Prisma models and migration source; five authority triggers are enabled.
+- Lifecycle counts: 1 candidate record, 0 review transitions, 0 canonicalizations, 0 authorized projections. The candidate is still `candidate` / `requiresReview=true`; no teacher-authorized lifecycle is evidenced.
+- `transcripts.pipelineRunId`: 10 non-null, 0 null in the current snapshot; its semantic origin and unique-index lineage remain to be traced.
+- Updated the existing Neon reconciliation report on PR #194 branch, not `main`: commit `339afd4552c25a9593a643df1b7f268439cd8c79`, blob `5f6f04aa72d307e77f51d0d21ec21eb09dcae725`; read-back verified. PR #194 remains OPEN / DRAFT / UNMERGED.
+- T2 remains OPEN/BLOCKED: four authority models are still absent from current `main` Prisma; transcript lineage and two nullability differences remain unresolved. No Production write, DDL, migration, ingest, retry, manual review, or pipeline execution occurred.
+- `PIPELINE_AUTOMATION_FROZEN=true` preserved. The report on PR #194 is not merged and does not authorize a schema patch or Production operation.
+- Next independent T2 action: trace `transcripts.pipelineRunId` and its unique index through historical migration SQL, branch/PR history, and code consumers before drafting any Prisma reconciliation.
