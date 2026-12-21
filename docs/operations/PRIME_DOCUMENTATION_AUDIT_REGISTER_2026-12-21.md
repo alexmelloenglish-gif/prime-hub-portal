@@ -159,3 +159,15 @@ Resultado da validação de links Markdown relativos nos 16 arquivos: **0 destin
 - Próxima ação única: lote 7 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
 
 **Closure Ledger lote 6:** commit `c87eae824f26b5d3b52b7a2320d392142cc25037`, blob `6e5c8d686bcd77a03a513e5dd0413eae5fb88d0a`, read-back blob `6e5c8d686bcd77a03a513e5dd0413eae5fb88d0a`, conteúdo idêntico `true`.
+
+
+### 2026-12-21 — D1 lote 7 (auditorias de proveniência e portfólio)
+
+- Oito documentos de auditoria examinados: `docs/audits/ALL_AUTHORIZED_LEARNERS_LONGITUDINAL_REPORTING_2026-09-15.md`, `docs/audits/DIEGO_EDUARDA_DASHBOARD_RECONCILIATION_2026-09-15.md`, `docs/audits/DIEGO_EDUARDA_LONGITUDINAL_PROOF_RECONCILIATION_2026-09-15.md`, `docs/audits/LEARNING_JOURNEY_PRESENTATION_AUDIT_2026-09-19.md`, `docs/audits/PORTFOLIO_CLASS_REPORT_TRUTH_REPAIR_2026-09-15.md`, `docs/audits/POST_MERGE_NARRATIVE_BUILD_RECOVERY_2026-09-21.md`, `docs/audits/STUDENT_DASHBOARD_PROVENANCE_AUDIT_V1_2026-09-18.md`, `docs/audits/STUDENT_PORTFOLIO_FAMILY_SUPERVISION_2026-09-25.md`. O conteúdo foi lido para verificar referências e navegação; não houve alteração de dados ou artefatos individuais de alunos.
+- Extração fora de fenced code: 3 links Markdown inline, todos relativos e resolvidos na árvore da `main`; 0 definições reference-style, 0 HTML href, 0 externos e 0 destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Blobs de origem: `docs/audits/ALL_AUTHORIZED_LEARNERS_LONGITUDINAL_REPORTING_2026-09-15.md` — `5979a3221888705897dd4a7128f56bea2172e5f0`; `docs/audits/DIEGO_EDUARDA_DASHBOARD_RECONCILIATION_2026-09-15.md` — `36788c87d607f5d86ba3ffb9c192711b346e8185`; `docs/audits/DIEGO_EDUARDA_LONGITUDINAL_PROOF_RECONCILIATION_2026-09-15.md` — `6de9b46bd30602c91612ef8e3d96422d7ec87cff`; `docs/audits/LEARNING_JOURNEY_PRESENTATION_AUDIT_2026-09-19.md` — `6d1763c6e70a71878d3a501b72ddecbddaa8f4ec`; `docs/audits/PORTFOLIO_CLASS_REPORT_TRUTH_REPAIR_2026-09-15.md` — `a4dfba751a9b25dab2600ac371660799c9eae38f`; `docs/audits/POST_MERGE_NARRATIVE_BUILD_RECOVERY_2026-09-21.md` — `2d13ee56ea694d4fc4c115213d42ed53a2b8973c`; `docs/audits/STUDENT_DASHBOARD_PROVENANCE_AUDIT_V1_2026-09-18.md` — `601bf3b52e7181cac0d95c100e2383c107bd99b8`; `docs/audits/STUDENT_PORTFOLIO_FAMILY_SUPERVISION_2026-09-25.md` — `595ef472c90042158ed45c387e88c748c91dae56`.
+- Cobertura D1 acumulada: **64/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **36** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: lote 8 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
+
+**Closure Ledger lote 7:** commit `565a256fe2080ac6f6165546ec433eac813c85cd`, blob `64bc520ec48c43af886b772b6da65050aa6a88a7`, read-back blob `64bc520ec48c43af886b772b6da65050aa6a88a7`, conteúdo idêntico `true`.
