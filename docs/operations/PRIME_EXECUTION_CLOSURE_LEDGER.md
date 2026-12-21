@@ -525,3 +525,10 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Five non-internal authority triggers were re-read and all were enabled. No write attempt or trigger-behavior test was performed.
 - Evidence appended to the existing Neon reconciliation report on PR #194 branch: commit `339afd4552c25a9593a643df1b7f268439cd8c79`; read-back verified. PR remains OPEN / DRAFT / UNMERGED.
 - T2 remains open: physical schema presence is confirmed, but `main` Prisma reconciliation and lineage/nullability explanations are not complete. No Production writes, schema changes, migrations, ingest, retry, manual review or pipeline execution.
+
+### 2026-12-21 — T2 source trace: legacy transcript/run lineage
+
+- `20260828111500_add_pipeline_run_attempts` explicitly treats `transcripts.pipelineRunId` as a legacy column retained during online expand. The migration backfills new `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId`, then leaves the old unique index/FK in place for compatibility; current Prisma omits the legacy field.
+- Production confirms legacy column nullable, unique index and FK to `pipeline_runs(id)` ON DELETE CASCADE; 10 non-null / 0 null in this snapshot.
+- Current main migration does not set `pipeline_runs.transcriptId` or `evidence_candidates.pipelineRunId` NOT NULL after backfill/check, despite Prisma required fields. No such tightening or legacy-column contraction appears in current main's migration directory.
+- This resolves the field's semantic classification but not the whole T2: historical contraction source and physical nullability drift still need reconciliation. No write, DDL or migration was performed.
