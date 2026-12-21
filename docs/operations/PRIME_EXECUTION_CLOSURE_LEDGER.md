@@ -401,3 +401,14 @@ Evidence — fetched source blob SHAs:
 - `PRIME_CANONICAL_PROJECT_REGISTRY.md`: `c13ea5580361d63b6680f20a9714030068ef445f`
 - `PRIME_DIGITAL_HUB_PORTFOLIO.md`: `c5087c777374527aec3654fdc0ff289b2cc497fa`
 - `PRIME_FORENSIC_SNAPSHOT_2026-08-31.md`: `31cdf0c0d0e8f97f032b8b6ec87f905797008629`
+
+
+### 2026-12-21 — D1 lote 3 e reconciliação de sincronização D0
+
+- Lote 3: 8 arquivos elegíveis examinados: `docs/PRIME_MODE_POLICY_2026-09-25.md`, `docs/PRIME_PROGRESS_TRACKER_FROZEN_STANDARD.md`, `docs/PRIME_STATUS_COLOR_CONTRACT_V1.md`, `docs/PRIME_STUDENT_DASHBOARD_DISPLAY_BUDGET_V1.md`, `docs/PRIME_STUDENT_DASHBOARD_V1_LOCKED_CANONICAL_CONTRACT.md`, `docs/PRIME_STUDENT_PROJECTION_CANONICAL_ENGINE.md`, `docs/PRIME_TEACHER_INTELLIGENCE_CURRENT_UI_MAP.md`, `docs/access-recovery.md`.
+- Extração Markdown inline/reference e HTML href fora de fenced code: 0 destinos detectados; 0 unresolved. Resultado limitado a esse lote e à extração aplicada; não é validação HTTP nem de âncoras.
+- Blobs: `docs/PRIME_MODE_POLICY_2026-09-25.md` — `868d4cc54421357860bd56c37ce66f7191c63a3a`; `docs/PRIME_PROGRESS_TRACKER_FROZEN_STANDARD.md` — `db540964fcaf87f3d187369da3432b83b5a4eb64`; `docs/PRIME_STATUS_COLOR_CONTRACT_V1.md` — `8c66a466f63e58097de9411595ab28832b661e6a`; `docs/PRIME_STUDENT_DASHBOARD_DISPLAY_BUDGET_V1.md` — `a0f2ea5fed0ca032382fc47692e1792d4136b928`; `docs/PRIME_STUDENT_DASHBOARD_V1_LOCKED_CANONICAL_CONTRACT.md` — `090832fc8692f0ba30dfd01bba335010c950c0db`; `docs/PRIME_STUDENT_PROJECTION_CANONICAL_ENGINE.md` — `0dcff729c8e1c7801fa26f7672d33ba29c53e179`; `docs/PRIME_TEACHER_INTELLIGENCE_CURRENT_UI_MAP.md` — `13684e72668c087552bb5974cc967849b47b1247`; `docs/access-recovery.md` — `a1ad183ce199e892d6f8171f9977388d04e10de4`.
+- Cobertura D1 acumulada: **32/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **68** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Correção de consistência: a nota anterior que dizia que o Audit Register ainda precisava de read-back foi supersedida pelo read-back concluído. Audit Register commit `aa7e03f6f3be5e6c6b44c51f60c8735cfb8e64ea`, blob `d3250f0325d3b4dc30b8b9c4fa86b91932465da4`; read-back idêntico.
+- O índice e o Closure Ledger foram atualizados e relidos; o ponto único foi atualizado por último. D0 permanece VERIFIED para hierarquia e sincronização documental.
+- Próxima ação: lote 4 de 8 arquivos elegíveis, excluindo os 12 artefatos individuais de alunos.
