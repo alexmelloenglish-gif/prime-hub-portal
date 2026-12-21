@@ -1409,3 +1409,10 @@ Nenhuma ingestão foi executada; nenhum dado de learner foi alterado; nenhuma Te
 ### Safety invariants
 
 `PIPELINE_AUTOMATION_FROZEN` remains unchanged. No Production secrets/config, deploy, merge, DB mutation, migration, learner replay, Teacher Authority action, attendance mutation, deletion or anonymization was performed in this checkpoint. Issue #58 remains OPEN.
+
+
+---
+
+## 2026-12-21 — HISTORICAL BACKLOG NOTICE
+
+This large September TODO/handoff is preserved as historical backlog and provenance. Its checkboxes, PR states, execution order, immediate next actions and gate descriptions are NOT current assignments. Do not execute or revive a task from this file without reconciling it against the sole current return point, live PR/Issue evidence and Closure Ledger. This document is not a handoff authority and must not compete with `PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
