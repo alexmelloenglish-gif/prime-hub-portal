@@ -201,17 +201,17 @@ export function normalizeEmail(email?: string | null) {
 
 const verifiedRepositoryProfiles: Record<string, Record<string, unknown>> = {
   'rafael.copolillo@gmail.com': rafaelProfile as unknown as Record<string, unknown>,
-  'louise_nogueira@hotmail.com': louiseProfile as unknown as DocumentData,
-  'louise.nogueira@hotmail.com': louiseProfile as unknown as DocumentData,
-  'itallopires17@gmail.com': italoProfile as unknown as DocumentData,
-  'midias83@hotmail.com': eduardaProfile as unknown as DocumentData,
-  'lauramgcstemp@gmail.com': lauraProfile as unknown as DocumentData,
-  'galvaonanda28@gmail.com': mariaFernandaProfile as unknown as DocumentData,
-  'diegodasiro@gmail.com': diegoProfile as unknown as DocumentData,
-  'claudio.bit@gmail.com': claudioProfile as unknown as DocumentData,
-  'vcrlima89@gmail.com': valeriaProfile as unknown as DocumentData,
-  'carolvdrummond@gmail.com': gustavoProfile as unknown as DocumentData,
-  'gugasalgado7@gmail.com': gustavoProfile as unknown as DocumentData,
+  'louise_nogueira@hotmail.com': louiseProfile as unknown as Record<string, unknown>,
+  'louise.nogueira@hotmail.com': louiseProfile as unknown as Record<string, unknown>,
+  'itallopires17@gmail.com': italoProfile as unknown as Record<string, unknown>,
+  'midias83@hotmail.com': eduardaProfile as unknown as Record<string, unknown>,
+  'lauramgcstemp@gmail.com': lauraProfile as unknown as Record<string, unknown>,
+  'galvaonanda28@gmail.com': mariaFernandaProfile as unknown as Record<string, unknown>,
+  'diegodasiro@gmail.com': diegoProfile as unknown as Record<string, unknown>,
+  'claudio.bit@gmail.com': claudioProfile as unknown as Record<string, unknown>,
+  'vcrlima89@gmail.com': valeriaProfile as unknown as Record<string, unknown>,
+  'carolvdrummond@gmail.com': gustavoProfile as unknown as Record<string, unknown>,
+  'gugasalgado7@gmail.com': gustavoProfile as unknown as Record<string, unknown>,
 }
 
 function getAdminPreviewEmails() {
