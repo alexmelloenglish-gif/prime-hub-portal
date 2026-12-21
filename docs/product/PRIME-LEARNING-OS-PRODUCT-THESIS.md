@@ -410,3 +410,92 @@ Changes should be classified as:
 - **EXPLORATION** — idea not yet authorized as roadmap.
 
 Technical implementation belongs in architecture documents. Evidence that implementation works belongs in audit/checkpoint documents. Product decisions should be recorded separately in the Product Decision Log.
+
+## 16. Product center — Learning Awareness + Learning Memory
+
+**Status:** CANONICAL CORE — product direction made explicit on 2026-12-21. This section refines, and does not replace, the existing Learning Machine Canon, System Governance Canon, Learning Narrative Machine and Student Dashboard Presentation Contract.
+
+PRIME's product is not a transcript, Class Report, Portfolio, Current State card, Error Log, dashboard, or AI-generated interpretation in isolation. Those are infrastructure and projections supporting the actual learner experience:
+
+> **PRIME helps learners become better observers of their own learning journey.**
+
+The product makes learning experience, continuity and meaning visible to the learner and teacher. It helps the learner understand what they were doing, why it mattered, what happened when they tried, what they are beginning to notice, and how today's experience connects with earlier and future learning. The product is not reducible to progress tracking or a single score/state.
+
+### 16.1 One learning event, multiple dimensions
+
+A single lesson event may carry several simultaneous, non-competing dimensions. Preserve them as distinguishable aspects of the same event rather than forcing them into one field such as What Changed or Current State:
+
+1. **Meaning / topic:** what the learner was communicating, exploring or trying to understand.
+2. **Communicative function / use:** what the learner was doing with language or another learned capability (telling a story, making plans, explaining, comparing, asking, negotiating, participating in a subject task).
+3. **Language / form:** the vocabulary, structures, discourse resources and forms that appeared or were retrieved in that use.
+4. **Performance conditions:** what was attempted, what succeeded or did not, and whether performance was spontaneous, prompted, modelled, supported, reconstructed or independently retrieved where evidence permits.
+5. **Monitoring / adjustment:** noticing, questioning, repair, self-correction or revision, with the sequence and support preserved.
+6. **Learning edge:** the relationship between the attempt and the current pedagogical direction; whether the learner remained in a familiar range, extended use, or attempted something not yet secure. This is a teacher-interpreted lens, not an automatic difficulty or progress score.
+7. **Longitudinal connection:** how this episode relates to prior encounters, opportunities, contexts, retrieval and later reuse.
+8. **Learner awareness:** what the learner themselves noticed, articulated, questioned or came to recognize.
+9. **Pedagogical direction:** what the teacher decides deserves another encounter, a different context, more support, less support or no immediate action.
+
+Not every event will have evidence for every dimension. Unknown or unobserved dimensions remain unknown; the machine must not fill them with inference. These dimensions are not a new mandatory taxonomy or a requirement to create nine database columns. They are a product and interpretation model that existing evidence, authority and projection contracts must be able to preserve without collapsing distinctions.
+
+### 16.2 Meaning/use before form retrieval
+
+The learner-facing sequence should normally begin with the meaning and purpose of the experience, then invite retrieval of the language or capability that made it possible, and only then draw attention to form when useful:
+
+**Meaning and use → language retrieval → form awareness.**
+
+Examples:
+- Not merely “Today we studied Simple Past,” but “You told a story about what happened at the weekend.” Then: “What language helped you tell that story?”
+- Not merely “We learned going to,” but “We made plans.” Then invite the learner to retrieve how they expressed a plan, for example “I'm going to…”.
+
+Grammar and form are not discarded. They are anchored in the communicative purpose in which they were used. This is a default pedagogical orientation, not a rigid script; teacher judgment and the actual lesson purpose govern the sequence.
+
+### 16.3 Familiar material, new relationship — old stuff plus
+
+A return to familiar material is not automatically repetition without value and does not need to be misrepresented as a new grammatical achievement. PRIME should be able to show a changed relationship with the same learning object:
+
+- previously recognized a form in an exercise;
+- later retrieved it with a cue;
+- subsequently used it to communicate personal meaning;
+- later reused it in a different context or with less support.
+
+The system may describe the difference only when the relevant earlier and current evidence exists. It must not infer mastery, transfer, independence or durable retention from one episode. The product language should make the new use understandable without manufacturing a state change.
+
+### 16.4 Awareness is elicited, not announced
+
+The learner experience should help the learner notice what happened, rather than tell them what they learned as a verdict. Reflection is conversational, retrieval-driven and proportionate to the lesson. A short exchange of roughly 2–4 minutes is a design example, not a mandatory timer or fixed questionnaire:
+
+- What did you talk about or try today?
+- What were you doing with English / the skill?
+- What helped you do it?
+- What do you notice compared with an earlier attempt?
+
+The teacher may reveal a supported connection (“Last time you recognized this in an exercise; today you used it to tell your own story”). Do not require eight questions after every lesson, turn reflection into a compliance ritual, or infer metacognitive awareness merely because a learner gives an answer. Learner statements are learner-generated evidence about their experience; pedagogical meaning and state decisions remain subject to the existing human authority model.
+
+### 16.5 The continuity loop
+
+The product experience is a recurring cycle:
+
+```text
+Experience
+  → noticing / retrieval
+  → reflection and meaning-making
+  → future attention or teacher decision
+  → new experience
+  → connection with accumulated learning memory
+```
+
+The Dashboard provides continuity between lessons; it does not replace the learning interaction. The learner should be able to recognize a journey, understand why today's work mattered, identify what they are working toward and look back at meaningful connections. The teacher remains the pedagogical owner and decides what deserves another encounter.
+
+### 16.6 Architectural and acceptance consequences
+
+- Preserve the distinction between **event**, **pedagogical interpretation**, **pattern** and **authorized learner state**. A meaningful event or narrative may exist without a state change.
+- Evidence and narrative must retain source/lesson identity, temporal order, task purpose, relevant conditions, support and uncertainty where available.
+- A single event may support several dimensions; projections may select and simplify them for the audience but must not erase the underlying distinctions.
+- Current State and What Changed are bounded dashboard projections, not containers for the whole learning event. The Class Report and Portfolio preserve richer episode and longitudinal context under their existing contracts.
+- Learner-facing surfaces lead with meaning, use, connection and understandable next action. Internal evidence, provider provenance, technical workflow and authority mechanics remain behind the surface.
+- Teacher Intelligence may show the full multidimensional evidence and uncertainty needed for a decision. AI proposes; the teacher interprets and decides.
+- No progress percentage, mastery claim, CEFR movement, transfer claim or durable-retention claim may be generated merely to make the journey look linear.
+
+**Product acceptance test:** after viewing an authorized lesson reflection and its longitudinal connection, a learner can explain in ordinary language (a) what they were trying to do, (b) what helped them do it, and (c) how it relates to something encountered before or what they may try next — without being required to interpret internal evidence labels or engineering language. A teacher can inspect the supporting evidence and retain authority over the interpretation and next pedagogical decision.
+
+This section makes explicit the product center already implicit in the existing PRIME canons. It does not claim that every consequence is already implemented in the current UI or runtime; implementation and validation remain separately evidenced.
