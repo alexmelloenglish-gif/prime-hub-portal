@@ -247,3 +247,24 @@ Foram atualizados na main, por apêndices datados e sem apagar snapshots histór
 - Este ponto único recebeu a hierarquia e o inventário de drift neste commit: `bcec47eaf741f4c972ec1a5d183782d134af8539`; blob `097851343a2526e872c6bbd36ad5793721eefd7c`.
 
 Read-back posterior confirmou os cinco blobs/markers esperados. Handoff de 05/11 permanece histórico e não foi reescrito nesta etapa, pois já contém regra de hierarquia e orientação para este ponto único. PR #194 continua OPEN/DRAFT/UNMERGED. Nenhuma alteração de código, merge, deploy, escrita Neon, migration, OAuth, ingestão ou unfreeze foi realizada.
+
+
+### 2026-12-21 — SEGUNDA ETAPA: INVENTÁRIO E SUPRESSION DE INSTRUÇÕES DOCUMENTAIS ANTIGAS
+
+Foi enumerada recursivamente a árvore `docs/` na `main`. Criado `docs/operations/PRIME_DOCUMENTATION_INDEX.md` para organizar funções, precedência, rotas de leitura e cautelas. Commit do índice: `590ad23daa7e3838f915a4824a85ba885f5c3a29`.
+
+Foram acrescentados avisos/overrides datados, preservando conteúdo histórico, nos seguintes arquivos:
+
+- `README.md` — bootstrap legado; bloqueia uso de `prisma db push`, Firebase/Firestore/seed e instruções antigas em Production. Commit `ac9558726791cc14c9405c66496ee4e0a73c688d`.
+- `docs/PRIME_PRODUCTION_OPERATIONS_RUNBOOK.md` — baseline de 17/08, instruções sujeitas à autoridade atual. Commit `4a0523ee5a3c1d92e9cffd52d9d6f1f0894ed9ae`.
+- `docs/PRIME_CANONICAL_CURRENT_STATE.md` — checkpoint de 11/09 explicitamente histórico. Commit `739a36a9389af3e1859ed2fefb5fdb97231dbcd3`.
+- `docs/governance/PRIME_GOVERNANCE_CONTROL_CENTER_v1.md` — ordem de leitura corrigida para começar no ponto único. Commit `fe70a0434b075e87208d25412415951e79e15d5a`.
+- `docs/governance/PRIME_MASTER_GOVERNANCE_AUDITOR_PROMPT_v1.md` — instrução obrigatória de entrada pelo ponto único. Commit `202f8ad4dad5148ac99756e4e4b274c59b28eeda`.
+- `docs/PRIME_GL003_EXECUTION_PROTOCOL.md` — permissões históricas de trigger Production explicitamente supersedidas. Commit `ef6279b20b0a3a28278206725a5bf1e46d4d7810`.
+- `docs/EXECUTION_ORDER_GEMINI_E2E.md` — execução congelada enquanto freeze/bloqueios persistirem. Commit `55a1021cbd317ef13386df54f16553ad701c057c`.
+- `docs/operations/PRIME_TODO_AND_HANDOFF_2026-09-21.md` — backlog/checklists classificados como históricos. Commit `ae2bdf8a2f9aa14e01616675ab242b9b7ea38382`.
+- `docs/operations/NEON_ACCESS_RECOVERY_2026-12-21.md` — corrigido escopo da verificação read-only feita na sessão conectada. Commit `2f8717be1c6741e334d75c1d3bf50a0d67d8c71a`.
+
+O índice documenta que a revisão de 21/12 foi de inventário e classificação com correções de alto risco, não leitura integral de todos os contratos, auditorias, documentos de produto e artefatos de alunos. Não houve exclusão, movimentação ou renomeação de arquivos. Não houve alteração de código, merge, deploy, escrita Neon, migration, ingestão, retry, OAuth ou unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado. Issue #112 continua OPEN; PR #194 continua OPEN/DRAFT/UNMERGED.
+
+**Próxima etapa documental:** auditoria direcionada dos documentos de governança e arquitetura ainda não lidos integralmente, validação dos links internos quebrados/renomeados e classificação de documentos duplicados/superseded. Qualquer limpeza destrutiva exige inventário específico e autorização; não apagar artefatos de alunos.
