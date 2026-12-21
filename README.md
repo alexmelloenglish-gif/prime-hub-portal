@@ -151,3 +151,10 @@ The derived document contains an explicit provenance section followed by a `Tran
 The source PDF is a real transcript export: it contains a meeting header, start time, duration, participants, a transcript marker, speaker labels, and timestamped dialogue. The derived Google Docs copy is intended to test the current parser's `documents.get?includeTabsContent=true` path and recursive body extraction. It does not itself prove a new Google Meet transcription event or a successful Gemini generation. Processing remains a separate, explicitly authorized step.
 
 No Tactic/Tactiq service was invoked by the PRIME pipeline during this test. Any reference to a third-party source visible inside the original PDF is retained only as source-document content and does not constitute an integration or runtime dependency.
+
+
+---
+
+## Current operational authority — 2026-12-21
+
+**This README is a legacy application/bootstrap description, not an operational authority.** Its historical setup examples (`prisma db push`, Firebase configuration, Firestore seeding, and deployment steps) must NOT be followed for current Production work. They predate current PRIME governance, Neon migration reconciliation and automation freeze. Do not run `db push`, migrations, seed/ingestion/retry, or change Production configuration based on this README. Start with `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`, then follow `docs/operations/PRIME_DOCUMENTATION_INDEX.md`.
