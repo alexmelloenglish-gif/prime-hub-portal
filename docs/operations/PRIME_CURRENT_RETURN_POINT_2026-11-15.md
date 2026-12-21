@@ -523,3 +523,15 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Audit Register lote 10: commit `d0b3fd8bea02de15fc063184ca8886f699fb0f7f`, blob `5376064b8104b7cc9bb58594d04cc1fbf16ba1d5`, read-back idêntico.
 - Nenhum artefato de aluno, código, schema, banco, automação, secret ou configuração foi alterado. Nenhuma operação Production foi executada.
 - Próxima ação única: lote 11 de D1, oito documentos elegíveis, seguindo a ordem da árvore da `main`; manter os 12 artefatos individuais de alunos fora do escopo.
+
+
+### 2026-12-21 — checkpoint D1 lote 11
+
+- HEAD de `main` antes desta atualização: `49a0f485b6f7327696bfd52b920d19bf75605046`.
+- D1 lote 11: oito documentos de reconexão, provisioning de acesso jovem, snapshot de Apps Script, estratégia e contratos de apresentação do dashboard/portfólio examinados.
+- Resultado da extração fora de fenced code: 3 links Markdown inline, todos relativos e resolvidos na árvore da `main`; zero definições reference-style, zero HTML href, zero links externos e zero destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Cobertura D1 acumulada: **96/112**; 12 artefatos individuais de alunos permanecem excluídos e intocados; restam **4** arquivos elegíveis. D1 permanece IN PROGRESS.
+- Closure Ledger lote 11: commit `1221c0f57cbbe270f041aa7bc53611dbe0163334`, blob `4e64e6c2629b3250026efe0b624a9ebf55bddd13`, read-back idêntico.
+- Audit Register lote 11: commit `49a0f485b6f7327696bfd52b920d19bf75605046`, blob `cb7dba8e1c3b38224c446e589281f07791aec9aa`, read-back idêntico.
+- Nenhum artefato de aluno, código, schema, banco, automação, secret ou configuração foi alterado. Nenhuma operação Production foi executada.
+- Próxima ação única: lote 12, últimos quatro documentos elegíveis, seguindo a ordem da árvore da `main`; manter os 12 artefatos individuais de alunos fora do escopo.
