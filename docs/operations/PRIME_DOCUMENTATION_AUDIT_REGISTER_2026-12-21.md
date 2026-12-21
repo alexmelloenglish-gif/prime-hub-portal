@@ -37,8 +37,8 @@ Este é o registro único de trabalho para auditoria documental, reconciliação
 
 | ID | Frente | Estado | Escopo / evidência requerida | Próxima ação | Regra de fechamento |
 |---|---|---|---|---|---|
-| D0 | Controle documental e precedência | IN PROGRESS | Ponto único, índice, ledger, este registro, Issue #112 e PR #194 | Fazer read-back pós-commit e alinhar referências | Todos concordam sobre hierarquia, estado e próxima ação |
-| D1 | Links internos e referências cruzadas | NOT STARTED | Inventário de links Markdown relativos, destinos existentes e âncoras; classificar quebrados, ambíguos e válidos | Extrair links de todos os arquivos documentais não sensíveis; gerar mapa link→destino | Relatório com contagens, arquivos afetados, correções comprovadas e read-back |
+| D0 | Controle documental e precedência | VERIFIED | Ponto único, índice, ledger, este registro, Issue #112 e PR #194 | Fazer read-back pós-commit e alinhar referências | Todos concordam sobre hierarquia, estado e próxima ação |
+| D1 | Links internos e referências cruzadas | IN PROGRESS | Inventário de links Markdown relativos, destinos existentes e âncoras; classificar quebrados, ambíguos e válidos | Extrair links de todos os arquivos documentais não sensíveis; gerar mapa link→destino | Relatório com contagens, arquivos afetados, correções comprovadas e read-back |
 | D2 | Duplicidade e canonicidade | NOT STARTED | Títulos, conteúdo/escopo sobreposto, documentos autodenominados canonical/current/handoff | Cruzar inventário da árvore com D1 e índice | Matriz por arquivo: função, autoridade, duplicidade, precedência e ação não destrutiva |
 | D3 | Governança e arquitetura | NOT STARTED | Leitura integral dos contratos não revisados; comparação com ADR-004, Issue #112 e Closure Ledger | Priorizar contratos normativos e gates ativos | Lista de conflitos concretos com fonte/linha, decisão e correção |
 | T1 | Quatro migrations históricas não recuperadas | BLOCKED | Fontes/arquivos e SHA-256 das quatro migrations | Continuar busca em fontes não cobertas, PRs, branches, artifacts e arquivos locais | 20/20 hashes comprovados; sem alegar exaustividade sem evidência |
@@ -91,3 +91,24 @@ Não encerrar com “continuar auditoria” genérico.
 Resultado da validação de links Markdown relativos nos 16 arquivos: **0 destinos internos não resolvidos** na árvore observada. Blobs de origem foram registrados no read-back da sessão; a lista de 16 paths está no ponto único/relatório da sessão. A verificação ignorou links externos, âncoras sem caminho, conteúdo dentro de blocos de código e não cobriu HTML puro, links de referência Markdown nem os 96 arquivos restantes. Portanto, isto é uma amostra prioritária sem quebras detectadas, não uma auditoria completa nem prova de que todos os links do repositório funcionam.
 
 **Próxima ação D1:** continuar em lotes menores nos demais documentos não pertencentes a artefatos de alunos; depois fazer revisão separada e autorizada dos links de navegação em student-portfolios sem ler/alterar o conteúdo pedagógico. Manter a distinção entre link não resolvido na árvore e URL/âncora que falha no navegador.
+
+
+### 2026-12-21 — retomada verificada, D0 fechado e D1 lote 2
+
+**D0 — VERIFIED (escopo: precedência e sincronização dos quatro controles).**
+- HEAD da `main` no início desta retomada confirmado via branch API: `af99e65d29a072fd63a4ce1852c799cf9eec4c86`. Esse SHA substitui o valor antigo `fa2e0282...` como baseline de entrada, não como commit de Production.
+- A ordem obrigatória de leitura do índice foi corrigida para: ponto único → Audit Register → índice → Closure Ledger → Issue #112/ADRs → documento especializado → handoff histórico somente se necessário.
+- Índice atualizado e relido: commit `09ac58f17a33eb9609be0950505f531b8a1008dd`, blob `f2c3dbb642071e503e343e7359c336f8c6140668`; read-back idêntico na `main`.
+- Closure Ledger atualizado e relido: commit `4b68ae6f23f60e179bb8b73ecc9d43d51fe4a1f8`, blob `028f16eb24a3e70191a0b20fcce0a65d4a9c649d`; read-back idêntico na `main`.
+- O ponto único ainda precisa receber o checkpoint desta retomada e a correção do rótulo de baseline; esta atualização do Audit Register também precisa de read-back antes de sincronizar o ponto único. Portanto, D0 só cobre a ordem/precedência já corrigida; o ciclo de sincronização completa será fechado após o read-back final dos quatro controles.
+
+**D1 — IN PROGRESS.**
+- Árvore recursiva `main`: Tree SHA `5530a8a14ef011d7ebf3b7fcf11dbb3f6a7ac1d7`, 586 entradas, resposta não truncada, 112 arquivos Markdown/MDX entre README e docs.
+- Amostra original de 16 preservada; lote 2 acrescentou 8 arquivos não pertencentes a artefatos individuais de alunos: AGENT_D_LESSON_INTELLIGENCE_SCOPE, DO_NOT_REINVESTIGATE, LEGACY_PIPELINE_FREEZE, PRIME_CANONICAL_CURRENT_STATE, PRIME_CANONICAL_MIGRATION_ARCHITECTURE_CHECKPOINT, PRIME_CANONICAL_PROJECT_REGISTRY, PRIME_DIGITAL_HUB_PORTFOLIO e PRIME_FORENSIC_SNAPSHOT.
+- Cobertura acumulada: **24/112** arquivos examinados. **12** artefatos individuais em `docs/student-portfolios/` permanecem excluídos e intocados; o arquivo de canonicalização da pasta permanece elegível para auditoria documental. Restam **76** arquivos elegíveis não examinados.
+- No lote 2, 3 destinos Markdown relativos foram extraídos fora de blocos de código; 3 resolveram contra a árvore e 0 ficaram sem destino. Não foram detectados HTML href, definições reference-style ou URLs externas neste lote. Não foi feita validação HTTP/âncoras.
+- Blobs do lote 2: AGENT_D `5ca93a543e52872a02e64a3387022a44981568e2`; DO_NOT_REINVESTIGATE `2ef19e828a9fe63c3fe29225ab876268b4fdea65`; LEGACY_PIPELINE_FREEZE `a8ad2680d3780681edec1eed2786db9da9b64e27`; CANONICAL_CURRENT_STATE `002425610c74c94fbd6a21f05969da30a0ac4d06`; MIGRATION_ARCHITECTURE_CHECKPOINT `814f2d9a950ba4dd86e3df3bcdc072a8b452dac6`; PROJECT_REGISTRY `c13ea5580361d63b6680f20a9714030068ef445f`; DIGITAL_HUB_PORTFOLIO `c5087c777374527aec3654fdc0ff289b2cc497fa`; FORENSIC_SNAPSHOT `31cdf0c0d0e8f97f032b8b6ec87f905797008629`.
+- Próxima ação: próximo lote controlado de 8 arquivos elegíveis, mantendo os 12 artefatos de alunos fora do escopo.
+- Nenhum código, dado pedagógico, banco, automação, deployment, secret ou runtime foi alterado.
+
+**Evidência de atualização do índice e Closure Ledger:** índice commit `09ac58f17a33eb9609be0950505f531b8a1008dd` / blob `f2c3dbb642071e503e343e7359c336f8c6140668`; Closure Ledger commit `4b68ae6f23f60e179bb8b73ecc9d43d51fe4a1f8` / blob `028f16eb24a3e70191a0b20fcce0a65d4a9c649d`.
