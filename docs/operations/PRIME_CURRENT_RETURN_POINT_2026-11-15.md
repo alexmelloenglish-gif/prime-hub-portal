@@ -357,3 +357,15 @@ Atualizações gravadas nesta sequência, todas na `main`:
 
 **Atenção:** o commit `1849124...` deste ponto único antecede a criação do Audit Register e as atualizações subsequentes do índice/ledger. Esta nota registra a sequência, mas o read-back final dos quatro arquivos ainda precisa ser concluído antes de marcar D0 VERIFIED. O próximo agente deve conferir os quatro conteúdos na main e atualizar este parágrafo com o commit/blob final do ponto único.
 
+### Correção de status após read-back final — 2026-12-21
+
+O read-back dos quatro documentos de controle foi concluído na `main` após as gravações sequenciais. D0 passa a **VERIFIED** para a sincronização documental:
+- Ponto único: blob `f34fdb8c5f98e19b565ea4c9983196ef8f01e4b0` (este arquivo, imediatamente antes desta nota).
+- Índice: blob `62993c41e9dfb060f9c2bd4f678201de1055fb5f`.
+- Audit Register: blob `03ecbdba79979b2f2ae4cf781635e555fe67b0b9`.
+- Closure Ledger: blob `c9b17643220f94b6b4efa59b54375ef2d8775f4f`.
+- Tree SHA da `main` lida no mesmo ciclo: `43d164984e1b7ad969e742b41be6807b4d5d752c`.
+
+A nota anterior que dizia faltar read-back está supersedida por esta confirmação. D0 fecha somente a consistência dos quatro documentos de controle; **não** fecha D1, D2, D3, T1, T2, T3 nem a reconciliação integral do repositório.
+
+**D1 — auditoria de links internos — IN PROGRESS.** A árvore recursiva da main foi obtida. A extração e validação dos links será registrada no Audit Register com escopo e cobertura explícitos. Nenhum link será alterado sem comprovação de destino incorreto.
