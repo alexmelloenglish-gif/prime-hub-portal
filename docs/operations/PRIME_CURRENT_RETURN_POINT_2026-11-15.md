@@ -939,3 +939,81 @@ Inspected current-main files introduced by merged PR #62:
 **Interpretation:** PRIME already has a supervised family Portfolio generator and a Gustavo-specific narrative. This is meaningful prior implementation, not a blank slate. But its 19-section output, progress tracker and per-learner copy overrides are not the same thing as a portable, first-class Family Journey projection generated from canonical history by a separate executor. The new contract therefore adds a distinct projection type and portability test; it does not claim that no family presentation exists.
 
 **Remaining verified gap:** code searches for `FamilyJourneyProjection`, parent view/acknowledgement/awareness and parent notification did not return matching implementation symbols. This is bounded search evidence only. Inspect the complete dashboard/auth/event model before deciding whether to extend an existing view event or add a new one.
+
+## 2026-12-21 — ARCHITECTURE CHECKPOINT: UNIFIED LESSON & PORTFOLIO vNext FROZEN
+
+**This is the current handoff checkpoint.** It is recorded in the existing single point of return; no competing handoff file or parallel backlog was created. The user proposed the label '20 Sep 2026', but this checkpoint is dated 21 Dec 2026 to preserve the actual chronology. It incorporates the 19 Sep 2026 audit baseline and subsequent Gustavo / Awareness discoveries.
+
+### 1. Repository and chronology correction
+
+- Repository: `alexmelloenglish-gif/prime-hub-portal`; default branch `main`.
+- At the start of this execution, GitHub `refs/heads/main` resolved to `7897dc753f90f2c4a60daa6bbb1e86972a6401df` (21 Dec 2026).
+- SHA `630fdf0e255554c40d602abfd1cbd796d11a9745` is a historical commit dated 19 Sep 2026 (`Add branded secure Gustavo learning dashboard shortcut`); it is **not** the current `main` HEAD. It may identify an older deployment/production artifact, but that deployment relationship was not verified in this execution.
+- Do not conflate repository HEAD, a Vercel deployment commit, and production runtime. The latest Production deployment and the newly reported Prime endpoints remain to be independently reconciled against deployment metadata and runtime evidence.
+
+### 2. Audited baseline and what it establishes
+
+Read and reconciled:
+- `docs/audits/LEARNING_JOURNEY_PRESENTATION_AUDIT_2026-09-19.md` — read-only audit; source/contract findings only, no authenticated production/database/model/deployment test. It identifies Class Report and Portfolio presentation gaps and requires acceptance scenarios before compliance claims.
+- `docs/architecture/CLASS-REPORT-PRESENTATION-CONTRACT-V1.1_2026-09-19.md` — ten semantic obligations CR-01–CR-10; five-part learner-facing sequence; purpose/opportunity, support, subject/language distinction and evidence boundaries.
+- `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1.2_2026-09-19.md` — Portfolio = complete confirmed lesson archive + cumulative learning memory; preserves all confirmed reports; state retention is not stagnation; less support is not the sole progress definition.
+- `docs/governance/PRIME-LEARNING-MACHINE-CANON.md` and `docs/governance/PRIME-SYSTEM-GOVERNANCE-CANON.md` — event, interpretation and learner-state decision are separate; teacher authority and non-destructive narrative remain mandatory.
+- `docs/student-dashboard-presentation-contract-v1.1.md` — NOW / RECENT / MEMORY; event narrative must survive without state change; status labels are not a progress ladder.
+- User-supplied forensic dashboard audit `Markdown(3).md colado` (820 lines, retrieved from Library) — P0s include goal-state mutation (`active`→`on-track`), stable-lesson deduplication, grammar semantic contamination, deterministic source resolution, field-level provenance, unsupported validated labels, hidden epistemic status, legacy/published conflation, implementation language in learner UI and the need for runtime/second-learner reproducibility certification. These remain implementation obligations, not claims that the audit itself tested production.
+
+**Audit verdict retained:** specification/source audit complete for its stated scope; implementation/pilot certification not thereby complete. The audit's proposed next deliverable was the Unified Lesson & Portfolio Contract vNext.
+
+### 3. Gustavo reference implementation — boundary
+
+Gustavo is the historical reference case for the new model: five lesson episodes, past-language recurrence, the recorded `I don't` → `No, I didn't` adjustment, personal `went` / `drank` examples and Science content revisited after an interval. Preserve all five original Class Reports and the complete Portfolio. Do not infer mastery, independent transfer, durable Science retention or global CEFR movement.
+
+The user reports that the Family Journey, Young Learner experience, Check-In prototype and new Prime endpoints have been produced and are functioning, with a corresponding Production deployment READY. This execution did not independently test those endpoints or re-open the deployment/runtime. Record that as owner-reported evidence pending direct verification, not as a newly certified runtime result.
+
+PR #62 remains an existing implementation asset: merged 26 Sep 2026 (`e6ddd7b10d7702720b2d5dbd5b629a5d6ac1bd12`), supervised deterministic 19-section family Portfolio, history preservation and drift gate. Its generator includes student-specific copy overrides and frozen progress labels; it is not equivalent to a portable canonical-input Family Journey. Reuse compatible supervision/history logic; do not rebuild or silently replace the complete Portfolio.
+
+### 4. Unified contract vNext — frozen semantic baseline
+
+Created `docs/architecture/UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md`.
+
+- Commit: `d562161139d287562d2d3d4af5cb7e595ce65624`.
+- Status: OWNER-DIRECTED SEMANTIC FREEZE. Implementation and runtime enforcement are explicitly separate proof obligations.
+- It unifies identity and guardian access, source authority/provenance, stable lesson identity and idempotency, multidimensional learning events, applicability and purpose/opportunity comparison, evidence/review/canonical/projection/publication/communication/awareness states, teacher authority, immutable versioning, Class Report, complete Portfolio, three audience projections, Family Journey, parent awareness, Golden Witness portability, acceptance scenarios and rollout gates.
+- It explicitly incorporates P0 boundaries and prohibits silent source fallback, lesson/report duplication, unsupported progress, absent-correction inference, parent validation, publication-as-communication and hidden reference prose in the independent replay.
+- It does not authorize code deployment, production writes, migrations, outbound communications or automation activation.
+
+Compatibility links updated:
+- `docs/architecture/FAMILY-JOURNEY-PROJECTION-AND-AWARENESS-CONTRACT-V1.0_2026-12-21.md` now explicitly defers to Unified vNext for shared semantics; commit `d60297fb326503bec3d782c83b051946975a92de`.
+- `docs/product/PRIME-LEARNING-OS-PRODUCT-THESIS.md` section 19 points to the frozen unified baseline; commit `3dc1f928ca362911a14743c9ed1121fffedfc036`.
+
+### 5. Frozen decisions
+
+- Portfolio is the complete confirmed lesson archive plus cumulative learning memory; summary exports never replace or truncate it.
+- Class Report is a versioned lesson projection; event, interpretation, state decision and authority remain distinct.
+- Identity is `Account → authorized relation → studentId → canonical learner records → authorized projection`; email and legacy sources cannot choose another learner downstream.
+- Evidence, applicability, teacher review, canonicalization, verification, projection, publication, communication and awareness are separate state families.
+- Parent Awareness is not a Validation Gate. Parent silence or acknowledgement never controls pedagogical truth.
+- Projection is not communication. Ordinary lessons do not trigger outbound messaging by default; meaningful communication candidates require teacher confirmation.
+- Three first-class projections: Teacher Operational, Learner Awareness and Family Journey.
+- Family Journey semantic order: WHERE WE'RE GOING → THE JOURNEY SO FAR → WHAT THE EVIDENCE SHOWS → WHAT THE LEARNER CAN NOTICE → WHERE WE WALK NEXT.
+- Gustavo is the Golden Witness; independent semantic portability is NOT YET TESTED.
+- Generalization to Eduarda or other minors is held until the contract, acceptance suite and Gustavo portability gate pass.
+
+### 6. Status and proof boundary
+
+| Workstream | Checkpoint |
+|---|---|
+| September audit / source-contract findings | Completed for the audit's stated read-only scope |
+| Unified Lesson & Portfolio semantic contract | Written and owner-directed frozen |
+| Existing Class Report / Portfolio / dashboard product contracts | Require explicit reconciliation to vNext |
+| P0 code remediation | Not certified by this document; each item needs current-main code/test/runtime proof |
+| Gustavo five-lesson historical pilot | Reference case identified; source bundle and each claim still require exact reconciliation |
+| Independent Golden Witness portability | NOT RUN |
+| Parent view / awareness / acknowledgement lifecycle | Specified; runtime implementation NOT PROVEN |
+| Production endpoints / deployment READY reported by owner | Not independently reverified in this execution |
+| Automation freeze | Unchanged; `PIPELINE_AUTOMATION_FROZEN=true` |
+
+### 7. Single next action
+
+**Active next task: reconcile the audience-specific contracts and acceptance suite against Unified vNext.** Start with Class Report v1.1, complete Portfolio v1.2, Dashboard v1.1, Family Journey v1.0 and the existing PR #62 supervised generator. Produce one traceable compatibility matrix: requirement → current contract/code → conflict/gap → acceptance test. Do not begin broad implementation, generalize to other minors, send family communications, run migrations or unfreeze automation until this reconciliation and the Gustavo source bundle are reviewed.
+
+**No learner data was changed in this checkpoint. No production write, migration, deployment, notification or automation activation was performed.**
