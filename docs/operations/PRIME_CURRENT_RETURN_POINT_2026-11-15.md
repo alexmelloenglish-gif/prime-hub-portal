@@ -615,3 +615,11 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincronizaÃ
 - Six pipeline/trigger/validator/GL-003/Gemini E2E docs classified as distinct responsibilities with explicit 2026-12-21 freeze/authorization supersession. `PIPELINE_AUTOMATION_FROZEN=true` remains binding.
 - D2 matrix updated at commit `c78c7da4dac5f0507caccf9d85e493e7b10ce565`, read-back blob `50b8d94d5e07ad604551c0baebf009d59279a9ff`.
 - D2 remains IN PROGRESS. Next: Dashboard contract precedence crosswalk; current-state/proof/handoff overlap review; full role/authority matrix for 100 documents. No source docs moved/deleted/renamed; no student artifacts semantically reviewed.
+
+
+### 2026-12-21 â€” D2 third pass: Dashboard and operational authority crosswalk
+
+- Dashboard layers mapped: locked truth/projection v1.0; presentation v1.0; system standard; display budget; tracker freeze; status-color contract; presentation v1.1 proposal. Edge-case precedence across the v1.0 documents still needs a formal owner-approved map.
+- Operational record roles clarified: current return point is sole current-state source; Audit Register is task/status control; Closure Ledger is execution closure evidence; Documentation Index is navigation/precedence; README is entrypoint; DO_NOT_REINVESTIGATE is guardrail; dated TODO, executive and proof records are historical context/evidence.
+- D2 matrix commit `f34613ad3c219619a398df7ad531d39e6384d780`, read-back blob `548f21d506d03683a503d26d7f0da22dc6efaf04`.
+- D2 remains IN PROGRESS. Next: complete role/authority matrix for all 100 general documents and review remaining audit/reconnection/implementation families. No D3 until D2 is closed.
