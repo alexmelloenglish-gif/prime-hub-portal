@@ -67,3 +67,57 @@ Os quatro arquivos e seus hashes ainda precisam ser recuperados e comparados. A 
 ## 6. Decisão operacional
 
 **Reconciliação não fechada. Production permanece em modo de preservação/read-only para este trabalho.** Os resultados acima registram o estado observado em 21/12/2026; não representam aprovação para aplicar migrations, alterar schema ou reativar automações.
+
+## 7. Architectural reconciliation — ADR-004
+
+This record is subordinate to the accepted architecture and proof boundaries in:
+
+- `docs/architecture/ADR-004-AUTOMATION-LEARNING-MACHINE-INTEGRATION_2026-11-09.md`
+- `docs/architecture/ADR-004-AUTOMATION-LEARNING-MACHINE-TRACEABILITY_2026-11-09.md`
+- Active Issue #112 — operational acceptance and release gates
+- `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`
+
+### 7.1 Authority and lifecycle implications
+
+ADR-004 establishes Neon/PostgreSQL through Prisma as the operational persistence authority for transcript/run lineage and PRIME records. The four physical authority tables and their installed constraints/functions/triggers are therefore part of the observed persistence contract and must be preserved while reconciling Prisma. Their existence and enabled protection mechanisms establish structural evidence only; they do **not** prove a real authorized teacher decision or a complete source-to-dashboard witness.
+
+Keep source lifecycle, processing-run lifecycle, provider-attempt lifecycle, human-review lifecycle and projection lifecycle distinct. In particular:
+- a persisted source is not proof of successful pedagogical processing;
+- a completed technical run is not teacher approval;
+- a provider failure does not invalidate source existence;
+- a projection is not verified until the required read-back is obtained.
+
+### 7.2 Traceability classification of this inspection
+
+Use the narrowest evidence level in the ADR-004 matrix:
+
+| Claim in this reconciliation | Evidence level | Boundary |
+|---|---|---|
+| 20 migration ledger rows are finished | PERSIST | Read-only ledger inspection; does not prove source files/checksums are all recoverable. |
+| 16/20 migration hashes match | PERSIST + repository artifact comparison | 16 source files/checksums compared; four remain unresolved. |
+| Production schema, indexes, constraints, functions and triggers observed | PERSIST | Structural database read-back only. |
+| Four authority models found in historical branch | IMPL / repository artifact | Historical schema source; not yet reconciled into current `main`. |
+| Current Prisma drift | PERSIST + IMPL comparison | Schema comparison only; no patch applied. |
+| Real Machine execution, provider provenance, teacher review, canonical projection and authenticated dashboard read-back | NOT ESTABLISHED | No E2E claim is made by this document. |
+
+### 7.3 Specific architectural cautions
+
+1. Do not assume `transcripts.pipelineRunId` is semantically identical to the `pipelineRunId` used by the Canonical Learning Record or the shared-runner lineage. Trace its introduction, foreign-key/index semantics, consumers and historical migration before deciding how to model it.
+2. Preserve the four authority tables and their historical provenance. Any Prisma reconciliation must be additive and reviewed against the current `main` schema; do not replace the current schema wholesale with the historical branch snapshot.
+3. The two nullability mismatches remain structural drift even though the sampled aggregate found zero null values. Do not tighten or relax constraints based solely on current row counts.
+4. The manual admin route is a documented exception to the global automation freeze in ADR-004. The freeze must not be treated as sufficient protection against manual execution; no manual route, retry, resume, webhook, cron or ingest may be triggered as part of this reconciliation.
+5. The active Issue #112 release controls remain authoritative. Its Gates A/B/C and real-source witness requirements are not closed by this schema inspection, by this document, by a successful CI run, or by PR #194.
+
+### 7.4 Closure boundary
+
+This work item is a **PERSIST/schema reconciliation investigation**, not a runtime acceptance witness. It may advance only when the four missing migration sources/checksums are recovered and the schema differences are explained with source-backed evidence. It cannot authorize migration, DDL, data mutation, deployment, OAuth changes, automation activation or teacher-authority execution.
+
+The closure invariant remains:
+
+```text
+SCHEMA OBSERVED ≠ SCHEMA RECONCILED
+MIGRATIONS FINISHED ≠ ALL SOURCE HASHES VERIFIED
+AUTHORITY TABLES PRESENT ≠ TEACHER DECISION VERIFIED
+CI SUCCESS ≠ PRODUCTION RUNTIME / E2E
+PR MERGED ≠ DEPLOYED ≠ READ-BACK VERIFIED
+```
