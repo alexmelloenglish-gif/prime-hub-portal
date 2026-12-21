@@ -564,3 +564,11 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Product documents reviewed: broad PRIME Digital Hub product narrative and PRIME Learning OS v0.1 discovery thesis serve different purposes; no exact duplicate established.
 - Six pipeline/trigger/validation/execution documents reviewed as complementary roles. Their 2026-12-21 overrides consistently preserve `PIPELINE_AUTOMATION_FROZEN=true` and withdraw any implied current authorization for trigger, submit, ingest, retry, GL-003 or Gemini E2E execution.
 - D2 matrix updated and read-back verified: commit `c78c7da4dac5f0507caccf9d85e493e7b10ce565`, blob `50b8d94d5e07ad604551c0baebf009d59279a9ff`. D2 remains IN PROGRESS; dashboard precedence, current-state/proof/handoff overlap and full 100-file role/authority matrix remain.
+
+
+### 2026-12-21 — D2 third pass: Dashboard and operational-record crosswalk
+
+- Dashboard contract layers classified: locked truth/projection v1.0; presentation v1.0; system standard; display-budget addendum; frozen tracker semantics; status-color contract; presentation v1.1 proposed/pending. Full precedence for edge-case conflicts among v1.0 artifacts remains to be formalized.
+- Operational records classified by job: Return Point (sole current state), Audit Register (audit queue/status), Closure Ledger (chronological closure evidence), Documentation Index (navigation/precedence), README (repository entrypoint), DO_NOT_REINVESTIGATE (anti-rework guardrail), and dated TODO/executive/proof/snapshot records (historical context/evidence, not current operational authority).
+- D2 matrix updated and read-back verified: commit `f34613ad3c219619a398df7ad531d39e6384d780`, blob `548f21d506d03683a503d26d7f0da22dc6efaf04`.
+- D2 remains IN PROGRESS pending full role/authority matrix for 100 documents, review of remaining audit/reconnection/implementation families, and owner decision for any canonicalization. No source docs moved/deleted/renamed.
