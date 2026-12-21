@@ -376,3 +376,28 @@ The preceding paragraph's D0 IN PROGRESS / D1 next wording is superseded by the 
 - Issue #112 remains OPEN; Gates A/B/C are not closed. PR #194 remains OPEN/DRAFT/UNMERGED. Freeze remains in force.
 
 Current authoritative queue: `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`. Current authoritative entry point: `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+
+---
+
+## 2026-12-21 — D1 documentation-link audit continuation (batch 2)
+
+This append-only checkpoint supersedes the earlier D1 coverage statement of 16/112 for current progress; the original sample remains historical evidence.
+
+- Canonical tree read from `main`: `5530a8a14ef011d7ebf3b7fcf11dbb3f6a7ac1d7`, recursive response not truncated; 586 entries and 112 Markdown/MDX files under README/docs.
+- The original 16 prioritized documents remain counted as previously examined.
+- A further 8 non-learner documents were fetched from `main` and inspected: `docs/AGENT_D_LESSON_INTELLIGENCE_SCOPE.md`, `docs/DO_NOT_REINVESTIGATE.md`, `docs/LEGACY_PIPELINE_FREEZE_2026-09-11.md`, `docs/PRIME_CANONICAL_CURRENT_STATE.md`, `docs/PRIME_CANONICAL_MIGRATION_ARCHITECTURE_CHECKPOINT_2026-09-11.md`, `docs/PRIME_CANONICAL_PROJECT_REGISTRY.md`, `docs/PRIME_DIGITAL_HUB_PORTFOLIO.md`, and `docs/PRIME_FORENSIC_SNAPSHOT_2026-08-31.md`.
+- Markdown inline destinations extracted outside fenced code blocks: 3 relative destinations; 3 resolved against the recursive repository tree; 0 unresolved. No external URL, HTML href, or reference-definition destinations were detected in this batch. This is a path-existence check, not browser/HTTP or anchor validation.
+- D1 coverage is now 24/112 files examined. Twelve learner portfolio artifacts remain excluded and untouched. The non-learner portfolio canonicalization index remains within the auditable scope.
+- Remaining unexamined non-learner Markdown/MDX files: 76. D1 remains IN PROGRESS; no global link-clean status is claimed.
+- No document link or learner artifact was modified in this batch. Next action: continue the next controlled batch of 8 non-learner documents and repeat the same extraction/path-resolution checks.
+
+Evidence — fetched source blob SHAs:
+- `AGENT_D_LESSON_INTELLIGENCE_SCOPE.md`: `5ca93a543e52872a02e64a3387022a44981568e2`
+- `DO_NOT_REINVESTIGATE.md`: `2ef19e828a9fe63c3fe29225ab876268b4fdea65`
+- `LEGACY_PIPELINE_FREEZE_2026-09-11.md`: `a8ad2680d3780681edec1eed2786db9da9b64e27`
+- `PRIME_CANONICAL_CURRENT_STATE.md`: `002425610c74c94fbd6a21f05969da30a0ac4d06`
+- `PRIME_CANONICAL_MIGRATION_ARCHITECTURE_CHECKPOINT_2026-09-11.md`: `814f2d9a950ba4dd86e3df3bcdc072a8b452dac6`
+- `PRIME_CANONICAL_PROJECT_REGISTRY.md`: `c13ea5580361d63b6680f20a9714030068ef445f`
+- `PRIME_DIGITAL_HUB_PORTFOLIO.md`: `c5087c777374527aec3654fdc0ff289b2cc497fa`
+- `PRIME_FORENSIC_SNAPSHOT_2026-08-31.md`: `31cdf0c0d0e8f97f032b8b6ec87f905797008629`
