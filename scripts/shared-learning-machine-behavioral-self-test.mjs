@@ -358,6 +358,11 @@ assert.doesNotMatch(
   /parseTranscriptPayload/,
   'Manual execution must never accept caller-assembled transcript payloads',
 )
+
+assert.match(manualRoute, /consumeManualWitnessAuthorization\\(/, 'Manual execution must consume a durable one-shot authorization before source acquisition')
+assert.match(manualRoute, /x-prime-manual-witness-token/, 'Manual execution must require the explicit authorization token header')
+assert.match(manualWitnessAuthorization, /consumed_at IS NULL[\\s\\S]*expires_at > NOW\\(\\)/, 'Authorization consumption must be atomic, unexpired, and single-use')
+assert.match(manualWitnessAuthorization, /source_file_id/, 'Authorization must be bound to the exact canonical Drive source')
 assert.match(
   driveReconciliation,
   /drive_source_not_in_canonical_folder/,
