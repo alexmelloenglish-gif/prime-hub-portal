@@ -8,13 +8,14 @@
 
 ## 1. Ordem obrigatória de leitura
 
-1. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — única fonte de estado corrente resumido, bloqueios e próxima ação.
-2. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — evidências e critérios de encerramento; checkpoints antigos precisam ser reconciliados.
-3. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
-4. ADRs aplicáveis — decisões arquiteturais e contratos.
-5. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governance etc.
-6. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
-
+1. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — única porta de entrada e fonte resumida do estado corrente, bloqueios e próxima ação.
+2. [Documentation Audit Register](PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md) — fila documental única, cobertura D1–D3 e controle anti-retrabalho.
+3. Este índice — localização, função e precedência dos documentos; não substitui o ponto único nem a fila.
+4. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — critérios de prova, evidências e encerramento.
+5. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
+6. ADR-004 e demais ADRs aplicáveis — contratos arquiteturais, autoridade e limites de integração.
+7. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governança etc.
+8. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
 ## 2. Documentos de coordenação e operações
 
 | Documento | Papel / regra |
