@@ -346,3 +346,14 @@ O retrabalho decorre de quatro falhas de controle que agora ficam explicitamente
 `PIPELINE_AUTOMATION_FROZEN=true`. Nenhuma escrita Neon, DDL, migration, alteração de dados, ingestão, retry, resume, webhook, cron, execução manual/admin, Teacher Authority, OAuth, secret ou deployment foi autorizada por esta retomada. Issue #112 permanece aberta e os Gates A/B/C não foram fechados. PR #194 permanece Draft e sem merge.
 
 **Próxima ação executável:** iniciar D1 no Audit Register, após registrar este checkpoint e conferir o read-back de todos os documentos de controle. Não retomar uma auditoria ampla sem a fila e sem atualizar este ponto único.
+
+### Read-back e sincronização dos controles — 2026-12-21
+
+Atualizações gravadas nesta sequência, todas na `main`:
+- Este ponto único: commit `1849124133e88430383785fe479473e78f7fd5ce`; blob `29625357b1c9bbd05a094691e1f8d54be08912d0`.
+- Novo Audit Register: commit `d9dc5ab0046064b36876078f6b6da0b9d3fa910b`.
+- Índice documental: commit `81a888f6da947e65a5326cac6d79e48416d9f48d`; blob `62993c41e9dfb060f9c2bd4f678201de1055fb5f`.
+- Closure Ledger: commit `60a165a110c38f7c86b3a40f32ab22fcd330a5c5`; blob `c9b17643220f94b6b4efa59b54375ef2d8775f4f`.
+
+**Atenção:** o commit `1849124...` deste ponto único antecede a criação do Audit Register e as atualizações subsequentes do índice/ledger. Esta nota registra a sequência, mas o read-back final dos quatro arquivos ainda precisa ser concluído antes de marcar D0 VERIFIED. O próximo agente deve conferir os quatro conteúdos na main e atualizar este parágrafo com o commit/blob final do ponto único.
+
