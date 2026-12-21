@@ -707,3 +707,14 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Vercel's preview deployment rate limit remains a separate unresolved platform blocker on these PRs. No preview or Production deployment is claimed.
 - PRs #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No changes were made to Production, Neon, student records, Firebase projects/secrets, or automation state. `PIPELINE_AUTOMATION_FROZEN=true` remains.
 
+
+
+### 2026-12-21 — exact-head validation update
+
+- **PR #195 — `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`: all four required GitHub Actions checks PASSED.** Dependency audit completed `npm ci`, reported 8 moderate / 0 high / 0 critical, and passed the high/critical enforcement gate. Student Dashboard Contract, Golden Runtime Witness and Coordination Runtime Witness also passed. The remaining moderate findings are the legacy Firebase Admin dependency chain plus gaxios; this is not a zero-vulnerability result. Vercel preview remains rate-limited.
+- **PR #196 — `387b874030bf9a9a2c419f8e104270b862aaf76f`: all three GitHub Actions checks PASSED.** Student Dashboard Contract passed TypeScript, the existing dashboard contract, bounded privacy inventory self-test, canonical strict, G6 authority, shared Learning Machine and Next build gates. Golden and Coordination Runtime Witness passed. The PR does not change package manifests.
+- **PR #197 — `2c43edc9c7b360c816e01e9580abce8915407a74`:** Coordination Runtime Witness and Golden Runtime Witness passed. Student Dashboard Contract has passed dependency installation, TypeScript, existing dashboard contract, current/historical data-availability self-test, canonical strict, G6 authority and shared Learning Machine gates. **Next build gate is still running** at this checkpoint; do not mark #197 fully green yet.
+- Vercel preview rate-limit failure remains separate from GitHub Actions. No preview deployment or Production deployment is claimed.
+- The feature branches were synchronized with main at `2ffe4831c9c30cb2533240b0fb090027203e82c1`; main has since advanced only through these canonical documentation updates. Re-sync those documentation-only commits before merge.
+- #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No Production, Neon, Firebase data, secrets, learner records, migrations, ingestion, retries, Teacher Authority action or automation state was changed. `PIPELINE_AUTOMATION_FROZEN=true` remains.
+
