@@ -31,6 +31,18 @@ After the migration has been explicitly authorized and applied, insert exactly o
 
 Do not paste tokens into GitHub issues, PR comments, source files, logs, or chat.
 
+Example parameterized Postgres insert (pass only the digest, never the plaintext token):
+
+```sql
+INSERT INTO manual_witness_authorizations
+  (id, token_hash, source_file_id, authorized_by, expires_at)
+VALUES
+  (gen_random_uuid()::text, $1, $2, $3, $4)
+RETURNING id, source_file_id, authorized_at, expires_at;
+```
+
+Bind `$1` = SHA-256 hex digest, `$2` = exact approved Drive file ID, `$3` = approving account-owner identity, and `$4` = expiry no later than 15 minutes after the returned `authorized_at`. Confirm the returned row before the approved execution window. Do not insert multiple authorizations for the same witness.
+
 ## Execution behavior
 
 Send the plaintext token only in the `x-prime-manual-witness-token` request header, with the exact `sourceFileId` in the JSON body. The endpoint requires an authenticated administrator session and rejects cross-origin mutation. The database performs one atomic conditional UPDATE matching the token digest, exact source ID, unused state, and unexpired state. The authorization is consumed before Drive acquisition; a failed attempt cannot replay it. Replays, wrong-source requests, expired tokens, and already-consumed tokens fail closed.
