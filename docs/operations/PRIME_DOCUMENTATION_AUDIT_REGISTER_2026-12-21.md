@@ -402,3 +402,14 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+### 2026-12-21 15:59 BRT — T3 Machine-proof supervisor read-back
+
+**T3 remains BLOCKED.** Fresh GitHub reads at `main@e14517be69e501a5d1b774aef8427527ae2053fa` confirm the manual route still permits caller-supplied transcript fallback when `sourceFileId` is absent. PR #192 is the narrow correction (2 files); exact-head Actions 3/3 and Vercel Preview SUCCESS, but OPEN/DRAFT/UNMERGED, no review, stale base. PR #193 adds one-shot authorization + migration and UI/retry freeze controls; exact-head Actions 4/4 and Vercel Preview SUCCESS, but OPEN/DRAFT/UNMERGED, no review, stale base. Neither was modified or merged.
+
+PR #87 remains merged manual Drive-source implementation, not a Production witness. Gustavo's real 2026-09-29 source remains the first target. No new source/transcript/shared-run/provider-attempt/artifact/gate/candidate/ValidationTask evidence was generated. Historical Gustavo/Louise rows with null `pipelineRunId`/`transcriptId` remain HISTORICAL_AUTHORITY / BACKFILL; technical attempts remain audit-only, not pedagogical lessons.
+
+**Access limitation:** no Neon management/SQL or Vercel management connector was exposed. Neon Production project/branch was not freshly queried; GitHub's Vercel status for current main is SUCCESS but does not prove Production alias/served SHA. PR #194 remains an attributed read-only reconciliation report (20/20 ledger entries finished, 16/20 source hashes verified, four historical sources unresolved), not a new DB read. Issue #112 remains OPEN with Gates A/B/C BLOCKED / NOT STARTED.
+
+**Next action:** human ownership/review reconciliation of #192 against current main; then authorized Neon read-only access and Gate A/B before any real Gustavo source trigger. No source trigger, Production write/migration, OAuth change, merge/release, Teacher Authority, or automation unfreeze occurred. `PIPELINE_AUTOMATION_FROZEN=true` remains the required boundary.
