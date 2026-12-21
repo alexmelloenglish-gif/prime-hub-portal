@@ -169,3 +169,30 @@ The read-back confirms that the physical authority guards are installed and enab
 4. No schema write, data mutation, manual review, retry, ingest, or pipeline execution is authorized by this recheck.
 
 **Evidence boundary:** this is a bounded read-only Production snapshot. It strengthens the PERSIST/schema evidence; it does not close T2, prove a real teacher-authorized lifecycle, or satisfy Issue #112 runtime/source-to-dashboard gates.
+
+## 9. Trace of the legacy transcripts.pipelineRunId column
+
+**Source-backed finding:** the current `main` migration `prisma/migrations/20260828111500_add_pipeline_run_attempts/migration.sql` explicitly labels `transcripts.pipelineRunId` as a legacy column retained during an online expand phase. Its final comments state that the Prisma model no longer reads or writes it and that the legacy column/index/FK are retained until a later contract migration can remove them after Production verification.
+
+The migration's data transition is explicit:
+- It adds `pipeline_runs.transcriptId` and `pipeline_runs.attemptNumber`.
+- It adds `evidence_candidates.pipelineRunId`.
+- It drops NOT NULL from legacy `transcripts.pipelineRunId` for compatibility with the deployed pre-migration application.
+- It backfills `pipeline_runs.transcriptId` from `transcripts.pipelineRunId` and backfills `evidence_candidates.pipelineRunId` from the same legacy association.
+- It aborts if either new lineage field remains NULL at migration time.
+- It adds the new run/transcript and evidence/run foreign keys and the unique `(transcriptId, attemptNumber)` index.
+- It intentionally leaves the old `transcripts.pipelineRunId` unique index/FK in place during the expand phase; it does not drop the legacy column or its constraint.
+
+Current `main` `prisma/schema.prisma` confirms the `Transcript` model omits `pipelineRunId` and instead exposes `pipelineRuns PipelineRun[]`; `PipelineRun.transcriptId` and `EvidenceCandidate.pipelineRunId` are represented as required Prisma fields. This aligns the application model with the new run-attempt lineage, while the physical Production database retains the nullable legacy field for compatibility.
+
+The Production table re-read confirms `transcripts.pipelineRunId` is nullable and still has unique index `transcripts_pipelineRunId_key` and FK `transcripts_pipelineRunId_fkey` to `pipeline_runs(id)` with ON DELETE CASCADE. The current snapshot has 10 non-null and 0 null values in that legacy column.
+
+### 9.1 Reconciliation interpretation
+
+- The existence of `transcripts.pipelineRunId` in Production is **not an unexplained active Prisma omission**. It is documented legacy expand-phase residue, intentionally not modeled by current Prisma.
+- Its semantic role was the former 1:1 transcript-to-run association. The new canonical processing-attempt lineage is `pipeline_runs.transcriptId` plus `attemptNumber`; evidence lineage is `evidence_candidates.pipelineRunId`.
+- The remaining task is not to add the legacy column back to Prisma. It is to locate the later contract/contraction migration or confirm that no such migration was committed, then verify consumers and Production compatibility before proposing any cleanup.
+- The migration adds the new columns as nullable, backfills and checks for NULL, but does not issue `ALTER COLUMN ... SET NOT NULL`. Therefore the two physical nullability mismatches remain real database-vs-Prisma drift even though the migration guarded its initial backfill and the current counts show no NULLs. Do not infer a database NOT NULL guarantee from the migration's DO block.
+- No later migration in the current `main` migration directory was found that sets these two columns NOT NULL or drops the legacy transcript column/index/FK. The four missing historical migration sources remain a separate unresolved T1 issue and could affect the full chronology.
+
+**T2 status:** this resolves the semantic classification of `transcripts.pipelineRunId` as a legacy expand-phase field and narrows the remaining investigation to the absent contraction step, full historical migration provenance, and the two nullable-physical/required-Prisma constraints. T2 remains OPEN; no schema or data change is authorized.
