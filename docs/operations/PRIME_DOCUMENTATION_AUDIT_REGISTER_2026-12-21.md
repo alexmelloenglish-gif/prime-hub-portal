@@ -325,3 +325,10 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - #108/#109/#110 and #171 are open, diverged historical branches. Their whole-branch merge is not justified; only independently missing, source-backed changes may be extracted after focused comparison against current main and Issue #112.
 - No PR merged/closed, no code/dependency/schema/data/Production/automation change. `PIPELINE_AUTOMATION_FROZEN=true` remains.
 - Next implementation candidates: (1) Lot H dependency remediation, fresh branch from current main with lockfile/CI verification; (2) Firebase runtime removal plus historical/current data availability behavior, one reviewed implementation from #169/#170; (3) bounded privacy inventory and policy review, without deletion; (4) targeted witness/contract reconciliation from #108–#110. All remain pending implementation and tests.
+
+
+### 2026-12-21 — focused Lot H remediation PR #195
+- Extracted the #168/#177 dependency changes into a fresh two-file PR against current main: #195, branch `fix/lot-h-remediation-current-main-2026-12-21`, head `0d4ebd1e3e2c746750e06da39c0dfbe7e2f95a4e`.
+- `package.json` and `package-lock.json` updated; no application code or runtime config changed.
+- Checks: zero GitHub check-runs; Vercel status failure explicitly reports deployment rate limit for 24 hours. Build, `npm ci` and dependency audit remain unverified. PR is Draft/Unmerged.
+- Return Point update commit: `340a72d77a8b492fb5a1e48c594d59bbd76b2a9f`. No Production or database action.
