@@ -165,3 +165,18 @@ A future agent must:
 - Closure Ledger blob SHA: `00cb044c0da7899db0c38f680d455ed79cc11b47`.
 
 This matrix is a point-in-time audit. Re-read live GitHub state before execution or release decisions.
+
+
+---
+
+## 2026-12-21 — NOTA DE VIGÊNCIA E CORREÇÃO DE SNAPSHOTS
+
+Esta matriz foi auditada em 09/11 e permanece referência de arquitetura/traceability, mas suas tabelas de conflito, Issue #112 e estado de PR são fotografias daquele dia. Não usar seus estados históricos como fotografia atual.
+
+- PR #90 está MERGED; qualquer indicação anterior de OPEN é histórica/supersedida.
+- PR #113 e ADR-004 estão incorporadas à main por merge `ece0911eb1b85f49b4adcd30affbfa843c5812a8`.
+- Issue #112 foi relida em 21/12 e permanece OPEN; Gates A/B/C continuam BLOCKED / NOT STARTED. A issue não concede autorização para operações Production, merge, deploy, OAuth ou unfreeze.
+- PR #194 permanece OPEN / DRAFT / UNMERGED; o relatório Neon nela ainda não faz parte da main.
+- O estado corrente de Neon, drift Prisma/schema, hashes de migrations e bloqueios está no ponto único de retomada, que prevalece para retomada operacional.
+
+Preservar as decisões e os registros históricos desta matriz. Atualizar este documento apenas quando a arquitetura ou a evidência de traceability mudar; não convertê-lo em um segundo handoff.
