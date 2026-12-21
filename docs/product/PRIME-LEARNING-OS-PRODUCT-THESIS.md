@@ -574,3 +574,53 @@ The first proposed prototype package is:
 These filenames and intended roles are recorded as a prototype handoff supplied on 2026-12-21. Their binary contents, layout, exact wording, Google Forms implementation and learner usability are not certified by this record. Review the actual files and test the form before calling the prototype validated or deployed.
 
 **Acceptance criteria:** (a) factual archive and Class Reports remain intact; (b) family narrative traces to dated evidence; (c) no broad unsupported skill labels or single-axis progress definition; (d) support and uncertainty remain visible; (e) learner reflection is not scored as proficiency; (f) teacher retains pedagogical authority; (g) learner can identify what they tried, what helped, what they noticed and a meaningful next attempt.
+
+## 18. Awareness closes the educational loop — and Family Journey is first-class
+
+**Status:** PRODUCT REQUIREMENT / architecture direction, 2026-12-21. Normative workflow details: [Family Journey Projection & Awareness Contract v1.0](../architecture/FAMILY-JOURNEY-PROJECTION-AND-AWARENESS-CONTRACT-V1.0_2026-12-21.md).
+
+### 18.1 Information is not yet awareness
+
+PRIME distinguishes:
+
+```text
+INFORMATION EXISTS → INFORMATION IS ACCESSIBLE → INFORMATION HAS BEEN NOTICED
+```
+
+A report generated is not necessarily understood. A dashboard available is not necessarily seen. A parent authorized to access information is not necessarily aware of it. Awareness requires evidence that the intended person accessed or explicitly confirmed awareness of a meaningful update; access is not proof of comprehension or agreement.
+
+### 18.2 Three first-class audience projections
+
+- **Teacher Operational Projection:** what the teacher needs to inspect, interpret and decide.
+- **Learner Awareness Projection:** what the learner can notice about their own experience, learning and next attempt.
+- **Family Journey Projection:** what the responsible family should understand about the learner's direction, journey, evidence and next steps.
+
+These are distinct audience projections over authorized canonical history, not three names for one dashboard. The Family Journey is a first-class projection type, not an improvised export. Its semantic architecture is WHERE WE'RE GOING → THE JOURNEY SO FAR → WHAT THE EVIDENCE SHOWS → WHAT THE LEARNER CAN NOTICE → WHERE WE WALK NEXT. The complete Portfolio remains the evidence archive and cumulative memory; the Family Journey does not replace it.
+
+### 18.3 Parent Awareness Gate, never a pedagogical Validation Gate
+
+For a minor, PRIME should distinguish projection availability, communication, delivery, view and optional acknowledgement. The responsible adult may be informed and may provide feedback; the adult does not validate pedagogical state. The teacher remains the pedagogical authority.
+
+Parent silence, non-viewing or non-acknowledgement must never prevent, delay, invalidate or reverse a confirmed Class Report, Portfolio update or canonical learning state. `PARENT_AWARE` is a communication/awareness state, not a pedagogical approval state. Feedback is separately attributed and cannot silently mutate canonical learning records.
+
+### 18.4 Projection is not communication
+
+Every confirmed class follows the authorized Class Report → Portfolio update → canonical reconciliation → dashboard projection path. That does not imply an email or PDF after every class. Ordinary lessons may update the dashboard silently. A meaningful movement, sustained concern, milestone, cycle completion, material change or parent action needed may create a family communication candidate. Sending requires teacher confirmation.
+
+If a meaningful update remains unviewed after a reasonable configured period, PRIME may surface a bounded teacher task: **Family Awareness Pending — meaningful learning update not yet viewed.** The teacher chooses the appropriate follow-up. Notifications must be restrained, deduplicated, privacy-aware and non-invasive.
+
+### 18.5 Awareness extends the learning loop
+
+```text
+Experience → Evidence → Interpretation → Memory → Projection → Awareness → Informed Action
+    ↑                                                                  │
+    └──────────────────── next learning experience ────────────────────┘
+```
+
+Awareness makes information usable: it supports learner agency, teacher decisions and informed family participation. Transparency therefore includes reasonable efforts to bring meaningful information to the intended person, not merely publishing it. It does not mean harassment, constant notifications or a guarantee that every recipient understands every update.
+
+### 18.6 Reproducibility is a separate proof obligation
+
+Gustavo's five-lesson Family Journey is the Golden Witness/reference implementation for semantic evaluation. Manual creation demonstrates a useful output, not machine reproducibility. A separate executor must produce an equivalent truthful narrative from authorized canonical input and the Family Journey contract alone, without receiving the reference prose as a hidden crutch. Evaluate semantic architecture, evidence fidelity, uncertainty, audience separation and pedagogical meaning; identical wording or pixels are not required.
+
+**Implementation boundary:** these principles define product requirements. They do not assert that parent notification, authenticated view events, `PARENT_AWARE` state, teacher follow-up tasks or independent executor portability are implemented. Verify and build those separately; do not unfreeze automation or send production notifications merely by adopting this thesis.
