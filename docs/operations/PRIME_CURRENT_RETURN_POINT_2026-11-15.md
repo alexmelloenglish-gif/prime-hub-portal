@@ -659,3 +659,27 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Two files only: `package.json` and `package-lock.json`. Changes include `@vercel/oidc 4.0.8`, PostCSS `8.5.23`, explicit Prisma CLI `5.22.0`, and the ten Lot H override entries. Candidate content matches the dependency remediation already proposed in #168/#177; this is a focused rebase onto current main, not a merge of their stale branches.
 - **Validation is BLOCKED / NOT RUN:** GitHub reports zero check-runs for the PR head. The Vercel commit status is FAILURE with explicit description “Deployment rate limited — retry in 24 hours.” This is a platform quota block, not a code test failure and not a passing build. `npm ci`, dependency audit and full build remain required before merge.
 - PR #195 remains **OPEN / DRAFT / UNMERGED**. No merge, deployment, OAuth/secret change, DB operation or Production mutation was performed.
+
+ 
+### 2026-12-21 — focused remediation branches #195, #196 and #197
+
+**#195 — Lot H dependency remediation**
+- Updated branch head: `b0c92c89d838ce67b97d7ed2f2f79bea35049ba4`.
+- In addition to the original Lot H changes, added fixed overrides/lock entries for `cross-spawn 7.1.2`, `websocket-driver 0.8.3`, `fast-xml-parser 5.12.1`, `fast-xml-builder 1.3.2`, and `protobufjs 7.6.6`. This directly addresses the two critical findings identified in the first audit run and corrects the earlier fast-xml-builder override to a version compatible with fast-xml-parser 5.12.1.
+- Previous audit on the earlier PR head reported 2 critical and 12 moderate production dependency findings (14 vulnerable package entries in npm audit metadata). The updated head is awaiting fresh npm ci, audit and CI confirmation; do not mark vulnerabilities resolved until that run completes.
+- Vercel preview deployment remains rate-limited. PR remains Draft/Unmerged.
+
+**#196 — bounded privacy inventory**
+- Focused branch `feat/bounded-privacy-inventory-current-main-2026-12-21`, head `584170b1593f723008967153daab3665995c0976`.
+- Adds the bounded tracked-file inventory, aggregate-only self-test and retention/deletion policy explicitly marked as a proposal. No deletion, anonymization, TTL, migration, database/storage scan or automatic retention is introduced.
+- Removed the package.json-only script change so this PR no longer triggers the dependency-manifest gate. Added the inventory self-test to the existing Student Dashboard Contract workflow.
+- Coordination witness passed; Student Dashboard Contract and Golden Runtime Witness were still running at last check. Vercel preview remains rate-limited.
+
+**#197 — Firebase dashboard-runtime isolation**
+- Focused branch `refactor/remove-firebase-dashboard-runtime-current-main-2026-12-21`, latest head `daa684e2f794f4fca357156c2c5462bf0c337154`.
+- Removes Firestore imports and the unreachable Firestore lookup branch from `lib/student-data.ts`, deletes the disabled `lib/firebase-admin.ts` adapter, preserves the old diagnostic endpoint as a static HTTP 410, and extends the existing dashboard contract test to prevent Firebase runtime regressions.
+- The first TypeScript run exposed remaining `DocumentData` casts after removing the Firebase type import. Those casts were replaced with `Record<string, unknown>` in the latest commit. The corrected head still needs a fresh TypeScript/contract/build result.
+- `firebase-admin` remains a dependency only because the separate legacy maintenance script `scripts/upsert-student-firestore.mjs` still imports it. This PR deliberately does not delete that script, historical snapshots, Firestore data, Firebase projects, service accounts or secrets.
+- No Production deployment, database change or learner-data mutation.
+
+**Current disposition:** #195/#196/#197 are implementation PRs, not completed/merged work. Do not merge until their exact latest heads pass required checks and review. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged; no Production writes, migrations, ingestion, retries, Teacher Authority action, data deletion or unfreeze occurred.
