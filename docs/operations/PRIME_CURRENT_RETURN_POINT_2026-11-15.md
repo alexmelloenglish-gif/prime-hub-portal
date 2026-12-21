@@ -283,3 +283,66 @@ Busca textual dirigida encontrou autorizações antigas de GL-003, configuraçã
 - Ponto único após as passadas de inventário: commit `8503f575295cb8e80dfb60268a03fb09c36c8fc3`, blob `acbdeed3ec72a2b0d802a17207962908e5ce3c53`.
 - Read-back confirmou os marcadores de supersession nos nove documentos da terceira passada e no índice/ponto único. O índice distingue explicitamente inventário/classificação de auditoria integral: ainda faltam revisão linha a linha e validação de todos os links internos.
 - Nenhum arquivo foi excluído, movido ou renomeado; nenhum artefato de aluno foi tocado. Nenhuma execução técnica/Production foi realizada. Freeze permanece.
+
+## 2026-12-21 — CONTROLE DE CONTINUIDADE, ANTI-RETRABALHO E RETOMADA
+
+**Este bloco é o estado operacional vigente a partir de 21/12/2026.** Os checkpoints anteriores permanecem como histórico. Em caso de divergência, este bloco prevalece até nova atualização com evidência e read-back.
+
+### Ponto único e regra de entrada obrigatória
+
+- **Única porta de entrada:** este arquivo. Todo agente, executor ou nova sessão deve começar aqui; não iniciar por handoff, issue antiga, PR isolada, backlog ou relatório histórico.
+- **Mapa documental:** `docs/operations/PRIME_DOCUMENTATION_INDEX.md`.
+- **Registro de auditoria documental e fila única:** `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.
+- **Critério de encerramento:** `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`.
+- **Aceitação operacional:** Issue #112.
+- **Arquitetura:** ADR-004 Integration Contract + Traceability Matrix.
+- **Handoff de 05/11:** somente histórico; não é ponto de retomada concorrente.
+
+Não abrir outra investigação que já esteja registrada no Audit Register. Antes de qualquer nova tarefa, registrar sua pergunta, escopo, evidência necessária, resultado e próximo passo na fila única. Uma tarefa não pode ser marcada concluída por conversa, intenção, CI isolado, merge, preview READY ou repetição de um teste sintético.
+
+### Fotografia do repositório verificada nesta retomada
+
+- Os commits mais recentes listados pelo GitHub incluem `1c5da38910dabb63013df7a4e97c2da7c0af0413` (correção da referência do índice) e `ca631ed99c63c44df69c20289c6c1ba1b68b972e` (fechamento da passada documental), ambos em 21/12/2026.
+- O ponto único foi lido na `main`; blob anterior a esta atualização: `3c052b24b4fd0fd5b083aa940cf45f75ca57eba6`.
+- Índice documental lido na `main`; blob: `b6685a884f6b7a8ad07e0048de5f6f2512e4f3a0`.
+- Closure Ledger lido na `main`; blob: `358c87d7b9bf3186b28df92d667c7d9070b6698c`.
+- Issue #112 foi relida: permanece OPEN. Não houve mudança dos Gates A/B/C; não declarar nenhum gate fechado por esta atualização.
+- PR #194 foi relida: OPEN / DRAFT / UNMERGED, head `202ea8da5682020bc785a6aec7131714fcc9ae53`, base `main`. O documento de reconciliação Neon continua fora da main. Preview Vercel READY é preview, não Production nem prova E2E.
+- A consulta de commits não é, por si só, uma auditoria completa de todos os PRs, branches, workflows, links ou arquivos.
+
+### Diagnóstico do retrabalho e correção do processo
+
+O retrabalho decorre de quatro falhas de controle que agora ficam explicitamente tratadas:
+1. **Múltiplas portas de entrada:** documentos históricos pareciam competir como “current/canonical”. Correção: somente este arquivo é ponto de retomada; os demais são subordinados por função.
+2. **Estados sem proveniência temporal:** checklists e issues preservavam estados de novembro como se fossem atuais. Correção: todo estado deve incluir data, fonte, escopo, nível de evidência e limite.
+3. **Investigações sem fila persistente:** tarefas eram repetidas entre sessões/agentes. Correção: o Audit Register é a fila única, com ID estável, status e evidência de encerramento.
+4. **Conclusões sem read-back:** commit ou comentário isolado era confundido com incorporação. Correção: toda mudança documental exige commit SHA, blob SHA, read-back na branch correta e referência atualizada aqui.
+
+### Fila de retomada — ordem obrigatória
+
+1. **D0 — Controle documental:** conferir que este ponto único, índice, Audit Register e Closure Ledger concordam; corrigir links e referências de precedência.
+2. **D1 — Auditoria de links internos:** inventariar links relativos e destinos no repositório, classificar válidos/quebrados/ambíguos/externalizados e corrigir somente links comprovadamente incorretos.
+3. **D2 — Auditoria de duplicidade e canonicidade:** identificar documentos com títulos/escopos concorrentes; classificar como normativo, operacional, evidência, histórico, backlog ou duplicata; propor consolidação sem apagar/mover arquivos.
+4. **D3 — Revisão de governança/arquitetura:** revisar os contratos ainda não lidos integralmente, confrontando-os com ADR-004, Issue #112 e Closure Ledger; registrar conflitos específicos e correções.
+5. **T1 — Recuperação das quatro migrations ausentes:** buscar fontes históricas, PRs, branches, artifacts e arquivos locais; não declarar busca exaustiva sem cobertura comprovada.
+6. **T2 — Drift Prisma/Neon:** rastrear `transcripts.pipelineRunId`, recuperar os quatro modelos de autoridade de forma aditiva e explicar as duas diferenças de nulabilidade.
+7. **T3 — Retomada do witness runtime:** somente depois dos bloqueios de schema/migrations e autorizações; não executar agora.
+
+### Regras de execução para impedir nova desorganização
+
+- Uma única fila, um item ativo por vez; não criar documentos de retomada paralelos.
+- Cada item tem ID estável, objetivo, escopo, fonte, estado, evidência, bloqueio e próximo passo.
+- Status permitidos: NOT STARTED, IN PROGRESS, BLOCKED, VERIFIED, SUPERSEDED. VERIFIED exige evidência e read-back; SUPERSEDED exige apontar o substituto.
+- Nenhum item pode voltar a IN PROGRESS sem motivo novo e evidência de que o estado anterior mudou.
+- Não repetir busca já feita sem indicar a lacuna concreta de cobertura.
+- Não editar snapshots históricos silenciosamente. Correções append-only com data e fonte.
+- Não excluir, mover, renomear ou consolidar fisicamente arquivos sem inventário e autorização explícita.
+- Proteger integralmente artefatos de alunos.
+- Toda mudança material atualiza este ponto único e os registros especializados afetados na mesma sequência de trabalho.
+- Ao encerrar uma sessão, deixar exatamente: último item ativo, o que foi verificado, evidência/SHAs, bloqueios e próxima ação executável.
+
+### Limites que continuam vigentes
+
+`PIPELINE_AUTOMATION_FROZEN=true`. Nenhuma escrita Neon, DDL, migration, alteração de dados, ingestão, retry, resume, webhook, cron, execução manual/admin, Teacher Authority, OAuth, secret ou deployment foi autorizada por esta retomada. Issue #112 permanece aberta e os Gates A/B/C não foram fechados. PR #194 permanece Draft e sem merge.
+
+**Próxima ação executável:** iniciar D1 no Audit Register, após registrar este checkpoint e conferir o read-back de todos os documentos de controle. Não retomar uma auditoria ampla sem a fila e sem atualizar este ponto único.
