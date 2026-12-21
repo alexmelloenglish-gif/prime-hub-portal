@@ -1017,3 +1017,63 @@ Compatibility links updated:
 **Active next task: reconcile the audience-specific contracts and acceptance suite against Unified vNext.** Start with Class Report v1.1, complete Portfolio v1.2, Dashboard v1.1, Family Journey v1.0 and the existing PR #62 supervised generator. Produce one traceable compatibility matrix: requirement → current contract/code → conflict/gap → acceptance test. Do not begin broad implementation, generalize to other minors, send family communications, run migrations or unfreeze automation until this reconciliation and the Gustavo source bundle are reviewed.
 
 **No learner data was changed in this checkpoint. No production write, migration, deployment, notification or automation activation was performed.**
+
+---
+
+## 2026-12-21 — CORRECTION: RECOVERED SEPTEMBER vNEXT WORK / PR #42 PROVENANCE
+
+**This section corrects and supersedes the 21 December checkpoint above wherever it describes the December Unified contract as newly originated, the September learner work as still to be created, or the next action as starting that architecture from scratch.** The earlier checkpoint was incomplete because it inspected main without reconciling the historical architecture branch. The December commits remain in Git history; they are not erased or represented as if they never happened.
+
+### 1. Historical source recovered
+
+PR [#42 — Architecture: Unified Lesson & Portfolio vNext + Awareness Layer](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42):
+- branch: architecture/unified-lesson-portfolio-vnext-2026-09-20;
+- 23 commits; final branch head: 520e22d836ffe719a413c0a4213efbf6f0f8bff2;
+- closed on 25 September 2026, **not merged**;
+- PR body explicitly says **DO NOT MERGE**: preserve its durable contract and documentation as architecture provenance; its branch also contains obsolete UI/runtime edits and is non-mergeable against later main.
+
+Therefore: the PR's documentation and validated historical results are real prior work and must be reused. The branch itself must not be merged wholesale. A closed, unmerged PR is not evidence that its work never existed.
+
+### 2. Existing September architecture and evidence recovered
+
+The branch contains, at minimum:
+- docs/architecture/UNIFIED-LESSON-PORTFOLIO-CONTRACT-vNEXT.md — dated 20 September 2026; the earlier Unified Lesson & Portfolio contract, including identity/provenance, orthogonal states, archive, evidence semantics, idempotency, teacher authority, publication/communication separation, longitudinal promotion, projection contracts, awareness, diary/planning, 15 Golden-Witness acceptance criteria and release gate; later sections add the projection-language firewall and non-evidence/non-validation/retained-state semantics.
+- docs/architecture/HANDOFF-2026-09-20-AWARENESS-GOLDEN-WITNESS.md — frozen invariants, three projection families, awareness lifecycle, projection-vs-communication boundary, Gustavo reference scope and explicit portability/production proof gaps.
+- docs/architecture/GUSTAVO-GOLDEN-WITNESS-COMPARISON-2026-09-20.md — blind Manus and Perplexity replay comparison against the five-lesson Golden Witness; comparison complete, full contract certification not claimed.
+- docs/architecture/machine-results/GUSTAVO-LATENT-LEARNING-THREAD-RECOVERY-2026-09-21.md — accepted machine capability for evidence-linked latent learning-thread recovery; spelling, should/shouldn't and weekly routine/calendar are candidates for verification, not learner deficits or automatic canonical priorities.
+- docs/architecture/machine-results/EDUARDA-EXISTING-SEVEN-LESSON-VALIDATION-2026-09-21.md — Eduarda already had seven documented attended lessons, published Class Reports and an existing longitudinal profile. Decision: reuse, not restart; next work is gap analysis and projection migration, not blind reprocessing from zero.
+- docs/architecture/machine-results/LOUISE-NEW-MACHINE-SOURCE-REPLAY-2026-09-21.md — Louise is explicitly a source-level new-machine reprocessing/stress-test case, not a dashboard-normalization exercise. It recovers original sources dated 22 April, 1 June (two PDFs forming one interrupted lesson) and 20 July; the 10 August source was unavailable in that read. Results remain candidate until teacher review; source attribution, ASR and support boundaries are recorded. Do not silently convert candidates into canonical truth.
+
+### 3. Corrected learner work status
+
+- **Gustavo:** September five-lesson Golden Witness, blind cross-executor comparison and latent-thread recovery already exist in the historical branch. The comparison records compatible factual cores with bounded B1 interpretation/state differences and B2 latent-thread divergence. This is a reference/cross-executor result, not production certification or proof of independent Family Journey portability.
+- **Eduarda:** the seven-lesson longitudinal case is existing work. Do not recreate the learner, repeat transcript processing, or treat her as an unprocessed second learner. Reuse the profile and validate the known dashboard projection-loss gap.
+- **Louise:** the machine source replay is existing work and was deliberately framed as a new-machine stress test. Preserve the recovered source set, the missing 10 August source limitation, candidate status and the need for teacher review. Do not reduce this to normalization of an existing dashboard.
+
+These three cases are distinct. Do not merge their lesson scopes or confuse the September five-lesson Gustavo witness with other Gustavo source/run histories.
+
+### 4. Correction to the December documentation writes
+
+The following December commits were created during the incomplete reconciliation and must remain visible in history:
+- d562161139d287562d2d3d4af5cb7e595ce65624 — created UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md;
+- d60297fb326503bec3d782c83b051946975a92de — made Family Journey subordinate to that new document;
+- 3dc1f928ca362911a14743c9ed1121fffedfc036 — pointed Product Thesis section 19 to it;
+- ca3b63bafd72bbc5dc3e254695537f621633298d — recorded the incomplete checkpoint in this return point.
+
+Corrective read-back commits now applied on main:
+- 77c3e51d2682e92463bf0669badc621a58acc7ec — labels the December Unified document as a derivative consolidation and records the September PR #42 provenance;
+- b2447537b986cfbbf27aa3bfbf51b99c618b9e97 — corrects Family Journey's governing-contract relationship; it no longer silently subordinates the contract to the December derivative;
+- 74edac9e11f707659df1f4564ad99ee880594879 — corrects Product Thesis section 19 to identify the September architecture as prior provenance and the December file as derivative.
+
+The December file is retained for reconciliation; it is not deleted, and PR #42 is not merged. No historical commit is rewritten.
+
+### 5. Corrected next execution order
+
+1. Reconcile the September vNext contract and its companion machine results against the December derivative and current main; record semantic additions, duplicates, conflicts and superseded wording without losing provenance.
+2. Build the compatibility trace from the existing Class Report v1.1, Portfolio v1.2, Dashboard v1.1, Family Journey v1.0, PR #62 family generator, and the recovered PR #42 architecture. Reuse existing code and tests; do not rebuild completed work.
+3. For Gustavo, separate the existing September Golden-Witness replay from the distinct Family Journey portability obligation. Run only the missing portability test from canonical input + contract, with reference prose withheld.
+4. For Eduarda, validate/migrate the existing seven-lesson projection and the known evidence→signal→insight→teacher-authorized decision→action lineage.
+5. For Louise, resume the source-level stress test from the recovered source manifest; resolve source availability/identity and teacher-review boundaries before any canonicalization.
+6. Implement only the specific code/test gaps demonstrated by this reconciliation. Do not treat documentation reconciliation as a substitute for engineering progress.
+
+**Safety boundary unchanged:** do not merge PR #42, rewrite history, deploy, run migrations, write learner data in production, send family communications, or unfreeze PIPELINE_AUTOMATION_FROZEN=true as part of this correction.
