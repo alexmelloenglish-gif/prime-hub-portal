@@ -1,14 +1,390 @@
 {
   "auditReportVersion": 2,
-  "vulnerabilities": {},
+  "vulnerabilities": {
+    "cross-spawn": {
+      "name": "cross-spawn",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250823,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "severity": "critical",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.1.0"
+        },
+        {
+          "source": 1251546,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "severity": "high",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.4 <7.1.0"
+        },
+        {
+          "source": 1251581,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "severity": "high",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=7.0.0 <7.1.1"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.1.0",
+      "nodes": [
+        "node_modules/cross-spawn"
+      ],
+      "fixAvailable": true
+    },
+    "fast-xml-parser": {
+      "name": "fast-xml-parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251098,
+          "name": "fast-xml-parser",
+          "dependency": "fast-xml-parser",
+          "title": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
+          "url": "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": "<=5.12.0"
+        }
+      ],
+      "effects": [],
+      "range": "<=5.12.0",
+      "nodes": [
+        "node_modules/fast-xml-parser"
+      ],
+      "fixAvailable": true
+    },
+    "glob": {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250818,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=13.0.5 <=14.0.5"
+        },
+        {
+          "source": 1251594,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=14.0.5"
+        }
+      ],
+      "effects": [],
+      "range": "<=14.0.5",
+      "nodes": [
+        "node_modules/glob"
+      ],
+      "fixAvailable": true
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251016,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+          "url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw",
+          "severity": "high",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=11.0.0 <=11.0.6"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        },
+        {
+          "source": 1251035,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
+          "url": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.0.3 <=11.0.7"
+        }
+      ],
+      "effects": [],
+      "range": "7.4.0 - 11.0.7",
+      "nodes": [
+        "node_modules/minimatch"
+      ],
+      "fixAvailable": true
+    },
+    "semver": {
+      "name": "semver",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253088,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <7.8.6"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.8.5",
+      "nodes": [
+        "node_modules/semver"
+      ],
+      "fixAvailable": true
+    },
+    "websocket-driver": {
+      "name": "websocket-driver",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251024,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+          "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+          "severity": "high",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.0"
+        },
+        {
+          "source": 1251025,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+          "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+          "severity": "critical",
+          "cwe": [
+            "CWE-248",
+            "CWE-456"
+          ],
+          "cvss": {
+            "score": 9.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+          },
+          "range": "<0.8.0"
+        },
+        {
+          "source": 1251026,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+          "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+          "severity": "high",
+          "cwe": [
+            "CWE-248",
+            "CWE-754"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.0"
+        },
+        {
+          "source": 1251046,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+          "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.1"
+        },
+        {
+          "source": 1251047,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+          "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.1"
+        },
+        {
+          "source": 1251349,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+          "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.2"
+        },
+        {
+          "source": 1251590,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+          "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+          "severity": "high",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.3"
+        },
+        {
+          "source": 1251591,
+          "name": "websocket-driver",
+          "dependency": "websocket-driver",
+          "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+          "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<0.8.3"
+        }
+      ],
+      "effects": [],
+      "range": "<=0.8.2",
+      "nodes": [
+        "node_modules/websocket-driver"
+      ],
+      "fixAvailable": true
+    }
+  },
   "metadata": {
     "vulnerabilities": {
       "info": 0,
       "low": 0,
-      "moderate": 0,
-      "high": 0,
-      "critical": 0,
-      "total": 0
+      "moderate": 3,
+      "high": 1,
+      "critical": 2,
+      "total": 6
     },
     "dependencies": {
       "prod": 250,
