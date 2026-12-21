@@ -365,3 +365,14 @@ Do not restart an investigation already represented in the Audit Register unless
 Current control status: D0 documentation-control alignment is IN PROGRESS; D1 internal-link audit is next. T1/T2 remain blocked on historical migration sources and schema drift; T3 real runtime witness remains blocked. Issue #112 remains OPEN and Gates A/B/C are not closed. PR #194 remains OPEN/DRAFT/UNMERGED. `PIPELINE_AUTOMATION_FROZEN=true` remains in force. No Production writes or runtime actions were performed by this documentation update.
 
 This section is a live-control override only; prior ledger entries remain historical evidence and must not be replayed as current backlog without checking the Audit Register.
+
+### Live status correction — 2026-12-21
+
+The preceding paragraph's D0 IN PROGRESS / D1 next wording is superseded by the later read-back:
+- D0 control-document synchronization: **VERIFIED** for the four control files only.
+- D1 internal-link audit: **IN PROGRESS**, with a first prioritized sample of 16/112 Markdown/MDX files and zero unresolved relative Markdown destinations in that sample.
+- D1 is not globally complete; HTML links, reference-style Markdown, external HTTP/anchors, and the remaining documentation files have not been fully validated.
+- D2/D3 remain NOT STARTED. T1/T2/T3 remain BLOCKED as defined in the Audit Register.
+- Issue #112 remains OPEN; Gates A/B/C are not closed. PR #194 remains OPEN/DRAFT/UNMERGED. Freeze remains in force.
+
+Current authoritative queue: `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`. Current authoritative entry point: `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
