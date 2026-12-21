@@ -233,3 +233,17 @@ Concluir reconciliação append-only: (a) override atual no DO_NOT_REINVESTIGATE
 ### Invariantes
 
 Não reescrever snapshots silenciosamente; não fechar gates por inferência; não realizar merge/deploy/DB write/OAuth/ingestão/Teacher Authority; manter PIPELINE_AUTOMATION_FROZEN=true. Toda mudança material exige atualização deste ponto único.
+
+
+### Registro de execução — reconciliação documental 2026-12-21 (read-back concluído)
+
+Foram atualizados na main, por apêndices datados e sem apagar snapshots históricos:
+
+- `docs/DO_NOT_REINVESTIGATE.md` — override canônico e correção PR #90: commit `c3192f1814fd8e965263244157f7994ef70746fd`; blob `2ef19e828a9fe63c3fe29225ab876268b4fdea65`.
+- `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md` — ponte para o ponto único e correções de estado: commit `7507208df8aa2e0a319a891e055b959e01b49ed4`; blob `358c87d7b9bf3186b28df92d667c7d9070b6698c`.
+- `docs/operations/INFRA_ACCESS_RECOVERY.md` — correção do acesso Neon read-only demonstrado nesta sessão: commit `01329269ef05b7d1ea24d576702eb06766463ed5`; blob `44458a2dbae770da9fd06dce32f20812434d7e89`.
+- `docs/architecture/ADR-004-AUTOMATION-LEARNING-MACHINE-TRACEABILITY_2026-11-09.md` — nota de vigência dos snapshots: commit `d7e80ee818c5a3c58bc522725d76d4f021fabf94`; blob `ae1d666f7fa45faac21755c08d0440275120edd2`.
+- Issue #112 recebeu comentário de reconciliação documental #7902375778. A issue permanece OPEN; Gates A/B/C não foram alterados nem fechados.
+- Este ponto único recebeu a hierarquia e o inventário de drift neste commit: `bcec47eaf741f4c972ec1a5d183782d134af8539`; blob `097851343a2526e872c6bbd36ad5793721eefd7c`.
+
+Read-back posterior confirmou os cinco blobs/markers esperados. Handoff de 05/11 permanece histórico e não foi reescrito nesta etapa, pois já contém regra de hierarquia e orientação para este ponto único. PR #194 continua OPEN/DRAFT/UNMERGED. Nenhuma alteração de código, merge, deploy, escrita Neon, migration, OAuth, ingestão ou unfreeze foi realizada.
