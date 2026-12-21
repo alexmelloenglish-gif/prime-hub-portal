@@ -190,8 +190,7 @@ function promptThreeFixture(input) {
     student_id: context.student_id,
     base_projection_version: context.projection_version,
     expected_projection_version: context.projection_version + 1,
-    manualWitnessAuthorization: manualWitnessAuthorizationEvidence,
-  idempotency: {
+    idempotency: {
       strategy: 'operation_key',
       duplicate_behavior: 'return_noop_without_reapplying_operations',
     },
@@ -736,6 +735,7 @@ assert.equal(generationProvenance.validationStatus, 'valid')
 
 const evidence = {
   verdict: 'GOLDEN RUNTIME WITNESS PASS',
+  manualWitnessAuthorization: manualWitnessAuthorizationEvidence,
   database: 'GitHub Actions disposable PostgreSQL service',
   productionTouched: false,
   fixture: {
