@@ -147,3 +147,15 @@ Resultado da validação de links Markdown relativos nos 16 arquivos: **0 destin
 - Próxima ação única: lote 6 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
 
 **Closure Ledger lote 5:** commit `5b02a16481590cce14645b03e7225fe41b9825e9`, blob `7188ac6cc6b8e3ef1c31e6b05cf63f19d49486d4`, read-back blob `7188ac6cc6b8e3ef1c31e6b05cf63f19d49486d4`, conteúdo idêntico `true`.
+
+
+### 2026-12-21 — D1 lote 6 (contratos de apresentação e registros de prova)
+
+- Oito documentos examinados: `docs/architecture/PRODUCTION-CHECKPOINT-TEACHING-ACTIONS-RESOLUTION-G3-HANDOFF_2026-09-18.md`, `docs/architecture/REMEDIATION-SPEC-CANONICAL-LEARNING-RECORD_2026-09-18.md`, `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1.1_2026-09-18.md`, `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1.2_2026-09-19.md`, `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1_2026-09-18.md`, `docs/architecture/YOUNG-LEARNER-ACCOUNT-ACCESS-CONTRACT_2026-09-21.md`, `docs/audit/MASTER_PROOF_STATUS_2026-09-15.md`, `docs/audit/PROOF_REGISTER_2026-09-15.md`.
+- Extração fora de fenced code: 5 links Markdown inline, todos relativos e resolvidos na árvore da `main`; 0 definições reference-style, 0 HTML href, 0 externos e 0 destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Blobs de origem: `docs/architecture/PRODUCTION-CHECKPOINT-TEACHING-ACTIONS-RESOLUTION-G3-HANDOFF_2026-09-18.md` — `8f66f71472c8599d6ce5bedd735c01905524a257`; `docs/architecture/REMEDIATION-SPEC-CANONICAL-LEARNING-RECORD_2026-09-18.md` — `82a8003650da8db80d7aa8029fbde2df98678158`; `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1.1_2026-09-18.md` — `c0289e905c10a899dfabeb8f1e4222e5867ed31d`; `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1.2_2026-09-19.md` — `02f55518ac71a12f1007950c6755423143cc13e7`; `docs/architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1_2026-09-18.md` — `9dbb8d7b40d7c1cbcf0ff7e7bf60f491b0924e86`; `docs/architecture/YOUNG-LEARNER-ACCOUNT-ACCESS-CONTRACT_2026-09-21.md` — `edea61ecd908fb74ad8b92dffc2297aa731c9000`; `docs/audit/MASTER_PROOF_STATUS_2026-09-15.md` — `e6289e522fd9ac96cf9a6c41fc242ac382721ed4`; `docs/audit/PROOF_REGISTER_2026-09-15.md` — `24709c10e0ded9afa1daac057528030fb3b178e2`.
+- Cobertura D1 acumulada: **56/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **44** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: lote 7 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
+
+**Closure Ledger lote 6:** commit `c87eae824f26b5d3b52b7a2320d392142cc25037`, blob `6e5c8d686bcd77a03a513e5dd0413eae5fb88d0a`, read-back blob `6e5c8d686bcd77a03a513e5dd0413eae5fb88d0a`, conteúdo idêntico `true`.
