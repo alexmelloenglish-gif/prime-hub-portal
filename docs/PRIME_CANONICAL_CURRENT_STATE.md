@@ -616,3 +616,10 @@ NO REQUIRED READ-BACK = NOT CLOSED
 ```
 
 **STATUS: CURRENT CANONICAL RETURN POINT — 2026-10-05.**
+
+
+---
+
+## 2026-12-21 — SUPERSESSION NOTICE
+
+This 2026-09-11 document is a historical frozen checkpoint, NOT a current canonical return point. Its own 2026-11-15 correction points to `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`; that direction remains mandatory. References here to Issue #58, active PRs, gates, deploys, branches, runtime states or next actions are historical unless reconfirmed by the current point único and live evidence. Do not start execution from this file.
