@@ -442,3 +442,13 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Neon: os achados read-only anteriores de 21/12 permanecem como baseline histórico, não reexecutados nesta sessão. Uma tentativa de consulta read-only pelo conector exigiu aprovação/entrada do usuário e foi recusada pelo host; não houve execução SQL. Não tentar novamente por esse caminho sem nova autorização.
 - Nenhuma migration, DDL, escrita de banco, ingestão, retry, execução manual, OAuth, deployment, Teacher Authority, alteração de secret ou dado de aluno foi realizada. `PIPELINE_AUTOMATION_FROZEN=true` permanece como invariante; esta sessão não alterou a configuração.
 - Próxima ação única: lote 4 de D1, 8 documentos elegíveis, seguido de read-back e atualização deste ponto único.
+
+
+### 2026-12-21 — checkpoint de D1 lote 4
+
+- HEAD de `main` antes desta atualização: `4bfa366e4acb6f627555bf40d1f5b9ee4d0f5426`.
+- D1 lote 4: oito documentos de arquitetura examinados (ADR-001, ADR-002, ADR-003, Class Report V1/V1.1, G6 Account-Learner, G6 Identity Consumer Projection e G6 Implementation Design Refinement). Três destinos extraídos: dois relativos resolvidos e um externo; uma definição reference-style externa; zero HTML href e zero unresolved. Sem validação HTTP/âncoras externas.
+- Cobertura D1 acumulada: **40/112**; 12 artefatos individuais de alunos permanecem excluídos e intocados; restam **60** documentos elegíveis. D1 permanece IN PROGRESS.
+- Closure Ledger lote 4: commit `599c4bc6c773d334e3cf1ecc5e5a66072089a6f7`, blob `5f1b0b0a36620e9e5952c1de56e8e0e1f52f3f30`, read-back idêntico.
+- Audit Register lote 4: commit `4bfa366e4acb6f627555bf40d1f5b9ee4d0f5426`, blob `8fddc8f3c5edacf7261e7e1c14cf2bb5468b241d`, read-back idêntico.
+- Próxima ação única: lote 5 de D1, oito documentos elegíveis; manter os 12 artefatos individuais de alunos fora do escopo.
