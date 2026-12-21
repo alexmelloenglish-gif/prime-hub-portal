@@ -1142,3 +1142,45 @@ The new stress test does not erase, replace or invalidate the previously approve
 6. Close each code gap with tests and read-back. A semantic freeze is not an implementation pass, a historical branch is not a merge, and a synthetic/reference witness is not production certification.
 
 **Boundaries unchanged:** no wholesale merge of PR #42; no production writes, migrations, deployment, family communication or automation unfreeze without their separate authorization and evidence. `PIPELINE_AUTOMATION_FROZEN=true` remains in force.
+
+
+---
+
+## 2026-12-21 15:59 BRT — Execution Supervisor fresh reconciliation
+
+**Verified repository baseline:** `main@e14517be69e501a5d1b774aef8427527ae2053fa` (parent `e27af7d021bd4419e56a1eadca40fd959b757f5e`). Branch API reports `protected=false`; no branch-protection change was made. This SHA supersedes the older baseline values elsewhere in this document.
+
+### Governing Machine-proof contract
+
+Issue #58 comments [#5939113394](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/58#issuecomment-5939113394) and [#5939285950](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/58#issuecomment-5939285950) were read directly and remain controlling. Gustavo 2026-09-29 and Louise 2026-09-28 historical/canonical records with null `pipelineRunId` and `transcriptId` are HISTORICAL_AUTHORITY / BACKFILL, not shared-Machine witnesses. Technical attempts belong in processing/audit history, not learner pedagogical history.
+
+### Manual witness lane — highest-priority implementation gap
+
+- PR #87 is MERGED (2026-10-01; head `d2925531b3bb5727b661f23e2b045842bf1a446c`). It established the manual Drive-source entrance but did not itself prove a full Production witness.
+- Current-main `app/api/admin/learning-machine/run/route.ts` was fetched at the current main SHA. It still accepts `parseTranscriptPayload(body)` when `sourceFileId` is absent. The manual endpoint is therefore not canonical-source-only/fail-closed.
+- PR #192 is OPEN / DRAFT / UNMERGED, head `c3a22c549e1977edf7c32251353bf9a564972b2d`; exact-head Actions: Student Dashboard Contract, Golden Runtime Witness and Coordination Runtime Witness all SUCCESS; Vercel Preview status SUCCESS. It changes only the manual route and its behavioral self-test. It has no submitted review and is based on stale merge-base `8139d241c431257611fc17671fe6282e7fa5272b`.
+- PR #193 is OPEN / DRAFT / UNMERGED, head `72974f525d5cccc9a5fbd30d53ef37c78d9b3388`; exact-head Actions: Agent Coordination Bus, Student Dashboard Contract and both runtime witnesses all SUCCESS; Vercel Preview status SUCCESS. It adds one-shot authorization, UI/retry freeze controls, Prisma schema and a migration. It has no submitted review and shares the stale merge-base above.
+- No rebase, merge, cherry-pick, migration, source trigger or competing implementation was performed. Human ownership/review and current-main integration remain the gate; PR #193's migration is not authorized by its existence or CI.
+
+### Related open work and scope boundaries
+
+- PR #194 (OPEN / DRAFT) records a read-only Neon schema/migration reconciliation: 20/20 migration ledger rows finished, 16/20 source checksums verified, four historical migration sources unresolved, schema/Prisma drift, and no RUNTIME/E2E claim. Its report is not a fresh database query by this execution.
+- PR #197 (OPEN / DRAFT) proposes Firebase dashboard-runtime removal and current-vs-historical data labeling; exact-head Actions pass, but its body reports Preview rate-limited/no Preview claim. Not merged or Production behavior.
+- PR #108 remains OPEN / DRAFT. Its PR metadata head is `06bd1f39ff0b7e9213c93af4e87452b6d81ac8e4`, while its body still describes the older `a3ba2d503f109b9b63d66ca0cffd78c25a890a85` head and November main baseline. Treat its body as stale for current state; do not infer active code ownership from that body. Its broad changes include provider health and canonical continuation, but no current-main merge is authorized.
+- The open-PR collection returned 21 PRs. No review/merge authority was inferred from draft state or passing CI.
+
+### Neon and Vercel evidence boundary
+
+- Neon management/SQL tools were not exposed to this execution. No direct read was made against project `holy-block-04720208`, branch `br-cold-cloud-anwml3lu`, database `neondb`. The 21-Dec PR #194 report and `NEON_ACCESS_RECOVERY_2026-12-21.md` remain attributed repository/owner evidence; management access recovery is still OPEN, and physical schema/runtime must not be called freshly verified here.
+- GitHub commit status for current main reports Vercel SUCCESS at [deployment record G92EmnvnwasmvDRgPQBvweNoxZ33](https://vercel.com/prime-digital-hun-dasboard/prime-hub-portal/G92EmnvnwasmvDRgPQBvweNoxZ33). This connector read does not prove the official Production alias or served SHA. No Vercel management/runtime read was available.
+- Issue #112 remains OPEN; Gates A/B/C remain BLOCKED / NOT STARTED in its current body. It does not authorize Production DB writes, migrations, source execution, OAuth reauthorization, release or unfreeze.
+
+### Gustavo witness — exact stop boundary
+
+First target remains real Google Doc `1F3Oe87eEUgTLOO9d7MupI_C5mU-5U-ESUr_gQYC0Gks`, evidence tab `Transcrição` (`t.ororffpf4ito`); notes excluded. No new sourceFileId acquisition, transcriptId, shared PipelineRun, trigger origin, provider/model attempt provenance, artifacts, deterministic gates, candidate or ValidationTask was produced in this execution. There is no candidate-specific Teacher Authority task to send Alexandre. Do not manually assemble a candidate around failed Machine stages.
+
+### Next executable action
+
+Reconcile human ownership and review of the narrow PR #192 correction against current main, then obtain the authorized Neon read-only path and complete Issue #112 Gates A/B before the first controlled Gustavo source trigger. Execute through the shared Machine only; stop at the persisted candidate-specific Teacher Authority task. After manual proof, assess automatic entrance separately; keep `PIPELINE_AUTOMATION_FROZEN=true` until its own Production witness and activation gate.
+
+Meet attendance remains separately blocked pending a real organizer OAuth credential with `meetings.space.readonly` and an offline refresh token. No credential, secret or token was provisioned.
