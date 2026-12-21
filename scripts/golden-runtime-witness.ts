@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Runtime witness harness: runtime assertions validate behavior; product TypeScript remains gated separately.
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -356,7 +356,7 @@ async function createAuthorization(token: string, sourceFileId: string, expiresA
 }
 
 const concurrentToken = await createAuthorization(
-  'synthetic-golden-manual-witness-concurrency-token',
+  randomBytes(32).toString('base64url'),
   'synthetic-golden-manual-witness-source-concurrent',
   new Date(Date.now() + 5 * 60 * 1000),
 )
@@ -380,7 +380,7 @@ assert.equal(await consumeManualWitnessAuthorization({
 }), false, 'A consumed token must reject replay')
 
 const sourceBoundToken = await createAuthorization(
-  'synthetic-golden-manual-witness-source-binding-token',
+  randomBytes(32).toString('base64url'),
   'synthetic-golden-manual-witness-source-approved',
   new Date(Date.now() + 5 * 60 * 1000),
 )
@@ -396,7 +396,7 @@ assert.equal(await consumeManualWitnessAuthorization({
 }), true, 'The token must remain usable for its exact approved source')
 
 const expiredToken = await createAuthorization(
-  'synthetic-golden-manual-witness-expired-token',
+  randomBytes(32).toString('base64url'),
   'synthetic-golden-manual-witness-source-expired',
   new Date(Date.now() - 60 * 1000),
 )
@@ -407,7 +407,7 @@ assert.equal(await consumeManualWitnessAuthorization({
 }), false, 'Expired authorizations must fail closed')
 
 const overlongToken = await createAuthorization(
-  'synthetic-golden-manual-witness-overlong-token',
+  randomBytes(32).toString('base64url'),
   'synthetic-golden-manual-witness-source-overlong',
   new Date(Date.now() + 16 * 60 * 1000),
 )
