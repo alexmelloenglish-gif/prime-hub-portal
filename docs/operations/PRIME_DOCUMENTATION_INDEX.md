@@ -103,3 +103,11 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 - Uma única frente documental ativa por vez; status e evidências devem ser atualizados no registro e no ponto único.
 - Duplicatas não serão removidas/movidas/renomeadas sem inventário e autorização explícita. Artefatos de alunos permanecem fora de qualquer limpeza.
 - A auditoria de links e a leitura integral dos documentos ainda não estão concluídas; não declarar o repositório documentalmente limpo antes do read-back e relatório D1–D3.
+
+
+## 11. D2 — duplicidade e canonicidade (primeira passada, 2026-12-21)
+
+- Matriz de análise: [PRIME D2 Duplication and Canonicity Matrix](PRIME_D2_DUPLICATION_CANONICITY_MATRIX_2026-12-21.md). D2 permanece em andamento; não autoriza mover, apagar ou renomear documentos.
+- Distinção de governança: `PRIME_SYSTEM_GOVERNANCE_CANON_v1.md` é a camada sistêmica **ADOPTED**; `PRIME-SYSTEM-GOVERNANCE-CANON.md` é a constituição pedagógica **PROPOSED / pending review and merge**. Não são duplicatas.
+- As famílias Class Report v1.1, Portfolio v1.1/v1.2 + Template v1.1 e Dashboard Presentation v1.1 permanecem propostas enquanto os próprios artefatos/registro de adoção indicarem pending review and merge. Não promovê-las a contratos efetivos sem prova de adoção.
+- O Dashboard tem contratos em camadas (truth/projection, presentation, system standard, display budget, tracker e cores). A precedência completa ainda precisa ser explicitada na matriz D2.
