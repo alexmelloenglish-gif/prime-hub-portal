@@ -367,7 +367,7 @@ assert.doesNotMatch(
 
 assert.ok(manualRoute.includes('consumeManualWitnessAuthorization('), 'Manual execution must consume a durable one-shot authorization before source acquisition')
 assert.ok(manualRoute.includes('x-prime-manual-witness-token'), 'Manual execution must require the explicit authorization token header')
-assert.ok(manualWitnessAuthorization.includes('consumed_at IS NULL') && manualWitnessAuthorization.includes('expires_at > NOW()'), 'Authorization consumption must be atomic, unexpired, and single-use')
+assert.ok(manualWitnessAuthorization.includes('consumed_at IS NULL') && manualWitnessAuthorization.includes('expires_at > NOW()') && manualWitnessAuthorization.includes("expires_at <= authorized_at + INTERVAL '15 minutes'"), 'Authorization consumption must be atomic, unexpired, and single-use')
 assert.ok(manualWitnessAuthorization.includes('source_file_id ='), 'Authorization must be bound to the exact canonical Drive source')
 assert.match(
   driveReconciliation,
