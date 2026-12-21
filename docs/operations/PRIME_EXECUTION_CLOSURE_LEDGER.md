@@ -623,3 +623,17 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - The first PR #197 TypeScript run failed because some `DocumentData` casts remained after removing the Firebase type import. All remaining casts were changed to `Record<string, unknown>`; a later dashboard contract run on the corrected head is in progress. Do not count the earlier failed run as a pass.
 - **Vercel** continues to report preview deployment rate limiting on all three PRs; this is separate from the GitHub Actions results and does not constitute a successful preview or Production deployment.
 - All three PRs remain OPEN / DRAFT / UNMERGED. No code has been merged to main from these branches. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged. No Production writes, DDL, migrations, ingestion, retries, Teacher Authority action, learner-data deletion, or unfreeze occurred.
+
+
+### 2026-12-21 — feature branches synchronized with latest main
+
+- Latest main baseline: `2ffe4831c9c30cb2533240b0fb090027203e82c1`. Merged this main baseline into each of the three focused feature branches (merge commits on feature branches only; **no PR was merged into main**). Each branch now compares as ahead-only, behind 0:
+  - #195 `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`: ahead 5 / behind 0.
+  - #196 `387b874030bf9a9a2c419f8e104270b862aaf76f`: ahead 8 / behind 0.
+  - #197 `2c43edc9c7b360c816e01e9580abce8915407a74`: ahead 17 / behind 0.
+- **#195:** latest-head Dependency Audit Report, Golden Runtime Witness and Coordination Runtime Witness passed. Student Dashboard Contract reached the Next build gate and was still running at this checkpoint. The latest audit run completed `npm ci` and passed the high/critical enforcement gate; 8 moderate, 0 high, 0 critical. Vercel preview remains rate-limited.
+- **#196:** all checks had passed on the immediately preceding head, including the full Student Dashboard Contract workflow and bounded privacy inventory self-test. The synchronized head is rerunning all checks.
+- **#197:** the synchronized head is rerunning all checks, including the revised TypeScript and learner data-availability gates. The earlier `DocumentData` TypeScript failure was corrected before synchronization.
+- Vercel's preview deployment rate limit remains a separate unresolved platform blocker on these PRs. No preview or Production deployment is claimed.
+- PRs #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No changes were made to Production, Neon, student records, Firebase projects/secrets, or automation state. `PIPELINE_AUTOMATION_FROZEN=true` remains.
+
