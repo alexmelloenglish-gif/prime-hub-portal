@@ -391,3 +391,14 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - The feature branches were synchronized with main at `2ffe4831c9c30cb2533240b0fb090027203e82c1`; main has since advanced only through these canonical documentation updates. Re-sync those documentation-only commits before merge.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No Production, Neon, Firebase data, secrets, learner records, migrations, ingestion, retries, Teacher Authority action or automation state was changed. `PIPELINE_AUTOMATION_FROZEN=true` remains.
 
+
+
+### 2026-12-21 — final exact-head validation closure
+
+- **#195 `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`: ALL GitHub Actions checks PASS.** Dependency audit and `npm ci` passed; 8 moderate, 0 high, 0 critical. Student Dashboard Contract, Golden Runtime Witness and Coordination Runtime Witness passed.
+- **#196 `387b874030bf9a9a2c419f8e104270b862aaf76f`: ALL GitHub Actions checks PASS.** The bounded privacy inventory self-test, TypeScript, canonical strict, G6 authority, shared Learning Machine, Next build and both runtime witnesses passed.
+- **#197 `2c43edc9c7b360c816e01e9580abce8915407a74`: ALL GitHub Actions checks PASS.** TypeScript, dashboard contract, current/historical data-availability self-test, canonical strict, G6 authority, shared Learning Machine, Next build and both runtime witnesses passed.
+- This supersedes the immediately preceding checkpoint that recorded #197's Next build as still running.
+- **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
+- #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
+- `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
