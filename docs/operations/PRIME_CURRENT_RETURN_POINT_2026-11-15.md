@@ -588,3 +588,11 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - External URLs/anchors were not tested by HTTP or browser. The 12 individual learner artifacts remain excluded, unread and untouched. No code, database, migration, Neon, Production, OAuth, deployment or automation action was taken; `PIPELINE_AUTOMATION_FROZEN=true` remains intact.
 - **Current D1 status: IN PROGRESS**, pending the separate explicit authorization decision for navigation-only review of the 12 preserved learner artifacts. Do not start D2 until D1 is formally closed under the approved scope.
 - **Next action:** obtain that authorization decision; until then preserve the 12 artifacts and keep D1 open.
+
+
+### 2026-12-21 — D1 fechado; D2 iniciado
+
+- D1 CLOSED — internal navigation across the original 112-file scope: 100 general documents plus 12 preserved learner artifacts reviewed strictly for link/anchor navigation. The 12 contained 29 external-link occurrences / 23 unique external destinations, zero local links, zero missing local targets and zero broken local anchors. External HTTP/authenticated reachability was not tested.
+- The 100 general documents had prior local relative-target resolution coverage and zero local fragment references/failures. No file was modified. The 12 learner artifacts remain excluded from pedagogical/semantic analysis.
+- D2 — duplication and canonicity — is now IN PROGRESS on the general documentation corpus only. Classify documents by function/authority and identify overlaps without moving, deleting or rewriting files. Do not include individual learner artifacts in semantic comparison.
+- D3 remains blocked until D2 is completed. T1/T2/T3 remain under their existing blocked states. Production, Neon, migrations, deployment, OAuth and automation remain untouched; `PIPELINE_AUTOMATION_FROZEN=true`.
