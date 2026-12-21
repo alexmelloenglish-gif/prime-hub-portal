@@ -1,6 +1,5 @@
 import { cache } from 'react'
 import type { Session } from 'next-auth'
-import type { DocumentData } from 'firebase-admin/firestore'
 import rafaelProfile from '@/data/students/rafael-copolillo.firestore.json'
 import louiseProfile from '@/data/students/louise-d-silva-nogueira.firestore.json'
 import italoProfile from '@/data/students/italo-pires-gmail-com.firestore.json'
@@ -11,7 +10,6 @@ import diegoProfile from '@/data/students/diegodasiro-gmail-com.firestore.json'
 import claudioProfile from '@/data/students/claudio-bit-gmail-com.firestore.json'
 import valeriaProfile from '@/data/students/vcrlima89-gmail-com.firestore.json'
 import gustavoProfile from '@/data/students/carolvdrummond-gmail-com.firestore.json'
-import { getFirebaseFirestore, isFirebaseConfigured } from '@/lib/firebase-admin'
 import { getPrismaClient } from '@/lib/prisma'
 import type { CanonicalLesson } from '@/lib/canonical-student-projection'
 import { mergeCanonicalLearningIntelligenceRows } from '@/lib/canonical-dashboard-bridge'
@@ -175,7 +173,7 @@ export type StudentDashboardData = {
 
 export type StudentDashboardState = {
   hasAccess: boolean
-  source: 'firestore' | 'repository' | 'preview'
+  source: 'repository' | 'preview'
   student: StudentDashboardData | null
   isPreviewingAnotherStudent: boolean
   viewerEmail: string | null
@@ -201,8 +199,8 @@ export function normalizeEmail(email?: string | null) {
   return typeof email === 'string' ? email.trim().toLowerCase() : ''
 }
 
-const verifiedRepositoryProfiles: Record<string, DocumentData> = {
-  'rafael.copolillo@gmail.com': rafaelProfile as unknown as DocumentData,
+const verifiedRepositoryProfiles: Record<string, Record<string, unknown>> = {
+  'rafael.copolillo@gmail.com': rafaelProfile as unknown as Record<string, unknown>,
   'louise_nogueira@hotmail.com': louiseProfile as unknown as DocumentData,
   'louise.nogueira@hotmail.com': louiseProfile as unknown as DocumentData,
   'itallopires17@gmail.com': italoProfile as unknown as DocumentData,
@@ -621,13 +619,6 @@ function buildRepositoryStudent(email: string, name?: string | null): StudentDas
   return parseStudentDocument(profile, profileEmail, profileName)
 }
 
-function buildExplicitRepositoryStudent(email: string, name?: string | null): StudentDashboardData | null {
-  const normalizedEmail = normalizeEmail(email)
-  const profile = verifiedRepositoryProfiles[normalizedEmail]
-  if (asString(profile?.dashboardSourcePolicy) !== 'authorized_repository_snapshot') return null
-  return buildRepositoryStudent(normalizedEmail, name)
-}
-
 function buildPreviewStudent(email: string, name?: string | null): StudentDashboardData {
   return {
     studentName: name ?? 'Prime Student',
@@ -656,19 +647,6 @@ function buildPreviewStudent(email: string, name?: string | null): StudentDashbo
       summary: 'Published learning impact will appear here.',
       evidence: [],
     },
-  }
-}
-
-async function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
-  let timeoutHandle: ReturnType<typeof setTimeout> | undefined
-  const timeout = new Promise<never>((_, reject) => {
-    timeoutHandle = setTimeout(() => reject(new Error(`${label} timed out after ${timeoutMs}ms`)), timeoutMs)
-  })
-
-  try {
-    return await Promise.race([promise, timeout])
-  } finally {
-    if (timeoutHandle) clearTimeout(timeoutHandle)
   }
 }
 
@@ -979,7 +957,7 @@ function parseCanonicalLessons(value: unknown, studentId: string): CanonicalLess
 }
 
 export function parseStudentDocument(
-  data: DocumentData,
+  data: Record<string, unknown>,
   email: string,
   name?: string | null
 ): StudentDashboardData {
@@ -1020,86 +998,14 @@ export function parseStudentDocument(
 
 const getStudentDashboardStateCached = cache(
   async (email: string, name?: string | null): Promise<StudentDashboardState> => {
-    if (!isFirebaseConfigured) {
-      const repositoryStudent = buildRepositoryStudent(email, name)
-      const mergedStudent = repositoryStudent ? await mergeDashboardSources(email, repositoryStudent) : null
-      return {
-        hasAccess: Boolean(mergedStudent),
-        source: mergedStudent ? 'repository' : 'preview',
-        student: mergedStudent,
-        isPreviewingAnotherStudent: false,
-        viewerEmail: email,
-      }
-    }
-
-    try {
-      const firestore = getFirebaseFirestore()
-      const collectionName = process.env.FIREBASE_STUDENT_COLLECTION || 'students'
-      const normalizedEmail = email.trim().toLowerCase()
-      const directDoc = await withTimeout(
-        firestore.collection(collectionName).doc(normalizeEmailToDocId(normalizedEmail)).get(),
-        8000,
-        'Firestore direct student lookup'
-      )
-
-      if (directDoc.exists) {
-        return {
-          hasAccess: true,
-          source: 'firestore',
-          student: await mergeDashboardSources(normalizedEmail, parseStudentDocument(directDoc.data() ?? {}, normalizedEmail, name)),
-          isPreviewingAnotherStudent: false,
-          viewerEmail: email,
-        }
-      }
-
-      const querySnapshot = await withTimeout(
-        firestore.collection(collectionName).where('studentEmail', '==', normalizedEmail).limit(1).get(),
-        8000,
-        'Firestore email student lookup'
-      )
-
-      if (!querySnapshot.empty) {
-        return {
-          hasAccess: true,
-          source: 'firestore',
-          student: await mergeDashboardSources(normalizedEmail, parseStudentDocument(querySnapshot.docs[0].data(), normalizedEmail, name)),
-          isPreviewingAnotherStudent: false,
-          viewerEmail: email,
-        }
-      }
-
-      const repositoryStudent = buildExplicitRepositoryStudent(normalizedEmail, name)
-      const mergedStudent = repositoryStudent ? await mergeDashboardSources(normalizedEmail, repositoryStudent) : null
-      if (mergedStudent) {
-        console.warn('[student-dashboard] Using explicitly authorized repository snapshot', {
-          studentId: mergedStudent.studentId,
-          reason: 'firestore_document_not_found',
-        })
-      }
-      return {
-        hasAccess: Boolean(mergedStudent),
-        source: mergedStudent ? 'repository' : 'firestore',
-        student: mergedStudent,
-        isPreviewingAnotherStudent: false,
-        viewerEmail: email,
-      }
-    } catch (error) {
-      const repositoryStudent = buildExplicitRepositoryStudent(email, name)
-      const mergedStudent = repositoryStudent ? await mergeDashboardSources(email, repositoryStudent) : null
-      if (mergedStudent) {
-        console.warn('[student-dashboard] Using explicitly authorized repository snapshot', {
-          studentId: mergedStudent.studentId,
-          reason: 'firestore_unavailable',
-          errorName: error instanceof Error ? error.name : 'UnknownError',
-        })
-      }
-      return {
-        hasAccess: Boolean(mergedStudent),
-        source: mergedStudent ? 'repository' : 'firestore',
-        student: mergedStudent,
-        isPreviewingAnotherStudent: false,
-        viewerEmail: email,
-      }
+    const repositoryStudent = buildRepositoryStudent(email, name)
+    const mergedStudent = repositoryStudent ? await mergeDashboardSources(email, repositoryStudent) : null
+    return {
+      hasAccess: Boolean(mergedStudent),
+      source: mergedStudent ? 'repository' : 'preview',
+      student: mergedStudent,
+      isPreviewingAnotherStudent: false,
+      viewerEmail: email,
     }
   }
 )
