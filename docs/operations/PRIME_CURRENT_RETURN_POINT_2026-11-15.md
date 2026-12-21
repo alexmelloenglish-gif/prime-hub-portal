@@ -571,3 +571,11 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincronizaÃ
 - T2 remains OPEN/BLOCKED: four authority models are still absent from current `main` Prisma; transcript lineage and two nullability differences remain unresolved. No Production write, DDL, migration, ingest, retry, manual review, or pipeline execution occurred.
 - `PIPELINE_AUTOMATION_FROZEN=true` preserved. The report on PR #194 is not merged and does not authorize a schema patch or Production operation.
 - Next independent T2 action: trace `transcripts.pipelineRunId` and its unique index through historical migration SQL, branch/PR history, and code consumers before drafting any Prisma reconciliation.
+
+### 2026-12-21 â€” T2 source trace advanced: legacy transcript/run lineage
+
+- Traced `transcripts.pipelineRunId` to `prisma/migrations/20260828111500_add_pipeline_run_attempts/migration.sql`: it is explicitly documented as legacy expand-phase residue, not an active field omitted accidentally from Prisma. The migration backfills `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId` from it, then intentionally retains the legacy unique index/FK for compatibility until a later contract/contraction migration.
+- Current Prisma Transcript model omits the legacy field and uses `pipelineRuns PipelineRun[]`. Production confirms the legacy field remains nullable with unique index and FK to `pipeline_runs(id)` ON DELETE CASCADE; 10 non-null / 0 null rows in this snapshot.
+- New unresolved drift: migration backfills and checks the new `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId` fields but never sets them NOT NULL; physical Production columns remain nullable while Prisma requires them. No later tightening or legacy contraction migration is present in current `main` migration directory.
+- Updated the Neon reconciliation report on PR #194 branch with this source trace; PR remains OPEN / DRAFT / UNMERGED. T2 is narrowed, not closed: historical contraction provenance and nullability reconciliation remain. No Production write, DDL, migration, ingest, retry or manual execution occurred.
+- Next independent action: trace the two nullability mismatches and search historical refs/PRs for the missing contraction migration; do not draft or apply schema changes until source chronology is established.
