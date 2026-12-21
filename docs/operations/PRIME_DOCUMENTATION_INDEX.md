@@ -93,3 +93,12 @@ Busca textual no repositório encontrou instruções antigas com potencial de co
 - `docs/continuous-pipeline-architecture.md` — baseline Firestore/stack antiga explicitamente classificada como proposta histórica. Commit `bf588c48daa1480f08bee61950ac851207124886`.
 
 Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e buscas textuais dirigidas; não equivale a revisão integral de todos os 90+ arquivos de documentação. Permanecem fora de escopo nesta etapa a validação de todos os links e a leitura linha a linha de todos os contratos, auditorias, documentos de produto e artefatos de alunos.
+
+## 10. Controle único de auditoria e anti-retrabalho — 2026-12-21
+
+- `operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md` é a fila única para auditoria documental, links, duplicidade/canonicidade e revisão dos contratos ainda não lidos integralmente.
+- Começar sempre por `operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`; não iniciar pelo handoff histórico, issues antigas ou PR isolada.
+- O Audit Register não substitui o ponto único, o Closure Ledger, Issue #112 ou ADR-004.
+- Uma única frente documental ativa por vez; status e evidências devem ser atualizados no registro e no ponto único.
+- Duplicatas não serão removidas/movidas/renomeadas sem inventário e autorização explícita. Artefatos de alunos permanecem fora de qualquer limpeza.
+- A auditoria de links e a leitura integral dos documentos ainda não estão concluídas; não declarar o repositório documentalmente limpo antes do read-back e relatório D1–D3.
