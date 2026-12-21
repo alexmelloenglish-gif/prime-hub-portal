@@ -1,5 +1,8 @@
 # PRIME Unified Lesson & Portfolio Contract vNext
 
+> **PROVENANCE CORRECTION — 21 DECEMBER 2026:** This December document is a derivative consolidation written on `main`; it is not the first or canonical source of the Unified Lesson & Portfolio vNext architecture. The substantive vNext contract already exists in the historical PR #42 branch (`architecture/unified-lesson-portfolio-vnext-2026-09-20`), in `docs/architecture/UNIFIED-LESSON-PORTFOLIO-CONTRACT-vNEXT.md` (dated 20 September 2026), accompanied by the awareness handoff, Gustavo Golden-Witness comparison, and machine-result records for Gustavo, Eduarda and Louise. PR #42 was deliberately closed without merge because its branch also contains obsolete UI/runtime edits; its documentation is retained as architecture provenance and **must not be merged wholesale**. This December file must be treated as a derivative consolidation requiring reconciliation against that earlier contract and the later `main` implementation—not as a newly originated or independently frozen baseline. The December write did not establish new implementation or production certification.
+
+
 **Date:** 21 December 2026  
 **Classification:** CANONICAL PRODUCT / DOMAIN SEMANTICS  
 **Decision status:** OWNER-DIRECTED SEMANTIC FREEZE — implementation and runtime enforcement remain separate proof obligations.  
