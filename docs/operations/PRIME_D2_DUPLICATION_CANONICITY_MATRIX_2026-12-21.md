@@ -67,3 +67,41 @@ The following families were identified by inventory/title/heading review but hav
 ## 7. Safety and evidence boundary
 
 This is a documentation analysis, not a production or implementation acceptance. It does not authorize merge, deployment, Neon/Production writes, migrations, OAuth changes, pipeline execution, or automation unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` remains in force.
+
+
+## 8. Second overlap pass — reviewed 2026-12-21
+
+### Recovery and operations documents — complementary scopes, not duplicates
+
+- `docs/access-recovery.md` is a broad durable-access/recovery runbook covering the human administrator, Google Cloud/Firebase/Firestore, Vercel and Meet/Drive pipeline recovery. It contains baseline account-hardening and recovery guidance.
+- `docs/operations/INFRA_ACCESS_RECOVERY.md` is the canonical current infrastructure-access note. It points to the exact Neon checkpoint and distinguishes owner Console visibility from management-connector access.
+- `docs/operations/NEON_ACCESS_RECOVERY_2026-12-21.md` is the dated, detailed Neon-specific checkpoint for management/API access, project identifiers, migration provenance and safe recovery order.
+- `docs/PRIME_PRODUCTION_OPERATIONS_RUNBOOK.md` is explicitly a 2026-08-17 historical operational baseline, not current execution authority.
+
+**Finding:** these are not duplicates; scope hierarchy is broad access recovery → current infrastructure recovery → detailed Neon recovery. The broad access runbook should be labeled historical/general guidance if it is not refreshed, but no rewrite is authorized in this pass. Current return point and current Issue #112 govern actual operations.
+
+### Product narrative documents — different audience and maturity
+
+- `docs/PRIME_DIGITAL_HUB_PORTFOLIO.md` is the broad product narrative describing the problem, product, value and market proposition.
+- `docs/product/PRIME-LEARNING-OS-PRODUCT-THESIS.md` identifies itself as Version 0.1 / Discovery and preserves product invariants separately from hypotheses and exploration backlog.
+
+**Finding:** related subject matter, distinct jobs (product narrative vs discovery thesis). No exact duplication proven. Keep both; a future index label should distinguish external/product narrative from internal discovery baseline.
+
+### Pipeline / trigger / validation / execution documents — distinct responsibilities with a shared freeze boundary
+
+- `continuous-pipeline-architecture.md`: proposed architecture, explicitly not current implementation authority.
+- `drive-event-trigger.md`: event trigger configuration and webhook/cron architecture; its 2026-12-21 override explicitly says trigger setup and historical activation statements are not current authorization.
+- `google-drive-transcript-automation.md`: scanner behavior and historical integration instructions; its 2026-12-21 override prohibits submit/ingest/retry based on the document alone.
+- `google-meet-pipeline-validator.md`: technical validation/provenance tool; its 2026-12-21 boundary prohibits Production submission or real-learner processing while frozen.
+- `PRIME_GL003_EXECUTION_PROTOCOL.md`: historical GL-003 protocol; its 2026-12-21 authorization supersession explicitly withdraws earlier manual/automatic Production trigger permission.
+- `EXECUTION_ORDER_GEMINI_E2E.md`: historical execution task specification; its 2026-12-21 freeze notice prohibits initiating the E2E steps while the current blockers remain.
+
+**Finding:** these documents are complementary (architecture, trigger, scanner, validator, runtime proof protocol, execution checklist), not duplicates. Their shared operational rule is unambiguous: `PIPELINE_AUTOMATION_FROZEN=true`; no trigger, ingestion, retry/resume or real-learner processing is authorized by the historical instructions.
+
+### Remaining D2 work
+
+1. Complete the Dashboard precedence crosswalk among the locked truth/projection contract, v1/v1.1 presentation contracts, system standard, display budget, tracker freeze and color contract.
+2. Compare current return point, closure ledger, audit register, canonical TODO/handoff, executive status and proof registers for duplicated current-state claims; preserve their distinct evidence functions.
+3. Complete the 100-file role/authority matrix and resolve any remaining candidate overlaps, including the remaining product, audit and reconnection document families.
+
+D2 remains **IN PROGRESS**. No document was moved, deleted or renamed; no student-specific artifact was included in semantic review.
