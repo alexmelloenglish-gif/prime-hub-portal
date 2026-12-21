@@ -412,3 +412,43 @@ Ele deve ser lido antes de criar branch, reimplementar componente, pedir credenc
 ### Próxima ação autorizável
 
 Preparar, sem executar ainda, um único witness GL-003 com fonte real autorizada. A execução só deve ocorrer depois de confirmar identidade de teste, provider/modelo, deployment, IDs de rastreabilidade e autorização docente. O objetivo é obter a primeira evidência operacional completa ou localizar o primeiro breakpoint; não é descongelar a automação global.
+
+
+---
+
+## 2026-12-21 — CLASSIFICAÇÃO E REGRA DE CONTINUIDADE DESTE HANDOFF
+
+> **ATENÇÃO: ESTE HANDOFF NÃO É O PONTO ÚNICO DE RETOMADA.** É um registro histórico detalhado dos trabalhos e decisões iniciados em 05/11, com checkpoints históricos até 15/11. Não iniciar trabalho usando seus estados, PRs, SHAs, deployments ou “próximas ações” sem validar contra a fotografia atual.
+>
+> **Fonte operacional obrigatória:** [PRIME_CURRENT_RETURN_POINT_2026-11-15.md](./PRIME_CURRENT_RETURN_POINT_2026-11-15.md). Leia esse ponto único primeiro. Ele contém o estado mais recente conhecido em 21/12/2026 e aponta para os registros especializados e controles normativos.
+
+### Função de cada documento — sem duplicidade
+
+| Documento | Função | Como manter |
+|---|---|---|
+| `PRIME_CURRENT_RETURN_POINT_2026-11-15.md` | **Único ponto de retomada operacional**: estado atual, decisões vigentes, bloqueios e próxima ação | Atualizar diretamente na `main` após toda mudança material; verificar read-back. |
+| Este `PRIME_AGENT_HANDOFF_2026-11-05.md` | Histórico detalhado e trilha de decisões/evidências de novembro | Preservar checkpoints antigos. Acrescentar apenas correções históricas ou notas de supersessão que ajudem a interpretar o registro; não copiar o estado corrente inteiro para cá. |
+| `PRIME_EXECUTION_CLOSURE_LEDGER.md` | Controle de encerramento e critérios de prova por entrega/gate | Atualizar quando a mudança afetar status de conclusão, evidência ou bloqueios de fechamento. |
+| ADRs, reconciliações e documentos de cada frente | Fonte técnica especializada | Atualizar no documento da frente quando seus fatos, decisões ou evidências mudarem. O ponto único deve apontar para eles. |
+
+### Estado atual que substitui a leitura operacional deste handoff
+
+- A reconciliação Neon de 21/12 está **OPEN / READ-ONLY**; não há autorização para DDL, migrations, `db push`, `migrate deploy/resolve`, escrita de dados, ingestão, retry/resume, cron/webhook, execução manual/admin ou Teacher Authority.
+- A PR #194 permanece **OPEN / DRAFT / UNMERGED**, head `202ea8da5682020bc785a6aec7131714fcc9ae53`. Não tratar preview READY como Production ou E2E.
+- A PR #113 foi incorporada por merge `ece0911eb1b85f49b4adcd30affbfa843c5812a8`; ADR-004 é a referência arquitetural vigente para separar Automation/Source Orchestration de Learning Machine e preservar autoridade humana.
+- Issue #112 e Closure Ledger continuam sendo controles normativos; não declarar Gates A/B/C fechados sem reconciliação e evidência apropriada.
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece inalterado.
+- Os quatro arquivos de migrations ainda não recuperados, o drift Prisma/Production e a origem/consumidores de `transcripts.pipelineRunId` permanecem bloqueios abertos, conforme detalhado no ponto único e no relatório Neon.
+
+Este resumo não substitui a leitura do ponto único; em caso de divergência, prevalece o estado atual comprovado no ponto único e nas fontes especializadas referenciadas por ele. Estados de novembro neste handoff permanecem como histórico, não como instruções de execução atuais.
+
+### Regra obrigatória para todos os agentes
+
+Após qualquer mudança material no projeto:
+1. atualizar o documento especializado correspondente;
+2. atualizar **sempre** o ponto único de retomada na `main`;
+3. atualizar o Closure Ledger e/ou Issue #112 quando a mudança afetar aceitação, gates ou encerramento;
+4. fazer read-back dos arquivos alterados e registrar commit, SHA e estado real;
+5. nunca pedir ao proprietário que sincronize agentes ou escolha qual documento está atualizado.
+
+Não atualizar este handoff como se fosse um segundo ponto único. Não permitir que ele concorra com o ponto único.
