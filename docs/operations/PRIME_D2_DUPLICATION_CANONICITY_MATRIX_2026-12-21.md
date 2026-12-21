@@ -105,3 +105,45 @@ This is a documentation analysis, not a production or implementation acceptance.
 3. Complete the 100-file role/authority matrix and resolve any remaining candidate overlaps, including the remaining product, audit and reconnection document families.
 
 D2 remains **IN PROGRESS**. No document was moved, deleted or renamed; no student-specific artifact was included in semantic review.
+
+
+## 9. Dashboard precedence and operational-record crosswalk — reviewed 2026-12-21
+
+### Dashboard contract layers
+
+| Artifact | Declared role/status | D2 interpretation |
+|---|---|---|
+| `PRIME_STUDENT_DASHBOARD_V1_LOCKED_CANONICAL_CONTRACT.md` | Locked, authorized for implementation; truth/projection, semantics, provenance, review and certification. | Core implementation/authority contract for the dashboard projection. |
+| `student-dashboard-presentation-contract-v1.md` | Canonical presentation contract; NOW → RECENT → MEMORY; learner-facing explanation. | Learner-facing presentation semantics, distinct from persistence/projection authority. |
+| `student-dashboard-system-standard.md` | Canonical product standard for all dashboards and shared visual/product behavior. | Shared system/product layer; not a replacement for the truth/projection contract. |
+| `PRIME_STUDENT_DASHBOARD_DISPLAY_BUDGET_V1.md` | Locked canonical addendum to Dashboard v1.0. | Narrow display-density constraint. |
+| `PRIME_PROGRESS_TRACKER_FROZEN_STANDARD.md` | Frozen/canonical Progress Tracker states, labels and meanings. | Narrow progress classification contract. |
+| `PRIME_STATUS_COLOR_CONTRACT_V1.md` | Canonical UI governance for pedagogical authority, technical status and learner progress colors. | Narrow status/color semantics; complements the Progress Tracker contract. |
+| `student-dashboard-presentation-contract-v1.1.md` | Canonical-core compatibility revision, **proposed; pending review and merge**. | Proposed semantic successor only; not active until adoption is recorded. |
+
+**Working crosswalk:** system governance controls authority and change process; the locked truth/projection contract controls what the dashboard may project and how it is certified; the v1.0 presentation contract controls learner-facing temporal/story presentation; the system standard governs shared product/UI behavior; display budget, tracker and color documents are bounded addenda. The v1.1 presentation revision remains a proposal. This separates responsibilities but does not yet prove that every edge-case conflict between the v1.0 contracts has an explicit precedence clause.
+
+**Remaining gap:** add a formally owner-approved precedence table or explicit cross-references where two v1.0 dashboard artifacts prescribe different behavior. Do not edit the source contracts or promote v1.1 during this audit.
+
+### Current-state, audit, closure and proof records
+
+| Artifact | Primary job | Authority boundary |
+|---|---|---|
+| `PRIME_CURRENT_RETURN_POINT_2026-11-15.md` | Sole current-state entry point and next-action checkpoint. | Current operational state; start here. |
+| `PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md` | Documentation audit queue, scope, findings and D1/D2/D3 status. | Audit control; not runtime proof. |
+| `PRIME_EXECUTION_CLOSURE_LEDGER.md` | Chronological evidence of completed execution/closure and read-backs. | Closure evidence; not a replacement for the current return point. |
+| `PRIME_DOCUMENTATION_INDEX.md` | Reading order, document roles and precedence pointers. | Navigation/governance map; not an independent source of runtime truth. |
+| `README.md` | Repository entrypoint and high-level project overview. | Helpful summary; not the canonical operational checkpoint. |
+| `DO_NOT_REINVESTIGATE.md` | Anti-rework guardrail and supersession notices. | Guardrail/context; current state still comes from the return point. |
+| `PRIME_TODO_AND_HANDOFF_2026-09-21.md` | Dated backlog/handoff with historical implementation lanes. | Historical work context; reconcile against the current return point before acting. |
+| `PRIME_EXECUTIVE_STATUS_2026-11-15.md` | Dated executive summary. | Snapshot as of its date, not current operational authority. |
+| `MASTER_PROOF_STATUS_2026-09-15.md`, `PROOF_REGISTER_2026-09-15.md`, `PRIME_RUNTIME_VERIFICATION_REGISTER.md` | Executive proof summary, detailed evidence catalog and runtime-specific evidence register. | Distinct evidence functions; dated proof is not a current authorization or current state source. |
+| `PRIME_CANONICAL_CURRENT_STATE.md`, `PRIME_CANONICAL_PROJECT_REGISTRY.md` | Earlier canonical state/infrastructure snapshots. | Historical/superseded for current operations; retain as evidence. |
+
+**Finding:** these records intentionally overlap in subject matter but are not interchangeable duplicates. The single-current-state rule is coherent when each record is kept within its role. The principal residual risk is stale statements copied across snapshots; corrections should be append-only and point back to the current return point.
+
+## 10. D2 status after three review passes
+
+Resolved in this audit pass: (1) version/adoption boundaries for Class Report, Portfolio/Template and Dashboard presentation; (2) system governance vs pedagogical constitution naming collision; (3) recovery/runbook scope separation; (4) product narrative vs discovery thesis; (5) pipeline/trigger/validation/GL-003/Gemini E2E role separation and common freeze boundary; (6) dashboard contract-layer crosswalk; (7) current-state/audit/closure/proof record responsibilities.
+
+Still open: complete the full role/authority matrix for every one of the 100 general documents; inspect remaining audit/reconnection/implementation document families for substantive duplication; obtain owner decision for any proposed canonicalization or wording/metadata changes. **D2 remains IN PROGRESS.**
