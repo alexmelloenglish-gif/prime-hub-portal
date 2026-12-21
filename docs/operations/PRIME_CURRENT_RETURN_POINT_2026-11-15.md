@@ -841,3 +841,44 @@ Isso revela ausência de trace real compartilhado naquela consulta Production. *
 Os SHAs, IDs e comentários acima foram recuperados de checkpoints/conversas históricas e são pistas concretas de auditoria. A lista **não é declarada exaustiva**: o proprietário informou que existem outras referências e artefatos fornecidos anteriormente. Os agentes devem continuar a reconciliação histórica, abrir cada PR/run/comentário e registrar URL, SHA, resultado e ambiente. Não descartar evidência por ela não aparecer na última leitura de Production.
 
 **Fonte:** registros de conversas/checkpoints de 25/09, 06/10, 06/11, 10/11 e 21/12/2026. **Status:** inventário consolidado incorporado; verificação externa individual dos registros ainda pendente.
+
+
+## 2026-12-21 — DECISÃO DE PRODUTO: LEARNING AWARENESS + LEARNING MEMORY
+
+Esta atualização registra uma decisão sobre o PRODUTO PRIME, não um inventário patrimonial, uma nota emocional ou apenas uma regra de documentação. O centro do produto é tornar a jornada de aprendizagem compreensível e observável para o próprio aprendiz, com continuidade entre encontros e autoridade pedagógica humana.
+
+### Decisão central
+> **PRIME helps learners become better observers of their own learning journey.**
+
+Learning Awareness + Learning Memory é a experiência de produto que dá sentido às superfícies e à infraestrutura. Transcript, Class Report, Portfolio, Current State, Error Log, Teacher Intelligence, Dashboard e Learning Machine são componentes/meios; nenhum deles isoladamente é o produto.
+
+### Modelo multidimensional de um evento de aprendizagem
+Um mesmo evento pode conter, ao mesmo tempo, significado/tópico; função comunicativa/uso; linguagem/forma; condições de performance e suporte; noticing/ajuste; learning edge; conexão longitudinal; consciência declarada pelo aprendiz; e decisão pedagógica. Essas dimensões não competem entre si e não podem ser comprimidas em um único campo como What Changed ou Current State. Nem todas estarão disponíveis em todo evento; ausência de evidência permanece desconhecida, não inferida.
+
+### Orientação pedagógica
+- Sequência preferencial: **meaning/use → language retrieval → form awareness**. Começar pelo que o aprendiz estava tentando comunicar/fazer; depois recuperar a linguagem que tornou isso possível; só então destacar a forma quando pedagogicamente útil.
+- Preservar old stuff plus: o mesmo conteúdo pode reaparecer em uma relação diferente — reconhecer numa atividade, recuperar com pista, usar para comunicar algo próprio, reutilizar em novo contexto ou com menos apoio. Isso pode ser movimento de aprendizagem sem exigir nova estrutura gramatical ou mudança automática de estado.
+- Awareness deve ser elicited, not announced: reflexão curta, conversacional e baseada em recuperação/noticing. 2–4 minutos é exemplo de design, não requisito rígido; não transformar toda aula em questionário metacognitivo.
+- A continuidade forma um ciclo: experiência → noticing/recuperação → reflexão/significado → atenção futura/decisão docente → nova experiência → conexão com a memória acumulada.
+
+### Consequências de produto e arquitetura
+1. Manter separados evento, evidência, interpretação pedagógica, padrão e estado autorizado. Uma narrativa significativa pode existir sem mudança de Current State.
+2. Preservar contexto, finalidade da tarefa, condições, suporte, temporalidade, fonte e incerteza quando disponíveis.
+3. Tratar Current State e What Changed como projeções limitadas, não como recipientes de todo o evento. Class Report/Portfolio preservam contexto episódico e longitudinal mais rico.
+4. Tornar a experiência learner-facing simples, humana e orientada por significado/uso/conexão; manter provenance, workflow e vocabulário de engenharia nas superfícies internas.
+5. IA pode organizar, conectar e propor; o professor interpreta, valida e decide. Não inferir mastery, transfer, independência, CEFR ou retenção durável a partir de uma ocorrência isolada.
+6. A aceitação de produto exige que o aprendiz consiga explicar em linguagem comum o que tentou fazer, o que o ajudou e como isso se conecta a algo anterior ou ao próximo passo; o professor deve conseguir inspecionar as evidências e manter a autoridade.
+
+### Reconciliação com os canons existentes
+Esta decisão NÃO cria uma arquitetura paralela nem substitui princípios já registrados. Ela explicita o centro de produto já distribuído em:
+- `docs/product/PRIME-LEARNING-OS-PRODUCT-THESIS.md` — atualizado nesta retomada com a seção 16, Product center — Learning Awareness + Learning Memory.
+- `docs/governance/PRIME-LEARNING-MACHINE-CANON.md` — evento/interpretação/estado, contexto antes da comparação, awareness e autoridade humana.
+- `docs/governance/PRIME-SYSTEM-GOVERNANCE-CANON.md` — awareness, evidência gerada pelo estudante e limites de interpretação.
+- `docs/architecture/LEARNING-NARRATIVE-MACHINE-V1_2026-09-19.md` — narrativa longitudinal pode existir sem state change.
+- `docs/student-dashboard-presentation-contract-v1.md` — NOW → RECENT → MEMORY e apresentação learner-facing sem linguagem de engenharia.
+
+### Execução documental confirmada
+- Product Thesis atualizado em `main`: commit `981457cfbf0929f3cc46dea90ad85a6a64e32dc8`; blob `818131e518df4692f8cb15675611cda3d3c877f9`.
+- Esta atualização do ponto único registra a decisão e direciona os agentes ao Product Thesis atualizado.
+- A alteração é documental e normativa para produto; não afirma que toda a experiência esteja implementada no runtime. Implementação, testes, publicação e validação learner-facing precisam ser verificados separadamente.
+- Não altera `PIPELINE_AUTOMATION_FROZEN=true`, gates, autoridade docente, Production, Neon, migrations, dados de alunos, deployment ou permissões.
