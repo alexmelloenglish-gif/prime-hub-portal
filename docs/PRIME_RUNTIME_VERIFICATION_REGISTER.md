@@ -720,3 +720,10 @@ Historical Golden Traces remain immutable witnesses unless an explicit forensic 
 **Status:** `ACTIVE — POST-GATE / AWAITING GL-003`  
 **Authoritative reference:** this document describes the runtime verification boundary; it does not replace the canonical architecture/domain specifications.  
 **Last canonical checkpoint:** Production deployment of `4b1df7c6a51db9b7d8293d6c33e7a87b21363523`.
+
+
+---
+
+## 2026-12-21 — CURRENT RUNTIME AUTHORITY OVERRIDE
+
+This register preserves historical runtime witnesses and proof criteria. Its `ACTIVE — POST-GATE / AWAITING GL-003` status and historical deployment READY reference do not establish current Production runtime health or authorize GL-003. The current return point records unresolved Neon schema/migration reconciliation and the automation freeze. No real learner/Production trigger, manual/admin execution, retry/resume or Teacher Authority action may be initiated from this register alone. Start with `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` and Issue #112.
