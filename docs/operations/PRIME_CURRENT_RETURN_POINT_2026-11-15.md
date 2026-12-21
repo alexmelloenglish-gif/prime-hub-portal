@@ -778,3 +778,66 @@ Esta diretriz passa a integrar o contrato de continuidade do PRIME e deve ser li
 
 **Fonte:** declaração direta do proprietário nesta conversa, 21/12/2026.  
 **Registro canônico:** este ponto único de retomada.  
+
+
+## 2026-12-21 — INVENTÁRIO CONSOLIDADO DE EVIDÊNCIAS DA PRIME LEARNING MACHINE
+
+Esta seção corrige a afirmação genérica de que não existiriam evidências de funcionamento da máquina. Existem implementação integrada, testes estruturais e contratuais, retry concorrente em PostgreSQL de teste, E2E sintético e witnesses automatizados em CI. O limite que permanece é a prova de execução real completa em Production com fonte/learner autorizados, Teacher Authority, persistência e read-back. Essas categorias não podem ser confundidas nem uma pode apagar a outra.
+
+### A. Implementação e integração incorporadas historicamente
+- **PR #59 — Shared Learning Machine:** head `2e4dc06192ddd2768e21b396c6497b5d2cfbf7cf`; Actions run #310 / `36095430943`: TypeScript, contracts, canonical strict, G6, Shared Learning Machine structural gate e Next build PASS; Preview `dpl_8AbvDTnajQdM8eeHNcMmJQ2noRJt` READY. A migration não estava aplicada em Production naquele checkpoint.
+- **PRs #87, #89, #90, #91 e #93:** registradas como merged/integradas em 10/11, abrangendo sourceFileId/Drive trigger, lineage, runner/continuação e orquestração. PR #87 merge commit `8eecaaa0…`, head `d292553…`. A integração não descongelou a automação.
+- **PR #94 — Execution Closure Ledger:** head `34f4a48e7b75e0c3611edf460dbe7c102ce1afa9`; Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness SUCCESS (runs `37368971329`, `37368971349`, `37368971351`); Preview READY.
+- **PR #105 — retry/witness:** registrada como merged em dezembro.
+- **PR #113 — ADR-004 Automation × Learning Machine:** MERGED, merge commit `ece0911eb1b85f49b4adcd30affbfa843c5812a8`; documentos de integração e traceability incorporados. A ADR separa Source Orchestration/Automation, fonte, run, provider attempt, revisão humana e projeção.
+- Arquivos identificados nos registros: `shared-run-contract.ts`, `shared-runner.ts`, `run-history.ts`, `canonical-continuation.ts`, `pipeline/run.ts`, `drive-reconciliation.ts`, rotas de ingestão/execução manual e integrações Drive/webhook/cron. Confirmar localização/conteúdo no SHA alvo antes de alterações; a lista é índice histórico, não afirmação de que tudo esteja habilitado em Production.
+
+### B. Retry concorrente / idempotência em PostgreSQL de teste
+Registro de 06/11, **PR #111 / Shared Retry PostgreSQL**, witness associado à **PR #108**:
+- `processLessonTranscript()` executado concorrentemente.
+- Resultado: `successfulClaims=1`, `pipelineRunCount=1`, `providerRequestCount=1`; tentativa perdedora `duplicate=true`.
+- Demonstra claim/idempotência sob concorrência no PostgreSQL de teste: um vencedor, um PipelineRun, uma chamada ao provider e duplicata reconhecida.
+- É evidência de integração/concorrência em PostgreSQL de teste, não execução de aluno em Production.
+
+### C. Shared Learning Machine E2E sintético e runtime witnesses
+A cadeia E2E sintética registrada percorre:
+`origem → PipelineRun → proveniência do provider → validação/revisão humana → canonicalização → read-back → projeções → replay`.
+Referências:
+- **PR #108 — fechamento operacional/witnesses:** head `7b348c59f223ac9f7162eb9ae834c6374c019633`; Issue #58 comentário `6678944953`; Golden Runtime Witness run `42171552035`.
+- Shared Learning Machine E2E, Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract foram reportados SUCCESS em CI nos checkpoints de novembro.
+- Heads históricos associados: `dbf2051`, `465c727d43b772b70f494e5c6bd20998070cbbb8`, `cd132db18ef3e05675af77769ad30bb8bc604c5b`. No SHA `cd132db...`, quatro workflows reportados 4/4 SUCCESS: Retry legacy, Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract.
+- **GL-003** é protocolo de witness/fechamento; CI aprovado não equivale a Teacher Authority real em Production.
+- A classificação correta é E2E sintético automatizado, não “nenhum E2E” e não “E2E real de Production”.
+
+### D. CI recente da PR #193
+No checkpoint de 21/12, para o head `72974f525d5cccc9a5fbd30d53ef37c78d9b3388`, foram reportados SUCCESS:
+- Golden Runtime Witness run `295`;
+- Agent Coordination Bus run `73`;
+- Coordination Runtime Witness run `285`;
+- Student Dashboard Contract run `721`;
+- Vercel Preview READY no checkpoint.
+São evidências de CI/preview daquele SHA. Não substituem served-SHA/read-back de Production.
+
+### E. O que a leitura Neon Production de 21/12 mostrou
+Inspeção read-only do projeto `holy-block-04720208`, database `neondb`: 24 PipelineRuns (4 sucessos e 20 falhas legadas), zero Shared Learning Machine runs no recorte consultado; quatro Canonical Learning Records sem `pipelineRunId` e `transcriptId`. Para a fonte Gustavo `1F3Oe87eEUgTLOO9d7MupI_C5mU-5U-ESUr_gQYC0Gks`, não foi encontrado Transcript persistido, candidate, ValidationTask ou execução compartilhada correspondente.
+Isso revela ausência de trace real compartilhado naquela consulta Production. **Não invalida** implementação, testes, E2E sintético, retry PostgreSQL nem witnesses CI. Significa apenas que tais resultados não podem ser apresentados como execução real daquela fonte em Production.
+
+### F. Matriz de força probatória
+| Categoria | Referências | O que demonstram | Limite |
+|---|---|---|---|
+| Implementação incorporada | PRs #59, #87, #89, #90, #91, #93, #94, #105, #113 | Código/contratos integrados historicamente | Não prova execução real atual |
+| Testes estruturais/contratuais | PR #59; TypeScript, contracts, canonical strict, G6, Shared Learning Machine gates | Invariantes no ambiente de CI | Não prova provider real/Production |
+| Concorrência/idempotência | PR #111 / witness #108; 1 claim, 1 run, 1 provider request, duplicate=true | Retry concorrente em PostgreSQL de teste | Não prova retry de learner em Production |
+| E2E sintético | Shared Learning Machine E2E / GL-003 | Encadeamento controlado até replay/read-back | Não é ingestão real em Production |
+| Runtime witnesses CI | Golden, Coordination, Agent Coordination Bus | Execução automatizada de witnesses em CI | Não é runtime Production |
+| Preview | Vercel Preview READY nos SHAs registrados | Preview daquele SHA | Não é Production |
+| Production read-only | Neon 21/12 | Estado persistido observado naquela consulta | Não invalida CI; aponta lacuna de trace real |
+| E2E real Production | Fonte real → transcript → run → provider → evidência → autoridade → canonicalização → projeções → read-back | Funcionamento real completo | Não demonstrado no checkpoint de 21/12 |
+
+### G. Linguagem obrigatória e preservação
+É incorreto dizer “a máquina não existe”, “não há evidência de que funciona” ou “nada foi testado” sem qualificar o escopo. Formulação correta:
+> A Shared PRIME Learning Machine tem implementação integrada e evidências positivas de testes estruturais, contratos, retry concorrente em PostgreSQL de teste, E2E sintético e runtime witnesses em CI. Esses resultados comprovam comportamento nos ambientes e cenários testados. O que não está comprovado no checkpoint Production de 21/12 é uma execução real completa e rastreável, com fonte/learner autorizados, provider, Teacher Authority, canonicalização e read-back em Production.
+
+Os SHAs, IDs e comentários acima foram recuperados de checkpoints/conversas históricas e são pistas concretas de auditoria. A lista **não é declarada exaustiva**: o proprietário informou que existem outras referências e artefatos fornecidos anteriormente. Os agentes devem continuar a reconciliação histórica, abrir cada PR/run/comentário e registrar URL, SHA, resultado e ambiente. Não descartar evidência por ela não aparecer na última leitura de Production.
+
+**Fonte:** registros de conversas/checkpoints de 25/09, 06/10, 06/11, 10/11 e 21/12/2026. **Status:** inventário consolidado incorporado; verificação externa individual dos registros ainda pendente.
