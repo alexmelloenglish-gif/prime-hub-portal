@@ -274,7 +274,7 @@ O índice documenta que a revisão de 21/12 foi de inventário e classificação
 
 Busca textual dirigida encontrou autorizações antigas de GL-003, configuração de Drive cron/webhook, `--submit`, recomendações de trigger Google Meet, gates antigos e estados históricos de Production READY. Foram neutralizadas por avisos append-only nos sete documentos listados no índice `PRIME_DOCUMENTATION_INDEX.md` (seção 9), com commits registrados ali. Isso não removeu código nem desligou infraestrutura: apenas impediu que documentos antigos fossem interpretados como autorização atual. Nenhuma chamada de trigger, cron, webhook, scanner submit, ingestão ou runtime foi executada.
 
-Índice documental atualizado em commit `INDEX_COMMIT_PLACEHOLDER` (read-back pendente nesta sequência). A auditoria de links internos e a leitura integral de todos os arquivos permanecem abertas. Manter o freeze e não fazer limpeza destrutiva.
+Índice documental atualizado em commit `3a0da7352655d991eb109bdb4c65f725a4bb8e69` (read-back pendente nesta sequência). A auditoria de links internos e a leitura integral de todos os arquivos permanecem abertas. Manter o freeze e não fazer limpeza destrutiva.
 
 
 ### Fechamento da reconciliação documental — 2026-12-21
