@@ -496,3 +496,14 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Cobertura D1 acumulada: **96/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **4** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
 - Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
 - Próxima ação única: lote 12, últimos 4 documentos elegíveis, seguindo a ordem da árvore da `main`; manter os 12 artefatos individuais de alunos fora do escopo.
+
+
+### 2026-12-21 — D1 lote 12 (últimos documentos elegíveis desta rodada)
+
+- Quatro documentos examinados: `docs/student-learning-portfolio-template-v1.1.md`, `docs/student-portfolios/PORTFOLIO_FOLDER_CANONICALIZATION_2026-09-11.md`, `docs/vercel-gcp-federation-research-2026-08-17.md`, `docs/vercel-gcp-wif-setup.md`. O arquivo `PORTFOLIO_FOLDER_CANONICALIZATION` é documentação de governança da pasta; nenhum dos 12 artefatos individuais de alunos foi lido ou alterado.
+- Extração fora de fenced code: 13 links Markdown inline — 4 relativos, todos resolvidos na árvore da `main`, e 9 externos; 0 definições reference-style, 0 HTML href e 0 destinos internos não resolvidos. Não houve validação HTTP. Fragmentos/âncoras em destinos relativos ainda não foram validados semanticamente.
+- Blobs de origem: `docs/student-learning-portfolio-template-v1.1.md` — `43e404f127804e2af631d433c06c822b5463f163`; `docs/student-portfolios/PORTFOLIO_FOLDER_CANONICALIZATION_2026-09-11.md` — `53ef1cfd5602a305e64ebf1033e7e812d5ea1820`; `docs/vercel-gcp-federation-research-2026-08-17.md` — `eb9f7c8f165be6c600e9d760d935056c30707c65`; `docs/vercel-gcp-wif-setup.md` — `432f50eab03c0880cca9cad0d70cff04e2205ac3`.
+- Cobertura D1 do escopo elegível: **100/100 documentos examinados** (112 arquivos Markdown/MDX totais menos 12 artefatos individuais em `docs/student-portfolios/` preservados). D1 permanece **IN PROGRESS** até a etapa separada de validação de fragmentos/âncoras e decisão autorizada sobre a navegação dos 12 arquivos preservados; não declarar auditoria integral dos 112.
+- Resultado acumulado de resolução estática: nenhum destino relativo ficou sem arquivo correspondente na árvore observada. Isso não comprova existência de âncoras, disponibilidade HTTP externa ou comportamento de navegação no navegador.
+- Nenhum documento foi corrigido ou reescrito neste lote; nenhum artefato individual de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: executar verificação de fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos excluídos até autorização explícita para auditoria estritamente de navegação.
