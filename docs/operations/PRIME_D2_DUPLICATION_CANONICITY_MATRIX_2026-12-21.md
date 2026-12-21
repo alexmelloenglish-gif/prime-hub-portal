@@ -1,0 +1,69 @@
+# PRIME — D2 Duplication and Canonicity Matrix
+
+**Date:** 2026-12-21  
+**Status:** IN PROGRESS — first semantic pass  
+**Corpus:** 100 general Markdown/MDX documents under `README.md` and `docs/**`; the 12 individual learner artifacts remain excluded from semantic review.  
+**Tree snapshot reviewed:** `7114c8c18617f5161320a6ebf394166a50cc5370`
+
+## 1. Purpose and non-destructive boundary
+
+This register identifies document families, explicit version succession, authority conflicts and likely overlap. It does not authorize deletion, movement, renaming, rewriting of historical records, or changes to student-specific artifacts. A higher version is not treated as adopted merely because its file exists on `main`.
+
+The 12 individual learner artifacts under `docs/student-portfolios/**` were excluded from semantic comparison. Their separate navigation-only audit is recorded in D1.
+
+## 2. Confirmed authority and version findings
+
+| Family | Artifacts | Finding | Current treatment |
+|---|---|---|---|
+| System governance vs pedagogical constitution | `governance/PRIME_SYSTEM_GOVERNANCE_CANON_v1.md`; `governance/PRIME-SYSTEM-GOVERNANCE-CANON.md` | Similar names, different scope. The underscore/v1 file is **ADOPTED** system-wide orchestration governance (product, architecture, automation, AI, data, UX, deployment and audit). The hyphenated file is a pedagogical constitution for Learning Journey meaning and is **PROPOSED / pending review and merge**. | Not duplicates. Keep both; index must name their distinct roles to prevent authority confusion. |
+| Class Report | `architecture/CLASS-REPORT-PRESENTATION-CONTRACT-V1_2026-09-18.md`; `...V1.1_2026-09-19.md` | v1.1 explicitly supersedes affected v1.0 presentation rules **upon adoption**. v1.1 states adoption is proposed/pending review and merge. | v1.0 remains the adopted baseline until a recorded adoption; v1.1 remains a proposed successor. Do not silently treat the proposal as active runtime contract. |
+| Portfolio presentation | `architecture/STUDENT-LEARNING-PORTFOLIO-PRESENTATION-CONTRACT-V1_2026-09-18.md`; `...V1.1_2026-09-18.md`; `...V1.2_2026-09-19.md` | v1.1 supersedes v1.0 only where it conflicts with the official template. v1.2 supersedes v1.1 and explicitly adopts Template v1.1 / Class Report v1.1. v1.2 itself is **PROPOSED; pending review and merge**. | Treat v1.1/v1.2 as a proposed amendment chain, not as adopted production authority. Do not adopt v1.2 in isolation from its dependent template and Class Report contracts. |
+| Portfolio outer template | `student-learning-portfolio-template-v1.0.md`; `student-learning-portfolio-template-v1.1.md` | v1.0 declares itself FROZEN and the official canonical outer template. v1.1 is a proposed semantic amendment, retaining the 19-section structure while changing semantic requirements; it points to Portfolio v1.2. | v1.0 remains the active canonical template pending explicit adoption of v1.1. Preserve both versions. |
+| Student Dashboard presentation | `student-dashboard-presentation-contract-v1.md`; `student-dashboard-presentation-contract-v1.1.md` | v1.0 calls itself the canonical presentation contract. v1.1 is explicitly **PROPOSED; pending review and merge**, and supersedes selected interpretations only upon adoption. | v1.0 remains the adopted baseline; v1.1 is a proposed successor. |
+| Dashboard implementation and UI layers | `PRIME_STUDENT_DASHBOARD_V1_LOCKED_CANONICAL_CONTRACT.md`; `student-dashboard-system-standard.md`; `PRIME_STUDENT_DASHBOARD_DISPLAY_BUDGET_V1.md`; `PRIME_PROGRESS_TRACKER_FROZEN_STANDARD.md`; `PRIME_STATUS_COLOR_CONTRACT_V1.md` | These documents govern different layers: truth/projection, shared system/product behavior, display budget, progress-state semantics and status-color semantics. They are overlapping in vocabulary but not demonstrated duplicates. | Retain as complementary contracts. A single explicit precedence map between these layers is not yet demonstrated; this remains a D2 follow-up. |
+| Governance amendment registry | `governance/LEARNING-JOURNEY-AMENDMENT-2026-09-19.md` and linked v1.1/v1.2 artifacts | Registry status is **PROPOSED / review branch; adoption requires merge**. It expressly says legacy contracts remain unchanged as versioned evidence and that adoption is pending. | Treat as the controlling proposal-status record, not proof of adoption. Verify merge/adoption before changing canonical precedence. |
+
+## 3. Complementary records — not duplicates
+
+| Pair / family | Distinct responsibility | Treatment |
+|---|---|---|
+| `ADR-004-AUTOMATION-LEARNING-MACHINE-INTEGRATION` and `ADR-004-AUTOMATION-LEARNING-MACHINE-TRACEABILITY` | ADR defines the integration decision and boundaries; traceability matrix maps PRs, code, evidence and known documentation drift. The matrix explicitly requests append-only correction of stale records. | Complementary. Do not merge or collapse. Use the matrix as a source for targeted, evidence-backed documentation reconciliation. |
+| `PRIME_SYSTEM_GOVERNANCE_CANON_v1.md` and `PRIME-SYSTEM-GOVERNANCE-CANON.md` | Adopted system-level orchestration governance vs proposed pedagogical constitution. | Distinct scope despite similar names; clarify labels in index, do not rename without review. |
+| `PRIME_PROGRESS_TRACKER_FROZEN_STANDARD.md` and `PRIME_STATUS_COLOR_CONTRACT_V1.md` | Progress classification semantics vs broader pedagogical/technical authority status colors. | Complementary; preserve separate contracts. |
+| `PRIME_RUNTIME_VERIFICATION_REGISTER.md`, `PROOF_REGISTER_2026-09-15.md`, `MASTER_PROOF_STATUS_2026-09-15.md`, dated audit reports | Runtime proof ladder, evidence catalog, executive proof summary and focused investigations. | Different evidence functions and dates. Historical status claims must not be promoted to current state. |
+
+## 4. Historical snapshots and current operational authority
+
+The repository index and the documents themselves establish a clear current-state boundary:
+
+- `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` is the sole current-state entry point.
+- `docs/PRIME_CANONICAL_CURRENT_STATE.md` is a dated 2026-09-11 snapshot and explicitly points to the current return point as its successor.
+- `docs/PRIME_CANONICAL_MIGRATION_ARCHITECTURE_CHECKPOINT_2026-09-11.md` is a historical architecture/migration checkpoint, not a current operational authorization.
+- `docs/PRIME_PRODUCTION_OPERATIONS_RUNBOOK.md` identifies itself as a 2026-08-17 historical baseline and not the current execution authority.
+- `docs/PRIME_RUNTIME_VERIFICATION_REGISTER.md` says it preserves historical runtime evidence and is not the freshest project snapshot.
+- `docs/DO_NOT_REINVESTIGATE.md`, the canonical project registry, dated executive status reports and forensic snapshots remain contextual/guardrail evidence; they do not supersede the current return point.
+
+**Decision:** retain these dated records. Resolve stale instructions through dated append-only corrections and explicit index pointers; do not rewrite history.
+
+## 5. Candidate overlap requiring the next D2 pass
+
+The following families were identified by inventory/title/heading review but have not yet received a full semantic precedence verdict:
+
+1. Recovery and operations: `access-recovery.md`, `operations/INFRA_ACCESS_RECOVERY.md`, `operations/NEON_ACCESS_RECOVERY_2026-12-21.md`, and the historical Production Operations Runbook. Likely distinct scopes with overlapping access/recovery instructions; compare procedural steps and current authorization boundaries before recommending consolidation.
+2. Product narrative: `PRIME_DIGITAL_HUB_PORTFOLIO.md` and `product/PRIME-LEARNING-OS-PRODUCT-THESIS.md`. Determine whether one is external-facing product narrative and the other internal product thesis, or whether any claims conflict.
+3. Pipeline/trigger documentation: `continuous-pipeline-architecture.md`, `drive-event-trigger.md`, `google-drive-transcript-automation.md`, `google-meet-pipeline-validator.md`, `PRIME_GL003_EXECUTION_PROTOCOL.md`, and `EXECUTION_ORDER_GEMINI_E2E.md`. These appear to address architecture, trigger setup, automation, validation and execution gates respectively; verify their supersession/freeze boundaries and remove no historical evidence.
+4. Dashboard contract crosswalk: map the locked dashboard truth/projection contract, presentation contract, system standard, display budget, tracker freeze and color contract into one explicit authority table.
+5. Evidence and operational handoffs: compare the current return point, closure ledger, audit register, canonical TODO/handoff, executive status and proof registers for duplicated *current-state claims* while preserving their distinct evidence roles.
+
+## 6. First-pass conclusion
+
+- No exact duplicate has been proven from title/path alone.
+- Explicit succession exists in the Class Report, Portfolio and Dashboard presentation version families; proposed successors remain pending adoption.
+- The most important canonicity risk is not file duplication but **status/authority ambiguity**: a proposed v1.1/v1.2 document can look canonical while its own adoption field says pending.
+- Similar governance filenames refer to distinct scopes and should be clearly distinguished in the index.
+- No source document was moved, deleted, renamed or rewritten in this pass. No student-specific portfolio content was included in semantic review.
+- D2 remains **IN PROGRESS**. Next work is the five candidate-overlap reviews above, followed by a full 100-file role/authority matrix and explicit owner decision for any proposed canonicalization.
+
+## 7. Safety and evidence boundary
+
+This is a documentation analysis, not a production or implementation acceptance. It does not authorize merge, deployment, Neon/Production writes, migrations, OAuth changes, pipeline execution, or automation unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` remains in force.
