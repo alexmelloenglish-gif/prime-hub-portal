@@ -606,3 +606,12 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincronizaÃ
 - Confirmed proposal/adoption boundaries for Class Report, Portfolio/Template and Dashboard presentation versions; confirmed ADR-004 + traceability matrix as complementary artifacts; found similar-name governance files with distinct scopes. Dashboard contract-layer precedence remains unresolved.
 - Next D2 work: five overlap reviews (recovery/runbooks; product narrative; pipeline/trigger/GL-003; dashboard precedence; current-state/proof/handoff) and full role/authority matrix. Do not delete, move or rename documents. D3 waits for D2 closure.
 - No student artifact changes or semantic review; no Production, Neon, migration, OAuth, deployment or automation mutation. `PIPELINE_AUTOMATION_FROZEN=true`.
+
+
+### 2026-12-21 â€” D2 second overlap pass
+
+- Recovery/runbook family classified as complementary scopes: broad account/access recovery; current infrastructure recovery; detailed Neon management access recovery; and a historical 2026-08-17 Production Operations baseline.
+- Product narrative and Learning OS v0.1 discovery thesis classified as distinct purposes, not proven duplicates.
+- Six pipeline/trigger/validator/GL-003/Gemini E2E docs classified as distinct responsibilities with explicit 2026-12-21 freeze/authorization supersession. `PIPELINE_AUTOMATION_FROZEN=true` remains binding.
+- D2 matrix updated at commit `c78c7da4dac5f0507caccf9d85e493e7b10ce565`, read-back blob `50b8d94d5e07ad604551c0baebf009d59279a9ff`.
+- D2 remains IN PROGRESS. Next: Dashboard contract precedence crosswalk; current-state/proof/handoff overlap review; full role/authority matrix for 100 documents. No source docs moved/deleted/renamed; no student artifacts semantically reviewed.
