@@ -36,3 +36,10 @@ Drive source -> eligible triage -> ingest -> Prompt 1 Gemini -> Prompt 2 Gemini 
 with the same lesson/source identifiers correlated across the chain, no OpenAI call, no fallback publication, and no duplicate on the second reconciliation.
 
 Until that gate passes, status is NOT DONE.
+
+
+---
+
+## 2026-12-21 — EXECUTION ORDER FROZEN / HISTORICAL
+
+This execution order is a historical task specification, not current permission to execute Gemini E2E. Its procedural steps must not be initiated while `PIPELINE_AUTOMATION_FROZEN=true` and the current Neon/schema/migration blockers remain open. Do not process real learners, trigger ingestion, retry/resume runs, or publish outputs based on this document alone. Start with `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`; any future execution requires explicit authorization and applicable Issue #112 gates.
