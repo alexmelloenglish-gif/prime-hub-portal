@@ -183,3 +183,10 @@ Resultado da validação de links Markdown relativos nos 16 arquivos: **0 destin
 - Próxima ação única: lote 9 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
 
 **Closure Ledger lote 8:** commit `6c51d1070206fc1609f08f2c22c90d90076c343a`, blob `e713201bd0eb900a690e795786e0427e6a66bde2`, read-back blob `e713201bd0eb900a690e795786e0427e6a66bde2`, conteúdo idêntico `true`.
+
+
+### Errata — D1 lote 8, contagem de destinos
+
+Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, compostos por **22 links Markdown inline + 3 definições reference-style**. Destes, **18 eram relativos e resolveram** na árvore da `main`, e **7 eram externos**. Zero HTML href e zero destinos internos não resolvidos. A expressão anterior “22 destinos no total” estava incorreta; os contadores individuais estavam corretos.
+
+**Ledger errata read-back:** commit `ef2d5418d12ff339965ff9d4229eab33efee782c`, blob `9cde1713457e99e275c4a26d4274d7b9cb0e6aef`, read-back blob `9cde1713457e99e275c4a26d4274d7b9cb0e6aef`, conteúdo idêntico `true`.
