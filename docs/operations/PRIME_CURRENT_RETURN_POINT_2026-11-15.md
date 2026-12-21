@@ -651,3 +651,45 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 4. Reconcile the unique runtime witnesses/contracts from #108–#110 against current main and Issue #112; no real learner/Production witness or unfreeze is authorized by this checkpoint.
 
 **Safety boundary unchanged:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production writes, DDL, migrations, ingestion, retries, Teacher Authority action, OAuth change, deployment, data deletion, or unfreeze was performed by this reconciliation. No PR was merged or closed.
+
+
+### 2026-12-21 — Lot H remediation extracted onto current main
+- Created focused draft PR **#195**: `fix/security: apply Lot H remediation to current main`; branch `fix/lot-h-remediation-current-main-2026-12-21`.
+- Base: `fb0a3d11594eddf2385f0753542605f6811e7e9b`; PR head: `0d4ebd1e3e2c746750e06da39c0dfbe7e2f95a4e`.
+- Two files only: `package.json` and `package-lock.json`. Changes include `@vercel/oidc 4.0.8`, PostCSS `8.5.23`, explicit Prisma CLI `5.22.0`, and the ten Lot H override entries. Candidate content matches the dependency remediation already proposed in #168/#177; this is a focused rebase onto current main, not a merge of their stale branches.
+- **Validation is BLOCKED / NOT RUN:** GitHub reports zero check-runs for the PR head. The Vercel commit status is FAILURE with explicit description “Deployment rate limited — retry in 24 hours.” This is a platform quota block, not a code test failure and not a passing build. `npm ci`, dependency audit and full build remain required before merge.
+- PR #195 remains **OPEN / DRAFT / UNMERGED**. No merge, deployment, OAuth/secret change, DB operation or Production mutation was performed.
+
+ 
+### 2026-12-21 — focused remediation branches #195, #196 and #197
+
+**#195 — Lot H dependency remediation**
+- Updated branch head: `b0c92c89d838ce67b97d7ed2f2f79bea35049ba4`.
+- In addition to the original Lot H changes, added fixed overrides/lock entries for `cross-spawn 7.1.2`, `websocket-driver 0.8.3`, `fast-xml-parser 5.12.1`, `fast-xml-builder 1.3.2`, and `protobufjs 7.6.6`. This directly addresses the two critical findings identified in the first audit run and corrects the earlier fast-xml-builder override to a version compatible with fast-xml-parser 5.12.1.
+- Previous audit on the earlier PR head reported 2 critical and 12 moderate production dependency findings (14 vulnerable package entries in npm audit metadata). The updated head is awaiting fresh npm ci, audit and CI confirmation; do not mark vulnerabilities resolved until that run completes.
+- Vercel preview deployment remains rate-limited. PR remains Draft/Unmerged.
+
+**#196 — bounded privacy inventory**
+- Focused branch `feat/bounded-privacy-inventory-current-main-2026-12-21`, head `584170b1593f723008967153daab3665995c0976`.
+- Adds the bounded tracked-file inventory, aggregate-only self-test and retention/deletion policy explicitly marked as a proposal. No deletion, anonymization, TTL, migration, database/storage scan or automatic retention is introduced.
+- Removed the package.json-only script change so this PR no longer triggers the dependency-manifest gate. Added the inventory self-test to the existing Student Dashboard Contract workflow.
+- Coordination witness passed; Student Dashboard Contract and Golden Runtime Witness were still running at last check. Vercel preview remains rate-limited.
+
+**#197 — Firebase dashboard-runtime isolation**
+- Focused branch `refactor/remove-firebase-dashboard-runtime-current-main-2026-12-21`, latest head `daa684e2f794f4fca357156c2c5462bf0c337154`.
+- Removes Firestore imports and the unreachable Firestore lookup branch from `lib/student-data.ts`, deletes the disabled `lib/firebase-admin.ts` adapter, preserves the old diagnostic endpoint as a static HTTP 410, and extends the existing dashboard contract test to prevent Firebase runtime regressions.
+- The first TypeScript run exposed remaining `DocumentData` casts after removing the Firebase type import. Those casts were replaced with `Record<string, unknown>` in the latest commit. The corrected head still needs a fresh TypeScript/contract/build result.
+- `firebase-admin` remains a dependency only because the separate legacy maintenance script `scripts/upsert-student-firestore.mjs` still imports it. This PR deliberately does not delete that script, historical snapshots, Firestore data, Firebase projects, service accounts or secrets.
+- No Production deployment, database change or learner-data mutation.
+
+**Current disposition:** #195/#196/#197 are implementation PRs, not completed/merged work. Do not merge until their exact latest heads pass required checks and review. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged; no Production writes, migrations, ingestion, retries, Teacher Authority action, data deletion or unfreeze occurred.
+
+
+### 2026-12-21 — latest validation and data-freshness extension
+
+- **PR #195 exact head `b0c92c89d838ce67b97d7ed2f2f79bea35049ba4`: all four GitHub Actions checks PASSED** — Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness and Dependency Audit Report. The audit job completed `npm ci` successfully and reported **8 moderate, 0 high, 0 critical** production vulnerability entries. Remaining moderate findings are in the retained legacy Firebase Admin dependency chain (including firebase-admin 13.x); no high/critical findings remain on this candidate. The Vercel preview status remains blocked by its deployment rate limit. PR remains Draft/Unmerged; no Production deploy.
+- **PR #196 latest head `acc304bc54e7e4607576bdb448157dbfaba55d61`:** inventory command is documented as direct Node invocation (no package-manifest change); its self-test is included in the Student Dashboard Contract workflow. CI is running. The retention durations remain proposals only; no deletion/TTL behavior.
+- **PR #197 latest head `ca809284dc347a70ab33d836bdaccda93dd3858c`:** expanded the focused Firebase runtime removal with explicit data-source status and a learner-facing notice. The dashboard now distinguishes (a) current Neon-backed projections, (b) historical repository snapshots, and (c) temporarily unavailable Neon state. A self-test covers these states and is included in the existing dashboard workflow. CI is running on this exact head.
+- The first PR #197 TypeScript run failed because some `DocumentData` casts remained after removing the Firebase type import. All remaining casts were changed to `Record<string, unknown>`; a later dashboard contract run on the corrected head is in progress. Do not count the earlier failed run as a pass.
+- **Vercel** continues to report preview deployment rate limiting on all three PRs; this is separate from the GitHub Actions results and does not constitute a successful preview or Production deployment.
+- All three PRs remain OPEN / DRAFT / UNMERGED. No code has been merged to main from these branches. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged. No Production writes, DDL, migrations, ingestion, retries, Teacher Authority action, learner-data deletion, or unfreeze occurred.
