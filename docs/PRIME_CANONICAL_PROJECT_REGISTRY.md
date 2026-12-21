@@ -324,3 +324,10 @@ The cleanup phase must use this registry as its source of truth and must classif
 **REGISTRY STATUS: CANONICAL / INITIAL WORKING VERSION — 2026-08-31**
 
 > 🚨 **DO NOT RE-INVESTIGATE THE IDENTITY MAP. CONSULT THIS REGISTRY FIRST. VERIFY ONLY OPEN/PENDING ITEMS OR CONTRADICTORY EVIDENCE.**
+
+
+---
+
+## 2026-12-21 — REGISTRY SCOPE / CURRENT-STATE OVERRIDE
+
+This registry remains an identity/provenance catalogue, but its 2026-08-31 classifications and claims of CANONICAL/ACTIVE/VERIFIED are historical until checked against the current return point and live evidence. It is not an execution plan or current operational checkpoint. Start at `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`; do not provision, reconnect, migrate, deploy, or change services based solely on this registry. Its cleanup phase does not authorize deletion, archiving, renaming or disconnecting resources.
