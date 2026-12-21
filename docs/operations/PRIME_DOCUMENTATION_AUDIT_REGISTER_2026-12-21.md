@@ -260,3 +260,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Re-read five user-defined authority triggers; all five enabled. The read did not attempt writes or exercise trigger behavior.
 - Specialized report updated on PR #194 branch, commit `339afd4552c25a9593a643df1b7f268439cd8c79`, blob `5f6f04aa72d307e77f51d0d21ec21eb09dcae725`; read-back verified. PR #194 remains OPEN / DRAFT / UNMERGED.
 - T2 remains BLOCKED/OPEN for reconciliation: current `main` Prisma still omits the four models and transcript lineage/nullability drift remains unexplained. No schema patch, migration, SQL write, manual review, ingest, retry or runtime execution was performed.
+
+### 2026-12-21 — T2 lineage clarification: legacy transcripts.pipelineRunId
+
+- Source traced to `prisma/migrations/20260828111500_add_pipeline_run_attempts/migration.sql`: it explicitly calls `transcripts.pipelineRunId` a legacy column retained during an online expand phase; the current Prisma model no longer reads/writes it.
+- That migration backfills the new canonical `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId` from the legacy field, adds the new run-attempt lineage/FKs, and intentionally retains the legacy transcripts column, unique index and FK pending a later contract/contraction migration.
+- Current Production re-read confirms legacy `transcripts.pipelineRunId` remains nullable with unique index `transcripts_pipelineRunId_key` and FK `transcripts_pipelineRunId_fkey` to `pipeline_runs(id)` ON DELETE CASCADE; 10 non-null / 0 null rows in the current snapshot.
+- Current `main` Prisma Transcript model omits the legacy field; it models `pipelineRuns PipelineRun[]`. Do not add the legacy column back to Prisma merely because it remains physically present.
+- New finding: migration backfills and checks for NULL in the new `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId` fields but does not set either column NOT NULL. Current Production still has nullable physical columns while Prisma marks them required. No later migration in the current `main` migration directory was found to tighten these constraints or contract away the legacy column.
+- T2 is narrowed but remains OPEN: find/verify the later contraction migration or establish its absence across historical sources; resolve the two nullable-physical/required-Prisma mismatches with evidence. No schema patch or Production write.
