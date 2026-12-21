@@ -651,3 +651,11 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 4. Reconcile the unique runtime witnesses/contracts from #108–#110 against current main and Issue #112; no real learner/Production witness or unfreeze is authorized by this checkpoint.
 
 **Safety boundary unchanged:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production writes, DDL, migrations, ingestion, retries, Teacher Authority action, OAuth change, deployment, data deletion, or unfreeze was performed by this reconciliation. No PR was merged or closed.
+
+
+### 2026-12-21 — Lot H remediation extracted onto current main
+- Created focused draft PR **#195**: `fix/security: apply Lot H remediation to current main`; branch `fix/lot-h-remediation-current-main-2026-12-21`.
+- Base: `fb0a3d11594eddf2385f0753542605f6811e7e9b`; PR head: `0d4ebd1e3e2c746750e06da39c0dfbe7e2f95a4e`.
+- Two files only: `package.json` and `package-lock.json`. Changes include `@vercel/oidc 4.0.8`, PostCSS `8.5.23`, explicit Prisma CLI `5.22.0`, and the ten Lot H override entries. Candidate content matches the dependency remediation already proposed in #168/#177; this is a focused rebase onto current main, not a merge of their stale branches.
+- **Validation is BLOCKED / NOT RUN:** GitHub reports zero check-runs for the PR head. The Vercel commit status is FAILURE with explicit description “Deployment rate limited — retry in 24 hours.” This is a platform quota block, not a code test failure and not a passing build. `npm ci`, dependency audit and full build remain required before merge.
+- PR #195 remains **OPEN / DRAFT / UNMERGED**. No merge, deployment, OAuth/secret change, DB operation or Production mutation was performed.
