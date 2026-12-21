@@ -499,3 +499,78 @@ The Dashboard provides continuity between lessons; it does not replace the learn
 **Product acceptance test:** after viewing an authorized lesson reflection and its longitudinal connection, a learner can explain in ordinary language (a) what they were trying to do, (b) what helped them do it, and (c) how it relates to something encountered before or what they may try next — without being required to interpret internal evidence labels or engineering language. A teacher can inspect the supporting evidence and retain authority over the interpretation and next pedagogical decision.
 
 This section makes explicit the product center already implicit in the existing PRIME canons. It does not claim that every consequence is already implemented in the current UI or runtime; implementation and validation remain separately evidenced.
+
+## 17. Portfolio experience — evidence archive transformed into a learning journey
+
+**Status:** PRODUCT REQUIREMENT / validated design direction, 2026-12-21. Gustavo's September 2026 five-lesson Portfolio is the first concrete test case. Its source evidence is retained; the presentation layer is what changes.
+
+### 17.1 Two complementary layers
+
+The full Portfolio remains the **Lesson Archive + Cumulative Learning Memory**: attendance, dated Class Reports, exact learner language, corrections, vocabulary bank, grammar history, activity contexts, support conditions and source references. These factual records are valuable and must not be discarded or rewritten to fit a narrative.
+
+The Parent Edition is a concise interpretation/presentation layer. It should not reproduce the full archive or lead with operational status labels. It turns verified records into an intelligible account of direction, journey, evidence, learner awareness and continuity. The archive remains inspectable behind the story.
+
+### 17.2 Parent Edition narrative order
+
+Replace the default sequence `Learning Snapshot → Progress at a Glance → statuses → priorities` with:
+
+1. **WHERE WE'RE GOING** — meaningful purpose and current direction, not merely a level label or list of grammar targets.
+2. **THE JOURNEY SO FAR** — a chronological, connected account of experiences and changing uses across lessons.
+3. **WHAT THE EVIDENCE SHOWS** — selected dated examples, exact learner language, context and support; distinguish observed fact from interpretation.
+4. **WHAT THE LEARNER CAN NOTICE** — short, age-appropriate prompts inviting the learner to recognize their own actions and connections. Do not invent learner reflection or attribute awareness not recorded.
+5. **WHERE WE WALK NEXT** — a small number of meaningful next opportunities, framed as invitations/quests and linked to the journey, not deficit labels.
+
+Do not add pages merely to fit this structure. Prefer a concise Parent Edition; link or append the complete archive separately. The five Class Reports and cumulative banks remain intact.
+
+### 17.3 Narrative is evidence-linked, not promotional
+
+Connect dated episodes to explain what the learner was doing with English, how language reappeared, what changed in the relationship with it, what support was recorded, and what remains unknown. Preserve exact examples and dates where useful. A narrative may connect several episodes without claiming a linear skill ladder.
+
+Keep four epistemic categories distinct:
+- **Observed:** directly recorded words, actions, task outcomes, recall, correction or attendance.
+- **Supported interpretation:** a cautious explanation connecting multiple observed episodes, with the evidence trail available.
+- **Unknown / not recorded:** no inference. Absence of a correction entry is not evidence of accuracy, mastery, absence of difficulty or independent performance.
+- **Teacher decision:** next pedagogical action, explicitly owned by the teacher rather than generated as an autonomous machine verdict.
+
+### 17.4 Remove categorical skill labels as the default narrative
+
+Do not lead with or mechanically assign `Strong / Active growth / Developing / Needs Focus` to broad domains such as Listening, Grammar, Vocabulary or Speaking. Such labels flatten different tasks, contexts, purposes, supports and evidence conditions. If a rating is genuinely required for a defined assessment, it must be task-bounded, criteria-based, dated, supported by comparable evidence and clearly separated from the learner's broader identity or global ability.
+
+Prefer concrete descriptions: what the learner attempted, in which context, what language appeared, what support was used, what was retrieved later, what was noticed or self-corrected, and what opportunity follows.
+
+### 17.5 Progress is multidimensional; support is one evidence dimension
+
+Retire the definition `Progress means needing less help across similar activities.` Needing less help may be evidence of development when tasks are sufficiently comparable, but it is not the definition of progress.
+
+Possible learning movement, when supported by evidence, includes attempting more complex language (even with temporarily greater support); consolidating availability; using familiar language for a new communicative purpose; reusing it in a different context; noticing and repairing one's own response; retrieving after an interval; maintaining availability; or changing the quality, range or purpose of participation. These are possible dimensions, not automatic achievements. Do not combine them into a single score or infer them without evidence.
+
+Record support alongside the attempt (for example: independent, cue, prompt, model, repetition, visual/scaffold). Do not use support as a universal proxy for progress. A supported attempt remains meaningful evidence of what happened under those conditions.
+
+### 17.6 Gustavo September 2026 — first narrative test
+
+The source Portfolio documents five attended lessons from 18 August to 15 September 2026. A grounded narrative can connect: personal experiences and first past-form attempts (18 Aug); school and travel reading/listening (25 Aug); exam review and `Did you rode? → Did you ride?` (1 Sep); Science learning about nutrition and digestion through pictures, matching, gap-fills, sequencing and recall (8 Sep); and the return to Science plus general English, including `I don't` → `No, I didn't`, and `went` / `drank` in personal sentences (15 Sep).
+
+This supports a story about Gustavo using English to talk about his own world, revisiting past language across contexts, and noticing/correcting a response in the latest documented lesson. It does not establish mastery of Simple Past, independent control across contexts, or durable retention of all Science content. The Science recall a week later is evidence about the content retrieved in that check, not a direct measure of English proficiency.
+
+The Class 4 statement `No specific correction was recorded for this lesson` must remain a fact about the record only. It must not be translated into 'no errors', 'accurate', 'mastered' or 'independent'. The same report records that clues and models supported most activities, with some recall without a model near the end.
+
+### 17.7 Learner-facing Journey + Awareness Check-In
+
+The child-facing experience may use a journey metaphor and age-appropriate language (for example, **My English Journey**, **Look How Far You Walked**, **Strong & Smart Moments**, **Growing Now**, **Learning Detective**, **Next Quest**). These are prototype labels, not mandatory fixed sections. The experience should invite the learner to notice specific evidence and choose a next attempt, not announce a verdict about their ability.
+
+A Journey Check-In is not a scored quiz. Its sequence is: retrieval/production first; learner reflection second. The learner may describe whether an attempt felt `by myself`, `with one clue`, `with a model`, or `I want to try again`. This self-report is a distinct perspective, not a replacement for teacher-observed evidence. Do not calculate a total score or treat perceived ease as proof of mastery.
+
+### 17.8 Error, noticing and progress
+
+Do not encode `mistake = guaranteed progress`. An error can be evidence that the learner attempted something and can create an opportunity for noticing, feedback, retrieval and a future attempt. Whether learning follows must be established through subsequent evidence; the error alone does not guarantee durable change or that it will never recur.
+
+### 17.9 Prototype artifacts and implementation boundary
+
+The first proposed prototype package is:
+- `Gustavo_5_Lesson_Journey_Report_Family.docx` — family-facing five-lesson journey report.
+- `Gustavo_My_English_Journey_5_Lessons.docx` — young-learner journey experience.
+- `Gustavo_Journey_Check_In_Google_Forms_Blueprint.docx` — retrieval and awareness check-in blueprint.
+
+These filenames and intended roles are recorded as a prototype handoff supplied on 2026-12-21. Their binary contents, layout, exact wording, Google Forms implementation and learner usability are not certified by this record. Review the actual files and test the form before calling the prototype validated or deployed.
+
+**Acceptance criteria:** (a) factual archive and Class Reports remain intact; (b) family narrative traces to dated evidence; (c) no broad unsupported skill labels or single-axis progress definition; (d) support and uncertainty remain visible; (e) learner reflection is not scored as proficiency; (f) teacher retains pedagogical authority; (g) learner can identify what they tried, what helped, what they noticed and a meaningful next attempt.
