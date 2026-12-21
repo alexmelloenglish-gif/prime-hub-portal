@@ -378,3 +378,7 @@ A nota anterior que dizia faltar read-back está supersedida por esta confirmaç
 - Cobertura parcial: 16 de 112 arquivos Markdown/MDX. Excluídos os 12 arquivos de `docs/student-portfolios/` nesta amostra inicial. Links HTML, referências Markdown, âncoras externas e validação HTTP não foram cobertos.
 - D1 continua IN PROGRESS. Não declarar links globais validados.
 - Registro completo de escopo/limites: `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.
+
+### Ledger live-state correction — 2026-12-21
+
+O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincronização dos quatro controles); D1 **IN PROGRESS** (16/112 arquivos, zero links Markdown relativos não resolvidos na amostra); D2/D3 ainda não iniciados; T1/T2/T3 bloqueados. O Ledger que continha D0 IN PROGRESS foi corrigido por apêndice, sem apagar o registro anterior. Commit da correção: `4533c1e81551d0d93161d1420a936fc1f685eac1`; blob: `dc0878b0664e950b0151da04c21cc189660313b9`.
