@@ -45,7 +45,7 @@ solicitação identificada
 
 ## Inventário atual: escopo e limitações
 
-O comando `npm run privacy:inventory` é um **inventário limitado**, não um scanner abrangente de PII/DLP. Ele:
+O comando `node scripts/privacy-inventory.mjs` é um **inventário limitado**, não um scanner abrangente de PII/DLP. Ele:
 - recebe somente arquivos retornados por `git ls-files` no checkout atual;
 - classifica caminhos por padrões conhecidos;
 - procura somente dois padrões no conteúdo: strings semelhantes a e-mails e URLs de Google Docs;
