@@ -210,3 +210,10 @@ Também não é correto concluir, a partir deste teste, que a operação pedagó
 [3]: https://developers.google.com/workspace/events/guides/events-meet "Subscribe to Google Meet events — Google Workspace Events API"
 
 [4]: https://developers.google.com/workspace/meet/api/reference/rest/v2/conferenceRecords.transcripts.entries/get "Get transcript entries — Google Meet REST API"
+
+
+---
+
+## 2026-12-21 — VALIDATOR EXECUTION BOUNDARY
+
+This document describes a technical validator and historical trigger recommendations. Its recommendation to use Meet transcript events as a Production trigger is not current authorization. Do not run the validator against Production in a way that submits ingestion or processes real learners while `PIPELINE_AUTOMATION_FROZEN=true`. Only bounded code inspection or approved synthetic/disposable validation is permitted until the current return point and Issue #112 authorize a specific witness.
