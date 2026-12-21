@@ -535,3 +535,15 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 - Audit Register lote 11: commit `49a0f485b6f7327696bfd52b920d19bf75605046`, blob `cb7dba8e1c3b38224c446e589281f07791aec9aa`, read-back idêntico.
 - Nenhum artefato de aluno, código, schema, banco, automação, secret ou configuração foi alterado. Nenhuma operação Production foi executada.
 - Próxima ação única: lote 12, últimos quatro documentos elegíveis, seguindo a ordem da árvore da `main`; manter os 12 artefatos individuais de alunos fora do escopo.
+
+
+### 2026-12-21 — checkpoint D1 lote 12 e cobertura elegível
+
+- HEAD de `main` antes desta atualização: `8f0e6696195917a20bb27495987c00fa36a0e3a0`.
+- D1 lote 12: quatro documentos finais elegíveis examinados: template de portfólio V1.1, canonicalização da pasta de portfólios, pesquisa Vercel/GCP federation e setup WIF.
+- Resultado do lote: 13 links Markdown inline — 4 relativos, todos resolvidos na árvore da `main`, e 9 externos; zero definições reference-style, zero HTML href e zero destinos internos não resolvidos. Não houve validação HTTP nem validação semântica de fragmentos/âncoras.
+- Cobertura D1 do escopo elegível: **100/100 documentos examinados** (112 arquivos Markdown/MDX totais menos 12 artefatos individuais em `docs/student-portfolios/`, que permanecem preservados e intocados). D1 continua IN PROGRESS até validar fragmentos/âncoras locais e decidir, com autorização explícita, se será feita auditoria estritamente de navegação nos 12 arquivos preservados.
+- Closure Ledger lote 12: commit `70206065c27b27a8acfc0f3bb6483c7eb1167047`, blob `68b447f6267213067978afaa0484c9c63a68e7bd`, read-back idêntico.
+- Audit Register lote 12: commit `8f0e6696195917a20bb27495987c00fa36a0e3a0`, blob `b7c03a255626663f462c26e06ed4f20195645b29`, read-back idêntico.
+- Nenhum artefato individual de aluno, código, schema, banco, automação, secret ou configuração foi alterado. Nenhuma operação Production foi executada.
+- Próxima ação única: verificar fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos fora do escopo até autorização explícita.
