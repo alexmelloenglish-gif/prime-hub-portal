@@ -1416,3 +1416,44 @@ Nenhuma ingestão foi executada; nenhum dado de learner foi alterado; nenhuma Te
 ## 2026-12-21 — HISTORICAL BACKLOG NOTICE
 
 This large September TODO/handoff is preserved as historical backlog and provenance. Its checkboxes, PR states, execution order, immediate next actions and gate descriptions are NOT current assignments. Do not execute or revive a task from this file without reconciling it against the sole current return point, live PR/Issue evidence and Closure Ledger. This document is not a handoff authority and must not compete with `PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+
+---
+
+# 2026-12-21 19:57 BRT — Execution supervisor evidence correction
+
+## Exact baseline
+- Current `main`: `e14517be69e501a5d1b774aef8427527ae2053fa` (latest commit remains documentation-only).
+- Open PR inventory: 22.
+- Main branch endpoint reports `protected=false`; exact-SHA validation remains procedural.
+- PR #87 is MERGED at `8eecaaa0cb105e6bb9a6284e31c1e916830046db`; this establishes the manual Drive-source entrance implementation, not a Production Machine witness.
+
+## Current manual route defect
+- Current-main `app/api/admin/learning-machine/run/route.ts` still accepts the raw body fallback through `parseTranscriptPayload(body)` when `sourceFileId` is absent.
+- PR #192 is the narrow two-file fail-closed correction, head `c3a22c549e1977edf7c32251353bf9a564972b2d`; exact-head Coordination Runtime Witness, Golden Runtime Witness and Student Dashboard Contract all SUCCESS.
+- PR #192 remains OPEN/DRAFT/UNMERGED, two commits ahead and 157 behind its base point `8139d241c431257611fc17671fe6282e7fa5272b`; no submitted review. Do not merge or rebase without active owner/reviewer reconciliation.
+- PR #193 remains a separate expanded one-shot authorization/migration proposal; do not treat it as equivalent to #192 or authorize its migration.
+
+## Automatic entrance evidence correction
+- Fresh current-main reads of `app/api/webhooks/drive-events/route.ts` and `app/api/cron/drive-transcripts/route.ts` show that both routes call `reconcileDriveTranscripts()` when `PIPELINE_AUTOMATION_FROZEN` is false.
+- The webhook acknowledges authenticated Pub/Sub while frozen; the cron returns the explicit frozen payload while frozen.
+- This current-main code evidence supersedes the older wording in Issue #58 comment #5939113394 that said these routes did not invoke reconciliation when unfrozen. It does **not** prove a successful automatic Production witness, and does not authorize changing the freeze. Keep `PIPELINE_AUTOMATION_FROZEN=true` until the separate automatic proof and activation gate.
+
+## Vercel / Neon evidence boundary
+- GitHub commit status for current main reports Vercel SUCCESS and links deployment `G92EmnvnwasmvDRgPQBvweNoxZ33`. This status alone does not establish Production alias promotion or served SHA.
+- No Vercel management/runtime connector or Neon management/SQL connector was available in this execution. No fresh query was made against Neon project `holy-block-04720208`, branch `br-cold-cloud-anwml3lu`, database `neondb`. Prior database reports remain historical evidence only.
+
+## First witness / history boundary
+- Gustavo's genuine 2026-09-29 source remains Google Doc `1F3Oe87eEUgTLOO9d7MupI_C5mU-5U-ESUr_gQYC0Gks`, evidence tab `Transcrição` / `t.ororffpf4ito`; notes excluded.
+- No source was triggered in this execution. No new persisted transcriptId, shared PipelineRun, trigger origin, provider/model attempt, stage artifact, deterministic gate, candidate or ValidationTask was created.
+- Gustavo/Louise historical records with null `pipelineRunId` and `transcriptId` remain HISTORICAL_AUTHORITY / BACKFILL, not end-to-end Machine proof. Technical attempts remain technical audit history, not learner pedagogical history.
+- Meet attendance remains blocked pending a separate real organizer OAuth credential with `meetings.space.readonly` and an offline refresh token.
+
+## Next safe action
+1. Human owner/reviewer reconciles #192 against current main without bypassing active branch ownership.
+2. Obtain authorized Neon read-only access and independently verify Production state.
+3. Complete operational gates and account-owner authorization before the Gustavo source run.
+4. Execute the real source through the shared Machine; stop at the persisted candidate-specific Teacher Authority task.
+5. After manual proof, validate automatic entrance separately while the freeze remains true.
+
+No merge, release, migration, Production write, source trigger, OAuth change, external Google Docs overwrite, Teacher Authority, or automatic-ingest unfreeze occurred in this checkpoint.
