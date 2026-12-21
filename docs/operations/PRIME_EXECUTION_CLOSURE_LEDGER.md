@@ -451,3 +451,13 @@ Evidence — fetched source blob SHAs:
 - Cobertura D1 acumulada: **64/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **36** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
 - Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
 - Próxima ação única: lote 8 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
+
+
+### 2026-12-21 — D1 lote 8 (pipeline e governança pedagógica)
+
+- Oito documentos examinados: `docs/continuous-pipeline-architecture.md`, `docs/drive-event-trigger.md`, `docs/executive/PRIME_EXECUTIVE_STATUS_2026-11-15.md`, `docs/google-drive-transcript-automation.md`, `docs/google-meet-pipeline-validator.md`, `docs/governance/LEARNING-JOURNEY-AMENDMENT-2026-09-19.md`, `docs/governance/PRIME-LEARNING-MACHINE-CANON.md`, `docs/governance/PRIME-PEDAGOGICAL-PROCESSING-FREEZE-V1_2026-09-20.md`.
+- Extração fora de fenced code: 22 destinos no total — 18 links relativos (todos resolvidos na árvore da `main`) e 7 destinos externos (incluindo 3 definições reference-style; contagem de destinos pode incluir links repetidos). Zero HTML href e zero destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Blobs de origem: `docs/continuous-pipeline-architecture.md` — `100bbf831540f2fa2a01363de7c85d72b039d697`; `docs/drive-event-trigger.md` — `5356e538cc6563719420edd54314337a1be25849`; `docs/executive/PRIME_EXECUTIVE_STATUS_2026-11-15.md` — `52d79e179b8e8458c9678a389c8ec99a34378a28`; `docs/google-drive-transcript-automation.md` — `14ca97c9a21d542fd07f5854f296a37f1fff0161`; `docs/google-meet-pipeline-validator.md` — `e19ce35cfe571974ea0bafdf045197d3fc94ead3`; `docs/governance/LEARNING-JOURNEY-AMENDMENT-2026-09-19.md` — `db708b2187f27eed9cdab3c01cb7e515ca79aace`; `docs/governance/PRIME-LEARNING-MACHINE-CANON.md` — `8b0fb53281de55dad6e05d9fc48b3abcf23420bf`; `docs/governance/PRIME-PEDAGOGICAL-PROCESSING-FREEZE-V1_2026-09-20.md` — `a8851b60a8af30de013979861e2b1d1eb2a8f896`.
+- Cobertura D1 acumulada: **72/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **28** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: lote 9 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
