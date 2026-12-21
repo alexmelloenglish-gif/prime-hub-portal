@@ -142,3 +142,10 @@ The implementation is complete only when all of the following are true:
 [2]: https://workspaceupdates.googleblog.com/2025/07/google-drive-events-api-now-available.html "Google Workspace Updates — Google Drive Events API developer public preview"
 
 [3]: https://developers.google.com/workspace/meet/api/reference/rest/v2/conferenceRecords.transcripts.entries/get "Google Meet API — transcript entries"
+
+
+---
+
+## 2026-12-21 — PROPOSED ARCHITECTURE / NOT CURRENT IMPLEMENTATION AUTHORITY
+
+This document is a proposed implementation baseline describing an earlier Firestore/PostgreSQL product arrangement. It is retained for architectural history and must not be used to infer the current stack, active provider bindings, Production configuration, trigger status or learner data authority. Consult the current return point, ADR-004 and current schema/repository evidence before any implementation or operational decision. No Firebase/Firestore reactivation, source ingestion, trigger activation or data migration is authorized by this document.
