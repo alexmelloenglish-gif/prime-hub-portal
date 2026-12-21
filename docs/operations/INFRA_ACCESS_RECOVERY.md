@@ -99,3 +99,10 @@ If a credential is truly missing or invalid, create or rotate it in the owning p
 ## Closure evidence
 
 This document stores recovery locations and identifiers only. It intentionally stores no secret material. Access recovery is not complete until the dated Neon checkpoint's closure criteria are met.
+
+
+## 2026-12-21 — CORREÇÃO DE ESTADO DO ACESSO NEON
+
+Correção append-only do diagnóstico histórico acima: nesta data, a sessão Neon conectada ao ChatGPT conseguiu enumerar/inspecionar o projeto Production `holy-block-04720208`, branch `br-cold-cloud-anwml3lu` (`main`), database `neondb`, por operações read-only. Portanto, a frase anterior de que acesso direto read-only ainda não foi demonstrado está supersedida para essa sessão e para essa verificação.
+
+Escopo que NÃO foi comprovado por isso: Neon CLI local, Neon management API/MCP em outras sessões, escrita, DDL, migrations, alteração de dados ou execução de pipeline. Nenhuma escrita foi executada. A reconciliação de schema/migrations permanece OPEN; consultar o ponto único de retomada.
