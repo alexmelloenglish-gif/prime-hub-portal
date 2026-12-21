@@ -516,3 +516,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Os logs dos dois witnesses mostram execução em schema isolado e PostgreSQL descartável; o Golden registra explicitamente migrations aplicadas somente ao banco descartável. Evidência de CI/disposable runtime, não de Neon Production, fonte real, OAuth real, teacher authority ou dashboard autenticado em Production.
 - Issue #112 continua OPEN; comentário de reconciliação publicado e relido: ID `7903888598`, timestamp `2026-12-21T06:35:39Z`, corpo idêntico ao enviado. Gates A/B/C permanecem BLOCKED / NOT STARTED.
 - PR #194 não foi merged; nenhuma autorização operacional foi inferida. Nenhuma escrita Neon, migration Production, DDL, ingestão, retry, OAuth, deployment, secret change ou unfreeze foi executada.
+
+### 2026-12-21 — T2 supplemental read-only evidence: authority lifecycle
+
+- Re-described the four Production authority tables and matched their physical columns, types, nullability, defaults, indexes, checks and FKs against the four historical Prisma models and recovered authority migration.
+- Production row-count snapshot: candidate records 1; review transitions 0; canonicalizations 0; authorized projections 0. The one candidate remains `candidate` and requires review; this is not teacher approval or canonicalization evidence.
+- `transcripts.pipelineRunId`: 10 non-null, 0 null. Semantic lineage and its unique-index origin remain unresolved.
+- Five non-internal authority triggers were re-read and all were enabled. No write attempt or trigger-behavior test was performed.
+- Evidence appended to the existing Neon reconciliation report on PR #194 branch: commit `339afd4552c25a9593a643df1b7f268439cd8c79`; read-back verified. PR remains OPEN / DRAFT / UNMERGED.
+- T2 remains open: physical schema presence is confirmed, but `main` Prisma reconciliation and lineage/nullability explanations are not complete. No Production writes, schema changes, migrations, ingest, retry, manual review or pipeline execution.
