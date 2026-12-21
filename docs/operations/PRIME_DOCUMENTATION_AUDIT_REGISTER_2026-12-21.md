@@ -239,3 +239,14 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Próxima ação única: executar verificação de fragmentos/âncoras locais nos 100 documentos elegíveis; manter os 12 artefatos individuais de alunos excluídos até autorização explícita para auditoria estritamente de navegação.
 
 **Closure Ledger lote 12:** commit `70206065c27b27a8acfc0f3bb6483c7eb1167047`, blob `68b447f6267213067978afaa0484c9c63a68e7bd`, read-back blob `68b447f6267213067978afaa0484c9c63a68e7bd`, conteúdo idêntico `true`.
+
+
+### 2026-12-21 — reconciliação de evidência CI de PR #194 com Issue #112
+
+- Releitura do head da PR #194: `202ea8da5682020bc785a6aec7131714fcc9ae53`; estado OPEN / DRAFT / UNMERGED; mergeable=true no instante da consulta; um único arquivo alterado, `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`.
+- Checks no head exato: Vercel Preview Comments, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness SUCCESS; status Vercel SUCCESS. Runs de witness: #50732102985 e #50732102929.
+- Os logs dos dois witnesses mostram execução em schema isolado e PostgreSQL descartável; o Golden registra explicitamente migrations aplicadas somente ao banco descartável. Evidência de CI/disposable runtime, não de Neon Production, fonte real, OAuth real, teacher authority ou dashboard autenticado em Production.
+- Issue #112 continua OPEN; comentário de reconciliação publicado e relido: ID `7903888598`, timestamp `2026-12-21T06:35:39Z`, corpo idêntico ao enviado. Gates A/B/C permanecem BLOCKED / NOT STARTED.
+- PR #194 não foi merged; nenhuma autorização operacional foi inferida. Nenhuma escrita Neon, migration Production, DDL, ingestão, retry, OAuth, deployment, secret change ou unfreeze foi executada.
+
+**Closure Ledger PR #194 read-back:** commit `982cc2bc622587fa4edbcc081ff8907a1d61d905`, blob `9d5a3c0f7cab7fb32defb403c97c8a4f28c839d0`, read-back blob `9d5a3c0f7cab7fb32defb403c97c8a4f28c839d0`, conteúdo idêntico `true`.
