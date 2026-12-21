@@ -202,3 +202,15 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Próxima ação única: lote 10 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
 
 **Closure Ledger lote 9:** commit `06de9cf87c4d512b0a17d40e36271969c5797efb`, blob `1c650287d0f95d4d1cbde051ab6c48b807cb1f18`, read-back blob `1c650287d0f95d4d1cbde051ab6c48b807cb1f18`, conteúdo idêntico `true`.
+
+
+### 2026-12-21 — D1 lote 10 (produto, diagnóstico e reconexão)
+
+- Oito documentos examinados: `docs/product/PRIME-LEARNING-OS-PRODUCT-THESIS.md`, `docs/product/PRODUCT-DECISION-LOG.md`, `docs/production-dashboard-diagnosis-2026-08-17.md`, `docs/reconnection/G2_INDEPENDENT_QA_REPORT.md`, `docs/reconnection/PHASE_1_CONTINUITY_COPY_LOCK.md`, `docs/reconnection/PHASE_1_EXECUTION_CHECKLIST.md`, `docs/reconnection/PHASE_2_CANONICAL_STORY_DEPTHS.md`, `docs/reconnection/PHASE_3_LINKEDIN_RECONSTRUCTION_DRAFT.md`.
+- Extração fora de fenced code: 7 links Markdown inline, todos relativos e resolvidos na árvore da `main`; 0 definições reference-style, 0 HTML href, 0 externos e 0 destinos internos não resolvidos. Não houve validação HTTP nem de âncoras externas.
+- Blobs de origem: `docs/product/PRIME-LEARNING-OS-PRODUCT-THESIS.md` — `0a4b4fc7d443992c7d9d8bbc75ca8266ddc2a264`; `docs/product/PRODUCT-DECISION-LOG.md` — `5bde2686b03916dd91bc07693bfbb3b2e6d5d7d7`; `docs/production-dashboard-diagnosis-2026-08-17.md` — `7f265e25b5f008c1b612979fb0bcfef2ef283862`; `docs/reconnection/G2_INDEPENDENT_QA_REPORT.md` — `1e904bd4d0fb5a2610e5694d6c26d7c99d6066ff`; `docs/reconnection/PHASE_1_CONTINUITY_COPY_LOCK.md` — `866688a99faeaccb76a10c297b2933d11f032a6a`; `docs/reconnection/PHASE_1_EXECUTION_CHECKLIST.md` — `e30d7b15be096c8ab4069a2289c4cf1e9e3d90c5`; `docs/reconnection/PHASE_2_CANONICAL_STORY_DEPTHS.md` — `3bcdab138d2edb77536bf1c8de35ed0b9e4c3d2d`; `docs/reconnection/PHASE_3_LINKEDIN_RECONSTRUCTION_DRAFT.md` — `823d98b721a7c6368bcb7e73baf2a5d47d764dda`.
+- Cobertura D1 acumulada: **88/112** arquivos; 12 artefatos individuais de alunos permanecem excluídos e intocados; **12** arquivos elegíveis restantes. D1 permanece IN PROGRESS.
+- Nenhum arquivo foi corrigido ou reescrito neste lote; nenhum artefato de aluno, código, banco, automação ou configuração foi alterado.
+- Próxima ação única: lote 11 com 8 documentos elegíveis, seguindo a ordem da árvore da `main` e preservando a exclusão dos 12 artefatos individuais de alunos.
+
+**Closure Ledger lote 10:** commit `1fd2d87dc8075c330722e5ea3bf02c0400327001`, blob `a87d01fd7964070541a84f7c2c8ea477f94bd2b7`, read-back blob `a87d01fd7964070541a84f7c2c8ea477f94bd2b7`, conteúdo idêntico `true`.
