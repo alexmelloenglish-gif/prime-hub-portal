@@ -263,3 +263,12 @@ Before using **DONE**, **PROVEN**, **DEPLOYED**, **VALIDATED**, **RESOLVED** or 
 If a required field is not available, use a bounded status such as IMPLEMENTED, OBSERVED, PARTIAL, UNKNOWN or NOT YET VERIFIED instead of promoting the claim.
 
 Use `docs/governance/SOURCE_BOUND_PROOF_CHECKLIST_v1.md` as the canonical checklist.
+
+
+---
+
+## 2026-12-21 — MANDATORY CURRENT-STATE ENTRY OVERRIDE
+
+Before following the original FIRST ACTION list, read `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. It is the sole current-state entry point. Then consult the Closure Ledger, Issue #112, relevant ADR/domain contract, specialized current evidence, and only then historical registry/handoff documents as needed.
+
+The original instruction to read `PRIME_CANONICAL_CURRENT_STATE.md`, `DO_NOT_REINVESTIGATE.md` and the September TODO as current authorities is superseded. They remain historical/contextual controls. Never ask the owner to reconcile agent state manually. Every material change requires a write-back to the single current return point plus relevant specialized record and read-back verification.
