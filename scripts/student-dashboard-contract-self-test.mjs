@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 
 const root = new URL('../', import.meta.url)
 const italo = JSON.parse(await readFile(new URL('data/students/italo-pires-gmail-com.firestore.json', root), 'utf8'))
@@ -184,7 +184,16 @@ assert.ok(!progressTrackerSource.includes("statusConfig['Developing']"))
 assert.ok(!studentDataSource.includes('AI Class Report Draft'))
 assert.ok(!studentDataSource.includes('pipeline-draft-'))
 assert.ok(studentDataSource.includes("asString(profile?.dashboardSourcePolicy) !== 'authorized_repository_snapshot'"))
-assert.ok(studentDataSource.includes("reason: 'firestore_unavailable'"))
+assert.ok(!studentDataSource.includes('firebase-admin/firestore'))
+assert.ok(!studentDataSource.includes('@/lib/firebase-admin'))
+assert.ok(!studentDataSource.includes('getFirebaseFirestore'))
+assert.ok(!studentDataSource.includes('isFirebaseConfigured'))
+const firebaseAdapterExists = await access(new URL('lib/firebase-admin.ts', root)).then(() => true, () => false)
+assert.equal(firebaseAdapterExists, false, 'Disabled Firebase Admin adapter must be removed')
+const firestoreDiagnosticRoute = await readFile(new URL('app/api/admin/firestore-auth-check/route.ts', root), 'utf8')
+assert.ok(firestoreDiagnosticRoute.includes('FIRESTORE_RUNTIME_FROZEN'))
+assert.ok(firestoreDiagnosticRoute.includes('status: 410'))
+assert.ok(!firestoreDiagnosticRoute.includes('@/lib/firebase-admin'))
 
 console.log('Student Dashboard Presentation Contract v1 self-test passed: NOW/RECENT/MEMORY + Eduarda pedagogical What Changed + learner-facing authority labels + hidden technical evidence language + preserved learning history.')
 
