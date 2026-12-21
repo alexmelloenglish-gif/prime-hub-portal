@@ -201,3 +201,35 @@ Próximas etapas permitidas, em ordem:
 - Foi acrescentada ao handoff uma seção de orientação que direciona todos os agentes para este ponto único, define a função de cada documento e registra o estado operacional vigente em 21/12.
 - Commit do handoff: `45ddfa83fb4fd91ca0cd936aac6feb17fb8e1fc2`; blob SHA: `94c8947b4bf209074710ac2545c683f900ed04b4`.
 - Regra: manter o ponto único atualizado após toda mudança material; atualizar handoff apenas para preservar histórico/corrigir interpretação, e atualizar os documentos especializados/Closure Ledger quando aplicável.
+
+
+## 2026-12-21 — RECONCILIAÇÃO DOCUMENTAL E HIERARQUIA CANÔNICA
+
+Esta seção é o índice normativo para continuidade. Os blocos anteriores datados permanecem como fotografias históricas; não devem ser interpretados como estado corrente quando contraditos por esta seção ou por evidência posterior identificada.
+
+### Hierarquia e função dos registros
+
+1. Este arquivo — ponto único de retomada: única porta de entrada para qualquer agente; resume estado atual, bloqueios e próxima ação executável.
+2. PRIME_AGENT_HANDOFF_2026-11-05.md — handoff histórico: preserva decisões, contexto e evidências da transição de novembro. Não é um segundo ponto de retomada.
+3. PRIME_EXECUTION_CLOSURE_LEDGER.md — controle de encerramento: registra critérios de prova e estado das lanes/gates. Não substitui este resumo.
+4. Issue #112 — aceitação operacional: acompanha Gates A/B/C e restrições de release. Continua OPEN; SHAs e estados de novembro no corpo são históricos até reconciliação explícita.
+5. ADR-004 e matriz de traceabilidade — contratos arquiteturais e distinção entre especificação, implementação, CI sintético, merge, deploy, runtime, persistência e E2E.
+6. Relatórios especializados — evidências detalhadas por domínio. PR não mergeada não é fonte incorporada à main.
+7. DO_NOT_REINVESTIGATE.md — guardrail anti-retrabalho histórico; não é fonte de estado corrente.
+
+### Drift documental confirmado
+
+- DO_NOT_REINVESTIGATE.md ainda apresenta baseline e filas de setembro/outubro, incluindo PR #90 OPEN, incompatível com o merge #90 registrado em 10/10. É snapshot antigo.
+- PRIME_EXECUTION_CLOSURE_LEDGER.md contém checkpoints extensos de outubro/novembro e filas que não foram integralmente reconciliadas com o estado atual. Não usar sua fila antiga sem conferir PRs/Issues atuais.
+- Issue #112 permanece OPEN e ainda aponta PR #108 e SHA de novembro; não declarar Gates A/B/C concluídos. Seu texto proíbe operações Production e merge/unfreeze sem autorização explícita.
+- INFRA_ACCESS_RECOVERY.md afirma que o acesso read-only Neon não foi demonstrado. Em 21/12, a sessão conectada Neon permitiu leitura read-only do projeto holy-block-04720208, branch br-cold-cloud-anwml3lu, DB neondb. Isso supersede a indisponibilidade de leitura direta apenas para esta sessão; não prova restauração de Neon CLI/API ou outras sessões.
+- A matriz ADR-004 contém conflitos que são fotografias de 09/11. Preservar como histórico e usar estados mais recentes confirmados aqui.
+- PR #194 continua OPEN / DRAFT / UNMERGED; seu relatório Neon não está incorporado à main.
+
+### Próxima ação documental
+
+Concluir reconciliação append-only: (a) override atual no DO_NOT_REINVESTIGATE; (b) correção no Closure Ledger; (c) correção da nota de acesso Neon; (d) comentário na Issue #112 sem alterar gates ou conceder autorização; (e) nota atualizadora na matriz ADR-004. Depois fazer read-back e registrar commits neste ponto único.
+
+### Invariantes
+
+Não reescrever snapshots silenciosamente; não fechar gates por inferência; não realizar merge/deploy/DB write/OAuth/ingestão/Teacher Authority; manter PIPELINE_AUTOMATION_FROZEN=true. Toda mudança material exige atualização deste ponto único.
