@@ -244,6 +244,7 @@ const driveReconciliation = readFileSync('lib/drive-reconciliation.ts', 'utf8')
 const retryRoute = readFileSync('app/api/admin/pipeline/retry/route.ts', 'utf8')
 const retryEligibility = readFileSync('lib/pipeline/retry-eligibility.ts', 'utf8')
 const schema = readFileSync('prisma/schema.prisma', 'utf8')
+const manualWitnessMigration = readFileSync('prisma/migrations/20261220010000_add_manual_witness_authorizations/migration.sql', 'utf8')
 const migration = readFileSync(
   'prisma/migrations/20260925013000_add_shared_learning_machine_runner_state/migration.sql',
   'utf8',
@@ -369,6 +370,11 @@ assert.ok(manualRoute.includes('consumeManualWitnessAuthorization('), 'Manual ex
 assert.ok(manualRoute.includes('x-prime-manual-witness-token'), 'Manual execution must require the explicit authorization token header')
 assert.ok(manualWitnessAuthorization.includes('consumed_at IS NULL') && manualWitnessAuthorization.includes('expires_at > NOW()') && manualWitnessAuthorization.includes("expires_at <= authorized_at + INTERVAL '15 minutes'"), 'Authorization consumption must be atomic, unexpired, and single-use')
 assert.ok(manualWitnessAuthorization.includes('source_file_id ='), 'Authorization must be bound to the exact canonical Drive source')
+assert.ok(manualWitnessAuthorization.includes("authorized_by <> ''") && manualWitnessAuthorization.includes('authorized_at <= NOW()'), 'Authorization must have a nonblank, nonfuture approving identity')
+assert.ok(manualWitnessAuthorization.includes("INTERVAL '15 minutes'"), 'Authorization validity must be capped at fifteen minutes')
+assert.match(schema, /model ManualWitnessAuthorization[\\s\\S]*tokenHash\\s+String\\s+@unique\\s+@map\\("token_hash"\\)/, 'Prisma must model the durable authorization digest with the mapped SQL column')
+assert.match(manualWitnessMigration, /CREATE TABLE "manual_witness_authorizations"[\\s\\S]*"token_hash"[\\s\\S]*"source_file_id"[\\s\\S]*"expires_at"[\\s\\S]*"consumed_at"/, 'Migration must create the complete durable one-shot authorization record')
+assert.match(manualWitnessMigration, /CREATE UNIQUE INDEX "manual_witness_authorizations_token_hash_key"/, 'Authorization token digest must be unique in Postgres')
 assert.match(
   driveReconciliation,
   /drive_source_not_in_canonical_folder/,
