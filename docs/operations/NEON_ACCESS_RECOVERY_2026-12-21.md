@@ -188,3 +188,10 @@ This item can be marked **RECOVERED** only when all of the following are evidenc
 - The result is recorded in this repository's canonical operations docs.
 
 **Current disposition: OPEN — Neon Console UI visibility confirmed by owner; automated management access and direct read-only database verification remain unresolved.**
+
+
+---
+
+## 2026-12-21 — CONNECTED READ-ONLY SESSION UPDATE
+
+The sections above describe owner-observed Console UI and the separate management connector limitation. A subsequent connected Neon read-only session on 2026-12-21 successfully identified and inspected Production project `holy-block-04720208`, branch `br-cold-cloud-anwml3lu`, database `neondb`, including physical schema/migration metadata. Therefore statements that direct read-only DB verification is NOT VERIFIED are superseded for that connected session. This does NOT prove Neon management API/CLI recovery, does NOT authorize writes, and does NOT close schema/migration reconciliation. See the current return point and `NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` on PR #194 (still unmerged) for exact findings.
