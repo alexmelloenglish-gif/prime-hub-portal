@@ -38,7 +38,7 @@ Este é o registro único de trabalho para auditoria documental, reconciliação
 | ID | Frente | Estado | Escopo / evidência requerida | Próxima ação | Regra de fechamento |
 |---|---|---|---|---|---|
 | D0 | Controle documental e precedência | VERIFIED | Ponto único, índice, ledger, este registro, Issue #112 e PR #194 | Fazer read-back pós-commit e alinhar referências | Todos concordam sobre hierarquia, estado e próxima ação |
-| D1 | Links internos e referências cruzadas | IN PROGRESS | Inventário de links Markdown relativos, destinos existentes e âncoras; classificar quebrados, ambíguos e válidos | Extrair links de todos os arquivos documentais não sensíveis; gerar mapa link→destino | Relatório com contagens, arquivos afetados, correções comprovadas e read-back |
+| D1 | Links internos e referências cruzadas | IN PROGRESS | 100/100 documentos elegíveis examinados; resolução estática prévia sem destinos relativos ausentes; varredura de fragmentos locais encontrou 0 referências locais com `#` e 0 falhas detectadas | Obter decisão/autorização explícita para auditoria estritamente de navegação dos 12 artefatos individuais preservados; depois fechar D1 no escopo aprovado | Registro com escopo, contagens, limites, decisão sobre os 12 arquivos e read-back |
 | D2 | Duplicidade e canonicidade | NOT STARTED | Títulos, conteúdo/escopo sobreposto, documentos autodenominados canonical/current/handoff | Cruzar inventário da árvore com D1 e índice | Matriz por arquivo: função, autoridade, duplicidade, precedência e ação não destrutiva |
 | D3 | Governança e arquitetura | NOT STARTED | Leitura integral dos contratos não revisados; comparação com ADR-004, Issue #112 e Closure Ledger | Priorizar contratos normativos e gates ativos | Lista de conflitos concretos com fonte/linha, decisão e correção |
 | T1 | Quatro migrations históricas não recuperadas | BLOCKED | Fontes/arquivos e SHA-256 das quatro migrations | Continuar busca em fontes não cobertas, PRs, branches, artifacts e arquivos locais | 20/20 hashes comprovados; sem alegar exaustividade sem evidência |
@@ -269,3 +269,14 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Current `main` Prisma Transcript model omits the legacy field; it models `pipelineRuns PipelineRun[]`. Do not add the legacy column back to Prisma merely because it remains physically present.
 - New finding: migration backfills and checks for NULL in the new `pipeline_runs.transcriptId` and `evidence_candidates.pipelineRunId` fields but does not set either column NOT NULL. Current Production still has nullable physical columns while Prisma marks them required. No later migration in the current `main` migration directory was found to tighten these constraints or contract away the legacy column.
 - T2 is narrowed but remains OPEN: find/verify the later contraction migration or establish its absence across historical sources; resolve the two nullable-physical/required-Prisma mismatches with evidence. No schema patch or Production write.
+
+
+### 2026-12-21 — D1 validação de fragmentos/âncoras locais nos 100 documentos elegíveis
+
+- Corpus reconciliado contra a árvore recursiva da `main`: 121 arquivos Markdown/MDX no repositório; 112 no escopo original `README.md` + `docs/**`; 9 arquivos em `work/**` fora desse corpus; 12 artefatos individuais em `docs/student-portfolios/**` preservados e excluídos; **100 documentos elegíveis**.
+- Tree SHA da fotografia examinada: `aa521f138981d97cdf5696536be2379f2385efa3`.
+- Os 100 documentos elegíveis foram relidos em lotes de 10. Fora de fenced code, foram inspecionados destinos Markdown inline, referências Markdown reference-style e atributos HTML `href` identificáveis.
+- Resultado: **0 destinos locais contendo fragmento `#...` encontrados** nessa extração; portanto, **0 âncoras locais referenciadas para validar e 0 falhas de âncora local detectadas**. Não houve correção de documentos.
+- Limites: URLs externas e seus fragmentos não foram testados por HTTP/navegador; os 12 artefatos individuais de alunos não foram lidos nem alterados; arquivos em `work/**` não pertencem ao escopo D1 original.
+- D1 permanece **IN PROGRESS** até a decisão/autorização separada sobre auditoria estritamente de navegação dos 12 documentos preservados. Não fechar D1 nem ampliar o escopo por inferência.
+- Nenhuma alteração de código, artefato de aluno, banco, migration, Neon, Production, OAuth, deployment ou automação. `PIPELINE_AUTOMATION_FROZEN=true` permanece inalterado.
