@@ -347,3 +347,21 @@ Este ledger continua ACTIVE CONTROL RECORD para critérios de encerramento. Seus
 - PIPELINE_AUTOMATION_FROZEN=true permanece preservado. Nenhuma operação proibida pela Issue #112 foi realizada nesta reconciliação documental.
 
 Não apagar nem reescrever snapshots antigos; registrar correções por apêndices datados. Em caso de divergência, consultar o ponto único e as evidências atuais identificadas nele. Para qualquer tarefa documental, o fechamento exige read-back dos artefatos alterados e sincronização do ponto único.
+
+---
+
+## Live control update — 2026-12-21: single entry point and anti-rework register
+
+The current authoritative continuation path is:
+1. `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` — the only entry point.
+2. `docs/operations/PRIME_DOCUMENTATION_INDEX.md` — document map and authority hierarchy.
+3. `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md` — single queue for documentation audit and anti-rework.
+4. This Closure Ledger — closure criteria and evidence; it is not a competing task queue.
+5. Issue #112 — operational acceptance and Gates A/B/C.
+6. ADR-004 — architecture and proof boundaries.
+
+Do not restart an investigation already represented in the Audit Register unless a new source, state change, or uncovered scope is identified. One active documentation lane at a time. A task is VERIFIED only with source-backed evidence and read-back. CI, merge, preview READY, discussion, or a repeated synthetic test cannot independently close runtime/E2E work.
+
+Current control status: D0 documentation-control alignment is IN PROGRESS; D1 internal-link audit is next. T1/T2 remain blocked on historical migration sources and schema drift; T3 real runtime witness remains blocked. Issue #112 remains OPEN and Gates A/B/C are not closed. PR #194 remains OPEN/DRAFT/UNMERGED. `PIPELINE_AUTOMATION_FROZEN=true` remains in force. No Production writes or runtime actions were performed by this documentation update.
+
+This section is a live-control override only; prior ledger entries remain historical evidence and must not be replayed as current backlog without checking the Audit Register.
