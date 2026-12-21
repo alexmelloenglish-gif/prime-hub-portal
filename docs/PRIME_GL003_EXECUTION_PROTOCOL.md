@@ -221,3 +221,12 @@ HISTORICAL GOLDEN TRACE MODIFICATION: PROHIBITED
 
 **Status:** `ACTIVE — GL-003 MAY BE AUTOMATICALLY OR MANUALLY TRIGGERED IN PRODUCTION`  
 **Canonical principle:** `Manual trigger is allowed; manual contamination is not.`
+
+
+---
+
+## 2026-12-21 — EXECUTION AUTHORIZATION SUPERSESSION
+
+This protocol records a historical GL-003 execution authorization from an earlier operational phase. Its statements that automatic or manual Production trigger is AUTHORIZED are NOT current authorization and must not be acted upon. The current return point and Issue #112 govern present execution authority.
+
+Until the current return point records closure of the Neon migration/schema reconciliation and the required explicit approval is obtained, no Production trigger, manual/admin route, ingestion, retry/resume, learner processing or Teacher Authority action may be initiated under this protocol. `PIPELINE_AUTOMATION_FROZEN=true` remains preserved. This notice supersedes conflicting authorization language below without deleting the historical protocol or proof requirements.
