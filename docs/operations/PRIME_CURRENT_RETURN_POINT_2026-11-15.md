@@ -1077,3 +1077,68 @@ The December file is retained for reconciliation; it is not deleted, and PR #42 
 6. Implement only the specific code/test gaps demonstrated by this reconciliation. Do not treat documentation reconciliation as a substitute for engineering progress.
 
 **Safety boundary unchanged:** do not merge PR #42, rewrite history, deploy, run migrations, write learner data in production, send family communications, or unfreeze PIPELINE_AUTOMATION_FROZEN=true as part of this correction.
+
+
+---
+
+## 2026-12-21 — AUTHORITATIVE CLARIFICATION: SEPTEMBER PR #42 → DECEMBER MAINLINE FREEZE → CURRENT IMPLEMENTATION GAPS
+
+**This section corrects the interpretation in the immediately preceding PR #42 recovery addendum.** The earlier addendum correctly recovered the September work, but incorrectly characterized the 21 December Unified vNext contract on `main` as merely a derivative document without independent authority. The actual history has two distinct stages, followed by implementation drift/gaps. Do not collapse them into one.
+
+### A. Two real architectural stages — both must remain visible
+
+**Stage 1 — September historical architecture and learner evidence**
+- PR #42 (`architecture/unified-lesson-portfolio-vnext-2026-09-20`) was closed, not merged, on 25 September. Its 23-commit branch ends at `520e22d836ffe719a413c0a4213efbf6f0f8bff2`.
+- It preserves the 20 September Unified contract, awareness handoff, Gustavo Golden-Witness comparison, and machine-result records for Gustavo, Eduarda and Louise.
+- Its documents and learner results are real historical work and remain necessary provenance. The branch must not be merged wholesale because it also contains obsolete UI/runtime changes and the PR explicitly says DO NOT MERGE.
+
+**Stage 2 — independent 21 December mainline semantic freeze**
+- `docs/architecture/UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md` exists on `main` and declares `CANONICAL PRODUCT / DOMAIN SEMANTICS` and `OWNER-DIRECTED SEMANTIC FREEZE`.
+- Its purpose and section 0 explicitly state that it unifies lesson identity, source authority, evidence, applicability, teacher review, canonical state, Class Reports, Portfolio memory, publication, communication and audience awareness. It says it incorporates September presentation audits, Class Report v1.1 and Portfolio v1.2 requirements, P0 truth/provenance findings, Gustavo's historical reference case and the Family Journey/Awareness requirements discovered on 21 December.
+- This is a later, independently established mainline contract. Its authority does **not** depend on merging PR #42. It is not accurate to call it merely a derivative with no independent freeze status.
+- The freeze is semantic only. The contract itself explicitly separates semantic authority from implementation, database schema, UI, prompts, integrations, production data and automation. It does not certify that all code paths or projections comply.
+
+**Correct relationship:** September PR #42 is the historical architecture/evidence stage; 21 December `main` is the subsequent owner-directed unified semantic freeze; the current code/dashboard state must then be assessed against that mainline freeze. Preserve both stages. Do not merge PR #42 to make the December contract authoritative; it already is on `main`.
+
+### B. Mainline corrections applied after the provenance mistake
+
+The earlier December correction commits that described the Unified contract as derivative-only were themselves corrected. Read-back confirmed these current `main` updates:
+- `b27ba43818f5bb3eb4105487157bc882185f6ecf` — Unified vNext provenance/status now says it is the independently recorded 21 December mainline semantic freeze, while retaining September PR #42 as prior historical provenance.
+- `8bdaf92a63ef83ce7212989f846a3dfa3fef32cf` — Family Journey now correctly places itself under the 21 December mainline Unified semantic baseline, while retaining PR #42 as historical provenance.
+- `1cb44fd95de70608f74e791064b8f90baf4eaf97` — Product Thesis section 19 now points to the mainline Unified semantic baseline and distinguishes the earlier September work.
+
+These supersede the contrary interpretation in the earlier corrective commits; no commit history was rewritten.
+
+### C. Current dashboard implementation findings confirmed on `main`
+
+A direct read of `components/dashboard/young-learner-journey-dashboard.tsx` confirms that the shared component still contains Gustavo-specific content and assumptions:
+- hardcoded check-in route `/journey/gustavo-5-lessons-7q4m9/check-in`;
+- fixed Family Journey label for Carol & Guilherme;
+- fixed narrative and evidence examples, including “I don't...” → “No, I didn't.”, `went / drank / did / didn't`, and the Science sentence;
+- Gustavo-specific heading and call-to-action copy.
+
+This is not a generic shared projection yet. The code is a shared component with learner-specific presentation embedded in it. The correction work from the historical branch is therefore not fully reflected in current `main`; the next implementation must separate learner data/projection from reusable layout and remove hardcoded identity, family, route and evidence examples from the generic component. Preserve the Gustavo-specific experience as data/fixture or a dedicated projection, not as defaults for other learners.
+
+Eduarda is also confirmed on `main` as an existing seven-lesson case, not an unprocessed learner:
+- `data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` has `canonicalProjection.version = student-dashboard-v1.0`;
+- `scripts/student-dashboard-contract-self-test.mjs` asserts the canonical portfolio source, `profileCompleteness = canonical_longitudinal_profile`, seven attendance records and seven lesson records.
+
+Therefore, reuse Eduarda's existing seven-lesson profile. The concrete gap is that her current dashboard projection remains v1.0; do not reprocess all seven lessons merely to update the projection. Build/validate the next projection version from existing canonical evidence and preserve regression coverage.
+
+### D. Louise: keep the two tracks separate
+
+- **Existing profile track:** Louise's prior vNext profile was canonicalized after teacher approval. Preserve that approved canonical state and its provenance; do not downgrade it to candidate status or treat it as unapproved.
+- **New-machine stress-test track:** the September source-level replay is a separate reprocessing/stress-test lane. It has source availability/identity gaps (including the unavailable 10 August source in the recorded replay) and candidate results requiring the appropriate teacher review before any new canonicalization.
+
+The new stress test does not erase, replace or invalidate the previously approved canonical profile. Resolve source gaps for the new run independently.
+
+### E. Corrected order of execution
+
+1. Treat the 21 December mainline Unified vNext as the current semantic authority; use September PR #42 artifacts as historical architecture, witness and learner-evidence provenance. Reconcile both; do not merge PR #42.
+2. Implement the shared dashboard separation: generic component receives learner-neutral projection data; learner/family identity, check-in route, evidence and narrative come from the authorized projection. Add tests proving a second learner cannot render Gustavo/Carol/Guilherme content.
+3. Upgrade Eduarda's existing projection from v1.0 through a versioned migration/adapter using her seven already-recorded lessons; add read-back and regression tests. No transcript replay from zero.
+4. Preserve Louise's teacher-approved canonical vNext profile while running the new-machine stress-test as a distinct source-reprocessing attempt with explicit source-gap tracking and teacher review.
+5. Keep Gustavo's September five-lesson blind replay comparison as a reference witness. Separately test Family Journey portability from authorized canonical input and the 21 December contract, without supplying the reference prose to the executor.
+6. Close each code gap with tests and read-back. A semantic freeze is not an implementation pass, a historical branch is not a merge, and a synthetic/reference witness is not production certification.
+
+**Boundaries unchanged:** no wholesale merge of PR #42; no production writes, migrations, deployment, family communication or automation unfreeze without their separate authorization and evidence. `PIPELINE_AUTOMATION_FROZEN=true` remains in force.
