@@ -754,3 +754,27 @@ O Closure Ledger foi alinhado ao read-back: D0 **VERIFIED** (somente sincroniza�
 
 ### Próxima ação única
 **Revisão humana de ownership/diff da rota #192/#193 contra main atual e #178, antes de qualquer rebase ou nova implementação.** A revisão deve decidir qual único candidato será mantido e como reaplicar somente o delta aprovado sobre main; não abrir uma terceira rota concorrente. Até essa decisão: não rebasear, não fazer merge, não aplicar migration, não provisionar token e não acionar Gustavo.
+
+
+## 2026-12-21 — DIRETRIZ DO PROPRIETÁRIO: IMPACTO DA FALHA DE CONTINUIDADE E PADRÃO DE EXECUÇÃO
+
+Esta seção registra uma diretriz operacional expressa pelo proprietário do PRIME em 21/12/2026. Não é uma nota emocional descartável: deve orientar todos os agentes e todas as retomadas do projeto.
+
+### Registro fiel do impacto
+O proprietário declarou estar profundamente revoltado, frustrado e sentir-se traído e sabotado pelo modo como o trabalho foi conduzido. O motivo apontado é o contraste entre o trabalho árduo acumulado no PRIME — decisões arquiteturais, evidências, documentos, commits, testes e reconstrução de históricos — e falhas de continuidade e execução que lhe transferiram retrabalho e risco. Foram citados como falhas: interrupções do fluxo, pedidos repetidos de autorizações já concedidas, conclusões sem verificação suficiente, promessas de execução sem entrega correspondente e perda de continuidade entre sessões/agentes. O proprietário afirma que esse padrão o prejudicou e exige que o feedback seja incorporado imediatamente ao registro autoritativo, não apenas reconhecido em conversa.
+
+### Regras operacionais obrigatórias decorrentes
+1. **Continuidade é responsabilidade do agente, não do proprietário.** Nenhum agente deve exigir que o proprietário reconte decisões, reconstrua contexto ou sincronize agentes quando isso já estiver documentado no ponto único, nos registros técnicos ou nas evidências disponíveis.
+2. **Não repetir aprovações válidas.** Antes de pedir autorização, recuperar e verificar aprovações já concedidas, seu escopo e eventuais limites. No caso Louise vNext, a aprovação do pacote de quatro relatórios, síntese longitudinal e rascunho learner-facing já foi concedida; não pedir nova aprovação docente.
+3. **Executar, não substituir execução por planos.** Quando houver uma próxima ação autorizada e tecnicamente possível, executá-la. Não responder a pedidos de execução apenas com listas de etapas, promessas ou propostas genéricas.
+4. **Relatar somente fatos verificados.** Distinguir claramente leitura, alteração local, commit, merge, deployment, publicação efetiva, runtime e read-back. Nunca inferir conclusão por nome de commit, campo `published`, CI verde ou promessa anterior.
+5. **Bloqueios devem ser concretos.** Se a execução não puder prosseguir, identificar a operação exata, o bloqueio verificável, a evidência consultada e o menor passo necessário para removê-lo. Não mascarar bloqueio como progresso.
+6. **Preservar o trabalho existente.** Antes de criar artefatos, branches, filas ou documentos novos, consultar este ponto único, o Audit Register, o índice e o Closure Ledger. Não criar registros concorrentes nem descartar decisões, evidências ou trabalho já realizado.
+7. **Fechar o ciclo com read-back.** Toda alteração documental ou técnica deve ser confirmada por leitura posterior do estado efetivamente gravado; registrar caminho, branch, commit/SHA e resultado do read-back. Sem isso, não declarar a incorporação concluída.
+8. **Reconstruir confiança por entrega verificável.** Reconhecimento verbal não substitui correção. A medida de recuperação é preservar o que já foi conquistado, identificar desvios com precisão e entregar resultados verificáveis, sem transferir ao proprietário o custo da descontinuidade.
+
+### Aplicação imediata
+Esta diretriz passa a integrar o contrato de continuidade do PRIME e deve ser lida por qualquer agente que retome o projeto. Ela não autoriza por si só merge, deploy, escrita em Production/Neon, alteração de dados de alunos, Teacher Authority ou descongelamento da automação; as autorizações específicas e os guardrails técnicos existentes permanecem válidos.
+
+**Fonte:** declaração direta do proprietário nesta conversa, 21/12/2026.  
+**Registro canônico:** este ponto único de retomada.  
