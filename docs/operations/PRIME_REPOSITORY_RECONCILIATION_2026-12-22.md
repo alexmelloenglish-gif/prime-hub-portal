@@ -269,7 +269,7 @@ Checks lidos diretamente nos heads atuais:
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | 4/4 concluídos com sucesso | Manter candidata; revisar UX/fallback e Preview |
-| #218 | true | 4/4 checks concluídos com sucesso no head atual | Candidata a merge após revisão humana final; Gustavo/Eduarda com vínculos confirmados; Cláudio bloqueado sem relação ativa |
+| #218 | true | 4/4 checks concluídos com sucesso no head atual | Candidata forte a merge após revisão humana; IDs de sessão→User e vínculos confirmados; Cláudio bloqueado sem relação ativa |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
