@@ -77,6 +77,9 @@ jobs:
       - name: Generate Prisma client
         run: npx prisma generate
 
+      - name: Execute G6 account-learner authorization witness
+        run: npx --yes tsx@4.20.6 ./scripts/g6-account-learner-authorization-witness.ts
+
       - name: Execute Golden runtime witness
         run: npx --yes tsx@4.20.6 ./scripts/golden-runtime-witness.ts
 
