@@ -209,8 +209,8 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 
 ### 11.1 Novas PRs de correção
 
-- **#217:** 5 commits ahead, 0 behind, 3 arquivos. O head observado tem os checks `Vercel Preview Comments`, `Student Dashboard Contract`, `golden-runtime-witness` e `coordination-runtime-witness` concluídos com sucesso. Recomendação preliminar: manter como candidata a merge, após revisão funcional do fallback para outros alunos e conferência do Preview. Não declarar portabilidade de Family Journey completa.
-- **#218:** 6 commits ahead, 0 behind, 6 arquivos. GitHub retornou `mergeable=false` na abertura. A implementação usa o resolver persistido `AccountLearnerRelation` e fecha acesso quando a fonte não é observável. Recomendação: NÃO MERGEAR ainda. É necessário conferir os registros reais de Gustavo/Cláudio, a semântica dos tipos `LEARNER_SELF` e `AUTHORIZED_ACCESS`, autorização de responsável e aluno, testes negativos e CI no head exato. Não tratar identidade de e-mail como autorização.
+- **#217:** 5 commits ahead, 0 behind, 3 arquivos. Head `c30a3584...`; os quatro checks `Vercel Preview Comments`, `Student Dashboard Contract`, `golden-runtime-witness` e `coordination-runtime-witness` concluíram com sucesso; GitHub informa mergeable=true. Recomendação: candidata a merge após revisão funcional do fallback para outros alunos e conferência do Preview. Não declarar portabilidade de Family Journey completa.
+- **#218:** 6 commits ahead, 0 behind, 6 arquivos. Head `5c8259c7...`; os quatro checks `Vercel Preview Comments`, `coordination-runtime-witness`, `golden-runtime-witness` e `Student Dashboard Contract` concluíram com sucesso; GitHub informa mergeable=true na leitura mais recente (corrige o estado inicial false). A implementação usa o resolver persistido `AccountLearnerRelation` e fecha acesso quando a fonte não é observável. Recomendação: candidata a merge somente após confirmar os registros reais e ativos de Gustavo/Cláudio, a semântica de `LEARNER_SELF` e `AUTHORIZED_ACCESS`, os cenários de aluno/responsável/conta não relacionada e a compatibilidade da rota de portfólio. CI verde não prova que os vínculos estejam provisionados em Production.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
 
@@ -248,6 +248,32 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 ### 11.4 Critério para recomendação de merge
 
 Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válido; (2) não há sucessora já integrada; (3) o diff foi lido por inteiro; (4) não substitui silenciosamente comportamento canônico; (5) os testes correspondem ao requisito; (6) o head está atualizado com main; (7) CI/Preview passam no head exato; (8) riscos de dados, migrations, autorização e Production estão resolvidos. Caso contrário, classificar como `PORT SELECTED CHANGES`, `REBASE/REWORK`, `PRESERVE HISTORICAL`, `SUPERSEDED` ou `CLOSE`, com evidência.
+
+
+### 11.5 Estado de checks e revisão técnica das PRs de dezembro
+
+Checks lidos diretamente nos heads atuais:
+
+| PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
+|---:|---|---|---|
+| #217 | true | 4/4 concluídos com sucesso | Manter candidata; revisar UX/fallback e Preview |
+| #218 | true | 4/4 concluídos com sucesso | Manter candidata, mas validar vínculo real e rotas antes do merge |
+| #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
+| #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
+| #197 | true | Student Dashboard Contract, coordination witness e golden runtime witness concluídos com sucesso | Candidata mais focada para retirar tentativa Firestore do runtime do dashboard |
+| #193 | false | Preview, coordination, Agent Coordination Bus, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Não mesclar; divergência + migration + autorização one-shot exigem revisão |
+| #194 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Documento read-only; revisar atualidade/redação e integrar como registro datado |
+| #108 | false | Production dependency audit, concurrent Postgres claim, provider health/fallback e retry legacy eligibility concluídos com sucesso | Não mesclar; 82 ahead/188 behind, validações não equivalem ao fechamento operacional integral |
+
+**Achado específico da linha Firebase:** a `main` ainda importa `getFirebaseFirestore` e `isFirebaseConfigured` em `lib/student-data.ts`. O adapter atual lança erro porque Firestore está congelado, e a tentativa fica dentro de um caminho de fallback. #197 remove esse caminho morto, mantém a semântica de snapshots históricos versus projeção atual e adiciona aviso de disponibilidade. Isso reduz ambiguidade real. A #169 é mais antiga e ampla; além disso, ela remove a dependência `firebase-admin` e scripts de manutenção que ainda importam Firebase Admin. Não mesclar #169 em bloco sem resolver essa dependência operacional. Preferência preliminar: rebasear #197, verificar o diff completo, preservar scripts legados necessários e validar o aviso de dados históricos.
+
+**Linha Lot H:** #195 é preferível a #168/#177 porque é a atualização mais recente e focada sobre main. Ainda assim, o head está 55 commits atrás e o lockfile deve ser regenerado/retestado depois do rebase. A existência de 8 vulnerabilidades moderadas reportadas no audit não equivale a zero risco; confirmar o relatório atual no head final.
+
+**Linha privacidade:** #196 é a versão mais recente do inventário/proposta. Seu scanner examina arquivos rastreados e dois padrões de conteúdo explicitamente declarados; o próprio teste exige divulgar que não é PII/DLP abrangente. É útil como inventário delimitado, não como certificação de ausência de dados pessoais. A política contém prazos propostos; não autoriza deleção, anonimização ou TTL.
+
+**Linha Neon:** #194 é um registro de leitura de 21/12, com 20 migrations no ledger, 16/20 hashes comprovados e quatro fontes ainda não recuperadas, conforme o documento. Não autoriza DDL nem prova que a divergência de schema esteja resolvida. O documento pode ser preservado/mesclado como fotografia datada após revisão de identificadores e consistência; a reconciliação técnica continua aberta.
+
+**Linha manual witness:** #193 introduz autorização one-shot e migration. O check de GitHub informa `mergeable=false`; apesar de checks sintéticos verdes, não há fundamento para mesclar. A PR #206 já resolveu a exigência de sourceFileId canônico em rota manual; não confundir esse fechamento com autorização durável one-shot.
 
 ## 10. Evidências GitHub
 
