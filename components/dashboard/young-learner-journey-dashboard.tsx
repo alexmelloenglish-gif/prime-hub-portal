@@ -239,26 +239,22 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-7 w-7 text-emerald-700" />
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-700">REAL EVIDENCE</p>
-                <h2 className="text-2xl font-black">Coisas que você fez de verdade</h2>
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-700">EVIDÊNCIAS REGISTRADAS</p>
+                <h2 className="text-2xl font-black">O que as aulas registram</h2>
               </div>
             </div>
             <div className="mt-5 grid gap-3">
-              <div className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">You noticed & repaired</p>
-                <p className="mt-2 text-lg font-black text-[#0b2c5c]">“I don’t...” → “No, I didn’t.”</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Você percebeu que a pergunta estava no passado e tentou de novo.</p>
-              </div>
-              <div className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">You reused language</p>
-                <p className="mt-2 text-lg font-black text-[#0b2c5c]">went • drank • did • didn’t</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Palavras e estruturas voltaram em novas situações, não apenas no exercício em que apareceram.</p>
-              </div>
-              <div className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">English became a tool</p>
-                <p className="mt-2 text-lg font-black text-[#0b2c5c]">“The large intestine absorbs water.”</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Você usou inglês para chegar até um conhecimento de Science — não só para “estudar inglês”.</p>
-              </div>
+              {evidenceCards.length > 0 ? evidenceCards.map((card) => (
+                <div key={card.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{card.label}</p>
+                  <p className="mt-2 text-lg font-black text-[#0b2c5c]">{card.title}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{card.detail}</p>
+                </div>
+              )) : (
+                <p className="rounded-2xl bg-white p-4 text-sm leading-6 text-slate-600">
+                  Ainda não há Class Reports publicados disponíveis para esta leitura.
+                </p>
+              )}
             </div>
           </article>
 
@@ -293,22 +289,23 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                 <Star className="h-7 w-7 fill-yellow-400 text-yellow-500" />
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-[#e60023]">NOW IT’S YOUR TURN</p>
               </div>
-              <h2 className="mt-3 text-3xl font-black">Gustavo, o que VOCÊ acha da sua jornada?</h2>
+              <h2 className="mt-3 text-3xl font-black">{presentation?.learnerPromptTitle ?? firstName + ', o que você percebe da sua jornada?'}</h2>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">
-                A máquina e o professor têm evidências. Mas existe uma parte que só você pode contar:
-                como você acha que se sairia se tentasse essas coisas novamente hoje?
+                {presentation?.learnerPromptBody ?? 'Sua percepção ajuda a tornar visível como você viveu a experiência e o que gostaria de tentar novamente.'}
               </p>
               <p className="mt-2 text-sm font-bold text-[#0b2c5c]">
                 Não é prova. Sua percepção também é uma parte importante da aprendizagem.
               </p>
             </div>
-            <Link
-              href={journeyHref}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0b2c5c] px-6 py-4 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
-            >
-              MY ENGLISH JOURNEY
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            {journeyHref ? (
+              <Link
+                href={journeyHref}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0b2c5c] px-6 py-4 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
+              >
+                MY ENGLISH JOURNEY
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : null}
           </div>
         </section>
 
@@ -348,11 +345,9 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
         {publicMode ? (
           <section className="rounded-[30px] border border-slate-200 bg-white p-6">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#e60023]">FOR THE FAMILY</p>
-            <h2 className="mt-2 text-2xl font-black">Carol & Guilherme: o que esta leitura significa?</h2>
+            <h2 className="mt-2 text-2xl font-black">{presentation?.familyTitle ?? 'O que esta leitura significa para a família?'}</h2>
             <p className="mt-3 text-sm leading-7 text-slate-700">
-              Este painel não transforma cada aula em uma nota nem força uma narrativa de avanço linear.
-              Ele reúne episódios reais, tentativas, apoios, retornos, autocorreções e conexões para tornar a jornada mais visível.
-              O objetivo é que Gustavo desenvolva inglês e, ao mesmo tempo, fique cada vez melhor em observar como ele próprio aprende.
+              {presentation?.familySummary ?? 'Este painel organiza informações autorizadas sobre a jornada de aprendizagem. Ele não transforma cada aula em uma nota nem força uma narrativa de avanço linear.'}
             </p>
           </section>
         ) : null}
