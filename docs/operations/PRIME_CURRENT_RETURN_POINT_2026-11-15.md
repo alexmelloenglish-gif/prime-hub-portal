@@ -1268,3 +1268,29 @@ This correction narrows the source-recovery gap from five missing files to four 
 **Current CI observation:** the latest `main` push workflow query showed Student Dashboard Contract SUCCESS and Dependency Audit Report CANCELLED for commit `182cf2b...`. PR #206 exact-head Actions passed (the recorded CI evidence); its Vercel Preview was still Building at the last bot read. This is not a current Production deployment proof.
 
 **Decision:** do not trigger Gustavo's source, do not manufacture a ValidationTask/candidate, and do not advance Teacher Authority. The next safe step is a read-only deployment/served-SHA verification and authorized resolution of the manual-trigger policy + schema/migration provenance gates. Only after those are resolved may the genuine Doc `1F3Oe87eEUgTLOO9d7MupI_C5mU-5U-ESUr_gQYC0Gks` be used as the controlled witness. Existing Gustavo/Louise authority records remain historical/backfill, not Machine proof. No Production mutation, migration, source trigger, learner-state mutation, Teacher Authority decision, OAuth change, or automation unfreeze occurred in this checkpoint.
+
+
+---
+
+## 2026-12-21 — RECUPERAÇÃO DOS OUTPUTS FINAIS PERPLEXITY / PRIME-LM v2.1
+
+Foi recuperado o pacote documental da execução Perplexity em modo `BLIND_TRANSCRIPT_ONLY`, com cinco aulas aprovadas em replay de referência e seis produtos finais. O registro detalhado está em [PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md](./PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md).
+
+### Inventário recuperado
+
+- Execução original Perplexity: PDF de 125 páginas, preservado sem edição no pacote de entrega da conversa.
+- Consolidado: `PRIME-LM-v2.1_Final-Replay-Outputs.md`.
+- Seis produtos: Final Replay Dashboard; Final Replay Portfolio; Final Learning Narrative; Final Progress / State Model; Final Next Lesson Brief; Final Audit Manifest.
+- Replay: baseline `NONE`; cinco fontes `ASR_LIMITED` (18/08, 25/08, 01/09, 08/09, 15/09/2026); decisões `APPROVE EXACT PAYLOAD` em Lessons 1–5.
+
+### Ressalvas de certificação
+
+O Golden Witness não foi fornecido **para este replay cego**; sua comparação interna está `NOT EXECUTED`. Isso é distinto da comparação cruzada Manus/Perplexity registrada em separado na trilha histórica do PR #42. Não fundir os dois artefatos.
+
+Nenhuma escrita canônica, atualização de dashboard/Portfolio em Production, publicação, deploy, migração, G3/G4/G5/G6 ou hash de payload aprovado ocorreu nesta execução. O resultado é `REFERENCE CERTIFICATION`, não `PERSISTED RUNTIME EXECUTION`.
+
+### Correção de proveniência
+
+PR #42 permanece fechada e não mergeada, com 23 commits e head `520e22d836ffe719a413c0a4213efbf6f0f8bff2`. O commit `08295335f5eb810698711d17e648dc572880ebf1` altera um único arquivo de comparação Golden Witness; não representa o PR inteiro. Preservar a branch e seus documentos; não fazer merge integral.
+
+Os PDFs individuais disponibilizados na recuperação são novas exportações do Markdown consolidado, não seis anexos originais separados. Esta atualização é documental; `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado e nenhuma operação de Production foi executada.
