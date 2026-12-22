@@ -16,26 +16,46 @@ import {
 } from 'lucide-react'
 import type { StudentDashboardData } from '@/lib/student-data'
 
+type JourneyEvidenceCard = {
+  id: string
+  label: string
+  title: string
+  detail: string
+}
+
+type JourneyPresentation = {
+  familyLabel?: string
+  checkInHref?: string
+  learnerPromptTitle?: string
+  learnerPromptBody?: string
+  familyTitle?: string
+  familySummary?: string
+  evidenceCards?: JourneyEvidenceCard[]
+}
+
 type Props = {
   student: StudentDashboardData
   publicMode?: boolean
+  presentation?: JourneyPresentation
 }
 
 const progressIcons = [MessageCircle, RefreshCw, Brain, CheckCircle2, Sparkles, Microscope]
 
-function statusLabel(status: string) {
-  const key = status.toLowerCase()
-  if (key.includes('strong')) return 'SUPER STRONG'
-  if (key.includes('improv') || key.includes('develop')) return 'GROWING'
-  if (key.includes('focus')) return 'NEXT MISSION'
-  return 'IN PROGRESS'
-}
-
-export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Props) {
+export function YoungLearnerJourneyDashboard({ student, publicMode = false, presentation }: Props) {
   const projection = student.canonicalProjection
   const firstName = student.studentName.split(' ')[0]
   const attended = student.attendanceOverview.filter((lesson) => lesson.status === 'present')
-  const journeyHref = '/journey/gustavo-5-lessons-7q4m9/check-in'
+  const journeyHref = presentation?.checkInHref
+  const evidenceCards = presentation?.evidenceCards ?? student.classReports
+    .filter((report) => report.status === 'published' && report.contentStatus === 'published')
+    .slice(-3)
+    .reverse()
+    .map((report) => ({
+      id: report.id,
+      label: report.date,
+      title: report.title,
+      detail: report.summary,
+    }))
 
   return (
     <main className="min-h-screen bg-[#f7fbff] text-[#0b2c5c]">
@@ -50,13 +70,13 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
               className="h-auto w-40 sm:w-52"
             />
             <div className="rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-xs font-bold text-[#0b2c5c] shadow-sm">
-              {attended.length} aulas • {attended.length} adventures ⭐
+              {attended.length} aulas confirmadas
             </div>
           </div>
 
           {publicMode ? (
             <div className="mb-5 inline-flex rounded-full bg-[#0b2c5c] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
-              Family Journey View • Carol & Guilherme
+              {presentation?.familyLabel ?? 'Family Journey View'}
             </div>
           ) : null}
 
@@ -101,9 +121,9 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
                 </div>
                 <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-200">WHERE I AM NOW</p>
                 <p className="mt-2 text-2xl font-black">{student.currentLevel}</p>
-                <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/15">
-                  <div className="h-full w-[58%] rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300" />
-                </div>
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-blue-200">
+                  Direção atual baseada no estado registrado
+                </p>
                 <p className="mt-3 text-sm leading-6 text-blue-100">
                   Caminhando em direção ao <strong className="text-white">{student.targetLevel}</strong>.
                   O importante não é correr: é perceber o que você já consegue fazer com inglês.
@@ -174,7 +194,7 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
                       <Icon className="h-5 w-5" />
                     </div>
                     <span className="rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-emerald-800">
-                      {statusLabel(item.status)}
+                      {item.status}
                     </span>
                   </div>
                   <h3 className="mt-4 text-lg font-black">{item.title}</h3>
