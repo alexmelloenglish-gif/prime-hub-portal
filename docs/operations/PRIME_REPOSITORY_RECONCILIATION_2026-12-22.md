@@ -355,6 +355,22 @@ A comparação de caminhos e arquivos da main confirma que parte importante das 
 - São documentos de canon e handoff, não mudanças de runtime. A main contém contratos posteriores de governança e o contrato unificado de dezembro.
 - Decisão: não criar uma segunda autoridade canônica. Mapear regras únicas ainda não refletidas nos documentos atuais e incorporar como adendo versionado, preservando os documentos originais como histórico.
 
+### 11.9 Governança, evidência e apresentação — comparação de presença dos arquivos
+
+**#39 — Governance control layer:** todos os quatro caminhos do diff estão presentes na main (`DO_NOT_REINVESTIGATE.md`, Control Center, Master Auditor Prompt e System Governance Canon). Decisão: NÃO MERGEAR; verificar apenas se o conteúdo da branch diverge do atual. Não há arquivo novo a recuperar.
+
+**#40 — Learning Journey constitution/contracts:** 11 dos 13 caminhos do diff estão presentes na main, incluindo Amendment, Learning Machine Canon, System Governance Canon, contratos Class Report/Portfolio/Dashboard, Product Decision Log e auditoria de apresentação. Os dois caminhos ausentes são o handoff de execução de 19/09 e a referência textual integral v2.1. Decisão: NÃO MERGEAR a PR. A maior parte já foi portada; os dois arquivos ausentes devem ser tratados como proveniência/handoff histórico e avaliados separadamente, sem reviver a autoridade proposta de setembro onde o contrato de dezembro já governa.
+
+**#20 — Pilot evidence audit:** a reconciliação específica Diego/Eduarda e o self-test já existem na main; cinco documentos de entrada/matriz/auditoria não estão na main. A #21 merged cobre a prova específica de projeção Diego/Eduarda, mas não substitui automaticamente a matriz consolidada de sete pilotos nem a auditoria de semântica de Teacher Intelligence. Decisão: não mergear #20 como um bloco; preservar os documentos ausentes como auditoria histórica datada, comparando claims contra os registros atuais e retirando afirmações superadas. O objetivo é recuperar os achados, não apresentar o retrato de 15/09 como estado atual.
+
+**#42 — Unified vNext/Awareness:** dos 12 caminhos, seis já existem na main (quatro arquivos de UI/estado e dois perfis de estudante); seis documentos de contrato/handoff/resultados históricos continuam ausentes. Decisão: NÃO MERGEAR branch. Recuperar os seis documentos históricos em arquivo versionado após conferir o replay original e as limitações; manter as alterações de perfil/UI fora do merge, pois são snapshots/candidatos de setembro e não substituem a main atual.
+
+**#49/#52 — Cláudio vNext:** os cinco caminhos do subconjunto analisado não estão na main: inventário de fontes, projeção candidata, registro histórico, replay de fonte e auditoria da pasta compartilhada. #52 reapresenta o mesmo subconjunto documental de #49; não contar como dois pacotes. Decisão: preservar os três documentos de auditoria e o inventário de fontes como proveniência datada, depois de validar contra fontes primárias. A projeção JSON é explicitamente `PENDING_TEACHER_AUTHORITY`; não deve ser promovida nem mesclada como perfil atual. A auditoria da pasta compartilhada declara que o Drive ao vivo não estava montado; não afirmar que a pasta foi integralmente examinada.
+
+**#55 — Cláudio standalone Journey Plan B:** os dois caminhos do diff não existem na main. A main possui uma rota dedicada diferente (`/journey/claudio-bittencourt`) e a PR #218 acrescenta a verificação de vínculo nessa rota. Decisão: não mesclar Plan B sem reavaliar conteúdo, audiência, estado atual do dashboard e identidade. Preservar como alternativa de UX histórica; não criar segunda jornada concorrente sem necessidade demonstrada.
+
+**#35/#36/#37 — G6:** o contrato e os dados de autorização aprovados estão presentes na main, e o modelo relacional está no Prisma. Os antigos módulos G6 e a rota de preflight da #36/#37 não estão. Decisão: não recuperar os módulos antigos por nome; validar se o fluxo atual de account→learner entrega o comportamento exigido pelo contrato. O novo #218 cobre gates de rota, mas a presença dos dados JSON e os checks de código não demonstram que as linhas de relação estão provisionadas em Production.
+
 ## 10. Evidências GitHub
 
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42
