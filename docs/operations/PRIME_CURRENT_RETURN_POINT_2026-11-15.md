@@ -1142,3 +1142,55 @@ The new stress test does not erase, replace or invalidate the previously approve
 6. Close each code gap with tests and read-back. A semantic freeze is not an implementation pass, a historical branch is not a merge, and a synthetic/reference witness is not production certification.
 
 **Boundaries unchanged:** no wholesale merge of PR #42; no production writes, migrations, deployment, family communication or automation unfreeze without their separate authorization and evidence. `PIPELINE_AUTOMATION_FROZEN=true` remains in force.
+
+
+---
+
+## 2026-12-22 — EXECUTION SUPERVISOR ROADMAP / MERGE RECONCILIATION
+
+**Verified main HEAD at checkpoint:** `e7bd0732d7ea3110f28933f2a3b9963e0228eb5f`. This is a GitHub `main` commit, not evidence of the Vercel Production served SHA.
+
+### Work completed in this execution
+
+- **PR #106 MERGED** by squash at `e7bd0732d7ea3110f28933f2a3b9963e0228eb5f`. Added weekly Dependabot configuration for npm and GitHub Actions. Exact-head GitHub Actions reported three successful workflows; `.github/dependabot.yml` was read back from `main`. This creates an update channel; it does not remediate existing advisories or prove security-alert settings are enabled.
+- Reconciled legacy PR dispositions and overlap findings in Issue #58 comments #7964922451, #7965043346, #7965059914, #7965098754 and #7965103871. Superseded branches are not to be merged wholesale; #53 and #73 are obsolete; #192 is a narrow predecessor to #193; #176/#178/#193 have overlapping freeze/manual-witness concerns; #168/#177/#195 are competing dependency lineages.
+- Re-read the canonical return point and found that its older sections still contain stale main/Production snapshots and a legacy PR list. This checkpoint supersedes those historical snapshots only where explicitly stated; it does not erase them.
+
+### Merge decisions from current evidence
+
+- **Merged:** #106 only.
+- **Do not merge:** #53 and #73 (obsolete/superseded); #192 separately (its narrow fail-closed change is carried in #193); #42 wholesale (historical architecture/evidence, explicitly non-mergeable).
+- **Hold for current-main integration:** #193. Its exact-head CI workflows passed, and its diff carries the canonical Drive-source-only correction plus source-bound one-shot authorization and freeze protections. However, its branch diverges from current `main`: 25 commits ahead / 158 behind, merge base `8139d241c431257611fc17671fe6282e7fa5272b`. It also adds a Production migration that has not been applied, no authorization row/token exists, and no review submissions exist. Do not merge this stale branch wholesale. Re-port/rebase its narrowly required code against current `main`, run fresh checks, and keep migration execution separately gated.
+- **Hold:** #198 is documentation-only but remains draft and is based on an earlier baseline; its assertions need refresh against this checkpoint before merge.
+- **Hold:** #195 dependency remediation has four reported Actions successes and a stated production audit of 8 moderate / 0 high / 0 critical, but Vercel Preview is rate-limited and the branch is not yet verified as a current-main composition. Do not merge a stale dependency tree without current-main lockfile reconciliation and a fresh deploy/build path.
+- **Hold:** #176/#178/#197 dashboard/freeze/runtime changes overlap. Select one current-main composition and preserve current-vs-historical provenance; do not merge overlapping branches as a bundle.
+- **No Production, Neon, learner-data, migration, OAuth, source-trigger, Teacher Authority, or automation-unfreeze action was performed.** `PIPELINE_AUTOMATION_FROZEN=true` remains the governing freeze.
+
+### Roadmap — remaining work in execution order
+
+**P0 — Restore a trustworthy current-main baseline (repository integration).**
+1. Port #193's fail-closed canonical Drive source requirement and one-shot authorization design onto a fresh branch from current `main`; reconcile the route, schema, migration, tests and docs against current files. The source-bound authorization remains default-off. No migration or token provisioning in this step.
+2. Reconcile #176/#178/#197 into one current-main dashboard/freeze/data-provenance change. Keep the automatic ingestion freeze intact and do not mix in the manual one-shot witness unless its tests and migration are independently reviewed.
+3. Reconcile #168/#177/#195 into one lockfile lineage. Run `npm ci`, production dependency audit, full required Actions, and obtain a fresh Preview/deployment result. The known #195 report is 8 moderate / 0 high / 0 critical; not zero vulnerabilities.
+4. Refresh the canonical return point and audit register after each merge. Close or mark superseded only after exact-main read-back proves the replacement is present.
+
+**P1 — Recover and reconcile operational access/evidence.**
+5. Obtain fresh Neon read-only verification through the authorized management path; reconcile the 20/20 migration ledger report, 16/20 source checksum verification, four unresolved historical migration sources, and Prisma/Production schema drift. The prior report is evidence of an earlier inspection, not a fresh read in this checkpoint.
+6. Reconcile Issue #112 Gates A/B/C against current evidence and update its stale SHAs/state. Do not infer gate closure from PR CI or deployment status.
+7. Verify Vercel Production alias and served SHA through Vercel management/runtime evidence. GitHub Actions or Preview success is not Production proof.
+
+**P2 — Execute one controlled Machine witness only after gates.**
+8. Confirm authorized test account, learner, canonical Drive source identity, provider/model availability and deployment SHA. Gustavo's real source remains the first witness target.
+9. Only after Gates A/B and separate account-owner authorization, perform the one controlled shared-Machine run. Capture sourceFileId, transcriptId, shared PipelineRun, trigger origin, provider/model attempt provenance, artifacts, deterministic gates and read-back. Stop at the persisted candidate-specific Teacher Authority task; only the teacher decides.
+10. Assess automatic Drive/Meet entrance separately after manual proof. Keep `PIPELINE_AUTOMATION_FROZEN=true` until its own Production witness and activation gate. Meet OAuth reauthorization remains a separate owner-authorized dependency.
+
+### Remaining effort — honest scope estimate
+
+- Repository reconciliation: **in progress; not fully inventoried**. #106 is complete; the current-main port/rebase and overlap composition above remain.
+- Production/Neon verification: **not complete in this checkpoint**; the earlier read-only snapshot needs fresh confirmation and unresolved source/schema items remain.
+- Full Machine E2E witness: **not yet demonstrated by this execution**; no new candidate, ValidationTask or Teacher Authority decision was produced.
+- Automatic ingestion/Meet activation: **not authorized and not complete**.
+
+There is no defensible single percentage for completion: code integration, Production evidence, schema reconciliation and pedagogical authority are separate gates. The next measurable milestone is a current-main PR for the fail-closed manual source path, with fresh CI and a reviewable migration plan—not a Production trigger.
+
+**Control rule:** merge only a current-main, non-overlapping, reviewed change with exact-head checks; merging code never authorizes migration, deployment, source execution, learner-state mutation, Teacher Authority, or automation unfreeze.
