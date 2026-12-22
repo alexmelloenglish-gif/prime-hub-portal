@@ -30,7 +30,7 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 A conta das PRs autorais fecha: 71 + 25 + 31 = 127. Os 56 registros autorais não merged (25 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
 ## 3. PRs abertas — 25 registros autorais (+ 15 Dependabot)
-| #218 | Autorização de rotas de jornada por relação conta-aluno | OPEN/DRAFT | 8/0 | Gustavo autorizado; Cláudio bloqueado por ausência de relação; 4/4 checks aprovados no head atual |
+| #218 | Autorização de rotas + witness G6 conta-aluno | OPEN/DRAFT | 11/0 | Inclui witness Postgres descartável; 5 checks do head atual queued |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; checks ainda em andamento |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 6/0 | Remove CTA learner-only da rota family; checks do novo head ainda queued |
@@ -269,7 +269,7 @@ Checks lidos diretamente nos heads atuais:
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | Preview Comments PASS; 3 checks QUEUED após remover CTA family→learner | Manter Draft até checks exatos passarem e revisão do fallback |
-| #218 | true | 4/4 checks concluídos com sucesso no head atual | Candidata forte a merge após revisão humana; IDs de sessão→User e vínculos confirmados; Cláudio bloqueado sem relação ativa |
+| #218 | true | Preview Comments PASS; 4 checks QUEUED no head atual | Manter Draft; aguardar G6 disposable witness + runtime/contract checks; vínculos Gustavo/Eduarda confirmados |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
