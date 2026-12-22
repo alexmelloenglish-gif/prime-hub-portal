@@ -1204,3 +1204,14 @@ There is no defensible single percentage for completion: code integration, Produ
 - This narrow PR deliberately does not include #193's schema/migration or one-shot authorization mechanism. It closes the unsafe raw-transcript fallback only; it does not authorize source execution or prove a Machine witness.
 
 **Latest canonical-document update commit:** this section is appended after the earlier 22-Dec roadmap; update the top-level HEAD again on the next checkpoint. No Production or learner-state operation occurred.
+
+
+### 2026-12-22 — PR #206 merged and predecessor retired
+
+- **Merged:** [PR #206](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/206), squash commit `047bccae41c6c46ff9380873f42e143e7cc4a942`. It rejects manual Learning Machine requests without a nonblank canonical Drive `sourceFileId` and removes caller-supplied raw transcript parsing.
+- Exact head `20281bbe3ad022d16bff7ced17d7eed35c433c9c`: all four GitHub checks completed successfully (Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract, Vercel Preview Comments). This is CI evidence for the tested commit, not a Production witness or a live source execution.
+- PR #192 is now superseded by the merged current-main port and must not be merged separately. Its broader successor #193 remains separately gated; no one-shot token/migration was included in #206.
+- Current `main` after merge: `97bf07f026f252145a9609bd8613ca4719c0a55f` at the last read. The PR's base moved by one documentation-only commit during validation; GitHub accepted the exact-head squash merge.
+- No Production deployment promotion, database write/migration, learner-data change, Google Drive source trigger, Teacher Authority decision, OAuth change, or automation unfreeze occurred. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged.
+
+**Next integration target:** reconcile the competing Lot H dependency branches (#168/#177/#195) into one current-main lockfile lineage, then reconcile dashboard provenance/Firebase isolation (#169/#170/#176/#178/#197) without weakening the operational freeze. Do not merge either family as overlapping bundles.
