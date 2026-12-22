@@ -1,8 +1,8 @@
-# Issue #58 — 11 November 2026 reconciliation addenda (historical archive)
+# Issue #58 — 11–16 November 2026 reconciliation addenda (historical archive)
 
 **Source:** PR #171, branch `docs/issue-58-current-state-reconciliation-2026-11-11`, head `7e3798847e95a8e704e604beeb4e19358403d1c5`.
 
-**Purpose:** Preserve the six append-only addenda that were present in PR #171 but absent from the corresponding files on current `main`. The original documents remain authoritative for their later December updates. This archive preserves the November evidence without overwriting or reordering current return-point notices.
+**Purpose:** Preserve the six append-only historical tails present in PR #171 (initial corrections from 11–12 November, with subsequent updates through 16 November) that were absent from the corresponding files on current `main`. The original documents remain authoritative for their later December updates. This archive preserves the full chronology without overwriting or reordering current return-point notices.
 
 **Status boundary:** Historical evidence only. These addenda do not authorize GL-003, Production triggers, deployments, migrations, learner replay, Teacher Authority actions, or unfreezing automation. The December 2026 return point and live gates supersede all operational claims below.
 
