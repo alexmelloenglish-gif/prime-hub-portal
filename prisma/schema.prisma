@@ -635,3 +635,98 @@ model AgentCoordinationEvent {
   @@index([repo, issueNumber, createdAt])
   @@map("agent_coordination_events")
 }
+
+
+// LEGACY AUTHORITY FIREWALL TABLES
+// These tables were created in Production by migration 20260912031500.
+// They are retained for schema/migration parity and historical data preservation.
+// Do not use these models in application code: the active path is EvidenceCandidate
+// and the current canonical learning-record workflow.
+model IntelligenceCandidateRecord {
+  id               String                         @id
+  candidateKey     String                         @unique
+  lessonId         String
+  studentEmail     String
+  sourceType       String
+  sourceRef        String
+  sourceHash       String
+  sourceOccurredAt DateTime?
+  candidateType    String
+  payload          Json
+  provenance       Json
+  authorityStatus  String                         @default("candidate")
+  requiresReview   Boolean                        @default(true)
+  generatedBy      String                         @default("ai")
+  promptVersion    String?
+  processorVersion String?
+  generatedAt      DateTime                       @default(now())
+  createdAt        DateTime                       @default(now())
+  reviewTransition IntelligenceReviewTransition?
+  canonicalization IntelligenceCanonicalization?
+
+  @@index([studentEmail, lessonId])
+  @@index([createdAt])
+  @@ignore
+  @@map("intelligence_candidate_records")
+}
+
+model IntelligenceReviewTransition {
+  id                  String                         @id
+  candidateRecordId   String                         @unique
+  decision            String
+  authorityTransition String
+  reviewerId          String
+  reviewerRole        String                         @default("teacher")
+  reason              String?                        @db.Text
+  reviewedPayload     Json?
+  reviewedAt          DateTime                       @default(now())
+  createdAt           DateTime                       @default(now())
+  candidate           IntelligenceCandidateRecord    @relation(fields: [candidateRecordId], references: [id], onDelete: Restrict)
+  canonicalization    IntelligenceCanonicalization?
+
+  @@index([decision, reviewedAt])
+  @@index([reviewerId, reviewedAt])
+  @@ignore
+  @@map("intelligence_review_transitions")
+}
+
+model IntelligenceCanonicalization {
+  id                    String                           @id
+  candidateRecordId     String                           @unique
+  reviewTransitionId    String                           @unique
+  canonicalRecordKey    String                           @unique
+  studentEmail          String
+  lessonId              String
+  canonicalPayload      Json
+  canonicalizedBy       String
+  authorityStatus       String                           @default("canonical")
+  canonicalizedAt       DateTime                         @default(now())
+  createdAt             DateTime                         @default(now())
+  candidate             IntelligenceCandidateRecord      @relation(fields: [candidateRecordId], references: [id], onDelete: Restrict)
+  reviewTransition      IntelligenceReviewTransition     @relation(fields: [reviewTransitionId], references: [id], onDelete: Restrict)
+  authorizedProjection  IntelligenceAuthorizedProjection?
+
+  @@index([studentEmail, lessonId])
+  @@index([canonicalizedAt])
+  @@ignore
+  @@map("intelligence_canonicalizations")
+}
+
+model IntelligenceAuthorizedProjection {
+  id                 String                       @id
+  canonicalizationId String                       @unique
+  projectionKey      String
+  status             String                       @default("authorized_not_projected")
+  authorizedBy       String
+  authorizedAt       DateTime                     @default(now())
+  projectedAt        DateTime?
+  targetRef          String?
+  errorMessage       String?                      @db.Text
+  createdAt          DateTime                     @default(now())
+  updatedAt          DateTime                     @updatedAt
+  canonicalization   IntelligenceCanonicalization @relation(fields: [canonicalizationId], references: [id], onDelete: Restrict)
+
+  @@index([status, authorizedAt])
+  @@ignore
+  @@map("intelligence_authorized_projections")
+}
