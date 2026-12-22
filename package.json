@@ -66,6 +66,6 @@
     "eslint": "^8.56.0",
     "eslint-config-next": "^15.0.0",
     "postcss": "^8.4.32",
-    "typescript": "^5.3.3"
+    "typescript": "^7.1.2"
   }
 }
