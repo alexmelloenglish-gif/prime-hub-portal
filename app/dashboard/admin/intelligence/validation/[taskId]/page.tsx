@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { getPrismaClient } from '@/lib/prisma'
+import { recordTeacherAuthorityDecision } from '@/lib/teacher-authority-decision'
 import { runG2RuntimeProof } from '@/lib/g2-runtime-proof'
 import { runG3RuntimeProof } from '@/lib/g3-runtime-proof'
 import { runG4RuntimeProof } from '@/lib/g4-runtime-proof'
@@ -199,6 +200,16 @@ async function decideValidation(formData: FormData) {
   const prisma = getPrismaClient()
   const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
   if (!task) return
+
+  if (task.type === 'canonical_learning_record_authority') {
+    await recordTeacherAuthorityDecision({
+      taskId,
+      reviewerId: session.user.id,
+      decision: decision as 'approved' | 'rejected',
+      reason: String(formData.get('reason') || '').trim() || undefined,
+    })
+    redirect(`/dashboard/admin/intelligence/validation/${taskId}`)
+  }
 
   await prisma.validationTask.update({
     where: { id: taskId },
