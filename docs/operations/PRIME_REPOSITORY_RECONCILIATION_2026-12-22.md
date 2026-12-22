@@ -275,6 +275,43 @@ Checks lidos diretamente nos heads atuais:
 
 **Linha manual witness:** #193 introduz autorização one-shot e migration. O check de GitHub informa `mergeable=false`; apesar de checks sintéticos verdes, não há fundamento para mesclar. A PR #206 já resolveu a exigência de sourceFileId canônico em rota manual; não confundir esse fechamento com autorização durável one-shot.
 
+### 11.6 Achados de requisitos pedagógicos e autoridade — comparação de arquivos na main
+
+**PR #46 — guardrails CEFR, ObservationDebt e self-correction: NÃO SUPERADA; requisito continua aberto.**
+
+- Os três módulos adicionados por #46 (`lib/narrative/cefr-authority.ts`, `lib/narrative/observation-debt.ts`, `lib/narrative/self-correction.ts`) não existem na main.
+- O handoff canônico da main ainda marca ObservationDebt reconciliation e CEFR authority regression coverage como pendentes; self-correction amplo também não está provado.
+- A PR #46 declara no próprio handoff que a biblioteca/self-test foram implementados, mas integração com shared runner e persistência durável continuavam abertas.
+- Decisão: não fechar como superseded. Preservar como implementação de referência e portar seletivamente os guardrails + testes para a arquitetura atual, sem afirmar integração completa. Requer revisão do algoritmo e integração com o shared runner atual; merge da branch inteira não recomendado.
+
+**PR #30 — extração pedagógica não-lossy: DELTA AINDA AUSENTE NO CONTRATO ATUAL.**
+
+- A PR acrescenta campos de produção do aluno, produções bem-sucedidas, instabilidade/erros, scaffolding, uptake, correções com source span, boundaries e próximas verificações.
+- O `PromptOneOutput.presentation_candidates` atual na main ainda contém essencialmente `class_report_facts`, `student_facing_summary`, `vocabulary_candidates`, `grammar_focus_candidates` e homework. Os campos adicionais de #30 não estão no tipo atual.
+- O prompt atual já tem contratos de EvidenceCandidate, LearningSignalProposal e TeacherInsightProposal; isso não prova que os detalhes de aprendizagem da fonte sejam preservados sem perda.
+- Decisão: não classificar #30 como superada. Portar o contrato de extração rico e as instruções source-grounded para o Prompt 1 atual, depois adaptar os consumidores e adicionar regressões. Não mesclar a branch antiga diretamente porque contratos e prompts evoluíram.
+
+**PR #18 — Candidate Record / Review / publication firewall: SEMÂNTICA PARCIALMENTE PRESENTE, MODELO EXATO NÃO ADOTADO.**
+
+- A main possui `EvidenceCandidate`, `LearningSignalProposal`, `TeacherInsightProposal`, eventos de revisão, `CanonicalLearningRecord`, `CanonicalizationProvenance` e projeções canônicas.
+- Não existe `IntelligenceCandidateRecord` nem `intelligence_candidate_records` na schema atual.
+- A main já registra decisão humana e mantém `canonicalEvidenceCreated=false` em fluxos de review; portanto parte da intenção de #18 está representada por modelos atuais, sem usar o modelo novo proposto.
+- Decisão: NÃO mesclar a migration/schema de #18 em bloco, pois duplicaria conceitos e criaria uma segunda família de candidatos. Auditar a matriz de transições da #18 contra EvidenceCandidate → review event → canonicalization → projection; portar somente regras de autoridade ausentes.
+
+**PR #19 — captura Meet/Gemini para CandidateRecord: NÃO MERGEAR COMO ESTÁ.**
+
+- A branch contém rotas e páginas de witness Preview específicas da Valeria, IDs de fonte/aluno fixos e configuração de autenticação/runtime de Preview.
+- O fluxo de captura pode conter ideias úteis, mas a implementação de witness e rotas específicas de Preview não é código de produto genérico.
+- A main já possui `lib/drive-reconciliation.ts`, ingestão canônica e contratos compartilhados para fontes Drive.
+- Decisão: preservar o histórico de experimento; extrair apenas requisitos genéricos que ainda faltem na captura canônica. Não portar rotas, credenciais, URLs, identidade de aluno nem migration duplicada.
+
+**PR #35/#36/#37 — Young Learner / G6: infraestrutura em parte incorporada; execução ainda requer prova.**
+
+- A main tem `AccountLearnerRelation` e `AccountLearnerRelationEvent`, além do contrato de acesso de 21/09; isso cobre a base de dados e a política de múltiplas contas para um aluno.
+- A main não contém os antigos módulos `lib/g6-canonical-consumer.ts` e `lib/canonical-learner-directory.ts`; as rotas atuais não podem presumir que a antiga implementação G6 esteja ativa.
+- Os arquivos de autorização Gustavo preservam a decisão explícita de duas contas distintas, mas a presença do JSON não prova que as relações correspondentes estejam provisionadas no banco Production.
+- Decisão: não mesclar #35/#36/#37 integralmente. Usar #35 como proveniência da autorização aprovada e #36/#37 como especificação/testes históricos; validar o caminho atual de leitura das relações e os registros reais antes de afirmar G6 concluído. PR #218 é uma correção atual de aplicação da autoridade nas rotas, não substitui o provisionamento.
+
 ## 10. Evidências GitHub
 
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42
