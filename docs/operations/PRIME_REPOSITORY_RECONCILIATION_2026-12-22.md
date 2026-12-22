@@ -30,7 +30,7 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 A conta das PRs autorais fecha: 71 + 25 + 31 = 127. Os 56 registros autorais não merged (25 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
 ## 3. PRs abertas — 25 registros autorais (+ 15 Dependabot)
-| #218 | Autorização de rotas de Gustavo por relação conta-aluno | OPEN/DRAFT | 7/0 | Relações reais de Gustavo confirmadas em leitura Neon; checks do último head ainda em andamento; manter Draft até conclusão |
+| #218 | Autorização de rotas de jornada por relação conta-aluno | OPEN/DRAFT | 8/0 | Gustavo autorizado; Cláudio bloqueado por ausência de relação; 4/4 checks aprovados no head atual |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 5/0 | Port seletivo da #110; CI em andamento; fecha corrida de decisões e verifica hash antes da aprovação |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 5/0 | Candidato de correção; checks verdes no head observado; revisar comportamento de fallback e conteúdo por aluno antes de sair de Draft |
@@ -212,7 +212,7 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 ### 11.1 Novas PRs de correção
 
 - **#217:** 5 commits ahead, 0 behind, 3 arquivos. Head `c30a3584...`; os quatro checks `Vercel Preview Comments`, `Student Dashboard Contract`, `golden-runtime-witness` e `coordination-runtime-witness` concluíram com sucesso; GitHub informa mergeable=true. Recomendação: candidata a merge após revisão funcional do fallback para outros alunos e conferência do Preview. Não declarar portabilidade de Family Journey completa.
-- **#218:** após retirar a rota de Cláudio do escopo, 7 commits ahead, 0 behind, 5 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
+- **#218:** 8 commits ahead, 0 behind, 6 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
 
