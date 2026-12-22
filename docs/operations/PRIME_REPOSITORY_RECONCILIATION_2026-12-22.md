@@ -453,11 +453,11 @@ Consequências para a decisão das PRs:
 
 | PR | Ahead/behind main | Mergeable | Checks observados | Decisão |
 |---:|---:|---|---|---|
-| #100 | 4/210 | true | Preview, Dashboard e Coordination PASS; Golden Runtime FAIL | Não mergear; predecessora da #196 e witness vermelho |
+| #100 | 4/210 | true | Preview, Dashboard e Coordination PASS; Golden Runtime FAIL porque falta `scripts/golden-runtime-witness-redaction-self-test.mjs` no branch | Não mergear; predecessor da #196 e branch obsoleta frente ao witness atual |
 | #107 | 4/188 | true | 4/4 PASS | Não mergear isolada; escopo sobreposto à #196 |
 | #168 | 7/178 | true | 6/6 PASS; dependency issue upsert skipped | Não mergear; predecessora da #195 |
 | #169 | 37/178 | false | 7/7 PASS | Não mergear branch ampla; #197 é mais focada e menos antiga |
-| #170 | 3/178 | false | Audit FAIL; outros checks PASS | Não mergear; snapshot Neon mais antigo, sobreposto à #178/#194 |
+| #170 | 3/178 | false | Read-only production audit FAIL (9 high); outros checks PASS | Não mergear; snapshot Neon mais antigo, sobreposto à #178/#194 |
 | #177 | 3/177 | true | 6/6 PASS; issue upsert skipped | Não mergear isolada; predecessora da #195 |
 | #198 | 2/20 | false | 4/4 PASS | Não mergear branch stale; portar apenas fatos que ainda não estejam nos docs atuais, corrigidos para 22/12 |
 | #199 | 1/20 | true | 4/4 PASS | Não mergear: handoff histórico contém status/PRs já superados; manter como proveniência |
