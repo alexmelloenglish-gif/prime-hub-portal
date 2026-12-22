@@ -33,7 +33,7 @@ A conta das PRs autorais fecha: 71 + 25 + 31 = 127. Os 56 registros autorais nã
 | #218 | Autorização de rotas de jornada por relação conta-aluno | OPEN/DRAFT | 8/0 | Gustavo autorizado; Cláudio bloqueado por ausência de relação; 4/4 checks aprovados no head atual |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 5/0 | Port seletivo da #110; CI em andamento; fecha corrida de decisões e verifica hash antes da aprovação |
-| #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 5/0 | Candidato de correção; checks verdes no head observado; revisar comportamento de fallback e conteúdo por aluno antes de sair de Draft |
+| #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 6/0 | Remove CTA learner-only da rota family; checks do novo head ainda queued |
 
 
 | PR | Frente | Estado | Commits únicos vs main | Disposição inicial |
@@ -211,7 +211,7 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 
 ### 11.1 Novas PRs de correção
 
-- **#217:** 5 commits ahead, 0 behind, 3 arquivos. Head `c30a3584...`; os quatro checks `Vercel Preview Comments`, `Student Dashboard Contract`, `golden-runtime-witness` e `coordination-runtime-witness` concluíram com sucesso; GitHub informa mergeable=true. Recomendação: candidata a merge após revisão funcional do fallback para outros alunos e conferência do Preview. Não declarar portabilidade de Family Journey completa.
+- **#217:** 6 commits ahead, 0 behind, 3 arquivos. Head `66d6acb0...`; o último commit retirou o CTA de check-in learner-only da página family, que é acessada por responsável. Preview Comments passou; os outros três checks estão QUEUED no head exato. GitHub informa mergeable=true. Recomendação: candidata a merge após checks e revisão funcional do fallback para outros alunos. Não declarar portabilidade de Family Journey completa.
 - **#218:** 8 commits ahead, 0 behind, 6 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
@@ -268,7 +268,7 @@ Checks lidos diretamente nos heads atuais:
 
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
-| #217 | true | 4/4 concluídos com sucesso | Manter candidata; revisar UX/fallback e Preview |
+| #217 | true | Preview Comments PASS; 3 checks QUEUED após remover CTA family→learner | Manter Draft até checks exatos passarem e revisão do fallback |
 | #218 | true | 4/4 checks concluídos com sucesso no head atual | Candidata forte a merge após revisão humana; IDs de sessão→User e vínculos confirmados; Cláudio bloqueado sem relação ativa |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
