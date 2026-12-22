@@ -62,3 +62,19 @@ Os seis PDFs individuais são exportações criadas nesta recuperação para fac
 Esta recuperação é documental. Nenhuma escrita em Production, alteração de learner data, migração, deploy, comunicação a famílias ou ativação de automação foi executada. `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado. PR #42 não foi mergeada.
 
 **Estado:** artefatos de referência recuperados e inventariados; implementação/runtime permanecem sujeitos às lacunas e gates já descritos no ponto único de retomada.
+
+
+## 8. Arquivamento dos seis produtos em `main`
+
+Além do registro de recuperação, o conteúdo integral foi preservado no repositório em Markdown:
+
+- Consolidado: `docs/operations/PRIME-LM-v2.1_FINAL_REPLAY_OUTPUTS_2026-09-20.md` — commit `84983aca505eeae425fa04449ff9b67f0363fe2c`.
+- Pasta de produtos: `docs/operations/prime-lm-v2.1-replay-outputs-2026-09-20/`
+  - `01_Final_Replay_Dashboard.md` — `c044ddb9ebc0e404962e39f4cef7249cc36b18ba`
+  - `02_Final_Replay_Portfolio.md` — `c1868e9417d1a74d2d159453112f5875424be1fb`
+  - `03_Final_Learning_Narrative.md` — `ecf97cfd321598d43cd08f830502dd31500be5df`
+  - `04_Final_Progress_State_Model.md` — `b231081521c4f25d1a77351958a691362bcddbc0`
+  - `05_Final_Next_Lesson_Brief.md` — `d67e5463df509b73ad8d0522d900fd05878999b3`
+  - `06_Final_Audit_Manifest.md` — `f8d1115cc7e9adf45cd69b56b75d910fec32f2ea`
+
+Esses arquivos são preservações textuais recuperadas do consolidado Perplexity. A execução original PDF permanece separadamente preservada no pacote de entrega ao usuário. O arquivamento dos Markdown não altera o status `REFERENCE CERTIFICATION` nem autoriza qualquer operação de Production.
