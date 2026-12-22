@@ -211,7 +211,7 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 
 ### 11.1 Novas PRs de correção
 
-- **#217:** 6 commits ahead, 0 behind, 3 arquivos. Head `66d6acb0...`; o último commit retirou o CTA de check-in learner-only da página family, que é acessada por responsável. Preview Comments passou; os outros três checks estão QUEUED no head exato. GitHub informa mergeable=true. Recomendação: candidata a merge após checks e revisão funcional do fallback para outros alunos. Não declarar portabilidade de Family Journey completa.
+- **#217:** 7 commits ahead, 0 behind, 3 arquivos. Head `9b67b5ee...`; o último commit corrigiu a regressão do self-test para exigir que o CTA learner-only não apareça na página family. Preview Comments passou; Student Dashboard Contract e os dois runtime witnesses estão IN_PROGRESS. GitHub informa mergeable=true. Recomendação: candidata a merge após checks e revisão funcional do fallback para outros alunos. Não declarar portabilidade de Family Journey completa.
 - **#218:** 8 commits ahead, 0 behind, 6 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
@@ -261,15 +261,15 @@ Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válid
 
 ### 11.5 Estado de checks e revisão técnica das PRs de dezembro
 
-- **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Student Dashboard Contract, Agent Coordination Bus, Coordination Runtime Witness e Golden Runtime Witness passaram; `Read-only production dependency audit` falhou. Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. Recomendação: candidata importante de reconciliação; NÃO mesclar até entender/corrigir o audit vermelho e concluir revisão do schema. Não executar migration em Production.
-- **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; Preview Comments passou, Student Dashboard Contract e dois runtime witnesses estão IN_PROGRESS/QUEUED na leitura mais recente. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata de segurança; NÃO mesclar até typecheck, G2 self-test e checks exatos passarem.
+- **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Student Dashboard Contract, Agent Coordination Bus, Coordination Runtime Witness e Golden Runtime Witness passaram; `Read-only production dependency audit` falhou com 38 vulnerabilidades (15 high, 2 critical, 20 moderate, 1 low). Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. A falha não é causada pela migration; indica dívida de dependências no baseline. #195 é a candidata de correção que reduz o audit para 8 moderadas/0 high no head observado, mas precisa rebase. Recomendação: não mesclar #219 antes de resolver o audit ou de uma decisão explícita de exceção; não executar migration em Production.
+- **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; os quatro checks observados (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. O read-only dependency audit não foi emitido para esse head, portanto não há evidência de audit verde. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata de segurança; manter Draft até revisão do diff e confirmar se o audit é exigido para esta mudança.
 
 Checks lidos diretamente nos heads atuais:
 
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
-| #217 | true | Preview Comments PASS; 3 checks QUEUED após remover CTA family→learner | Manter Draft até checks exatos passarem e revisão do fallback |
-| #218 | true | Preview Comments PASS; 4 checks QUEUED no head atual | Manter Draft; aguardar G6 disposable witness + runtime/contract checks; vínculos Gustavo/Eduarda confirmados |
+| #217 | true | Preview Comments PASS; 3 checks IN_PROGRESS | Manter Draft até checks exatos passarem e revisão do fallback |
+| #218 | true | Runtime/Contract IN_PROGRESS; Read-only dependency audit FAIL (15 high, 2 critical) | Manter Draft; resolver dívida de dependências antes do merge; G6 witness ainda em execução |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
