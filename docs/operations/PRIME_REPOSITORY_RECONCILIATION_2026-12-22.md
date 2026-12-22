@@ -33,8 +33,8 @@ A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais nã
 | #218 | Autorização de rotas + witness G6 conta-aluno | OPEN/DRAFT | 11/0 | Inclui witness Postgres descartável; 5 checks do head atual queued |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; checks ainda em andamento |
-| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 23/0 | Documento de reconciliação; preserva registro D0-D3 do outro agente; 2 arquivos, sem código |
-| #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 6/0 | Remove CTA learner-only da rota family; checks do novo head ainda queued |
+| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 30/0 | Documento de reconciliação + archive dos addenda #171 + D0-D3; 3 arquivos, sem código |
+| #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 7/0 | Remove CTA learner-only da rota family; 4/4 checks aprovados |
 
 
 | PR | Frente | Estado | Commits únicos vs main | Disposição inicial |
@@ -212,7 +212,7 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 
 ### 11.1 Novas PRs de correção
 
-- **#217:** 7 commits ahead, 0 behind, 3 arquivos. Head `9b67b5ee...`; o último commit corrigiu a regressão do self-test para exigir que o CTA learner-only não apareça na página family. Preview Comments passou; Student Dashboard Contract e os dois runtime witnesses estão IN_PROGRESS. GitHub informa mergeable=true. Recomendação: candidata a merge após checks e revisão funcional do fallback para outros alunos. Não declarar portabilidade de Family Journey completa.
+- **#217:** 7 commits ahead, 0 behind, 3 arquivos. Head `9b67b5ee...`; o último commit corrigiu a regressão do self-test para exigir que o CTA learner-only não apareça na página family. Os quatro checks (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. GitHub informa mergeable=true. Recomendação: candidata forte a merge após revisão humana final do fallback para outros alunos. Não declarar portabilidade de Family Journey completa.
 - **#218:** 8 commits ahead, 0 behind, 6 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
@@ -271,7 +271,7 @@ Checks lidos diretamente nos heads atuais:
 
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
-| #217 | true | Preview Comments PASS; 3 checks IN_PROGRESS | Manter Draft até checks exatos passarem e revisão do fallback |
+| #217 | true | 4/4 checks PASS | Candidata forte a merge após revisão humana do fallback e do Preview |
 | #218 | true | G6 + Golden Runtime + Coordination + Dashboard Contract PASS; Read-only production audit FAIL (2 critical, 12 high) | Manter Draft; resolver dívida de dependências antes do merge |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
