@@ -262,6 +262,8 @@ Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válid
 
 ### 11.5 Estado de checks e revisão técnica das PRs de dezembro
 
+**Detalhe do artefato de audit de #219:** os dois pacotes classificados como critical são `cross-spawn` e `websocket-driver`. Os 12 pacotes high são `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/cli-config`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js` e `zod`. O relatório marca correção disponível para todos; `@vercel/oidc` requer 6.0.7 (major) e `next` 16.5.3 (major) para resolver parte das cadeias. Portanto, a falha é dívida real do baseline de dependências, não falha da migration/schema #219.
+
 - **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Student Dashboard Contract, Agent Coordination Bus, Coordination Runtime Witness e Golden Runtime Witness passaram; `Read-only production dependency audit` falhou com 38 vulnerabilidades (15 high, 2 critical, 20 moderate, 1 low). Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. A falha não é causada pela migration; indica dívida de dependências no baseline. #195 é a candidata de correção que reduz o audit para 8 moderadas/0 high no head observado, mas precisa rebase. Recomendação: não mesclar #219 antes de resolver o audit ou de uma decisão explícita de exceção; não executar migration em Production.
 - **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; os quatro checks observados (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. O read-only dependency audit não foi emitido para esse head, portanto não há evidência de audit verde. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata de segurança; manter Draft até revisão do diff e confirmar se o audit é exigido para esta mudança.
 
@@ -270,7 +272,7 @@ Checks lidos diretamente nos heads atuais:
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | Preview Comments PASS; 3 checks IN_PROGRESS | Manter Draft até checks exatos passarem e revisão do fallback |
-| #218 | true | G6 + Golden Runtime + Coordination + Dashboard Contract PASS; Read-only dependency audit FAIL (15 high, 2 critical) | Manter Draft; resolver dívida de dependências antes do merge |
+| #218 | true | G6 + Golden Runtime + Coordination + Dashboard Contract PASS; Read-only production audit FAIL (2 critical, 12 high) | Manter Draft; resolver dívida de dependências antes do merge |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
