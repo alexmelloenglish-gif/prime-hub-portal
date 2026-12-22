@@ -61,7 +61,14 @@ assert(validationPage.includes('Approve canonical authority'), 'canonical author
 
 assert(validationPage.includes('recordTeacherAuthorityDecision'), 'canonical authority decisions must use the atomic decision service')
 assert(validationPage.includes("task.type === 'canonical_learning_record_authority'"), 'only canonical authority tasks may use the dedicated decision service')
-assert(authorityDecision.includes('tx.
+assert(authorityDecision.includes('prisma.$transaction'), 'teacher decision must be transactional')
+assert(authorityDecision.includes('tx.validationTask.updateMany'), 'teacher decision must use a conditional update')
+assert(authorityDecision.includes("where: { id: task.id, status: 'pending', decision: null }"), 'decision must win only from the pending state')
+assert(authorityDecision.includes("canonicalAuthorityDraftHash(suggestedValue"), 'decision must validate the exact suggested payload hash')
+assert(authorityDecision.includes("['teacher', 'admin'].includes(reviewer.role)"), 'reviewer authority must come from persisted User role')
+assert(authorityDecision.includes("['PipelineRun', 'TeacherDecisionPackage'].includes(task.entityType)"), 'canonical decisions must be limited to supported authority task entities')
+assert(authorityDecision.includes('idempotentReplay: true'), 'identical decision replay must be idempotent')
+assert(authorityDecision.includes("eventType: 'TeacherAuthorityDecisionRecorded'"), 'PipelineRun decisions must leave a durable authority event')
 
 assert(runtimeProof.includes("canonicalizeLearningRecord(command)"), 'runtime proof must execute canonicalization through the G2 service')
 assert(runtimeProof.match(/canonicalizeLearningRecord\(command\)/g)?.length === 2, 'runtime proof must replay the same canonicalization command exactly twice')
