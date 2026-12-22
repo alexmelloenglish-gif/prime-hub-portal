@@ -449,6 +449,21 @@ Consequências para a decisão das PRs:
 
 **#46 — pedagogical guardrails:** além dos módulos ausentes, a busca na main não encontrou `formal_assessment` em código. A política CEFR está documentada, mas o handoff ainda marca regressão CEFR como pendente. Portanto, a regra formal-assessment-only ainda não tem gate de código demonstrado. O helper da #46 deve ser adaptado e ligado ao ponto atual de autoridade/canonicalization; não basta copiar uma função isolada.
 
+### 11.12 Checks dos demais PRs abertos — leitura de 22/12/2026
+
+| PR | Ahead/behind main | Mergeable | Checks observados | Decisão |
+|---:|---:|---|---|---|
+| #100 | 4/210 | true | Preview, Dashboard e Coordination PASS; Golden Runtime FAIL | Não mergear; predecessora da #196 e witness vermelho |
+| #107 | 4/188 | true | 4/4 PASS | Não mergear isolada; escopo sobreposto à #196 |
+| #168 | 7/178 | true | 6/6 PASS; dependency issue upsert skipped | Não mergear; predecessora da #195 |
+| #169 | 37/178 | false | 7/7 PASS | Não mergear branch ampla; #197 é mais focada e menos antiga |
+| #170 | 3/178 | false | Audit FAIL; outros checks PASS | Não mergear; snapshot Neon mais antigo, sobreposto à #178/#194 |
+| #177 | 3/177 | true | 6/6 PASS; issue upsert skipped | Não mergear isolada; predecessora da #195 |
+| #198 | 2/20 | false | 4/4 PASS | Não mergear branch stale; portar apenas fatos que ainda não estejam nos docs atuais, corrigidos para 22/12 |
+| #199 | 1/20 | true | 4/4 PASS | Não mergear: handoff histórico contém status/PRs já superados; manter como proveniência |
+
+Esses resultados confirmam que checks verdes e `mergeable=true` não bastam para recomendar merge: #107/#168/#177 têm checks verdes, mas são versões anteriores de linhas que possuem sucessoras mais completas. #169 tem todos os checks verdes, porém é ampla, antiga e mergeability false; #197 é a candidata focada. #100 e #170 têm falhas reais de witness/audit.
+
 ## 10. Evidências GitHub
 
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42
