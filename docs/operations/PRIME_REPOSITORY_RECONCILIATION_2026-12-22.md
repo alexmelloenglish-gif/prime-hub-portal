@@ -269,7 +269,7 @@ Checks lidos diretamente nos heads atuais:
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | Preview Comments PASS; 3 checks IN_PROGRESS | Manter Draft até checks exatos passarem e revisão do fallback |
-| #218 | true | Runtime/Contract IN_PROGRESS; Read-only dependency audit FAIL (15 high, 2 critical) | Manter Draft; resolver dívida de dependências antes do merge; G6 witness ainda em execução |
+| #218 | true | G6 + Golden Runtime + Coordination + Dashboard Contract PASS; Read-only dependency audit FAIL (15 high, 2 critical) | Manter Draft; resolver dívida de dependências antes do merge |
 | #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
