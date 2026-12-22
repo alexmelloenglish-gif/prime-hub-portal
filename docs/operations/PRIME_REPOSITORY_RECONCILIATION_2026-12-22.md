@@ -17,9 +17,9 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 
 | Objeto | Quantidade |
 |---|---:|
-| PRs do proprietário | 125 |
+| PRs do proprietário | 126 |
 | PRs do proprietário merged | 71 |
-| PRs do proprietário abertas | 23 |
+| PRs do proprietário abertas | 24 |
 | PRs do proprietário fechadas sem merge | 31 |
 | PRs Dependabot abertas/não merged | 15 |
 | Branches no repositório | 170 |
@@ -27,10 +27,11 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 | Branches sem PR autoral correspondente | 33 |
 | Branches Dependabot | 15 |
 
-A conta das PRs autorais fecha: 71 + 23 + 31 = 125. Os 54 registros autorais não merged (23 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
+A conta das PRs autorais fecha: 71 + 24 + 31 = 126. Os 55 registros autorais não merged (24 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
-## 3. PRs abertas — 23 registros autorais (+ 15 Dependabot)
+## 3. PRs abertas — 24 registros autorais (+ 15 Dependabot)
 | #218 | Autorização de rotas de Gustavo por relação conta-aluno | OPEN/DRAFT | 7/0 | Relações reais de Gustavo confirmadas em leitura Neon; checks do último head ainda em andamento; manter Draft até conclusão |
+| #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 5/0 | Candidato de correção; checks verdes no head observado; revisar comportamento de fallback e conteúdo por aluno antes de sair de Draft |
 
 
@@ -191,16 +192,16 @@ A leitura da API do GitHub foi repetida após o merge da PR #206 e após a abert
 
 | Medida | Valor atual |
 |---|---:|
-| PRs no repositório (todas as páginas da API) | 140 |
-| PRs autorais totais | 125 |
+| PRs no repositório (todas as páginas da API) | 141 |
+| PRs autorais totais | 126 |
 | PRs autorais merged | 71 |
-| PRs autorais abertas | 23 |
+| PRs autorais abertas | 24 |
 | PRs autorais fechadas sem merge | 31 |
-| PRs não merged de autoria do proprietário | 54 |
+| PRs não merged de autoria do proprietário | 55 |
 | PRs Dependabot abertas/não merged | 15 |
-| Total de PRs não merged, incluindo Dependabot | 69 |
-| Branches totais | 173 |
-| Branches não-main | 172 |
+| Total de PRs não merged, incluindo Dependabot | 70 |
+| Branches totais | 174 |
+| Branches não-main | 173 |
 | Branches Dependabot | 15 |
 | Branches sem PR correspondente, incluindo a branch deste inventário | 34 |
 | Branches sem PR correspondente, excluindo a branch deste inventário | 33 |
@@ -252,12 +253,15 @@ Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válid
 
 ### 11.5 Estado de checks e revisão técnica das PRs de dezembro
 
+- **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Preview Comments concluído, cinco checks ainda QUEUED. Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. Recomendação: candidata importante de reconciliação; NÃO mesclar até Prisma validate/generate e todos os checks terminarem, além de revisão do schema e da migration restaurada. Não executar migration em Production.
+
 Checks lidos diretamente nos heads atuais:
 
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | 4/4 concluídos com sucesso | Manter candidata; revisar UX/fallback e Preview |
 | #218 | true | No head atual: Preview Comments concluído; 3 checks IN_PROGRESS | Manter Draft; relações de Gustavo confirmadas em consulta read-only; validar session→User.id e aguardar checks |
+| #219 | true | Preview Comments concluído; 5 checks QUEUED | Manter Draft até Prisma validate/generate, self-test de checksum e todos os checks no head exato |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
 | #197 | true | Student Dashboard Contract, coordination witness e golden runtime witness concluídos com sucesso | Candidata mais focada para retirar tentativa Firestore do runtime do dashboard |
