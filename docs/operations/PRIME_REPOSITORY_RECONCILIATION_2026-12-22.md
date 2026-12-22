@@ -233,7 +233,14 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 | #214 | react-dom e @types/react-dom | Conferir versões pareadas com React e Next antes do merge |
 | #215 | tailwind-merge 2.6 → 3.7 | Major; validar conflitos de classes e UI |
 
-**Decisão geral para Dependabot:** nenhuma dessas 15 deve ser mesclada em lote. #211/#212/#210/#209 e #207/#208 precisam de trilha de compatibilidade própria. A PR #208 pode tornar-se desnecessária se a remoção de Firebase for aprovada e concluída. #200–#204 requerem validação dos workflows no runner real. O status aberto não é prova de incompatibilidade nem de segurança.
+**Leitura de checks nos heads atuais (22/12):**
+- #200, #202 e #204: todos os checks observados concluíram SUCCESS.
+- #201 e #203: falharam no check `Student Family Portfolio Supervision`; os demais checks observados passaram.
+- #205: falharam `Student Dashboard Contract`, `golden-runtime-witness`, `coordination-runtime-witness` e `Read-only production dependency audit`.
+- #207–#215: os checks centrais de Dashboard Contract / Golden Witness / Coordination Witness / Read-only dependency audit falharam nos heads observados. #211/#212 também falharam nos quatro; os restantes seguem a mesma condição de bloqueio.
+- O status `mergeable=true` de algumas PRs significa apenas que o GitHub não detectou conflito textual naquele instante; não sobrepõe checks vermelhos.
+
+**Decisão geral para Dependabot:** nenhuma dessas 15 deve ser mesclada em lote. #200/#202/#204 são candidatas a revisão final porque seus checks estão verdes, mas são atualizações major de GitHub Actions e precisam de inspeção dos workflows. #201/#203 permanecem bloqueadas pelo check de Family Portfolio. #205–#215 NÃO MERGEAR no estado atual: corrigir os checks primeiro. #211/#212/#210/#209 e #207/#208 precisam de trilha de compatibilidade própria. A PR #208 pode tornar-se desnecessária se a remoção de Firebase for aprovada e concluída.
 
 ### 11.3 Atualização das decisões de sobreposição
 
