@@ -30,7 +30,7 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 A conta das PRs autorais fecha: 71 + 23 + 31 = 125. Os 54 registros autorais não merged (23 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
 ## 3. PRs abertas — 23 registros autorais (+ 15 Dependabot)
-| #218 | Autorização de rotas de jornada por relação conta-aluno | OPEN/DRAFT | 6/0 | Candidato de segurança; fail-closed, mas exige validar relações reais, tipo de vínculo e CI; merge bloqueado |
+| #218 | Autorização de rotas de Gustavo por relação conta-aluno | OPEN/DRAFT | 7/0 | Relações reais de Gustavo confirmadas em leitura Neon; checks do último head ainda em andamento; manter Draft até conclusão |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 5/0 | Candidato de correção; checks verdes no head observado; revisar comportamento de fallback e conteúdo por aluno antes de sair de Draft |
 
 
@@ -210,7 +210,7 @@ A contagem anterior de 52 autorais não merged estava correta para o instante an
 ### 11.1 Novas PRs de correção
 
 - **#217:** 5 commits ahead, 0 behind, 3 arquivos. Head `c30a3584...`; os quatro checks `Vercel Preview Comments`, `Student Dashboard Contract`, `golden-runtime-witness` e `coordination-runtime-witness` concluíram com sucesso; GitHub informa mergeable=true. Recomendação: candidata a merge após revisão funcional do fallback para outros alunos e conferência do Preview. Não declarar portabilidade de Family Journey completa.
-- **#218:** 6 commits ahead, 0 behind, 6 arquivos. Head `5c8259c7...`; os quatro checks `Vercel Preview Comments`, `coordination-runtime-witness`, `golden-runtime-witness` e `Student Dashboard Contract` concluíram com sucesso; GitHub informa mergeable=true na leitura mais recente (corrige o estado inicial false). A implementação usa o resolver persistido `AccountLearnerRelation` e fecha acesso quando a fonte não é observável. Recomendação: candidata a merge somente após confirmar os registros reais e ativos de Gustavo/Cláudio, a semântica de `LEARNER_SELF` e `AUTHORIZED_ACCESS`, os cenários de aluno/responsável/conta não relacionada e a compatibilidade da rota de portfólio. CI verde não prova que os vínculos estejam provisionados em Production.
+- **#218:** após retirar a rota de Cláudio do escopo, 7 commits ahead, 0 behind, 5 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
 
@@ -257,7 +257,7 @@ Checks lidos diretamente nos heads atuais:
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | 4/4 concluídos com sucesso | Manter candidata; revisar UX/fallback e Preview |
-| #218 | true | 4/4 concluídos com sucesso | Manter candidata, mas validar vínculo real e rotas antes do merge |
+| #218 | true | No head atual: Preview Comments concluído; 3 checks IN_PROGRESS | Manter Draft; relações de Gustavo confirmadas em consulta read-only; validar session→User.id e aguardar checks |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
 | #197 | true | Student Dashboard Contract, coordination witness e golden runtime witness concluídos com sucesso | Candidata mais focada para retirar tentativa Firestore do runtime do dashboard |
@@ -310,7 +310,7 @@ Checks lidos diretamente nos heads atuais:
 - A main tem `AccountLearnerRelation` e `AccountLearnerRelationEvent`, além do contrato de acesso de 21/09; isso cobre a base de dados e a política de múltiplas contas para um aluno.
 - A main não contém os antigos módulos `lib/g6-canonical-consumer.ts` e `lib/canonical-learner-directory.ts`; as rotas atuais não podem presumir que a antiga implementação G6 esteja ativa.
 - Os arquivos de autorização Gustavo preservam a decisão explícita de duas contas distintas, mas a presença do JSON não prova que as relações correspondentes estejam provisionadas no banco Production.
-- Decisão: não mesclar #35/#36/#37 integralmente. Usar #35 como proveniência da autorização aprovada e #36/#37 como especificação/testes históricos; validar o caminho atual de leitura das relações e os registros reais antes de afirmar G6 concluído. PR #218 é uma correção atual de aplicação da autoridade nas rotas, não substitui o provisionamento.
+- Decisão: não mesclar #35/#36/#37 integralmente. Usar #35 como proveniência da autorização aprovada e #36/#37 como especificação/testes históricos; validar o caminho atual de leitura das relações e os registros reais antes de afirmar G6 concluído. A consulta read-only de 22/12 confirmou as duas relações Gustavo (aluno e responsável) no Neon Production; não encontrou relação para Cláudio. PR #218 foi reduzida às rotas de Gustavo e não substitui provisionamento para outros alunos.
 
 ### 11.7 Requisitos antigos cujo código já está na main — não abrir merge duplicado
 
