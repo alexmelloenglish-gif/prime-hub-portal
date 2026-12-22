@@ -1215,3 +1215,25 @@ There is no defensible single percentage for completion: code integration, Produ
 - No Production deployment promotion, database write/migration, learner-data change, Google Drive source trigger, Teacher Authority decision, OAuth change, or automation unfreeze occurred. `PIPELINE_AUTOMATION_FROZEN=true` remains unchanged.
 
 **Next integration target:** reconcile the competing Lot H dependency branches (#168/#177/#195) into one current-main lockfile lineage, then reconcile dashboard provenance/Firebase isolation (#169/#170/#176/#178/#197) without weakening the operational freeze. Do not merge either family as overlapping bundles.
+
+
+### 2026-12-22 — fresh read-only Neon Production reconciliation
+
+**Direct source read:** Neon project `holy-block-04720208` (`neon-sky-forest`), default branch `br-cold-cloud-anwml3lu` (`main`), database `neondb`, PostgreSQL 17. The project and branch are present and the branch reports READY. No database writes were performed.
+
+**Migration ledger vs repository:** Production `_prisma_migrations` contains 20 rows; all 20 have `finished_at`, none has `rolled_back_at`, and every checksum is 64 characters. The current `main` tree contains only 15 directories under `prisma/migrations`. Five migration names are present in Production's ledger but absent from the current repository migration directory:
+- `20260817000000_init_schema_baseline`
+- `20260817160000_complete_pipeline_contract`
+- `20260819070000_reconcile_legacy_schema`
+- `20260826090000_adopt_pipeline_schema`
+- `20260912031500_add_intelligence_authority_firewall`
+
+This is a source-history/reproducibility gap even though the Production ledger says those migrations completed. Their exact SQL/checksums must be recovered from authoritative history or independently reconciled; do not fabricate replacement SQL or run migrations to make the counts match.
+
+**Live Machine data:** read-only aggregate query returned 24 `pipeline_runs`: 4 `legacy/completed/non_authoritative`, 20 `legacy/failed/non_authoritative`; 0 rows have a final manifest and 0 use `executionMode='shared_machine'`. Ten transcripts exist; 9 have a non-null `sourceFileId`, all 10 have a non-null `pipelineRunId`. `evidence_candidates`, `learning_signal_proposals`, and `teacher_insight_proposals` each contain 0 rows. `validation_tasks` contains 4 rows, all pending (0 decisions recorded). This confirms no Production shared-Machine evidence chain or teacher-authorized completion is currently demonstrated.
+
+**Schema drift signal:** live Production `pipeline_runs.transcriptId` is nullable, while current `prisma/schema.prisma` declares `PipelineRun.transcriptId String` (required). This needs migration/source reconciliation before any schema write. No corrective migration is authorized or performed.
+
+**Current repository HEAD at the time of this append:** `182cf2be418292e8c598a8916866ca5349138208`. Neon branch reports `protected=false`; GitHub main branch protection also previously reported disabled. Treat procedural exact-head checks as the current safeguard; do not assume server-side branch protection.
+
+**Next actions:** recover the five missing applied migration sources and compare their SHA-256 checksums to the Production ledger; explain and reconcile nullable `transcriptId` against Prisma model and migration history; only then propose a reviewed schema plan. Preserve `PIPELINE_AUTOMATION_FROZEN=true`. No Production mutation, migration, source trigger, learner-state mutation, or Teacher Authority decision occurred.
