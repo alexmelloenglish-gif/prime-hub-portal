@@ -30,7 +30,6 @@ export default async function GustavoFamilyJourneyPage() {
       publicMode
       presentation={{
         familyLabel: 'Family Journey View • Carol & Guilherme',
-        checkInHref: '/journey/gustavo-5-lessons-7q4m9/check-in',
         learnerPromptTitle: 'Gustavo, o que VOCÊ acha da sua jornada?',
         learnerPromptBody: 'A máquina e o professor têm evidências. Mas existe uma parte que só você pode contar: como você acha que se sairia se tentasse essas coisas novamente hoje?',
         familyTitle: 'Carol & Guilherme: o que esta leitura significa?',
