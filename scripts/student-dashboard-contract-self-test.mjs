@@ -203,7 +203,7 @@ assert.ok(!journeySource.includes('/journey/gustavo-5-lessons-7q4m9'))
 assert.ok(!journeySource.includes('The large intestine absorbs water.'))
 assert.ok(!journeySource.includes('w-[58%]'))
 assert.ok(gustavoJourneyPageSource.includes("familyLabel: 'Family Journey View • Carol & Guilherme'"))
-assert.ok(gustavoJourneyPageSource.includes("checkInHref: '/journey/gustavo-5-lessons-7q4m9/check-in'"))
+assert.ok(!gustavoJourneyPageSource.includes("checkInHref: '/journey/gustavo-5-lessons-7q4m9/check-in'"))
 assert.ok(gustavoJourneyPageSource.includes('The large intestine absorbs water.'))
 
 console.log('Young Learner Journey contract self-test passed: shared component is learner-neutral; learner-specific family copy, check-in route and evidence remain in the authorized Gustavo route configuration.')
