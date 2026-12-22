@@ -94,14 +94,16 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                 o que você tentou, o que voltou, o que precisou de ajuda e o que você já começou a perceber sozinho.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href={journeyHref}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#e60023] px-5 py-3 text-sm font-black text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  FAZER MEU CHECK-IN
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {journeyHref ? (
+                  <Link
+                    href={journeyHref}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-[#e60023] px-5 py-3 text-sm font-black text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    FAZER MEU CHECK-IN
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-[#0b2c5c] shadow-sm">
                   <CalendarDays className="h-4 w-4 text-[#0057b8]" />
                   {student.attendanceRate}
