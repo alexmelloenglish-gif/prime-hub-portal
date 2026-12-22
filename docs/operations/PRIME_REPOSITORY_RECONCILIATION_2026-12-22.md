@@ -89,18 +89,18 @@ A conta das PRs autorais fecha: 71 + 24 + 31 = 126. Os 55 registros autorais nã
 | #59 | Shared Learning Machine runner + durable history | Re-trabalhada em #87/#89/#91/#93/#108; comparar contratos/código |
 | #67 | Witness coordenação wake + ACK | Mesmo head/branch de #68; duplicata de PR, não segunda implementação |
 | #66 | Golden Machine witness em Postgres descartável | Harness sintético; comparar com #108/#111, não é prova Production |
-| #46 | Guardrails CEFR, self-correction, ObservationDebt | Requisito pedagógico potencialmente relevante; verificar se foi reimplementado |
+| #46 | Guardrails CEFR, self-correction, ObservationDebt | Código e self-test não estão na main; TODO atual mantém esses gaps abertos; portar seletivamente e integrar ao runner |
 | #42 | Unified Lesson & Portfolio vNext + Awareness | 23 commits, 12 arquivos, +1483/-200. HISTORICAL PROVENANCE / NÃO MERGEAR INTEIRA; mapear requisitos, preservar dados e evidências |
 | #36 | G6 consumer authority após studentId | Sobrepõe #33/#47/#48 e validações posteriores; verificar autoridade atual |
-| #30 | Extração pedagógica rigorosa default | Alterações contracts/prompts; verificar comportamento atual |
-| #19 | Captura Meet/Gemini isolada CandidateRecord | Linha ampla; avaliar contra arquitetura atual sem reviver preview routes |
-| #18 | Candidate Record + Review Transition + publication firewall | Migration/autoridade de setembro; verificar substituição pelos fluxos atuais |
-| #1 | Preservar transcript drafts até Class Report | Verificar comportamento atual e testes |
+| #30 | Extração pedagógica rigorosa default | Campos específicos de produção, suporte, uptake, correção, boundaries e next verification ainda ausentes no PromptOneOutput atual; portar contrato/prompt com consumidores e testes |
+| #19 | Captura Meet/Gemini isolada CandidateRecord | Um candidato Preview da linha existe em Production; downstream vazio; preservar dado, não reviver rotas Preview |
+| #18 | Candidate Record + Review Transition + publication firewall | Migration aplicada em Production; quatro tabelas fora do schema main e um candidato legado; reconciliar migration/modelos sem reviver a cadeia |
+| #1 | Preservar transcript drafts até Class Report | Fallback sem excerpt ainda presente; port seguro pode preservar excerpt não autorizado apenas na seção AI Draft, sem usá-lo como Lesson Summary ou authorized_facts |
 | #55 | Cláudio standalone Learning Journey Plan B | #54 merged e #57 merged são linhas posteriores; verificar relevância residual |
 | #53 | Ítalo Next Step mission workspace | OBsoleta segundo registro de 22/12; #51 e mudanças posteriores cobrem a missão |
 | #52 | Cláudio vNext clean recovery | Cinco artefatos de corpus/evidência; relacionado à #49; preservar proveniência |
 | #49 | Inventário/reprocessamento fontes Cláudio | 30 commits exclusivos; linha histórica importante, sobreposta a #42/#52; auditar corpus/replay |
-| #35 | Young Learner access Gustavo/Carol + Eduarda/Michelle | Parte da infraestrutura aparece em #33/#47/#48 merged; verificar autorizações/dados |
+| #35 | Young Learner access Gustavo/Carol + Eduarda/Michelle | Contratos/manifests presentes; Neon Production confirmou vínculos ativos de Gustavo e Eduarda; script de provisionamento antigo não deve ser reexecutado |
 | #37 | G6 runtime proof instrumentation | Conferir se preflight/proof foi substituído ou continua lacuna |
 | #20 | Auditoria parcial de evidências piloto | Claims/evidence podem conter achados não incorporados; preservar como prova histórica |
 | #39 | Governance control layer + master auditor | Parte do canon aparece na main; comparar conteúdo e adoção |
