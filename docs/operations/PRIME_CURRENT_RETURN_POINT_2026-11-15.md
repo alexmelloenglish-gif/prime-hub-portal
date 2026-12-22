@@ -1300,4 +1300,4 @@ Os PDFs individuais disponibilizados na recuperação são novas exportações d
 
 Os seis produtos finais recuperados foram preservados individualmente e em consolidado no repositório. O inventário, proveniência e limites estão em [PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md](./PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md). Os seis Markdown individuais estão em `docs/operations/prime-lm-v2.1-replay-outputs-2026-09-20/`, e o consolidado em `docs/operations/PRIME-LM-v2.1_FINAL_REPLAY_OUTPUTS_2026-09-20.md`.
 
-Preservação documental בלבד: nenhum PDF binário foi adicionado ao repositório, nenhuma escrita em Production ocorreu e `PIPELINE_AUTOMATION_FROZEN=true` permanece inalterado.
+Preservação exclusivamente documental: nenhum PDF binário foi adicionado ao repositório, nenhuma escrita em Production ocorreu e `PIPELINE_AUTOMATION_FROZEN=true` permanece inalterado.
