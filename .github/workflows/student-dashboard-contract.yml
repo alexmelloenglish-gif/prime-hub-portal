@@ -46,6 +46,9 @@ jobs:
       - name: Canonical strict gate
         run: npm run canonical:validate:strict
 
+      - name: Atomic Teacher Authority decision gate
+        run: npm run canonicalization:g2:self-test
+
       - name: G6 authority gate
         run: npm run g6:account-learner:self-test
 
