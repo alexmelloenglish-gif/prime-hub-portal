@@ -406,6 +406,30 @@ Consequências para a decisão das PRs:
 3. #193 ainda depende de migration que não está em Production. A tabela one-shot proposta não existe; nenhum código que dependa dela pode ser considerado operacional antes de uma revisão de migration e autorização explícita.
 4. #194 permanece coerente quanto à contagem de migrations (20/20 finalizadas, 0 rollback). O gap dos quatro arquivos-fonte/hashes não foi resolvido por esta consulta; o documento deve ser preservado como auditoria datada e atualizado com esse read-back.
 
+### 11.11 Última leitura de PRs de pipeline, UI e Teacher Authority
+
+**#110 — Issue #58 execution checklist: não mesclar a branch inteira; um trecho crítico foi portado na #220.**
+
+- O branch #110 está 38 commits ahead / 188 behind e inclui alterações amplas de pipeline, access boundary, G6 witness e documentação.
+- O helper `lib/teacher-authority-decision.ts` não existe na main. O caminho atual em `app/dashboard/admin/intelligence/validation/[taskId]/page.tsx` atualiza diretamente `ValidationTask`, sem update condicional de `pending/null`, sem verificar o hash do payload antes da decisão e sem idempotência para replay.
+- A main já tem canonical authority review, exact-payload hash e G2 checks, mas a ação humana de aprovação não usa a proteção transacional do helper antigo.
+- Decisão: NÃO MERGEAR #110 inteira. Portar o helper de decisão atômica e testes, adaptados à main, como PR #220. As partes de dashboard access boundary e G6 witness devem ser comparadas com `learner-account-resolution` e os witnesses atuais; não copiar duplicatas.
+
+**#1 — transcript draft fallback: parcialmente válido, não mergear como está.**
+
+- A main mantém `class_report_facts: []` quando Prompt 1 cai no fallback; a implementação de #1 acrescenta um excerpt de até 360 caracteres do transcript como candidato explicitamente não validado.
+- Prompt 2 já separa draft candidates de `authorized_facts` e marca AI Draft como validação necessária, mas o código atual também usa `draftSummary` no primeiro bullet de Lesson Summary. Portar literalmente #1 exige garantir que o excerpt fique apenas na seção AI Draft, não no resumo que pode ser confundido com conteúdo validado.
+- O segundo delta de #1 (usar `contentStatus` declarado para determinar publicação) já tem uma implementação mais nova na main, com estados published/draft/awaiting_validation.
+- Decisão: port seguro do excerpt, com label e teste de não promoção; não mergear o branch antigo.
+
+**#53 — Ítalo Next Step hotfix: SUPERSEDED.**
+
+- O callback de login para `/dashboard/action` já existe na main; o fluxo de ação atual também preserva callback.
+- A remoção de Firebase do `lib/student-data.ts` proposta pela #53 está coberta pela linha mais recente #197, que preserva os scripts legados e explicita disponibilidade.
+- Decisão: não mergear #53. O requisito de Firebase deve seguir a #197; não duplicar alteração de runtime.
+
+**#46 — pedagogical guardrails:** além dos módulos ausentes, a busca na main não encontrou `formal_assessment` em código. A política CEFR está documentada, mas o handoff ainda marca regressão CEFR como pendente. Portanto, a regra formal-assessment-only ainda não tem gate de código demonstrado. O helper da #46 deve ser adaptado e ligado ao ponto atual de autoridade/canonicalization; não basta copiar uma função isolada.
+
 ## 10. Evidências GitHub
 
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42
