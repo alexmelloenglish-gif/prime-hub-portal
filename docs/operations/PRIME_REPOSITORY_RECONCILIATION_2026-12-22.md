@@ -50,7 +50,7 @@ A conta das PRs autorais fecha: 71 + 25 + 31 = 127. Os 56 registros autorais nã
 | #177 | Remediação Lot H | OPEN | 3/177 | Concorrente/predecessora de #195; não mesclar lockfile antigo |
 | #176 | Freeze operacional e proveniência Dashboard | OPEN | 12/177 | Sobrepõe #178/#193/#197 |
 | #171 | Reconciliação documental Issue #58 | OPEN | 24/177 | Claims precisam ser confrontados com #112 e prova atual |
-| #175 | Diagrama da cadeia pedagógica | OPEN | 1/177 | Artefato visual; validar fidelidade |
+| #175 | Diagrama da cadeia pedagógica | OPEN | 1/177 | Mermaid conceitualmente útil; HTML aponta para asset local absoluto (/home/ubuntu), corrigir caminho e atualizar status antes de portar |
 | #170 | Isolamento de snapshots históricos | OPEN | 3/178 | Sobrepõe #169/#178/#197 |
 | #169 | Remoção Firebase Admin runtime | OPEN | 37/178 | Linha antiga/ampla; #197 é candidato mais estreito |
 | #168 | Remediação Lot H | OPEN | 7/178 | Linha antiga; sobreposta por #177/#195 |
@@ -405,6 +405,9 @@ Consequências para a decisão das PRs:
 2. #218 tem base real para proteger as rotas de Gustavo. A rota de Cláudio foi removida da PR porque o banco não contém relação autorizada para ele; não inventar/provisionar vínculo.
 3. #193 ainda depende de migration que não está em Production. A tabela one-shot proposta não existe; nenhum código que dependa dela pode ser considerado operacional antes de uma revisão de migration e autorização explícita.
 4. #194 permanece coerente quanto à contagem de migrations (20/20 finalizadas, 0 rollback). O gap dos quatro arquivos-fonte/hashes não foi resolvido por esta consulta; o documento deve ser preservado como auditoria datada e atualizado com esse read-back.
+
+
+**#175 — diagrama pedagógico:** o Mermaid descreve corretamente a cadeia geral fonte → transcript → Evidence → Learning Signal → Teacher Insight → Teacher Authority → Canonical Learning Record → Dashboard/Portfolio e registra que a prova E2E real ainda está pendente. O HTML usa `/home/ubuntu/prime-refresh/public/brand/...` como imagem, caminho local não portável. Decisão: não mesclar a PR como está; portar Mermaid e HTML corrigido como documentação datada, depois de validar a arquitetura contra o contrato unificado de 21/12. Não é bloqueador de runtime.
 
 ### 11.11 Última leitura de PRs de pipeline, UI e Teacher Authority
 
