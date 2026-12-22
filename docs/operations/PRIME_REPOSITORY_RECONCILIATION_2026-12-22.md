@@ -291,19 +291,22 @@ Checks lidos diretamente nos heads atuais:
 - O prompt atual já tem contratos de EvidenceCandidate, LearningSignalProposal e TeacherInsightProposal; isso não prova que os detalhes de aprendizagem da fonte sejam preservados sem perda.
 - Decisão: não classificar #30 como superada. Portar o contrato de extração rico e as instruções source-grounded para o Prompt 1 atual, depois adaptar os consumidores e adicionar regressões. Não mesclar a branch antiga diretamente porque contratos e prompts evoluíram.
 
-**PR #18 — Candidate Record / Review / publication firewall: SEMÂNTICA PARCIALMENTE PRESENTE, MODELO EXATO NÃO ADOTADO.**
+**PR #18 — Candidate Record / Review / publication firewall: MIGRATION APLICADA EM PRODUCTION, MODELO AUSENTE DA MAIN; reconciliação de schema obrigatória.**
 
 - A main possui `EvidenceCandidate`, `LearningSignalProposal`, `TeacherInsightProposal`, eventos de revisão, `CanonicalLearningRecord`, `CanonicalizationProvenance` e projeções canônicas.
-- Não existe `IntelligenceCandidateRecord` nem `intelligence_candidate_records` na schema atual.
-- A main já registra decisão humana e mantém `canonicalEvidenceCreated=false` em fluxos de review; portanto parte da intenção de #18 está representada por modelos atuais, sem usar o modelo novo proposto.
-- Decisão: NÃO mesclar a migration/schema de #18 em bloco, pois duplicaria conceitos e criaria uma segunda família de candidatos. Auditar a matriz de transições da #18 contra EvidenceCandidate → review event → canonicalization → projection; portar somente regras de autoridade ausentes.
+- Não existe `IntelligenceCandidateRecord` nem `intelligence_candidate_records` na schema atual da main, mas a migration `20260912031500_add_intelligence_authority_firewall` consta no ledger Production e criou quatro tabelas: `intelligence_candidate_records`, `intelligence_review_transitions`, `intelligence_canonicalizations` e `intelligence_authorized_projections`.
+- A consulta read-only de 22/12 encontrou 1 linha em `intelligence_candidate_records`, 0 em cada uma das três tabelas downstream. O registro é um candidato AI de Preview para a demonstração Valeria de 12/09, com `authorityStatus=candidate` e `requiresReview=true`; não há review, canonicalization ou projeção autorizada.
+- A migration fonte não está em main, mas foi recuperada da branch histórica #18 e o checksum no ledger Production é `3ef0165f49dc48806f5375b731853b8ed4ba2d84bcba06ac637a11526477822e`, conforme verificação do relatório #194.
+- A main já registra decisão humana em outro fluxo (`EvidenceCandidate` + review events) e mantém `canonicalEvidenceCreated=false`; isso não elimina as quatro tabelas antigas nem o candidato que permanece nelas.
+- Decisão: NÃO mesclar o app/service de #18 como uma segunda cadeia de produção. Porém, recuperar a migration e reconciliar os quatro modelos como legado explicitamente não utilizado/ignorado na schema (ou registrar decisão formal de retenção/depreciação compatível com Prisma), preservando a linha existente. Não apagar, migrar ou canonicalizar esse candidato automaticamente.
 
-**PR #19 — captura Meet/Gemini para CandidateRecord: NÃO MERGEAR COMO ESTÁ.**
+**PR #19 — captura Meet/Gemini para CandidateRecord: NÃO MERGEAR COMO CÓDIGO DE PRODUTO; preservação de evidência obrigatória.**
 
 - A branch contém rotas e páginas de witness Preview específicas da Valeria, IDs de fonte/aluno fixos e configuração de autenticação/runtime de Preview.
 - O fluxo de captura pode conter ideias úteis, mas a implementação de witness e rotas específicas de Preview não é código de produto genérico.
 - A main já possui `lib/drive-reconciliation.ts`, ingestão canônica e contratos compartilhados para fontes Drive.
-- Decisão: preservar o histórico de experimento; extrair apenas requisitos genéricos que ainda faltem na captura canônica. Não portar rotas, credenciais, URLs, identidade de aluno nem migration duplicada.
+- A tabela Production criada pela #18 contém exatamente um candidato Preview ligado à demonstração Valeria de 12/09, compatível com o experimento de captura da #19; downstream continua vazio.
+- Decisão: preservar o registro e os artefatos de prova do experimento; extrair apenas requisitos genéricos que ainda faltem na captura canônica. Não portar rotas Preview, credenciais, URLs, identidade de aluno nem recriar a migration. A linha Candidate existente deve continuar não canônica até decisão humana autorizada.
 
 **PR #35/#36/#37 — Young Learner / G6: infraestrutura em parte incorporada; execução ainda requer prova.**
 
@@ -372,6 +375,8 @@ A comparação de caminhos e arquivos da main confirma que parte importante das 
 **#35/#36/#37 — G6:** o contrato e os dados de autorização aprovados estão presentes na main, e o modelo relacional está no Prisma. Os antigos módulos G6 e a rota de preflight da #36/#37 não estão. Decisão: não recuperar os módulos antigos por nome; validar se o fluxo atual de account→learner entrega o comportamento exigido pelo contrato. O novo #218 cobre gates de rota, mas a presença dos dados JSON e os checks de código não demonstram que as linhas de relação estão provisionadas em Production.
 
 ### 11.10 Read-only Neon Production cross-check — 22/12/2026
+
+**Correção material de #18/#19:** a decisão anterior de não mesclar o modelo novo como cadeia de produto continua válida, mas a afirmação de que a migração não está adotada na Production seria incorreta. O banco tem as quatro tabelas antigas e um candidato Preview pendente. A ação necessária é reconciliação de schema/histórico e preservação do candidato, não importar a antiga UI/serviço nem ignorar a existência dessas tabelas.
 
 Consulta realizada no branch Production `main` do projeto `holy-block-04720208`, database `neondb`. Somente SELECTs/catalog reads; nenhuma escrita, migration ou DDL.
 
