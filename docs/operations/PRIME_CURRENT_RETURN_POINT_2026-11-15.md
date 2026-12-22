@@ -1194,3 +1194,13 @@ The new stress test does not erase, replace or invalidate the previously approve
 There is no defensible single percentage for completion: code integration, Production evidence, schema reconciliation and pedagogical authority are separate gates. The next measurable milestone is a current-main PR for the fail-closed manual source path, with fresh CI and a reviewable migration plan—not a Production trigger.
 
 **Control rule:** merge only a current-main, non-overlapping, reviewed change with exact-head checks; merging code never authorizes migration, deployment, source execution, learner-state mutation, Teacher Authority, or automation unfreeze.
+
+
+### 2026-12-22 — narrow current-main code port opened as PR #206
+
+- After rejecting wholesale merge of stale PR #193 (25 commits ahead / 158 behind current main), the narrow source-integrity correction was re-derived from the current `main` baseline and opened as [PR #206](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/206).
+- PR #206 changes only `app/api/admin/learning-machine/run/route.ts` and `scripts/shared-learning-machine-behavioral-self-test.mjs`: manual execution now rejects a missing canonical Drive `sourceFileId` and no longer imports/calls `parseTranscriptPayload` as a raw-body fallback.
+- PR base: `e160611fe6b453c5386793589d47990fbaf3d28a`; head: `20281bbe3ad022d16bff7ced17d7eed35c433c9c`. The exact diff was read back. Vercel Preview was observed BUILDING at the last read; GitHub Actions had not yet produced workflow runs at that read. PR is OPEN and not merged pending fresh validation.
+- This narrow PR deliberately does not include #193's schema/migration or one-shot authorization mechanism. It closes the unsafe raw-transcript fallback only; it does not authorize source execution or prove a Machine witness.
+
+**Latest canonical-document update commit:** this section is appended after the earlier 22-Dec roadmap; update the top-level HEAD again on the next checkpoint. No Production or learner-state operation occurred.
