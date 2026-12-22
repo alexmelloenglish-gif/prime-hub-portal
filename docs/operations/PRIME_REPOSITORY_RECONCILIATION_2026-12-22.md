@@ -380,6 +380,19 @@ A comparação de caminhos e arquivos da main confirma que parte importante das 
 
 **#40 — Learning Journey constitution/contracts:** 11 dos 13 caminhos do diff estão presentes na main, incluindo Amendment, Learning Machine Canon, System Governance Canon, contratos Class Report/Portfolio/Dashboard, Product Decision Log e auditoria de apresentação. Os dois caminhos ausentes são o handoff de execução de 19/09 e a referência textual integral v2.1. Decisão: NÃO MERGEAR a PR. A maior parte já foi portada; os dois arquivos ausentes devem ser tratados como proveniência/handoff histórico e avaliados separadamente, sem reviver a autoridade proposta de setembro onde o contrato de dezembro já governa.
 
+
+**#171 — Issue #58 closure addenda: NÃO MERGEAR A BRANCH, MAS NÃO DESCARTAR SEUS ADENDOS.**
+
+A comparação de conteúdo confirmou que os seis caminhos do diff existem na main, mas os seis addenda de 11/11 não estão nela (não basta a presença do mesmo nome de arquivo). Eles registram correções históricas úteis:
+- override de autoridade/release e separação dos witness lanes no GL-003 protocol;
+- distinção de GL-001/GL-002 históricos versus witness atual no Runtime Verification Register;
+- correção de que o Drive cron não estava agendado e retornava 503 sob freeze;
+- read-back de 11/11 do Issue #58/Issue #112, branch/main e deployment boundary no Agent Handoff;
+- cronologia e distinção entre commit, publicação, deployment histórico e prova do domínio oficial no Closure Ledger;
+- correção append-only do TODO/Handoff e de sua autoridade operacional.
+A main já possui avisos mais recentes de dezembro, então a branch inteira (24 ahead/177 behind) não deve sobrescrever os arquivos atuais. Decisão: preservar os seis addenda em arquivo histórico dedicado ou portá-los como blocos datados em posição cronológica adequada, mantendo os avisos de dezembro como autoridade mais recente. A tarefa é de preservação de proveniência, não de reativar GL-003 nem automações.
+
+
 **#20 — Pilot evidence audit:** a reconciliação específica Diego/Eduarda e o self-test já existem na main; cinco documentos de entrada/matriz/auditoria não estão na main. A #21 merged cobre a prova específica de projeção Diego/Eduarda, mas não substitui automaticamente a matriz consolidada de sete pilotos nem a auditoria de semântica de Teacher Intelligence. Decisão: não mergear #20 como um bloco; preservar os documentos ausentes como auditoria histórica datada, comparando claims contra os registros atuais e retirando afirmações superadas. O objetivo é recuperar os achados, não apresentar o retrato de 15/09 como estado atual.
 
 **#42 — Unified vNext/Awareness:** dos 12 caminhos, seis já existem na main (quatro arquivos de UI/estado e dois perfis de estudante); seis documentos de contrato/handoff/resultados históricos continuam ausentes. Decisão: NÃO MERGEAR branch. Recuperar os seis documentos históricos em arquivo versionado após conferir o replay original e as limitações; manter as alterações de perfil/UI fora do merge, pois são snapshots/candidatos de setembro e não substituem a main atual.
