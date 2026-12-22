@@ -17,9 +17,9 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 
 | Objeto | Quantidade |
 |---|---:|
-| PRs do proprietário | 127 |
+| PRs do proprietário | 128 |
 | PRs do proprietário merged | 71 |
-| PRs do proprietário abertas | 25 |
+| PRs do proprietário abertas | 26 |
 | PRs do proprietário fechadas sem merge | 31 |
 | PRs Dependabot abertas/não merged | 15 |
 | Branches no repositório | 170 |
@@ -27,12 +27,13 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 | Branches sem PR autoral correspondente | 33 |
 | Branches Dependabot | 15 |
 
-A conta das PRs autorais fecha: 71 + 25 + 31 = 127. Os 56 registros autorais não merged (25 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
+A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais não merged (26 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
-## 3. PRs abertas — 25 registros autorais (+ 15 Dependabot)
+## 3. PRs abertas — 26 registros autorais (+ 15 Dependabot)
 | #218 | Autorização de rotas + witness G6 conta-aluno | OPEN/DRAFT | 11/0 | Inclui witness Postgres descartável; 5 checks do head atual queued |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; checks ainda em andamento |
+| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 23/0 | Documento de reconciliação; preserva registro D0-D3 do outro agente; 2 arquivos, sem código |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 6/0 | Remove CTA learner-only da rota family; checks do novo head ainda queued |
 
 
@@ -193,18 +194,18 @@ A leitura da API do GitHub foi repetida após o merge da PR #206 e após a abert
 
 | Medida | Valor atual |
 |---|---:|
-| PRs no repositório (todas as páginas da API) | 142 |
-| PRs autorais totais | 127 |
+| PRs no repositório (todas as páginas da API) | 143 |
+| PRs autorais totais | 128 |
 | PRs autorais merged | 71 |
-| PRs autorais abertas | 25 |
+| PRs autorais abertas | 26 |
 | PRs autorais fechadas sem merge | 31 |
-| PRs não merged de autoria do proprietário | 56 |
+| PRs não merged de autoria do proprietário | 57 |
 | PRs Dependabot abertas/não merged | 15 |
-| Total de PRs não merged, incluindo Dependabot | 71 |
+| Total de PRs não merged, incluindo Dependabot | 72 |
 | Branches totais | 175 |
 | Branches não-main | 174 |
 | Branches Dependabot | 15 |
-| Branches sem PR correspondente, incluindo a branch deste inventário | 34 |
+| Branches sem PR correspondente | 33 |
 | Branches sem PR correspondente, excluindo a branch deste inventário | 33 |
 
 A contagem anterior de 52 autorais não merged estava correta para o instante anterior à criação das #217 e #218. O universo atual é 54. Não há 69 tarefas: 15 são atualizações automáticas de dependências e há sobreposições/sucessões entre PRs autorais.
