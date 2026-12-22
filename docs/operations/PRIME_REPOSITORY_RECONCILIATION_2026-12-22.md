@@ -312,6 +312,49 @@ Checks lidos diretamente nos heads atuais:
 - Os arquivos de autorização Gustavo preservam a decisão explícita de duas contas distintas, mas a presença do JSON não prova que as relações correspondentes estejam provisionadas no banco Production.
 - Decisão: não mesclar #35/#36/#37 integralmente. Usar #35 como proveniência da autorização aprovada e #36/#37 como especificação/testes históricos; validar o caminho atual de leitura das relações e os registros reais antes de afirmar G6 concluído. PR #218 é uma correção atual de aplicação da autoridade nas rotas, não substitui o provisionamento.
 
+### 11.7 Requisitos antigos cujo código já está na main — não abrir merge duplicado
+
+A comparação de caminhos e arquivos da main confirma que parte importante das PRs fechadas sem merge foi reimplementada ou incorporada por sucessores. Para esses casos, a decisão é **não reabrir nem mesclar o branch antigo**:
+
+| PR/linha antiga | Evidência atual na main | Decisão |
+|---|---|---|
+| #59 shared runner/run history | `lib/learning-machine/shared-runner.ts`, `shared-run-contract.ts`, `behavioral-boundary.ts`, `canonical-continuation.ts`, `run-history.ts`, migration `20260925013000...` e self-tests presentes | SUPERSEDED/PORTADO; não mesclar #59 |
+| #60 canonical dashboard bridge | `lib/canonical-dashboard-bridge.ts` presente e integrado a `lib/student-data.ts` | SUPERSEDED/PORTADO; não mesclar #60 |
+| #61/#64 Agent Coordination Bus | migration Phase 1, `lib/agent-coordination/store.ts`, rotas de events/dispatch, self-test e runtime witness presentes | SUPERSEDED/PORTADO por integrações posteriores; não mesclar branches #61/#64 |
+| #66/#67/#68 witnesses | workflows/scripts de runtime witness e coordination witness presentes na main | Harnesses posteriores já existem; não mesclar versões antigas |
+| #92 Drive cron/webhook | `app/api/cron/drive-transcripts/route.ts` e `app/api/webhooks/drive-events/route.ts` chamam `reconcileDriveTranscripts` | SUPERSEDED pela #93 e código atual |
+| #104 retry órfão/redação witness | `lib/pipeline/retry-eligibility.ts`, `scripts/pipeline-retry-state-witness.ts` e witness atual presentes | SUPERSEDED/PORTADO por sucessora #105; não mesclar #104 |
+| #96 recovery de infraestrutura | `docs/operations/INFRA_ACCESS_RECOVERY.md` existe na main, com atualização de 21/12 e referência a checkpoint Neon | Conteúdo incorporado e atualizado; não mesclar #96 |
+| #75/#77 Teacher Intelligence cleanup | a rota cockpit é alias/redirect e a tela de lesson trace atual contém a superfície posterior | Não mesclar versões antigas; confirmar comportamento por testes atuais |
+| #73 botão Portal | o componente atual já contém layout próprio e evoluído; PR #73 é apenas ajuste pequeno e antigo | Não mesclar sem bug visual reproduzido no Preview |
+| #88 lineage truth | a tela de Teacher Intelligence atual e os modelos/proveniência foram evoluídos depois | Não mesclar a branch antiga; preservar requisito de lineage e verificar cobertura atual |
+| #55 Cláudio Plan B | o dashboard e a rota dedicada evoluíram depois; branch antiga diverge em dois arquivos | Não mesclar branch; comparar apenas qualquer conteúdo pedagógico ainda exclusivo |
+
+**Observação:** “presente na main” prova presença de código/artefato, não prova que a funcionalidade esteja operacional em Production. Para #59, #61/#64, #66–#68, #92 e #104, o runtime permanece sujeito aos gates e evidências atuais do Learning Machine.
+
+### 11.8 Conteúdo de alunos e evidência histórica — preservar sem promoção automática
+
+**#42 (12 arquivos; 23 commits exclusivos):**
+- O contrato vNext e o handoff de Awareness/Golden Witness contêm requisitos válidos de identidade, proveniência, estados ortogonais, separação de evidência/narrativa, reprocessamento idempotente, Teacher Authority e consciência do aluno/família.
+- A main possui o contrato unificado de 21/12 e os outputs recuperados do replay, portanto não se deve substituir o contrato atual pelo documento de setembro.
+- Os documentos de resultado Gustavo/Eduarda/Louise e o comparativo Manus/Perplexity são evidência histórica relevante. Devem ser reconciliados e preservados como registros datados; não os tratar como prova de execução Production.
+- As alterações de UI e os JSONs de Louise/Eduarda na #42 são candidatos de setembro. Não mesclar sobre os perfis atuais sem comparar cada campo, fonte, autoridade e decisão docente.
+- Decisão: **não mergear #42 inteira**. Portar somente documentação/evidência ainda ausente, mantendo o contrato de 21/12 como autoridade atual e os perfis aprovados atuais como baseline.
+
+**#49/#52 (Cláudio vNext):**
+- A branch contém inventário de fontes, registro histórico, replay parcial e projeção candidata.
+- O inventário registra fontes primárias não recuperadas para algumas datas, uma única fonte elegível no replay e artefatos excluídos/memory-only. Isso é informação de proveniência útil, não autorização para atualizar o perfil.
+- #52 reapresenta subconjunto da recuperação de #49; não são duas implementações independentes.
+- Decisão: preservar os registros de corpus e limitações como artefatos de auditoria, depois conferir se já há cópia na main. Não mesclar JSON de projeção candidata nem alterações do dashboard sem Teacher Authority explícita.
+
+**#20 (auditoria de evidências):**
+- A branch é documental e contém matriz de claims/evidence, auditoria longitudinal e semântica de Teacher Intelligence.
+- Decisão: preservar e comparar cada achado contra os registros atuais; não usar a branch antiga como estado atual. Integrar apenas gaps ainda não documentados.
+
+**#39/#40 (governança e constituição):**
+- São documentos de canon e handoff, não mudanças de runtime. A main contém contratos posteriores de governança e o contrato unificado de dezembro.
+- Decisão: não criar uma segunda autoridade canônica. Mapear regras únicas ainda não refletidas nos documentos atuais e incorporar como adendo versionado, preservando os documentos originais como histórico.
+
 ## 10. Evidências GitHub
 
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42
