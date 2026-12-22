@@ -1294,3 +1294,10 @@ Nenhuma escrita canônica, atualização de dashboard/Portfolio em Production, p
 PR #42 permanece fechada e não mergeada, com 23 commits e head `520e22d836ffe719a413c0a4213efbf6f0f8bff2`. O commit `08295335f5eb810698711d17e648dc572880ebf1` altera um único arquivo de comparação Golden Witness; não representa o PR inteiro. Preservar a branch e seus documentos; não fazer merge integral.
 
 Os PDFs individuais disponibilizados na recuperação são novas exportações do Markdown consolidado, não seis anexos originais separados. Esta atualização é documental; `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado e nenhuma operação de Production foi executada.
+
+
+### 2026-12-22 — ARQUIVAMENTO DOS SEIS OUTPUTS PERPLEXITY EM MAIN
+
+Os seis produtos finais recuperados foram preservados individualmente e em consolidado no repositório. O inventário, proveniência e limites estão em [PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md](./PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md). Os seis Markdown individuais estão em `docs/operations/prime-lm-v2.1-replay-outputs-2026-09-20/`, e o consolidado em `docs/operations/PRIME-LM-v2.1_FINAL_REPLAY_OUTPUTS_2026-09-20.md`.
+
+Preservação documental בלבד: nenhum PDF binário foi adicionado ao repositório, nenhuma escrita em Production ocorreu e `PIPELINE_AUTOMATION_FROZEN=true` permanece inalterado.
