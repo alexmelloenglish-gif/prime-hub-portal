@@ -41,7 +41,7 @@ jobs:
           test "$ACTUAL_SHA" = "$EXPECTED_SHA" || { echo "Expected $EXPECTED_SHA but checked out $ACTUAL_SHA"; exit 1; }
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
