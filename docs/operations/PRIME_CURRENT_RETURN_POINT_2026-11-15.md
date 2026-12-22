@@ -1237,3 +1237,14 @@ This is a source-history/reproducibility gap even though the Production ledger s
 **Current repository HEAD at the time of this append:** `182cf2be418292e8c598a8916866ca5349138208`. Neon branch reports `protected=false`; GitHub main branch protection also previously reported disabled. Treat procedural exact-head checks as the current safeguard; do not assume server-side branch protection.
 
 **Next actions:** recover the five missing applied migration sources and compare their SHA-256 checksums to the Production ledger; explain and reconcile nullable `transcriptId` against Prisma model and migration history; only then propose a reviewed schema plan. Preserve `PIPELINE_AUTOMATION_FROZEN=true`. No Production mutation, migration, source trigger, learner-state mutation, or Teacher Authority decision occurred.
+
+
+### 2026-12-22 — correction to migration-source inventory and authority counts
+
+- The five Production migration names listed above are absent from the current `main/prisma/migrations` directory, but **one of the five is already recoverable** from historical branch `codex/candidate-review-firewall`: `20260912031500_add_intelligence_authority_firewall`. Its source was read back from that branch in this session. Prior recorded checksum comparison identifies it as matching the Production ledger. Do not describe all five as unrecovered.
+- The four still-unrecovered source files are: `20260817000000_init_schema_baseline`, `20260817160000_complete_pipeline_contract`, `20260819070000_reconcile_legacy_schema`, and `20260826090000_adopt_pipeline_schema`. The historical search is not yet exhaustive across every branch, PR, artifact and local file.
+- Fresh aggregate counts for the separate authority lifecycle tables: `intelligence_candidate_records=1`, `intelligence_review_transitions=0`, `intelligence_canonicalizations=0`, `intelligence_authorized_projections=0`. The single record is only a candidate; no teacher review, canonicalization or authorized projection is evidenced.
+- The separate `evidence_candidates` table remains empty; it must not be conflated with `intelligence_candidate_records`.
+- Production `transcripts.pipelineRunId` is non-null for all 10 current transcript rows, but this does not repair the missing `pipeline_runs` execution chain: all 24 runs are legacy, and 20 are failed.
+
+This correction narrows the source-recovery gap from five missing files to four not-yet-recovered files; all five remain absent from current main until intentionally reconciled.
