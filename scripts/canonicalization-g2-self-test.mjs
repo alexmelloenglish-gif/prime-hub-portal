@@ -5,6 +5,7 @@ const schema = fs.readFileSync('prisma/schema.prisma', 'utf8')
 const migration = fs.readFileSync('prisma/migrations/20260918051500_add_canonical_learning_record/migration.sql', 'utf8')
 const authorityReview = fs.readFileSync('lib/canonical-authority-review.ts', 'utf8')
 const validationPage = fs.readFileSync('app/dashboard/admin/intelligence/validation/[taskId]/page.tsx', 'utf8')
+const authorityDecision = fs.readFileSync('lib/teacher-authority-decision.ts', 'utf8')
 const runtimeProof = fs.readFileSync('lib/g2-runtime-proof.ts', 'utf8')
 
 function assert(condition, message) {
@@ -57,6 +58,35 @@ assert(authorityReview.includes('authorityPayloadHash'), 'authority-review task 
 assert(!authorityReview.includes('canonicalizeLearningRecord('), 'authority review preparation must remain non-canonicalizing')
 assert(validationPage.includes('Exact authority payload'), 'human reviewer must see the exact canonical payload before approval')
 assert(validationPage.includes('Approve canonical authority'), 'canonical authority approval must be explicit in the UI')
+
+assert(validationPage.includes('recordTeacherAuthorityDecision'), 'canonical authority decisions must use the atomic decision service')
+assert(validationPage.includes("task.type === 'canonical_learning_record_authority'"), 'only canonical authority tasks may use the dedicated decision service')
+assert(authorityDecision.includes('tx.
+
+assert(runtimeProof.includes("canonicalizeLearningRecord(command)"), 'runtime proof must execute canonicalization through the G2 service')
+assert(runtimeProof.match(/canonicalizeLearningRecord\(command\)/g)?.length === 2, 'runtime proof must replay the same canonicalization command exactly twice')
+assert(runtimeProof.includes("canonicalRecords !== 1"), 'runtime proof must enforce one canonical record')
+assert(runtimeProof.includes("provenanceRows !== 1"), 'runtime proof must enforce one provenance row')
+assert(runtimeProof.includes("G2_CONTROLLED_ROLLBACK"), 'runtime proof must contain a controlled rollback failure point')
+assert(runtimeProof.includes("noPartialState"), 'runtime proof must verify no partial canonical state survives rollback')
+assert(!runtimeProof.includes("buildLearningIntelligence("), 'runtime proof must not invoke Learning Intelligence')
+assert(!runtimeProof.includes("buildDashboardProjection("), 'runtime proof must not invoke Dashboard projection')
+assert(!runtimeProof.includes("ClassReportProjection"), 'runtime proof must not invoke Class Report projection')
+assert(validationPage.includes("Run G2 runtime proof"), 'approved canonical authority task must expose the G2 runtime proof action')
+assert(validationPage.includes("task.status === 'approved'"), 'G2 runtime proof action must require an approved ValidationTask')
+assert(validationPage.includes("This proves G2 only"), 'G2 proof UI must preserve the boundary before G3')
+
+assert(validationPage.includes("existingCanonicalization"), 'closed G2 witness must be detected from persisted canonicalization provenance')
+assert(validationPage.includes("!existingCanonicalization"), 'G2 runtime proof button must be hidden after canonicalization exists')
+assert(validationPage.includes("Canonicalization already materialized"), 'closed G2 page must render durable canonicalization state')
+) === false, 'transaction must be opened through Prisma client, not nested tx')
+assert(authorityDecision.includes('prisma.$transaction'), 'teacher decision must be transactional')
+assert(authorityDecision.includes('tx.validationTask.updateMany'), 'teacher decision must use a conditional update')
+assert(authorityDecision.includes("where: { id: task.id, status: 'pending', decision: null }"), 'decision must win only from the pending state')
+assert(authorityDecision.includes("canonicalAuthorityDraftHash(suggestedValue"), 'decision must validate the exact suggested payload hash')
+assert(authorityDecision.includes("['teacher', 'admin'].includes(reviewer.role)"), 'reviewer authority must come from persisted User role')
+assert(authorityDecision.includes('idempotentReplay: true'), 'identical decision replay must be idempotent')
+assert(authorityDecision.includes("eventType: 'TeacherAuthorityDecisionRecorded'"), 'PipelineRun decisions must leave a durable authority event')
 
 assert(runtimeProof.includes("canonicalizeLearningRecord(command)"), 'runtime proof must execute canonicalization through the G2 service')
 assert(runtimeProof.match(/canonicalizeLearningRecord\(command\)/g)?.length === 2, 'runtime proof must replay the same canonicalization command exactly twice')
