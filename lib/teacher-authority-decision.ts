@@ -62,7 +62,10 @@ export async function recordTeacherAuthorityDecision(input: {
       throw new TeacherAuthorityDecisionError('REVIEWER_NOT_AUTHORIZED')
     }
     if (!task) throw new TeacherAuthorityDecisionError('TASK_NOT_FOUND')
-    if (task.type !== 'canonical_learning_record_authority') {
+    if (
+      task.type !== 'canonical_learning_record_authority'
+      || !['PipelineRun', 'TeacherDecisionPackage'].includes(task.entityType)
+    ) {
       throw new TeacherAuthorityDecisionError('TASK_NOT_CANONICAL_AUTHORITY')
     }
 
