@@ -371,6 +371,23 @@ A comparação de caminhos e arquivos da main confirma que parte importante das 
 
 **#35/#36/#37 — G6:** o contrato e os dados de autorização aprovados estão presentes na main, e o modelo relacional está no Prisma. Os antigos módulos G6 e a rota de preflight da #36/#37 não estão. Decisão: não recuperar os módulos antigos por nome; validar se o fluxo atual de account→learner entrega o comportamento exigido pelo contrato. O novo #218 cobre gates de rota, mas a presença dos dados JSON e os checks de código não demonstram que as linhas de relação estão provisionadas em Production.
 
+### 11.10 Read-only Neon Production cross-check — 22/12/2026
+
+Consulta realizada no branch Production `main` do projeto `holy-block-04720208`, database `neondb`. Somente SELECTs/catalog reads; nenhuma escrita, migration ou DDL.
+
+- `public._prisma_migrations`: 20 linhas; 20 com `finished_at`; 0 com `rolled_back_at`.
+- `public.account_learner_relations`: tabela existe.
+- `manual_witness_authorizations`: tabela não existe em Production.
+- Gustavo (`stu_4c4da6c04ac4`): duas relações ACTIVE encontradas, `LEARNER_SELF` e `AUTHORIZED_ACCESS`, ambas com `sourceType=owner_explicit_authorization` e referência `phase3-gustavo-dual-account-access-2026-09-18`.
+- Eduarda (`stu_e8661006824a`): uma relação ACTIVE `AUTHORIZED_ACCESS`, referência `phase3-eduarda-michelle-access-2026-09-21`.
+- Cláudio (`stu_e22a6c379329`): nenhuma relação encontrada na consulta.
+
+Consequências para a decisão das PRs:
+1. A política e os manifestos de #35 não são apenas documentação: as relações de Gustavo e Eduarda estão efetivamente provisionadas no banco. O script de provisionamento antigo não deve ser reexecutado nem portado como caminho normal.
+2. #218 tem base real para proteger as rotas de Gustavo. A rota de Cláudio foi removida da PR porque o banco não contém relação autorizada para ele; não inventar/provisionar vínculo.
+3. #193 ainda depende de migration que não está em Production. A tabela one-shot proposta não existe; nenhum código que dependa dela pode ser considerado operacional antes de uma revisão de migration e autorização explícita.
+4. #194 permanece coerente quanto à contagem de migrations (20/20 finalizadas, 0 rollback). O gap dos quatro arquivos-fonte/hashes não foi resolvido por esta consulta; o documento deve ser preservado como auditoria datada e atualizado com esse read-back.
+
 ## 10. Evidências GitHub
 
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/42
