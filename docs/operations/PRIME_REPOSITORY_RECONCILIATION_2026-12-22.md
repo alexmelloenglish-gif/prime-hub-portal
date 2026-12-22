@@ -17,19 +17,22 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 
 | Objeto | Quantidade |
 |---|---:|
-| PRs do proprietário | 123 |
+| PRs do proprietário | 125 |
 | PRs do proprietário merged | 71 |
-| PRs do proprietário abertas | 21 |
+| PRs do proprietário abertas | 23 |
 | PRs do proprietário fechadas sem merge | 31 |
-| PRs Dependabot | 15 |
+| PRs Dependabot abertas/não merged | 15 |
 | Branches no repositório | 170 |
 | Branches não-main e não-Dependabot | 154 |
 | Branches sem PR autoral correspondente | 33 |
 | Branches Dependabot | 15 |
 
-A conta das PRs autorais fecha: 71 + 21 + 31 = 123. Os 52 registros não merged (21 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
+A conta das PRs autorais fecha: 71 + 23 + 31 = 125. Os 54 registros autorais não merged (23 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
-## 3. PRs abertas — 21 registros
+## 3. PRs abertas — 23 registros autorais (+ 15 Dependabot)
+| #218 | Autorização de rotas de jornada por relação conta-aluno | OPEN/DRAFT | 6/0 | Candidato de segurança; fail-closed, mas exige validar relações reais, tipo de vínculo e CI; merge bloqueado |
+| #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 5/0 | Candidato de correção; checks verdes no head observado; revisar comportamento de fallback e conteúdo por aluno antes de sair de Draft |
+
 
 | PR | Frente | Estado | Commits únicos vs main | Disposição inicial |
 |---:|---|---|---:|---|
@@ -181,6 +184,70 @@ Este documento conclui o inventário quantitativo e a primeira classificação. 
 8. Atualizar ponto único, Issue #112 e Closure Ledger com read-back, SHA e evidência.
 
 Não calcular percentual global até definir denominador por requisitos únicos e status verificável.
+
+## 11. Atualização quantitativa e decisões preliminares — leitura ao vivo de 22/12/2026
+
+A leitura da API do GitHub foi repetida após o merge da PR #206 e após a abertura das PRs #217/#218. O baseline de código permanece `main = 5a2626109c615cb6e5679024e587552345e2662a`.
+
+| Medida | Valor atual |
+|---|---:|
+| PRs no repositório (todas as páginas da API) | 140 |
+| PRs autorais totais | 125 |
+| PRs autorais merged | 71 |
+| PRs autorais abertas | 23 |
+| PRs autorais fechadas sem merge | 31 |
+| PRs não merged de autoria do proprietário | 54 |
+| PRs Dependabot abertas/não merged | 15 |
+| Total de PRs não merged, incluindo Dependabot | 69 |
+| Branches totais | 173 |
+| Branches não-main | 172 |
+| Branches Dependabot | 15 |
+| Branches sem PR correspondente, incluindo a branch deste inventário | 34 |
+| Branches sem PR correspondente, excluindo a branch deste inventário | 33 |
+
+A contagem anterior de 52 autorais não merged estava correta para o instante anterior à criação das #217 e #218. O universo atual é 54. Não há 69 tarefas: 15 são atualizações automáticas de dependências e há sobreposições/sucessões entre PRs autorais.
+
+### 11.1 Novas PRs de correção
+
+- **#217:** 5 commits ahead, 0 behind, 3 arquivos. O head observado tem os checks `Vercel Preview Comments`, `Student Dashboard Contract`, `golden-runtime-witness` e `coordination-runtime-witness` concluídos com sucesso. Recomendação preliminar: manter como candidata a merge, após revisão funcional do fallback para outros alunos e conferência do Preview. Não declarar portabilidade de Family Journey completa.
+- **#218:** 6 commits ahead, 0 behind, 6 arquivos. GitHub retornou `mergeable=false` na abertura. A implementação usa o resolver persistido `AccountLearnerRelation` e fecha acesso quando a fonte não é observável. Recomendação: NÃO MERGEAR ainda. É necessário conferir os registros reais de Gustavo/Cláudio, a semântica dos tipos `LEARNER_SELF` e `AUTHORIZED_ACCESS`, autorização de responsável e aluno, testes negativos e CI no head exato. Não tratar identidade de e-mail como autorização.
+
+### 11.2 PRs Dependabot — 15 candidatas separadas
+
+| PR | Atualização | Avaliação preliminar |
+|---:|---|---|
+| #200 | actions/upload-artifact 4 → 7 | Major; validar compatibilidade dos workflows |
+| #201 | actions/checkout 4 → 7 | Major; validar workflows e Node runtime |
+| #202 | actions/download-artifact 4.3 → 8 | Major; validar workflows e retenção/artefatos |
+| #203 | actions/setup-node 4 → 7 | Major; validar runners e suporte Node |
+| #204 | actions/github-script 7.1 → 9 | Major; validar scripts e runtime |
+| #205 | Grupo npm patch/minor (3 pacotes) | Revisar lockfile, changelog e testes |
+| #207 | lucide-react 0.344 → 1.94 | Major; validar breaking changes e build |
+| #208 | firebase-admin 13.8 → 14.7 | Não priorizar antes de confirmar se dependência permanece necessária; runtime Dashboard já tem trilha de remoção |
+| #209 | @vercel/oidc 3.8 → 6.0 | Major; validar API e autenticação federada |
+| #210 | TypeScript 5.9 → 7.1 | Major; exige compatibilidade do ecossistema, typecheck integral |
+| #211 | Prisma Client 5.22 → 7.10 | Alto risco: exige revisão coordenada de Prisma CLI, schema, adapters, driver e migrations; não mesclar isoladamente |
+| #212 | Next 15.5 → 16.5 | Major; revisar React, NextAuth, middleware, build e runtime |
+| #213 | @types/node 20 → 26 | Validar versão real do Node em Vercel/CI e compatibilidade de tipos |
+| #214 | react-dom e @types/react-dom | Conferir versões pareadas com React e Next antes do merge |
+| #215 | tailwind-merge 2.6 → 3.7 | Major; validar conflitos de classes e UI |
+
+**Decisão geral para Dependabot:** nenhuma dessas 15 deve ser mesclada em lote. #211/#212/#210/#209 e #207/#208 precisam de trilha de compatibilidade própria. A PR #208 pode tornar-se desnecessária se a remoção de Firebase for aprovada e concluída. #200–#204 requerem validação dos workflows no runner real. O status aberto não é prova de incompatibilidade nem de segurança.
+
+### 11.3 Atualização das decisões de sobreposição
+
+- #192 está fechada sem merge e foi substituída pela #206, que já está merged em `main` (merge commit `047bccae41c6c46ff9380873f42e143e7cc4a942`). Não reabrir #192 nem portar a branch.
+- #193 permanece distinta: trata de autorização one-shot e migration. #206 não a substitui.
+- #195 é a candidata atual da linha Lot H; #168/#177 são predecessoras sobrepostas. Não mesclar lockfiles concorrentes.
+- #197 é a candidata mais recente da linha Firebase/data availability; #169 é predecessor mais amplo. #170/#178 têm requisitos de proveniência Neon que devem ser comparados separadamente, não descartados só pelo título semelhante.
+- #196 é a candidata atual da linha de inventário/retention proposal; #100/#107 são versões anteriores/escopo parcial. A proposta não implementa TTL, exclusão ou anonimização.
+- #108/#109/#110/#111 continuam quatro branches diferentes e não devem ser tratados como quatro entregas. Comparação de arquivos e contratos é obrigatória; a quantidade de commits exclusivos não determina autoridade.
+- #198/#199 são documentos operacionais divergentes da main; antes de integrar, rebasear/atualizar os fatos contra os checkpoints de 22/12 e evitar sobrescrever o registro já atualizado.
+- #217/#218 são novas PRs deste trabalho e passam a integrar o inventário; nenhuma delas foi mesclada.
+
+### 11.4 Critério para recomendação de merge
+
+Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válido; (2) não há sucessora já integrada; (3) o diff foi lido por inteiro; (4) não substitui silenciosamente comportamento canônico; (5) os testes correspondem ao requisito; (6) o head está atualizado com main; (7) CI/Preview passam no head exato; (8) riscos de dados, migrations, autorização e Production estão resolvidos. Caso contrário, classificar como `PORT SELECTED CHANGES`, `REBASE/REWORK`, `PRESERVE HISTORICAL`, `SUPERSEDED` ou `CLOSE`, com evidência.
 
 ## 10. Evidências GitHub
 
