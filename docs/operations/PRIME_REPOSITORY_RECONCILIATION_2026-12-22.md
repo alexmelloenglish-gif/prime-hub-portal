@@ -32,7 +32,7 @@ A conta das PRs autorais fecha: 71 + 25 + 31 = 127. Os 56 registros autorais nã
 ## 3. PRs abertas — 25 registros autorais (+ 15 Dependabot)
 | #218 | Autorização de rotas de jornada por relação conta-aluno | OPEN/DRAFT | 8/0 | Gustavo autorizado; Cláudio bloqueado por ausência de relação; 4/4 checks aprovados no head atual |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
-| #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 5/0 | Port seletivo da #110; CI em andamento; fecha corrida de decisões e verifica hash antes da aprovação |
+| #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; checks ainda em andamento |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 6/0 | Remove CTA learner-only da rota family; checks do novo head ainda queued |
 
 
@@ -262,7 +262,7 @@ Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válid
 ### 11.5 Estado de checks e revisão técnica das PRs de dezembro
 
 - **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Student Dashboard Contract, Agent Coordination Bus, Coordination Runtime Witness e Golden Runtime Witness passaram; `Read-only production dependency audit` falhou. Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. Recomendação: candidata importante de reconciliação; NÃO mesclar até entender/corrigir o audit vermelho e concluir revisão do schema. Não executar migration em Production.
-- **#220:** 5 commits ahead, 0 behind, 4 arquivos. Head `3f666824...`; GitHub informa mergeable=true; Preview Comments passou, Student Dashboard Contract está IN_PROGRESS e os dois runtime witnesses estão QUEUED. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata de segurança; NÃO mesclar até typecheck, G2 self-test e checks exatos passarem.
+- **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; Preview Comments passou, Student Dashboard Contract e dois runtime witnesses estão IN_PROGRESS/QUEUED na leitura mais recente. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata de segurança; NÃO mesclar até typecheck, G2 self-test e checks exatos passarem.
 
 Checks lidos diretamente nos heads atuais:
 
