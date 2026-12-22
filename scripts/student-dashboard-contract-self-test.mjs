@@ -14,6 +14,8 @@ const progressStateSource = await readFile(new URL('lib/progress-states.ts', roo
 const progressBadgeSource = await readFile(new URL('components/dashboard/progress-state-badge.tsx', root), 'utf8')
 const progressTrackerSource = await readFile(new URL('components/dashboard/progress-tracker.tsx', root), 'utf8')
 const studentDataSource = await readFile(new URL('lib/student-data.ts', root), 'utf8')
+const journeySource = await readFile(new URL('components/dashboard/young-learner-journey-dashboard.tsx', root), 'utf8')
+const gustavoJourneyPageSource = await readFile(new URL('app/journey/gustavo-5-lessons-7q4m9/page.tsx', root), 'utf8')
 
 assert.equal(italo.studentId, 'stu_fb5b64e3437e')
 assert.equal(italo.studentEmail, 'itallopires17@gmail.com')
@@ -190,3 +192,18 @@ console.log('Student Dashboard Presentation Contract v1 self-test passed: NOW/RE
 
 const claudioMission = JSON.parse(await readFile(new URL('data/students/claudio-bit-gmail-com.firestore.json', root), 'utf8'))
 assert.equal(claudioMission.canonicalProjection.nextAction.destination, '/dashboard/action?studentEmail=claudio.bit%40gmail.com', 'Cláudio next action must stay inside the portal mission workspace')
+
+
+assert.ok(journeySource.includes('presentation?.checkInHref'))
+assert.ok(journeySource.includes('presentation?.evidenceCards ?? student.classReports'))
+assert.ok(journeySource.includes("report.contentStatus === 'published'"))
+assert.ok(!journeySource.includes('Gustavo'))
+assert.ok(!journeySource.includes('Carol & Guilherme'))
+assert.ok(!journeySource.includes('/journey/gustavo-5-lessons-7q4m9'))
+assert.ok(!journeySource.includes('The large intestine absorbs water.'))
+assert.ok(!journeySource.includes('w-[58%]'))
+assert.ok(gustavoJourneyPageSource.includes("familyLabel: 'Family Journey View • Carol & Guilherme'"))
+assert.ok(gustavoJourneyPageSource.includes("checkInHref: '/journey/gustavo-5-lessons-7q4m9/check-in'"))
+assert.ok(gustavoJourneyPageSource.includes('The large intestine absorbs water.'))
+
+console.log('Young Learner Journey contract self-test passed: shared component is learner-neutral; learner-specific family copy, check-in route and evidence remain in the authorized Gustavo route configuration.')
