@@ -1,3 +1,4 @@
+import { hasDependencyManifestChange } from './dependency-manifest-change-detection.mjs'
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 const owner = 'alexmelloenglish-gif';
@@ -138,4 +139,40 @@ assert.match(workflowSource, /github\.paginate\(github\.rest\.issues\.listForRep
 assert.match(workflowSource, /state: 'all', per_page: 100/);
 assert.doesNotMatch(workflowSource, /github\.rest\.search\.issuesAndPullRequests/);
 assert.doesNotMatch(workflowSource, /findIssueMatches\(fingerprint\)/);
+
+const baseManifest = {
+  dependencies: { next: '15.5.29', react: '18.3.1' },
+  devDependencies: { typescript: '5.9.3' },
+  scripts: { build: 'next build' },
+}
+const scriptsOnly = {
+  ...baseManifest,
+  scripts: { ...baseManifest.scripts, 'pedagogical-guardrails:self-test': 'node guardrails.mjs' },
+}
+assert.equal(
+  hasDependencyManifestChange({ changedFiles: ['package.json'], basePackage: baseManifest, headPackage: scriptsOnly }),
+  false,
+  'scripts-only package.json edits are not dependency changes',
+)
+const dependencyChanged = {
+  ...scriptsOnly,
+  dependencies: { ...scriptsOnly.dependencies, next: '16.5.3' },
+}
+assert.equal(
+  hasDependencyManifestChange({ changedFiles: ['package.json'], basePackage: baseManifest, headPackage: dependencyChanged }),
+  true,
+  'dependency version changes remain dependency changes',
+)
+assert.equal(
+  hasDependencyManifestChange({ changedFiles: ['package-lock.json'], basePackage: baseManifest, headPackage: scriptsOnly }),
+  true,
+  'any package-lock change is a dependency change',
+)
+assert.equal(
+  hasDependencyManifestChange({ changedFiles: ['README.md'], basePackage: baseManifest, headPackage: scriptsOnly }),
+  false,
+  'non-manifest documentation changes are not dependency changes',
+)
+assert.match(workflowSource, /dependency-manifest-change-detection\.mjs/)
+
 console.log('dependency-audit-workflow-self-test: all assertions passed');
