@@ -1,6 +1,6 @@
 # PRIME — Auditoria de branches sem PR correspondente (snapshot 2026-12-23)
 
-Branches remotas: 180. Branches com head branch correspondente a alguma PR: 147. Branches sem PR head correspondente: 33.
+Branches remotas: 181. Branches com head branch correspondente a alguma PR: 147. Branches sem PR head correspondente: 33.
 
 | Branch | Head SHA | Estado inicial |
 |---|---|---|
