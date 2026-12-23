@@ -66,7 +66,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #198 | open | docs(ops): refresh canonical Machine-proof return point | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DUPLICATE_DOC_CHECKPOINT |
 | #199 | open | docs(ops): correct Machine and automatic-entry evidence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_HANDOFF_APPEND_SELECTIVE_FACT |
 | #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_AFTER_REBASE_AND_EXACT_CI |
-| #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
+| #201 | open | chore(deps): bump actions/checkout from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_RESOLVED |
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **53/77 com decisão técnica final registrada; 24/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 53 `REVIEWED_FINAL_DISPOSITION` e 24 sem decisão final.
+- **54/77 com decisão técnica final registrada; 23/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 54 `REVIEWED_FINAL_DISPOSITION` e 23 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -520,3 +520,12 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #200 | CANDIDATA A MERGE APÓS REBASE E NOVA VALIDAÇÃO EXACT-HEAD | Dependabot, head `25f8a71712ca8c09ecc7792b45398f39bd1614b8`, 1 commit/3 arquivos, compare 1 ahead/169 behind. Atualiza somente `actions/upload-artifact` de v4 para v7 nos workflows Golden Runtime Witness, Coordination Runtime Witness e Dependency Audit. Quatro workflows exact-head SUCCESS: Student Dashboard Contract (`51153351349`), Golden (`51153351411`), Coordination (`51153351423`) e Dependency Audit (`51153351516`). Vercel Preview READY reportado em `HDeESkJanFpHzX2AYADDppgQVN78`. Os três workflows usam `ubuntu-latest` e mantêm o padrão de archive default; não usam `archive:false`, então o glob múltiplo do Golden continua compatível com o comportamento de arquivo ZIP. A mudança é isolada de runtime/app/learner. |
 
 **Condição:** rebase/sync contra main atual e rerun dos quatro workflows. Por consistência de supply chain, considerar fixar também os dois `@v7` em SHA completo (o workflow de Dependency Audit já usa SHA `cf430e...`); isso é melhoria recomendada, não falha funcional comprovada. Nenhum merge foi executado nesta auditoria. Próxima PR: #201.
+
+
+## Fechamento da auditoria profunda — PR #201 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #201 | NÃO MERGEAR ATÉ RESOLVER DRIFT DO FAMILY PORTFOLIO; REBASE E RERUN | Dependabot, head `5b94fe6c0b61b721990a87bf0b347472f5ca2a63`, 1 commit/6 arquivos, compare 1 ahead/173 behind. Atualiza checkout v4→v7 em seis workflows. Cinco workflows exact-head SUCCESS: Student Dashboard Contract (`51153362877`), Golden (`51153362720`), Coordination (`51153363074`), Agent Coordination Bus (`51153363521`) e Dependency Audit (`51153363549`). Vercel Preview READY reportado. **Student Family Portfolio Supervision FAILURE** (`51153363423`): checkout v7 passou, geração passou, self-test passou; o gate `git diff --exit-code -- docs/student-portfolios/family-edition` falhou porque o generator altera o arquivo `gustavo-drummond-de-andrade-salgado-family-edition.md`. O diff inclui revisão de narrativa/forças e estados de progresso, não alteração da action checkout. É drift preexistente de conteúdo gerado que este PR expõe; não atualizar automaticamente o portfólio familiar neste bump de action. |
+
+**Destino:** manter sem merge até o drift do Family Edition ser reconciliado por revisão própria, depois rebase e rerun dos seis workflows. A atualização checkout v7 em si passou em cinco workflows; a falha não é prova de incompatibilidade do v7. O release note do v7 inclui bloqueio de checkout inseguro de forks em pull_request_target/workflow_run; os workflows testados usam `ubuntu-latest` e os checkouts exatos passaram. Recomenda-se pin SHA completo em vez de `@v7` para supply-chain consistency. Nenhum conteúdo de learner foi alterado. Próxima PR: #202.
