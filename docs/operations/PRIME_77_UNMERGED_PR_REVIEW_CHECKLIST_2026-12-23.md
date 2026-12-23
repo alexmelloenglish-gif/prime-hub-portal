@@ -29,9 +29,9 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #52 | closed | Cláudio vNext: clean recovery on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE |
 | #53 | closed | Hotfix: keep Ítalo Next Step in mission workspace | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #55 | closed | Cláudio: standalone Learning Journey Plan B | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
-| #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | revisão profunda pendente |
-| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | revisão profunda pendente |
-| #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | revisão profunda pendente |
+| #59 | closed | P0: shared Learning Machine runner + durable run history | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED_BY_PR65 |
+| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED_BY_PR65 |
+| #61 | closed | Infra: Agent Coordination Bus Phase 1 | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED_BY_PR65_WITH_PHASE2_PR64 |
 | #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_65 |
 | #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: IN_PROGRESS_DEEP_REVIEW; GitHub closed/unmerged, mas não dispensada pelo proprietário. Não contar como decisão técnica final até concluir a reconciliação de todos os 23 commits e 12 arquivos.
-- **41/77 com decisão técnica final registrada; 36/77 aguardam revisão profunda.** #42 está incluída nas 36 pendentes. Contagem recalculada a partir das 77 linhas únicas da checklist: 41 `REVIEWED_FINAL_DISPOSITION` e 36 sem decisão final.
+- **44/77 com decisão técnica final registrada; 33/77 aguardam revisão profunda.** #42 está incluída nas 36 pendentes. Contagem recalculada a partir das 77 linhas únicas da checklist: 44 `REVIEWED_FINAL_DISPOSITION` e 33 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -414,3 +414,14 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 - Nenhum JSON foi alterado. A #42 continua pendente; contagem permanece 41 decisões finais / 77 e 36 pendências.
 
 - Refinamento da #42: Eduarda experienceMode substitui dashboardExperience; concept-vs-language e try-first estão semanticamente presentes em objetivo/foco/Geography/nextAction/independent-task-performance. Louise tem correspondências prováveis de trackers; historicalMemory foi remodelado como legacySourceGaps. Falta validar conteúdo e evidência por lessonId; nenhum dado foi alterado.
+
+
+## Fechamento da auditoria profunda — PRs #59–#61 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #59 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | Head final `20c7ffee7320257b138c2bd74f903fbcebba413c`, 40 commits/16 arquivos; compare com main atual: 6 ahead/533 behind e 4 paths de delta. Exact-head workflow Student Dashboard Contract SUCCESS (`36189472142`) e Preview READY (`dpl_5zTReCGgibGSsLb555GoYRZocZHW`). A main contém shared-runner, run-history, shared-run-contract, behavioral-boundary, canonical-continuation, self-test e migration `20260925013000_add_shared_learning_machine_runner_state`. PR #65 foi merged (`57e2d633f0f6b1a87a3f13fa1baec1783e47f877`) e declara preservar o estado final da #59. Não reintroduzir branch antiga. A migration Production e E2E real continuam não comprovadas. |
+| #60 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | Head `a55657fb165989b8ca561a44acd7caf7826de246`, 4 commits/3 arquivos; compare 4 ahead/565 behind. Exact-head Student Dashboard Contract SUCCESS (`36164723293`) e Preview READY (`dpl_B1JLKDJ4cFW7qXPzDgLNaAXVAaei`). A main contém `canonical-dashboard-bridge.ts`, integração em `student-data.ts` e self-test de projeção. A #65 integrou o read bridge com #59. Não aplicar branch isolada. |
+| #61 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 JUNTO COM #64 | Head `66478b0f1dab001f193a33f27c5add6a85a36f81`, 13 commits/12 arquivos; compare 13 ahead/565 behind. Dois workflows exact-head SUCCESS (`36164112864`, `36164112870`) e Preview READY (`dpl_AtvXk4jt383qUTfuHL8AGVhA2GXH`). Main contém auth, contract, store, endpoints de events/ack, migration Phase 1 e self-test. A #64 Phase 2 também está fechada sem merge próprio e seu merge commit consta em #65; main contém dispatcher, claim route, active contract, dispatch core, self-test e migration Phase 2. #65 merged no commit acima. Não duplicar Phase 1/2. |
+
+**Limite comum:** #65 comprova integração no repositório; não comprova migration Production, secret externo, GitHub→Pipedream→Neon real, ACK em Neon ou wake automático. Nenhuma migration Production ou ativação foi executada nesta revisão. Próxima pendência a concluir: #42, que continua IN_PROGRESS_DEEP_REVIEW.
