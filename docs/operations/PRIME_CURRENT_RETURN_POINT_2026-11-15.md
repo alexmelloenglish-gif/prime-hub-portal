@@ -1430,12 +1430,12 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 27 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88 e #92.
+- 28 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92 e #96.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **28/77 com destino registrado; 49/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- **29/77 com destino registrado; 48/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
-- Próxima PR para auditoria individual: **#96**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
+- Próxima PR para auditoria individual: **#100**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
 
 ### Limites
 Nenhuma PR adicional foi mergeada ou fechada nesta rodada. Nenhum deploy, migration, Production write, Pipedream/wake activation, retry, ingestão, provisionamento ou alteração de dados foi executado. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não declarar concluídas as 77 auditorias até cada linha receber evidência e decisão própria.
@@ -1463,3 +1463,6 @@ A #88 foi fechada sem merge separado e absorvida pela #91 merged (`9f16732633db7
 
 ### Decisão individual adicional — PR #92
 A #92 foi superseded pela #93 merged (`5aa12d28a2783c76483918cc10a7b569a1380b92`). As rotas de cron e Drive webhook chamam o worker comum, mas mantêm o guard `PIPELINE_AUTOMATION_FROZEN`; o valor atual segue `true`. Workflows exatos da #92 e #93 passaram. Isso não ativa cron/webhook/ingestão e não comprova execução real do Drive.
+
+### Decisão individual adicional — PR #96
+A #96 não deve ser mergeada: seu documento foi portado pela #101 merged e atualizado na main. A cópia antiga de 10/10 tinha diagnóstico de acesso Neon superseded pelo checkpoint de 21/12; main atual mantém o princípio de não pedir ao proprietário dados de infraestrutura que já existem e o estado Neon corrigido. Os workflows associados à #96 não são validação documental específica. Próxima PR: #100.
