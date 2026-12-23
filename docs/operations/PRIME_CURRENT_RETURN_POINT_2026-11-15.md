@@ -1496,3 +1496,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - Fundamentação: lockfile remove Prisma CLI necessário; exact-head falha nos quatro workflows; Prisma 8 RC baixado implicitamente não aceita `prisma db push`; árvore inclui `@firebase/util@1.15.4` exigindo Node >=24.12 enquanto projeto declara Node 22.x; Vercel ERROR; PR divergida 1 ahead/194 behind e sem review aprovada. Comentário detalhado publicado na PR.
 - Esta decisão rejeita a implementação da PR, não a atualização futura do Firebase Admin. Uma nova PR deverá corrigir Prisma/lockfile, resolver compatibilidade de engines e passar os gates no mesmo SHA.
 - Checklist e ponto de retorno atualizados neste branch documental; próximo item nominal #209.
+
+
+## 2026-12-23 — encerramento da PR #209
+- PR #209 fechada sem merge; read-back GitHub confirmou `closed`, `merged=false`, head `896c4dc07084a625bb52870630566a18de97c4b6`. Comentário com a decisão foi publicado.
+- O bump @vercel/oidc 3.8.4→6.0.5 remove Prisma CLI 5.22.0 do lockfile; Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness e Dependency Audit falharam no exact-head; Vercel reportou FAILURE. A dependência exige Node >=22, alinhado ao projeto. O uso de `getVercelOidcToken` exige teste de compatibilidade API em nova PR, sem presumir quebra.
+- Nenhum merge, Production deploy, banco, migration, secret ou dado de aluno alterado. Próxima PR nominal: #210.
