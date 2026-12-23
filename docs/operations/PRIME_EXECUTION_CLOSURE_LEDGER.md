@@ -664,7 +664,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 44/77 PRs com decisão técnica individual registrada; #42 segue encerrada por orientação do proprietário e não conta como auditoria técnica. 32 PRs ainda aguardam auditoria profunda.
+- 41/77 PRs com decisão técnica final registrada; 36/77 aguardam revisão profunda, incluindo a #42. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
 - Próxima PR na fila: #193. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
@@ -700,3 +700,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - PRs #169–#178: #169/#170 não mergear; #170 false-current corrigida na #178; #169 delta audit gate não adotar sem política. #171 stale docs, #175 diagrama único candidato após rebase, #176 freeze duplicado por #222, #177 duplicata #168, #178 provenance/admin labels úteis mas stale e com raw-body fallback/return point concorrente. Main ainda contém Firebase Admin runtime/writer. Próxima PR: #192.
 
 - PR #192: não mergear separadamente; fail-closed sourceFileId canônico absorvido pela #206 merged. Self-test confirma remoção do raw-body fallback. Nenhuma execução/unfreeze. Próxima PR: #193.
+
+
+### Correção de estado — PR #42 — 2026-12-23
+A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietário. Revisão integral continua obrigatória; não contar como decisão final. Preservar e reconciliar os 23 commits/12 caminhos, os seis documentos arquivados, a comparação Golden Witness e os resultados de Gustavo, Eduarda e Louise. Não fazer merge da branch histórica inteira; incorporar seletivamente os elementos válidos após comparação com main e sucessoras. Contagem da checklist: 41 decisões finais / 77; 36 pendentes, incluindo #42.
