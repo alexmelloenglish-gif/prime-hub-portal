@@ -476,3 +476,12 @@ Para a retomada seguinte, ler primeiro o ponto único e usar a matriz `docs/arch
 A nota de 23/12 acima registrou corretamente os testes e a implementação, mas ficou desatualizada quanto ao estado de publicação. **Correção:** os commits foram publicados em `origin/main`; o HEAD atual consultado é `50f1ced65ac428538315efeb2de1a1ed2a59fa6b`, e a tag anotada `v1.0.0` aponta para esse mesmo commit (tag sem assinatura). A frase anterior “Commit local” / “Nenhum push” é uma fotografia pré-publicação e não descreve o estado atual.
 
 Este handoff continua sendo histórico. Para estado, bloqueios e próxima ação, usar exclusivamente `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. A matriz técnica é `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`; a reconciliação de Drive é separada em `docs/architecture/PR42_DRIVE_RECONCILIATION_2026-12-23.md`. Não criar um segundo handoff/ponto de retorno nem copiar para cá o estado corrente inteiro.
+
+
+---
+
+## 2026-12-23 — NOTA DE CONTINUIDADE DA AUDITORIA DAS PRs
+
+A investigação individual das 77 PRs não mergeadas está em andamento. A checklist operacional canônica foi publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` na `main`; o ponto único de retorno registra a contagem, as decisões recentes e a próxima PR. Este handoff permanece histórico e não deve receber cópias concorrentes do estado operacional.
+
+Na rodada de 23/12, #59, #60 e #61 receberam decisão individual: não mergear separadamente, pois seus conteúdos foram integrados pela #65 (merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`). A #65 documenta validação integrada pré-Production; não houve migration nem ativação em Production. Próxima PR da fila: #64. Não marcar a auditoria global como concluída até as 77 decisões estarem fundamentadas.
