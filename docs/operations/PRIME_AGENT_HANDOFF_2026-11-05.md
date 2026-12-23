@@ -634,7 +634,7 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - #222: manter aberta como candidata de segurança para aplicar PIPELINE_AUTOMATION_FROZEN=true às rotas manuais; falta teste de rota provando 503/redirect e zero side effects, rebase, Preview e review.
 - #223: manter aberta como única candidata de recuperação #30/#42/#46/#52; blockers registrados: data/attendance Cláudio não confirmadas no Neon, replay não executado, mismatch CEFR textual Gustavo, ausência de G2 runtime witness, scope teacher→learner, ObservationDebt blank refs/partial sem successor e ausência de fixture runtime non-lossy.
 - #224/#225/#226: fechadas sem merge próprio; Prompt2 AI Draft, guard G2 e ObservationDebt foram adjudicados contra #223. #225 reduz gates; #226 tem helpers idênticos e testes incompletos.
-- #221: manter OPEN/DRAFT apenas como workspace documental, não integrar como monólito. Head atual dbdff5c826433e84a0422a3a92dbc668cb0300ff, 239 ahead/177 behind, mergeable=false; precisa de port/rebase em PR documental limpa após corrigir registros stale.
+- #221: manter OPEN/DRAFT apenas como workspace documental, não integrar como monólito. Head atual branch altamente divergente, mergeable=false, mergeable=false; precisa de port/rebase em PR documental limpa após corrigir registros stale.
 
 ### Sucessora #230 e limites
 - #230, sucessora limpa da #197, tem 3/3 workflows exact-head SUCCESS; Preview não verificado (Vercel 403). O código ainda precisa filtrar PortfolioProjection por Class Report publicado, marcar proveniência item a item, representar mixed e tratar falha parcial de query. Não aprovar até corrigir.
