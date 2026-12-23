@@ -1481,3 +1481,23 @@ A #107 não deve ser mergeada separadamente: seus scripts npm são exclusivos ú
 
 ### Decisão individual adicional — PR #168
 A #168 é duplicata exata da #177 (mesmos blobs em package.json, lockfile e registro Lot H) e não deve ser mergeada. A #195 reaplica a remediação sobre base de 21/12, com versões mais recentes e quatro workflows SUCCESS, mas segue Draft, Preview rate-limited e 8 moderate em produção; será auditada individualmente depois. Não alterar dependências nesta etapa. Próxima PR: #169.
+
+
+## 2026-12-23 — CHECKPOINT DE RETOMADA: PR #169 AUDITADA / #197 É A LANE FOCADA
+
+- Main read-back: 03fdf290c9d4086ca6d336c0452d816e961c0f35.
+- Ponto único → Audit Register → índice → Closure Ledger → Issue #112/ADRs → especializado foram lidos; handoff de 05/11 foi consultado apenas como histórico. Comentários governantes #5939113394 e #5939285950 permanecem inalterados.
+- Auditoria #169 concluída: não mergear branch antiga (37 ahead / 251 behind); #197 é sucessora funcional mais estreita para remover Firebase do dashboard runtime, mas exige reconciliação (17 ahead / 128 behind) e novo exact-head CI/Preview. Main ainda importa Firebase Admin em lib/student-data.ts; scripts de manutenção históricos devem ser preservados até decisão separada.
+- Vercel Production: deployment dpl_4A6YrkSkL6BZtu4RDwPdhRp7uLWz READY, commit f8d4a75f1d8bb37cd4521623e686c6658cb14b49, aliases www.primedigitalhub.com.br e primedigitalhub.com.br. Main já estava em 03fdf290c9d4086ca6d336c0452d816e961c0f35; Production está atrás da main. Não confundir READY com Machine E2E.
+- Neon management confirmou branch br-cold-cloud-anwml3lu READY e database neondb; query SQL falhou com 401. Nenhuma query ou escrita foi realizada.
+- Issue #112 permanece OPEN; Gates A/B/C não demonstrados como fechados. PIPELINE_AUTOMATION_FROZEN=true permanece. Nenhuma execução Gustavo/Louise, candidate assembly, ValidationTask artificial, Teacher Authority, migration, Pipedream, OAuth ou release.
+- Próxima ação executável única: reconciliar lane #197 com main atual, preservando scripts históricos de manutenção; não retomar #222/#223–#227 em paralelo nesta sessão.
+
+
+## 2026-12-23 — EXECUTION ATTEMPT #197 RECONCILIATION: OWNER BRANCH HELD
+
+- Re-read main SHA 03fdf290c9d4086ca6d336c0452d816e961c0f35, PR #197 and its complete 9-file patch, Agent Coordination Bus Phase 2, and current PR comments. #197 remains OPEN, DRAFT, unmerged; head 2c43edc9c7b360c816e01e9580abce8915407a74; GitHub currently reports mergeable=true, but compare still shows 17 ahead / 128 behind and base SHA is stale (2ffe483...).
+- #197 is authored by the repository owner account and no explicit transfer of write ownership is recorded. The previous supervisor checkpoint explicitly committed not to mutate its branch. No safe GitHub API action is available in this session to perform a real three-way rebase/merge onto main while preserving the exact patch; do not simulate reconciliation by changing PR base, copying old files wholesale, or force-updating its ref.
+- Full patch review confirms the functional change: remove Firestore runtime imports/lookup path; preserve the standalone scripts/upsert-student-firestore.mjs and firebase-admin dependency; classify data as current/historical/unavailable; show learner-facing notice; retain 410 diagnostic endpoint; add data availability regression test. Main still has the old Firestore runtime path. Main dashboard contract tests currently include historical Gustavo/Louise snapshot assertions; these remain historical pedagogical evidence only, not Machine E2E proof.
+- Safe action taken: documented the exact hold and required owner-controlled rebase/reconciliation on PR #197 and Issue #58. No source branch, code, main, database, Vercel environment, Production, student data, automation or Teacher Authority changed.
+- Resume condition: branch owner performs or explicitly delegates rebase onto current main; then inspect each conflict, preserve legacy maintenance script, rerun exact-head Student Dashboard Contract + Golden Runtime Witness + Coordination Runtime Witness, and obtain exact-SHA Preview. No merge/release before those gates.

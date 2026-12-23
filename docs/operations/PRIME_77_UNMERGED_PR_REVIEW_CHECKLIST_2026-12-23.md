@@ -370,3 +370,20 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - #168/#177 usam base antiga `fa2e028...`; não aplicar seus lockfiles sobre a main atual. #195 usa base mais recente (21/12), embora ainda esteja 124 commits atrás da main consultada em 23/12.
 - **Destino:** não mergear #168 nem #177. Preservar a intenção da remediação exclusivamente pela #195, sujeita à auditoria própria, revisão de advisories moderados e validação de Preview. Nenhum pacote/lockfile foi alterado nesta auditoria.
 - Próxima PR da fila: **#169**.
+
+
+## Auditoria profunda — PR #169 (23/12/2026)
+
+**Decisão: NÃO MERGEAR #169; SUPERSEDED FUNCIONALMENTE PELA #197.**
+
+- #169: OPEN / UNMERGED; head 090f8e514d50060b9755dec4f490491fdd68e127; base histórica fa2e0282af9d358a8580f5316e619023977de772. Compare contra main 03fdf290c9d4086ca6d336c0452d816e961c0f35: DIVERGED, 37 ahead / 251 behind; merge base fa2e028. Não é candidata segura a merge em bloco.
+- Cinco workflows no SHA exato #169 passaram (Student Dashboard Contract, Dependency Audit Report, Golden Runtime Witness, Coordination Runtime Witness e Agent Coordination Bus). É CI no head antigo, não validação contra main atual, Preview ou Production.
+- #169 remove Firebase Admin/Firestore do dashboard runtime, mas também remove scripts de manutenção upsert-student-firestore.mjs e upsert-students-gcloud.mjs, e altera README/runbooks, student-data, admin-dashboard, dependências e workflow de audit. Não importar o escopo como pacote.
+- #197 declara que completa o isolamento do dashboard runtime identificado por #169/#170: remove Firestore imports/branch de lib/student-data.ts, remove lib/firebase-admin.ts, mantém endpoint diagnóstico HTTP 410 sem Firebase e acrescenta status current/historical/unavailable e aviso learner-facing. Deliberadamente preserva o script de manutenção e firebase-admin por causa desse script. É uma separação de escopo mais estreita.
+- Compare #197 contra main atual: DIVERGED, 17 ahead / 128 behind; merge base 2ffe4831c9c30cb2533240b0fb090027203e82c1. Três workflows exatos no head 2c43edc9c7b360c816e01e9580abce8915407a74 passaram; Preview não verificado/rate-limited. Também não está pronta para merge/rebase automático.
+- Read-back main confirma que lib/student-data.ts ainda importa firebase-admin/firestore e lib/firebase-admin; a remoção de runtime segue necessária. Reconciliar #197 com main atual, preservando scripts de manutenção fora do runtime; não duplicar #169 nem apagar scripts sem decisão separada.
+- Vercel Production: projeto prime-hub-portal / prj_97TXOV8QcAMgFZUbbZ0MaSNjvSXX; deployment dpl_4A6YrkSkL6BZtu4RDwPdhRp7uLWz READY, aliases www.primedigitalhub.com.br e primedigitalhub.com.br, commit servido f8d4a75f1d8bb37cd4521623e686c6658cb14b49. Main já estava em 03fdf290c9d4086ca6d336c0452d816e961c0f35; Production está atrás da main. Deployment READY não é prova Machine.
+- Neon: management API confirmou branch br-cold-cloud-anwml3lu READY e database neondb. A tentativa de consulta SQL falhou com 401 (supplied credentials do not pass authentication); nenhuma SQL foi executada. Snapshot de 21/12 não é leitura renovada.
+- Nenhuma migration, escrita, execução de aluno, Teacher Authority, merge, release ou mudança do freeze foi realizada.
+
+**Próxima ação específica:** reconciliar #197 com main em branch estreita, mantendo scripts de manutenção legados; rerodar os três workflows no SHA reconciliado e obter Preview exato antes de decisão de merge. Auditoria #169 encerrada como superseded.
