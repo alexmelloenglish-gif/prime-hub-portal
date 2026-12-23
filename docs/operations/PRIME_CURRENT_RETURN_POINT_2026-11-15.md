@@ -1520,3 +1520,8 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #212 fechada sem merge; GitHub read-back confirmou closed/merged=false, head 02445a168a0f65621bb3d88c1105f274cb18127a. Comentário de decisão publicado.
 - Next 16.5.3 é atualização major com avisos de segurança relevantes no release body, mas PR não coordena React 18, eslint-config-next 15 e migração de aplicação; remove Prisma CLI do lockfile; quatro gates exact-head e Vercel falham. Exige nova migração coordenada com Prisma CLI e runtime gates verdes.
 - Próxima PR nominal: #213. Nenhuma alteração em Production, banco, migrations, secrets ou dados de alunos.
+
+
+## 2026-12-23 — encerramento da PR #207
+- PR #207 fechada sem merge; read-back confirmou closed/merged=false, head 4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f; comentário de auditoria publicado.
+- Motivo: lockfile remove Prisma CLI requerido pelos scripts e workflows; Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falham; Vercel ERROR. Rejeitada esta implementação do bump Lucide, não o upgrade isolado após correção do contrato Prisma. Main tem drift preexistente: CLI ausente no package.json, presente no lockfile antigo.
