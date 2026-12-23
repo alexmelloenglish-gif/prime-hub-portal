@@ -590,3 +590,6 @@ O inventário limitado e o self-test passam em 3 workflows exact-head, mas a bra
 
 ### 2026-12-23 — auditoria PR #197
 #197 é a sucessora funcional estreita de #169 para remover Firestore do dashboard runtime e expor current/historical/unavailable data status. Três workflows exact-head passaram; Preview rate-limited. Não mergear o head 193 commits atrás; rebase e revalidação necessários. Preservar snapshots históricos e o script separado scripts/upsert-student-firestore.mjs, que ainda usa Firebase Admin para upsert; não remover a dependência enquanto o script existir. Nenhuma escrita Firestore/Neon/Production ou learner foi feita. Próxima PR: #198.
+
+### 2026-12-23 — auditoria PR #198
+#198 é um checkpoint documental baseado em main@e14517, 162 commits atrás. Não mergear nem criar ponto concorrente: a main já contém atualizações posteriores. A afirmação de que o manual route ainda aceita transcript caller-supplied sem sourceFileId está falsa no código atual; a rota exige sourceFileId e não contém parseTranscriptPayload. Três workflows exact-head SUCCESS e Preview READY reportado não corrigem a obsolescência do conteúdo. Nenhum código/dado/Production foi alterado. Próxima PR: #199.
