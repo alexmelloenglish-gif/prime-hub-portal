@@ -1352,7 +1352,7 @@ O resumo de handoff fornecido pelo proprietário em 23/12 é uma síntese corret
 
 ### Publicação verificada no GitHub
 
-O HEAD da `main` consultado é `50f1ced65ac428538315efeb2de1a1ed2a59fa6b` — `docs: record journey dashboard handoff`. A comparação de `main` com esse commit retornou `identical`.
+O commit `50f1ced65ac428538315efeb2de1a1ed2a59fa6b` é o marco de publicação da entrega da PR #42, não o HEAD atual. A `main` avançou desde então; o HEAD consultado durante a consolidação desta checklist é `fb0d9823ea9c3c30d7fcde4d6bb8a1547c31ebaa`.
 
 Os quatro commits da entrega estão presentes:
 - `445047380d2b71adf5b0750e592da8625c5ce0f3` — recuperação da proveniência arquitetural;
@@ -1420,3 +1420,22 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Não reintroduzir os seis arquivos de proveniência nos caminhos antigos.
 - Consolidar a análise #42 em um único registro especializado na `main`; o ponto único apenas resume o estado e aponta para ele.
 - Não apagar, mover ou renomear arquivos sem inventário completo e autorização explícita.
+
+
+---
+
+## 2026-12-23 — INVESTIGAÇÃO INDIVIDUAL DAS 77 PRs NÃO MERGEADAS
+
+**Checklist canônica:** `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` (publicada diretamente em `main` no commit `fb0d9823ea9c3c30d7fcde4d6bb8a1547c31ebaa`). A cópia na branch da PR #221 é histórica/espelho; a versão em `main` é a referência operacional.
+
+### Progresso confirmado nesta rodada
+- Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
+- 18 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60 e #61.
+- #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
+- **19/77 com destino registrado; 58/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
+- A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
+- Próxima PR para auditoria individual: **#64**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
+
+### Limites
+Nenhuma PR adicional foi mergeada ou fechada nesta rodada. Nenhum deploy, migration, Production write, Pipedream/wake activation, retry, ingestão, provisionamento ou alteração de dados foi executado. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não declarar concluídas as 77 auditorias até cada linha receber evidência e decisão própria.
