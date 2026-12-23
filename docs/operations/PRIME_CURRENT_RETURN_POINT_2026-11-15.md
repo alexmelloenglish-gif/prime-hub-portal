@@ -1430,12 +1430,12 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 22 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67 e #68.
+- 23 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68 e #73.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **23/77 com destino registrado; 54/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- **24/77 com destino registrado; 53/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
-- Próxima PR para auditoria individual: **#73**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
+- Próxima PR para auditoria individual: **#75**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
 
 ### Limites
 Nenhuma PR adicional foi mergeada ou fechada nesta rodada. Nenhum deploy, migration, Production write, Pipedream/wake activation, retry, ingestão, provisionamento ou alteração de dados foi executado. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não declarar concluídas as 77 auditorias até cada linha receber evidência e decisão própria.
@@ -1451,3 +1451,6 @@ A #67 foi fechada sem merge separado; o witness de Coordination Bus foi portado 
 
 ### Decisão individual adicional — PR #68
 A #68 é duplicata exata da #67: mesmo head `5cb5048efc4f848bc2348ded3a43ed7b83102a99`, mesma branch, mesmos dois arquivos e mesmos dois workflows SUCCESS. O comentário de encerramento da própria #68 confirma a duplicação e o fechamento como evidência superseded. Não contar como segundo witness nem reabrir.
+
+### Decisão individual adicional — PR #73
+A #73 não deve ser mergeada: era ajuste de footprint e cor do botão Portal do aluno, mas a main atual tem header redesenhado com botão navy/branco e ícone UserRound. O patch antigo regressaria o estilo atual; os workflows associados não eram testes específicos do botão. Nenhuma alteração de código foi feita.
