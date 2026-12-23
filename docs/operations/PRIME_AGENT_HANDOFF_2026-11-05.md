@@ -593,3 +593,6 @@ O inventário limitado e o self-test passam em 3 workflows exact-head, mas a bra
 
 ### 2026-12-23 — auditoria PR #198
 #198 é um checkpoint documental baseado em main@e14517, 162 commits atrás. Não mergear nem criar ponto concorrente: a main já contém atualizações posteriores. A afirmação de que o manual route ainda aceita transcript caller-supplied sem sourceFileId está falsa no código atual; a rota exige sourceFileId e não contém parseTranscriptPayload. Três workflows exact-head SUCCESS e Preview READY reportado não corrigem a obsolescência do conteúdo. Nenhum código/dado/Production foi alterado. Próxima PR: #199.
+
+### 2026-12-23 — auditoria PR #199
+Não mergear apêndice na handoff histórica de 21/09. O fato válido foi verificado na main: webhook e cron chamam reconcileDriveTranscripts quando o freeze está false; enquanto `PIPELINE_AUTOMATION_FROZEN=true`, webhook reconhece/ignora e cron responde 503. Isso não prova execução automática real. O manual route atual exige sourceFileId e não contém parseTranscriptPayload, então a afirmação contrária no checkpoint é obsoleta. O fato foi registrado no ponto único; a handoff antiga continua histórica. Próxima PR: #200.
