@@ -58,7 +58,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #177 | open | security: apply Lot H dependency remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_168_SUPERSEDED_BY_195 |
 | #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
-| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | PENDING | revisão profunda pendente |
+| #193 | closed_unmerged | Reconcile canonical manual witness with durable one-shot authorization | CLOSED_NO_MERGE_REBASE_REQUIRED | one-shot G6 witness passou em Postgres descartável; branch 352 behind; migration sem CHECK; fluxo HTTP não testado |
 | #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | revisão profunda pendente |
 | #195 | open | fix(security): apply Lot H remediation to current main | PENDING | revisão profunda pendente |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
@@ -532,3 +532,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Três workflows funcionais SUCCESS e Preview DEPLOYED. A lógica CAS/transação é promissora, mas o novo self-test é estrutural; G2 runtime proof testa canonicalizeLearningRecord, não recordTeacherAuthorityDecision. Não há testes de concorrência, replay, payload mutado, persistência do evento nem escopo de professor por aluno. Serviço checa role persistido teacher/admin, mas não atribuição/escopo. Draft, 175 commits behind, sem review.
 - Reapresentar após rebase com testes de integração em DB descartável e política explícita de escopo do professor. Nenhuma decisão de professor ou ValidationTask alterada.
 - Próxima PR da lista: verificar sequência da checklist; #221 é o branch documental que contém este próprio registro, não tratar como PR de produto.
+
+
+### Registro de encerramento operacional — PR #193
+- GitHub read-back: closed, merged=false, head 72974f525d5cccc9a5fbd30d53ef37c78d9b3388; comentário publicado (ID 7982406757).
+- Golden Runtime Witness, Agent Coordination Bus, Coordination Runtime Witness e Student Dashboard Contract SUCCESS; Preview DEPLOYED. Witness descartável provou consumo único sob concorrência, replay/source incorretos/expirados/overlong rejeitados e nenhum token bruto persistido. Neon Production read-only confirmou tabela ausente; nenhuma migration/token foi aplicada.
+- Não mergear head: 352 commits behind, draft, sem review; migration não tem CHECK constraints para metadados estáticos e docs afirmam incorretamente que o DB rejeita inserts inválidos; teste de serviço não cobre rota HTTP completa. Preservar mecanismo one-shot para rebase/recomposição, reconciliando #192/#206 e freeze #222. Nenhum source executado, Production alterada ou freeze removido.
