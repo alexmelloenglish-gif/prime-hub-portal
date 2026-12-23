@@ -41,7 +41,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_79 |
 | #88 | closed | Teacher Intelligence: expose Machine lineage truth | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_91 |
 | #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_93 |
-| #96 | closed | Ops: persist infrastructure access recovery path | PENDING | revisão profunda pendente |
+| #96 | closed | Ops: persist infrastructure access recovery path | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_CONTENT_PORTED_BY_101_AND_UPDATED |
 | #100 | open | Add privacy retention foundation | PENDING | revisão profunda pendente |
 | #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | revisão profunda pendente |
 | #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **28/77 com destino registrado; 49/77 aguardam auditoria profunda.** (27 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **29/77 com destino registrado; 48/77 aguardam auditoria profunda.** (28 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88 e #92 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92 e #96 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88 e #92 foram auditad
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#96**.
+- Próxima PR da fila: **#100**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -287,3 +287,13 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88 e #92 foram auditad
 - O teste estrutural garante que as rotas invocariam o mesmo worker se descongeladas, mas não prova Drive Pub/Sub/cron real nem processamento runtime. O freeze atual impede esse caminho.
 - Nenhuma mudança de código, configuração de webhook, cron, Production ou freeze foi feita nesta auditoria.
 - Próxima PR da fila: **#96**.
+
+## Fechamento da auditoria profunda — PR #96 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #96 | NÃO MERGEAR — CONTEÚDO PORTADO PELA #101 E ATUALIZADO | PR fechada sem merge, um arquivo documental `docs/operations/INFRA_ACCESS_RECOVERY.md`, 86 adições. Propunha registrar fontes canônicas de acesso a GitHub/Vercel/Firebase/Neon, proibir plaintext secrets e reduzir o ônus de pedir ao proprietário IDs/credenciais já disponíveis. A própria discussão da #96 registra que o conteúdo foi portado pela #101, merged em `f6ebe00f5f854c643ffcd5759d2c267317dd4c4c`; no checkpoint de 06/11, o blob da #96 e o da main eram idênticos. A main atual mantém o documento no mesmo caminho e preserva o princípio de não usar o proprietário como registro de credenciais, mas acrescentou o checkpoint Neon de 21/12 e corrigiu o diagnóstico antigo de ausência de visibilidade de gerenciamento. A comparação textual atual confirma que as linhas específicas da antiga conclusão “management visibility unavailable” e seu roteiro antigo de recovery foram substituídas por estado mais recente. Os workflows associados à #96 terminaram SUCCESS, mas não são validação específica do documento. Não recriar nem mergear a cópia histórica; a versão atual da main é a referência. |
+
+- A #96 não contém secrets em plaintext; registra nomes de variáveis e IDs/locais operacionais.
+- O diagnóstico de 10/10/2026 é histórico e não deve prevalecer sobre o checkpoint de 21/12/2026.
+- Próxima PR da fila: **#100**.
