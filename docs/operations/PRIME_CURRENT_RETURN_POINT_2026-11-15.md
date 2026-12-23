@@ -1691,3 +1691,9 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - Neon Production read-only: migration do shared-runner aplicada em 30/09; `pipeline_runs` 24 total, 0 `shared_machine`, 0 normalizedRunIdentity. Portanto schema presente/aplicado, sem prova de Machine run em Production.
 - Bridge canônica presente na main. Coordination Phase 1/2 migrations aplicadas; 1 evento `VALIDATION_REQUESTED` ACKNOWLEDGED, dispatchAttempts=1, claimedBy=null. Isso prova persistência/ACK, não Pipedream delivery/wake externo.
 - Nenhuma escrita, migration, source trigger, dispatch, retry, Production mutation ou alteração do freeze ocorreu.
+
+
+## 2026-12-23 — auditoria individual da PR #222
+- Destino: manter aberta/draft como candidata de segurança; não mergear o head atual. Head `b23794dbfa2b70600fab22cea01004470150663e`, 6 ahead/175 behind, sem review. Comentário publicado.
+- A main tem freeze true, mas manual API, retry, Server Action e inbox ainda permitiam bypass. #222 adiciona 503/redirect/hide button sem mudar o freeze e preserva sourceFileId obrigatório. Três workflows SUCCESS; Vercel CANCELED. Falta teste dinâmico que prove 503/redirect e zero side effect. Rebase, testar, Preview e review antes de merge.
+- Nenhuma execução/retry/ingestão, migration, Production write ou alteração de learner data ocorreu.
