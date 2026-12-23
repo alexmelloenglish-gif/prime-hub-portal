@@ -501,3 +501,7 @@ A #67 foi classificada como witness absorvido pela #65, sem merge separado. Os d
 
 ### 2026-12-23 — nota histórica adicional: PR #68
 A #68 é duplicata exata da #67 (mesma branch, head, dois arquivos e workflows); a própria discussão da #68 confirma que foi encerrada como evidência superseded. Não constitui segundo witness e não deve ser reaberta. Consultar o ponto único e a checklist para o estado corrente; próxima PR: #73.
+
+
+### 2026-12-23 — nota histórica adicional: PR #73
+A #73 foi encerrada sem merge e não deve ser reaberta: seu ajuste visual do botão Portal do aluno foi superado pelo header atual, que usa outro tratamento visual e ícone. Não aplicar o patch antigo. O ponto único e a checklist canônica registram a decisão e a próxima PR (#75).
