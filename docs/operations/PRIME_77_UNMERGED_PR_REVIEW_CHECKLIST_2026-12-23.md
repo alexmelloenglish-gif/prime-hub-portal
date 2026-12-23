@@ -63,7 +63,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #195 | open | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_RESTORE_NPM_SCRIPTS_AND_SCOPE |
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
-| #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | revisão profunda pendente |
+| #198 | open | docs(ops): refresh canonical Machine-proof return point | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DUPLICATE_DOC_CHECKPOINT |
 | #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | revisão profunda pendente |
 | #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | revisão profunda pendente |
 | #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **50/77 com decisão técnica final registrada; 27/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 50 `REVIEWED_FINAL_DISPOSITION` e 27 sem decisão final.
+- **51/77 com decisão técnica final registrada; 26/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 51 `REVIEWED_FINAL_DISPOSITION` e 26 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -493,3 +493,12 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #197 | NÃO MERGEAR HEAD ATUAL — REBASEAR E REVALIDAR | Head `2c43edc9c7b360c816e01e9580abce8915407a74`, 17 commits/9 arquivos, compare 17 ahead/193 behind main. Três workflows exact-head SUCCESS: Coordination Runtime Witness (`50750526868`), Golden Runtime Witness (`50750526904`) e Student Dashboard Contract (`50750526855`). Vercel Preview rate-limited; nenhum Preview/Production é reivindicado. O diff é focado: remove Firestore imports/lookup da dashboard runtime, elimina shim `lib/firebase-admin.ts`, mantém diagnóstico `firestore-auth-check` como HTTP 410, adiciona `LearningDataStatus` (current/historical/unavailable), aviso learner-facing e self-test. O code search na main confirma que os únicos usos runtime de `getFirebaseFirestore`/`firebase-admin/firestore` estão em `lib/firebase-admin.ts` e `lib/student-data.ts`; o script separado `scripts/upsert-student-firestore.mjs` usa Firebase Admin para upsert e deve permanecer, assim como a dependência `firebase-admin`, enquanto esse maintenance tool existir. |
 
 **Pontos de preservação:** não apagar snapshots históricos; distinguir projeção Neon atual de snapshot histórico e indisponibilidade temporária; não chamar snapshot de estado atual nem Machine proof; manter o endpoint diagnóstico estático 410; preservar o script de manutenção. O PR #169 predecessor é mais amplo e não deve ser mergeado em pacote. Rebase sobre main atual, resolver os 9 arquivos individualmente e reexecutar os três workflows + Preview no SHA final. Nenhum Firestore/Neon/Production/learner write foi executado. Próxima PR: #198.
+
+
+## Fechamento da auditoria profunda — PR #198 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #198 | NÃO MERGEAR — CHECKPOINT DOCUMENTAL STALE/REDUNDANTE | PR aberta/draft, 2 commits/2 arquivos; compare 2 ahead/162 behind main. Três workflows exact-head SUCCESS; comentário Vercel reporta Preview READY. O patch apenas acrescenta checkpoint ao ponto de retorno e ao Documentation Audit Register, ambos já atualizados diretamente na main com fatos posteriores. O checkpoint parte de `main@e14517be69e501a5d1b774aef8427527ae2053fa`, agora obsoleto. Sua afirmação de que o endpoint manual ainda aceita `parseTranscriptPayload` sem `sourceFileId` está falsa para a main atual: `app/api/admin/learning-machine/run/route.ts` exige `sourceFileId` e não contém `parseTranscriptPayload`. O texto também não contempla as decisões #42/#59–#61/#193–#197 feitas nesta auditoria. Não criar um novo ponto concorrente nem substituir o ponto atual por uma cópia antiga. |
+
+**Destino:** nenhum conteúdo operacional exclusivo precisa ser copiado desta PR; as fronteiras de Issue #112, histórico versus Machine proof e gates já estão no ponto atual/audit register. Manter a PR sem merge. Nenhum código, Production, learner data ou freeze foi alterado. Próxima PR: #199.
