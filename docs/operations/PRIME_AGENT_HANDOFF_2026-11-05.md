@@ -635,3 +635,12 @@ Nenhuma alteração de código, merge adicional, deploy, migration, Production/N
 - **Validação ainda pendente:** os workflows devem executar no SHA exato desta branch após a abertura da PR. Não contar os checks históricos da branch original como validação desta candidata. Preview Vercel ainda não confirmado. A PR nova será Draft até os gates e a revisão concluírem.
 - **Limites:** nenhuma alteração em main, merge, deploy, Neon/Production, migration, dados de alunos, credenciais Firebase ou automação. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Snapshots históricos não se tornam prova de Machine nem de processamento end-to-end.
 - **Próximo passo:** abrir PR Draft da branch limpa para main; validar checks no head exato; revisar comportamento current/historical/unavailable e somente então decidir sobre merge/release.
+
+
+### Atualização após abertura da PR #230 — 2026-12-23
+
+- PR #230 criada como Draft: https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/230. Head inicial `3e92f04f3ba11a0ed1980030c48573cbc9a77a95`; base `main` `acc5799ad9676ca42fd0fd92477e9b3be1258a94`; comparação confirmou ahead 12 / behind 0, merge-base igual à base.
+- No head inicial, os três workflows GitHub Actions foram disparados e estavam QUEUED: Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness. Ainda não há PASS/FAIL de CI para esta candidata.
+- Vercel publicou status FAILURE por limite de deploy do plano: `api-deployments-free-per-day`, com orientação de retry em 24 horas. Isso é bloqueio de Preview, não falha de build comprovada.
+- PR #230 reportou inicialmente `mergeable=false` na criação; read-back posterior passou a `mergeable=true`. Não é autorização para merge: Draft, CI pendente e Preview indisponível.
+- O head mudou ao acrescentar os registros de continuidade; portanto, os checks do SHA anterior não validam automaticamente o head final. Acompanhar e exigir os checks no SHA mais recente.
