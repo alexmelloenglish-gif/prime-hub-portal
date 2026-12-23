@@ -61,7 +61,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #193 | open | Reconcile canonical manual witness with durable one-shot authorization | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CONSOLIDATE_WITH_222_AUTH_LIFECYCLE_GAPS |
 | #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE_REPORT_IN_MAIN_NO_BRANCH_MERGE |
 | #195 | open | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
-| #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
+| #196 | open | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_RESTORE_NPM_SCRIPTS_AND_SCOPE |
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | revisão profunda pendente |
 | #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | revisão profunda pendente |
 | #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **48/77 com decisão técnica final registrada; 29/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 48 `REVIEWED_FINAL_DISPOSITION` e 29 sem decisão final.
+- **49/77 com decisão técnica final registrada; 28/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 49 `REVIEWED_FINAL_DISPOSITION` e 28 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -469,3 +469,18 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #195 | NÃO MERGEAR HEAD ATUAL — REBASEAR NA MAIN E REVALIDAR | Head `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`, 5 commits/2 arquivos, compare 5 ahead/185 behind main. O diff é limitado a package.json/package-lock e continua relevante: main ainda tem @vercel/oidc 3.8.4, PostCSS ^8.4.32 e nenhum override; #195 atualiza OIDC 4.0.8, PostCSS 8.5.23, Prisma CLI 5.22.0 e 12 grupos de overrides, incluindo cross-spawn, websocket-driver, fast-xml-parser/builder, protobufjs, grpc-js e Firebase/gRPC/XML/form-data. Quatro workflows exact-head SUCCESS: Dependency Audit Report (`50750441894`), Student Dashboard Contract (`50750441888`), Golden Runtime Witness (`50750441909`) e Coordination Runtime Witness (`50750441931`); npm ci PASS. O artifact audit (`17416261376`) foi baixado e conferido: 8 moderate, 0 high, 0 critical; os 8 itens são firebase-admin/Google Cloud Firestore/Storage/gaxios/google-gax/retry-request/teeny-request/uuid. O log do npm ci também imprimiu 19 moderate no install tree; o relatório de produção `npm audit --omit=dev` contém 8. Preview Vercel está rate-limited; não há Preview READY. |
 
 **Destino:** preservar a remediação como candidata, mas não integrar esse head antigo. Rebasear sobre main atual e reexecutar os quatro workflows, novo audit e Preview. Os 8 moderados permanecem concentrados na cadeia Firebase Admin/gaxios; #197 ainda mantém firebase-admin como dependência do script legado, portanto não declarar vulnerabilidades zeradas. Nenhuma dependência da main foi alterada; nenhum secret, OAuth, banco, learner ou Production foi tocado. Próxima PR: #196.
+
+
+## Fechamento da auditoria profunda — PR #196 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #196 | NÃO MERGEAR COMO ESTÁ — RESTAURAR NPM SCRIPTS E DETALHE DE ESCOPO; REBASEAR | Head `387b874030bf9a9a2c419f8e104270b862aaf76f`, 8 commits/4 arquivos, compare 8 ahead/189 behind main. Três workflows exact-head SUCCESS: Golden Runtime Witness (`50750493819`), Student Dashboard Contract (`50750493899`) e Coordination Runtime Witness (`50750493835`); o gate do Student Dashboard inclui o bounded privacy inventory self-test. O inventário é deliberadamente limitado a tracked files, padrões de caminho e dois padrões de conteúdo (e-mail e URLs Google Docs); saída só agrega contagens e não imprime valores/caminhos. Não é PII/DLP abrangente e não inspeciona banco, storage remoto, áudio, imagens, PDFs, Git history ou arquivos untracked. A política de retenção é proposta, sem aprovação; não executa exclusão, TTL, anonymization, migration ou job. |
+
+### Conteúdo que precisa ser preservado na consolidação
+- #196 reutiliza os scripts e política da #107; #100 contém detalhes adicionais de escopo real e critério de aceite. Não perder o aviso de que resultado negativo significa apenas que os dois padrões não foram encontrados dentro do escopo limitado.
+- **Gap confirmado:** o `package.json` da main e o head #196 não contêm os scripts `privacy:inventory` e `privacy:inventory:self-test`, embora #100/#107 os adicionem. O workflow chama `node` diretamente, então o CI passa, mas os comandos npm acordados não estão disponíveis. Reintroduzir os dois scripts npm antes de aceitar a consolidação.
+- Preservar o critério de aceite de #100: inventário local e CI, limitações explícitas/testadas, exclusão futura com dry-run/confirmação/recibo e aprovação do owner para prazos definitivos. O #107/#196 têm versão resumida; conservar a formulação mais completa de #100.
+- Os prazos (90 dias áudio, 180 dias eventos, 24 meses fontes/evidências etc.) continuam proposta, não política operacional ou aconselhamento jurídico.
+
+**Destino:** não mergear este head antigo (189 commits atrás). Rebasear em main, restaurar npm scripts e detalhes exclusivos de #100, rerodar CI e confirmar Preview. Nenhum dado foi apagado, anonimizado ou migrado. Próxima PR: #197.
