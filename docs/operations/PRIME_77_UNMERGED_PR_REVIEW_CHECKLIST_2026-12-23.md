@@ -167,12 +167,30 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **16/77 com destino registrado; 61/77 aguardam auditoria profunda.**
+- **19/77 com destino registrado; 58/77 aguardam auditoria profunda.** (18 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-Retomar pela #59 e seguir a ordem nominal da lista, sem pular PRs; em cada uma, examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60 e #61 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
+
+## Fechamento da auditoria profunda — PRs #59, #60 e #61 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #59 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | A PR individual foi fechada sem merge (head `20c7ffee7320257b138c2bd74f903fbcebba413c`). Implementava runner compartilhado, identidade normalizada, histórico durável, retomada e continuação pós-Teacher Authority, além de migration aditiva em `pipeline_runs`. A comparação de seu head com a main atual mostra divergência histórica (6 commits ahead / 445 behind), portanto o workflow antigo isolado não certifica a main. Contudo, a PR #65 foi efetivamente merged (`57e2d633f0f6b1a87a3f13fa1baec1783e47f877`) e declarou incorporar o estado final da #59; os arquivos `shared-runner.ts`, `run-history.ts`, `shared-run-contract.ts` e a migration correspondente existem na main atual. A #65 também publicou prova de integração pré-Production, com Golden Runtime Witness, Coordination Runtime Witness, CI e rehearsal de migrations em Postgres descartável. Não reabrir #59 nem reaplicar sua migration; preservar a regra de freeze e não inferir que Production foi migrada. |
+| #60 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | A PR individual foi fechada sem merge (head `a55657fb165989b8ca561a44acd7caf7826de246`). Implementava o read-bridge entre projeções canônicas verificadas de Portfolio + Learning Intelligence e o dashboard, mantendo fallback/histórico legado e sem escrita canônica pelo dashboard. O primeiro workflow falhou apenas em `prefer-const`; o SHA final da PR teve Student Dashboard Contract SUCCESS e Preview READY conforme comentário de validação. A #65 declara incorporar a versão validada da #60, foi merged, e `lib/canonical-dashboard-bridge.ts` existe na main atual. Não reintroduzir a branch isoladamente; qualquer regressão deve ser demonstrada contra a implementação integrada atual. |
+| #61 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | A PR individual foi fechada sem merge (head `66478b0f1dab001f193a33f27c5add6a85a36f81`). Criava o Coordination Bus Phase 1: allowlist de seis eventos de coordenação, chave idempotente, ingestão protegida por segredo, inbox PENDING, ACK terminal e migration isolada. O SHA exato teve workflows Agent Coordination Bus e Student Dashboard Contract SUCCESS; a validação independente limitava a prova a repositório/Preview, sem delivery Pipedream, wake automático ou Production. A Phase 2 foi isolada na #64; a #65 integrou Phase 1 + Phase 2 e foi merged. A migration Phase 1, APIs e módulos do bus existem na main atual. Não executar migration Production nem configurar/ativar wake externo com base nesses testes. |
+
+### Prova integrada comum às três PRs
+
+- PR #65: **MERGED**, merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`; a comparação confirma que esse merge commit é ancestral da main atual (0 commits ahead; main 411 commits à frente).
+- O corpo da #65 identifica expressamente como escopo a versão final do runner #59, o dashboard bridge #60 e o Coordination Bus #61/#64, incluindo modelos, migrations, APIs, dispatcher, claim/lease e testes.
+- Comentário de validação da #65 registra no candidato integrado `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal combinado de migrations em Postgres descartável SUCCESS.
+- Os três artefatos principais e as três migrations correspondentes foram localizados na main atual. Isso comprova presença do código integrado, não execução de migration ou ativação em Production.
+- #64, #66, #67 e #68 continuam exigindo auditoria individual como PRs da lista; a evidência de que conteúdo foi incorporado pela #65 não substitui a análise de cada PR.
+- Nenhum merge adicional, deploy, migration, Production write, retry, ingestão ou alteração de dados foi executado nesta auditoria.
+
