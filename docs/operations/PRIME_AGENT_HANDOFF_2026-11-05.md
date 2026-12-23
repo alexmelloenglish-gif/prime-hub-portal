@@ -529,3 +529,7 @@ A #100 não deve ser mergeada isoladamente. Sua política de retenção e invent
 
 ### 2026-12-23 — nota histórica adicional: PR #104
 A #104 foi superseded pela #105 merged. #105 corrigiu os findings de self-test, a proveniência de identidade baseada no Transcript persistido e o runner de witness CJS/top-level-await; passou os três workflows e o witness descartável de retry. Nenhuma Production ou learner real foi tocado. Próxima PR: #107.
+
+
+### 2026-12-23 — nota histórica adicional: PR #107
+A #107 não deve ser mergeada em paralelo com #196. Preservar os scripts npm de inventário na #196, que já acrescenta o gate CI; também restaurar os critérios de escopo/aceitação mais completos da #100 antes de merge. Prazos de retenção permanecem proposta sem aprovação. Próxima PR: #108.
