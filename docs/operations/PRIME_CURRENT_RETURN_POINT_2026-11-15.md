@@ -1416,3 +1416,14 @@ Snapshot corrigido: 148 PRs totais; 133 autorais (71 merged, 31 abertas, 31 fech
 A Fase 0 ainda não está fechada: falta ler e comparar semanticamente todos os patches, mapear commits exclusivos/ancestry/sucessoras, comparar as 33 branches órfãs com main e entre si, e ampliar a matriz para cada requisito independente. A Fase 1 ainda não está fechada: main/test/runtime não estão mapeados para todos os requisitos.
 
 Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #225 repete o guardrail CEFR da #223; #226 repete módulos de ObservationDebt/self-correction e parte dos gates; #224 contém delta não-lossy que precisa ser preservado. Não mesclar nem fechar antes da consolidação e checks no SHA final.
+
+
+## 2026-12-23 — retomada PR #42 / execução funcional controlada
+
+- Matriz específica arquivada em `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. Ela mantém os 17 blocos contratuais, 15 critérios Golden Witness e 12 caminhos históricos, corrigindo a localização dos documentos: os seis documentos estão na branch de recuperação da PR #223, não na `main`.
+- PR #223: branch `restore/pedagogical-guardrails-2026-12-23`, head `1aa37e682c89df677125242aa4bbc49f16cfad61`. Os seis documentos foram movidos para `docs/architecture/provenance/pr-42-2026-09-20/`; README e read-back confirmam SHA histórico e limites de prova. PR permanece Draft/Unmerged.
+- PR #227: branch `fix/pr42-learner-journey-data-driven-2026-12-23`, head `b19f665e42c4623104314cc885310fbf8e26183d`. Remove dados específicos de Gustavo do layout compartilhado, protege a rota familiar via `getStudentDashboardState` e adiciona testes de regressão e replay puro da projeção.
+- O teste de idempotência cobre somente reconciliação determinística/read-only da projeção e deduplicação por `lessonId`; não certifica ingestão, persistência, retry ou replay end-to-end.
+- CI do novo head #227 ainda precisa ser lido. O primeiro head falhou TypeScript por prop `familyMode` ausente e o gate de dependências por alteração scripts-only no `package.json`; a prop foi restaurada, o `package.json` voltou ao conteúdo de main e o teste foi ligado diretamente ao workflow. Falhas anteriores não contam como passes.
+- Sem merge, deploy, Production write, Neon/migration, ingestão, retry, alteração de dados de aluno ou mudança do freeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
+- Próximo passo: fechar CI do head atual #227; depois continuar os critérios Golden Witness pendentes e a portabilidade independente da Family Journey. Fase 0/Fase 1 do inventário geral permanecem abertas.
