@@ -623,3 +623,24 @@ A atualização de 23/12 confirmou o HEAD da `main` em `6e3529ecc556c73b82e11091
 A PR #206 já foi merged no commit `047bccae41c6c46ff9380873f42e143e7cc4a942`; a próxima revisão pendente é #207. Para o estado corrente, contagem, fila e próxima ação, prevalecem exclusivamente `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` e a checklist `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`. Este handoff continua sendo registro histórico, não uma fonte operacional concorrente.
 
 Nenhuma alteração de código, merge adicional, deploy, migration, Production/Neon write, ingestão, retry, provisionamento ou alteração de learner data ocorreu nesta atualização. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
+
+
+## 2026-12-23 — PR #197: reconciliação funcional em branch limpa baseada na main atual
+
+- **Main de entrada:** `acc5799ad9676ca42fd0fd92477e9b3be1258a94`. A branch original da #197 continua preservada, OPEN/DRAFT/UNMERGED, head `2c43edc9c7b360c816e01e9580abce8915407a74`, divergente: 17 commits à frente e 230 atrás. Não foi alterada nem rebaseada.
+- **Solução aplicada:** criada a branch independente `fix/reconcile-dashboard-firebase-runtime-main-2026-12-23` diretamente a partir da main atual. Comparei os cinco arquivos existentes alterados pela #197 com o merge-base `2ffe4831c9c30cb2533240b0fb090027203e82c1`; seus blob SHAs eram idênticos. Portanto, reapliquei o delta funcional nesses arquivos sem sobrescrever mudanças posteriores. Os dois arquivos novos foram criados e o adaptador desativado `lib/firebase-admin.ts` foi removido.
+- **Escopo aplicado:** remoção de Firebase Admin/Firestore do caminho de leitura do dashboard; distinção explícita current/historical/unavailable; aviso learner-facing; endpoint legado permanece HTTP 410 sem Firebase; self-test de disponibilidade adicionado ao workflow de dashboard. A dependência `firebase-admin` e `scripts/upsert-student-firestore.mjs` foram preservados: o script de manutenção continua existindo e usando essa dependência.
+- **Arquivos:** workflow Student Dashboard; rota `app/api/admin/firestore-auth-check/route.ts`; layout do dashboard; componente `components/dashboard/data-availability-notice.tsx`; `lib/student-data-status.ts`; `lib/student-data.ts`; remoção de `lib/firebase-admin.ts`; dois self-tests.
+- **Último commit da branch no momento do registro:** `6dd03747c68df6ffbde5e6e4adc108683ad6e714`. A escrita dos nove arquivos foi confirmada pelo GitHub Contents API. O read-back confirmou que `lib/student-data.ts` não contém Firebase imports/lookups, que o script de manutenção permanece e que `firebase-admin` continua em package.json.
+- **Validação ainda pendente:** os workflows devem executar no SHA exato desta branch após a abertura da PR. Não contar os checks históricos da branch original como validação desta candidata. Preview Vercel ainda não confirmado. A PR nova será Draft até os gates e a revisão concluírem.
+- **Limites:** nenhuma alteração em main, merge, deploy, Neon/Production, migration, dados de alunos, credenciais Firebase ou automação. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Snapshots históricos não se tornam prova de Machine nem de processamento end-to-end.
+- **Próximo passo:** abrir PR Draft da branch limpa para main; validar checks no head exato; revisar comportamento current/historical/unavailable e somente então decidir sobre merge/release.
+
+
+### Atualização após abertura da PR #230 — 2026-12-23
+
+- PR #230 criada como Draft: https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/230. Head inicial `3e92f04f3ba11a0ed1980030c48573cbc9a77a95`; base `main` `acc5799ad9676ca42fd0fd92477e9b3be1258a94`; comparação confirmou ahead 12 / behind 0, merge-base igual à base.
+- No head inicial, os três workflows GitHub Actions foram disparados e estavam QUEUED: Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness. Ainda não há PASS/FAIL de CI para esta candidata.
+- Vercel publicou status FAILURE por limite de deploy do plano: `api-deployments-free-per-day`, com orientação de retry em 24 horas. Isso é bloqueio de Preview, não falha de build comprovada.
+- PR #230 reportou inicialmente `mergeable=false` na criação; read-back posterior passou a `mergeable=true`. Não é autorização para merge: Draft, CI pendente e Preview indisponível.
+- O head mudou ao acrescentar os registros de continuidade; portanto, os checks do SHA anterior não validam automaticamente o head final. Acompanhar e exigir os checks no SHA mais recente.
