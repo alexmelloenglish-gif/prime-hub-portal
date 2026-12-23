@@ -75,6 +75,13 @@ export type CanonicalNextAction = {
   evidenceRefs?: string[]
 }
 
+export type CanonicalCefrTransitionAuthority = {
+  source: 'formal_assessment'
+  assessmentReference: string
+  pedagogicallyAuthorized: true
+  explicitProfileUpdate: true
+}
+
 export type CanonicalLearningRecordPayload = {
   validatedEvidence?: CanonicalValidatedEvidence[]
   learningSignals?: CanonicalLearningSignal[]
@@ -83,7 +90,7 @@ export type CanonicalLearningRecordPayload = {
   nextVerification?: string | null
   vocabulary?: CanonicalVocabularyFact[]
   grammarCorrections?: CanonicalGrammarCorrectionFact[]
-  learnerStateChange?: Record<string, unknown> | null
+  learnerStateChange?: (Record<string, unknown> & { cefrTransitionAuthority?: CanonicalCefrTransitionAuthority | null }) | null
   priorityChange?: Record<string, unknown> | null
   nextAction?: CanonicalNextAction | null
 }
