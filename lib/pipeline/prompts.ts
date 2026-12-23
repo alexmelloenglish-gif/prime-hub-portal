@@ -45,6 +45,9 @@ evidence_candidates e presentation_candidates devem representar esse conteúdo.
 Arrays vazios só são aceitáveis quando a fonte realmente não sustenta conteúdo
 pedagógico, e a razão deve ficar explicitamente rastreável em lesson_observations
 ou presentation_candidates.
+Speaker attribution não confiável permanece não atribuída; nunca transfira fala do
+professor para o aluno. Toda interpretação permanece candidate/proposed, não
+authoritative, sem promoção para estado canônico, insight publicado ou relatório validado.
 
 Presença somente pode ser utilizada quando vier de attendance_source autorizada;
 nunca infira presença pelo transcript. Use null, array vazio ou proposed quando não
