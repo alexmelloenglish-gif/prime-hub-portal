@@ -29,67 +29,67 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #52 | closed | Cláudio vNext: clean recovery on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE |
 | #53 | closed | Hotfix: keep Ítalo Next Step in mission workspace | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #55 | closed | Cláudio: standalone Learning Journey Plan B | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
-| #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | undefined |
-| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | undefined |
-| #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | undefined |
-| #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | PENDING | undefined |
-| #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | PENDING | undefined |
-| #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | undefined |
-| #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | undefined |
-| #73 | closed | Restore Portal do aluno button position | PENDING | undefined |
-| #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | PENDING | undefined |
-| #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | PENDING | undefined |
-| #88 | closed | Teacher Intelligence: expose Machine lineage truth | PENDING | undefined |
-| #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | PENDING | undefined |
-| #96 | closed | Ops: persist infrastructure access recovery path | PENDING | undefined |
-| #100 | open | Add privacy retention foundation | PENDING | undefined |
-| #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | undefined |
-| #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | undefined |
-| #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | undefined |
-| #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | PENDING | undefined |
-| #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | PENDING | undefined |
-| #111 | open | test(engine): implement Issue 58 regression and closure suite | PENDING | undefined |
-| #168 | open | fix(security): complete Lot H dependency remediation | PENDING | undefined |
-| #169 | open | refactor: remove Firebase Admin dashboard runtime | PENDING | undefined |
-| #170 | open | fix: distinguish current Neon data from historical snapshots | PENDING | undefined |
-| #171 | open | Docs: reconcile Issue #58 current state and witness authority | PENDING | undefined |
-| #175 | open | docs: add pedagogical intelligence chain diagram | PENDING | undefined |
-| #176 | open | fix: enforce operational freeze and preserve dashboard provenance | PENDING | undefined |
-| #177 | open | security: apply Lot H dependency remediation to current main | PENDING | undefined |
-| #178 | open | fix: distinguish current Neon learning data from historical snapshots | PENDING | undefined |
-| #192 | closed | fix(machine): require canonical Drive source for manual execution | PENDING | undefined |
-| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | PENDING | undefined |
-| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | undefined |
-| #195 | open | fix(security): apply Lot H remediation to current main | PENDING | undefined |
-| #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | undefined |
-| #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | undefined |
-| #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | undefined |
-| #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | undefined |
-| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | undefined |
-| #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | undefined |
-| #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | undefined |
-| #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | undefined |
-| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | undefined |
-| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | undefined |
-| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | undefined |
-| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | undefined |
-| #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | undefined |
-| #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | undefined |
-| #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | undefined |
-| #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | undefined |
-| #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | undefined |
-| #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | undefined |
-| #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | undefined |
-| #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | undefined |
-| #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | undefined |
-| #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | undefined |
-| #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | undefined |
-| #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | undefined |
-| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | undefined |
-| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | undefined |
-| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | undefined |
-| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | undefined |
-| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | undefined |
+| #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | revisão profunda pendente |
+| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | revisão profunda pendente |
+| #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | revisão profunda pendente |
+| #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | PENDING | revisão profunda pendente |
+| #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | PENDING | revisão profunda pendente |
+| #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
+| #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
+| #73 | closed | Restore Portal do aluno button position | PENDING | revisão profunda pendente |
+| #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | PENDING | revisão profunda pendente |
+| #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | PENDING | revisão profunda pendente |
+| #88 | closed | Teacher Intelligence: expose Machine lineage truth | PENDING | revisão profunda pendente |
+| #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | PENDING | revisão profunda pendente |
+| #96 | closed | Ops: persist infrastructure access recovery path | PENDING | revisão profunda pendente |
+| #100 | open | Add privacy retention foundation | PENDING | revisão profunda pendente |
+| #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | revisão profunda pendente |
+| #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | revisão profunda pendente |
+| #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | revisão profunda pendente |
+| #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | PENDING | revisão profunda pendente |
+| #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | PENDING | revisão profunda pendente |
+| #111 | open | test(engine): implement Issue 58 regression and closure suite | PENDING | revisão profunda pendente |
+| #168 | open | fix(security): complete Lot H dependency remediation | PENDING | revisão profunda pendente |
+| #169 | open | refactor: remove Firebase Admin dashboard runtime | PENDING | revisão profunda pendente |
+| #170 | open | fix: distinguish current Neon data from historical snapshots | PENDING | revisão profunda pendente |
+| #171 | open | Docs: reconcile Issue #58 current state and witness authority | PENDING | revisão profunda pendente |
+| #175 | open | docs: add pedagogical intelligence chain diagram | PENDING | revisão profunda pendente |
+| #176 | open | fix: enforce operational freeze and preserve dashboard provenance | PENDING | revisão profunda pendente |
+| #177 | open | security: apply Lot H dependency remediation to current main | PENDING | revisão profunda pendente |
+| #178 | open | fix: distinguish current Neon learning data from historical snapshots | PENDING | revisão profunda pendente |
+| #192 | closed | fix(machine): require canonical Drive source for manual execution | PENDING | revisão profunda pendente |
+| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | PENDING | revisão profunda pendente |
+| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | revisão profunda pendente |
+| #195 | open | fix(security): apply Lot H remediation to current main | PENDING | revisão profunda pendente |
+| #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
+| #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | revisão profunda pendente |
+| #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | revisão profunda pendente |
+| #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | revisão profunda pendente |
+| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | revisão profunda pendente |
+| #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
+| #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
+| #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
+| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
+| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
+| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | revisão profunda pendente |
+| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | revisão profunda pendente |
+| #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
+| #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
+| #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | revisão profunda pendente |
+| #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | revisão profunda pendente |
+| #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | revisão profunda pendente |
+| #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | revisão profunda pendente |
+| #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | revisão profunda pendente |
+| #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | revisão profunda pendente |
+| #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | revisão profunda pendente |
+| #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | revisão profunda pendente |
+| #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | revisão profunda pendente |
+| #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
+| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | revisão profunda pendente |
+| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | revisão profunda pendente |
+| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | revisão profunda pendente |
+| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
+| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
 
 ## Progresso verificável desta rodada
 - #1: diff de 3 arquivos e comparação main...head examinados. Ainda falta validar comportamento/testes atuais; não decidir integração.
@@ -155,3 +155,24 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - #39 está coberta em main; #35 e #53 foram absorvidas parcialmente; #20 e #40 exigem preservação seletiva, não merge integral; #49/#52 têm destino consolidado na #223.
 - #42 não faz parte destas 15: continua encerrada por orientação expressa do usuário. O commit local `5dee9e0` informado pelo usuário ainda não foi enviado nem verificado remotamente.
 - Nenhuma destas análises autoriza merge, deploy, alteração de banco ou provisionamento.
+
+
+---
+
+## 2026-12-23 — SINCRONIZAÇÃO COM O PONTO ÚNICO DE RETORNO
+
+**Autoridade operacional:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Esta checklist registra o progresso por PR; não substitui o ponto único.
+
+### Contagem corrigida
+- 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
+- 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
+- #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
+- **16/77 com destino registrado; 61/77 aguardam auditoria profunda.**
+
+### Correção de leitura do progresso
+As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
+
+### Próximo bloco
+Retomar pela #59 e seguir a ordem nominal da lista, sem pular PRs; em cada uma, examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+
+**Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
