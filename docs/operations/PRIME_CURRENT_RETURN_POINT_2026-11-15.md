@@ -1301,3 +1301,34 @@ Os PDFs individuais disponibilizados na recuperação são novas exportações d
 Os seis produtos finais recuperados foram preservados individualmente e em consolidado no repositório. O inventário, proveniência e limites estão em [PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md](./PRIME_PERPLEXITY_BLIND_REPLAY_RECOVERY_2026-12-21.md). Os seis Markdown individuais estão em `docs/operations/prime-lm-v2.1-replay-outputs-2026-09-20/`, e o consolidado em `docs/operations/PRIME-LM-v2.1_FINAL_REPLAY_OUTPUTS_2026-09-20.md`.
 
 Preservação exclusivamente documental: nenhum PDF binário foi adicionado ao repositório, nenhuma escrita em Production ocorreu e `PIPELINE_AUTOMATION_FROZEN=true` permanece inalterado.
+
+## 2026-12-23 — CORREÇÃO DO DASHBOARD DE JORNADA DO APRENDIZ
+
+**Commit local entregue:** `5dee9e0ad585e676aff2cf01df2027dcfead3483` — `fix: neutralize young learner journey projection`.
+
+A lacuna funcional identificada na recuperação da PR #42 foi corrigida a partir dos arquivos recuperados, sem nova investigação no Drive, sem migration, sem escrita em Production, sem reprocessamento de alunos e sem alteração de `PIPELINE_AUTOMATION_FROZEN=true`.
+
+### Entrega comprovada
+
+- `components/dashboard/young-learner-journey-dashboard.tsx` agora é compartilhado e learner-neutral; não contém mais identidade, rota ou evidências específicas de Gustavo, Carol ou Guilherme.
+- Foi criada `JourneyPresentationConfig` para separar layout de projeção/apresentação específica.
+- A configuração de Gustavo permanece confinada à rota pública `app/journey/gustavo-5-lessons-7q4m9/page.tsx`.
+- O fallback do dashboard privado usa `canonicalProjection`, `progressTracker` e dados do próprio aluno; não aponta para a jornada de outro aluno.
+- O self-test `scripts/young-learner-journey-presentation-self-test.mjs` comprova estaticamente a neutralidade do componente e o escopo da configuração de Gustavo.
+- A matriz especializada está em `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`.
+
+### Evidências executadas
+
+- **PASS:** `node scripts/young-learner-journey-presentation-self-test.mjs`.
+- **PASS:** `node scripts/student-dashboard-contract-self-test.mjs`.
+- **PASS:** `git diff --check`.
+- **Não conclusivo por pré-condição do checkout:** `canonical-dashboard-projection-self-test.mjs` não encontrou a dependência `typescript` instalada.
+- **Não executado por artifact ausente:** `golden-runtime-witness-redaction-self-test.mjs` não encontrou `artifacts/golden-runtime-witness.json`.
+- A checagem TypeScript temporária também não é prova válida neste checkout sem dependências: apresentou falhas amplas de módulos/tipos preexistentes, sem indicação específica contra esta alteração.
+
+### Estado de continuidade
+
+- Branch: `main`, limpa após o commit funcional.
+- Push: não realizado.
+- Production/deployment: não alterado nem reivindicado.
+- Próximo passo: provar a portabilidade da Family Journey com uma segunda configuração em renderização real e, separadamente, continuar a suíte determinística dos critérios Golden Witness. Não reabrir a recuperação da PR #42 nem tratar artefatos do Drive como substitutos dos documentos históricos preservados.

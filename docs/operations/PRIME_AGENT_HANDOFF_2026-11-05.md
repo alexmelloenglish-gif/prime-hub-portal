@@ -452,3 +452,18 @@ Após qualquer mudança material no projeto:
 5. nunca pedir ao proprietário que sincronize agentes ou escolha qual documento está atualizado.
 
 Não atualizar este handoff como se fosse um segundo ponto único. Não permitir que ele concorra com o ponto único.
+
+## 2026-12-23 — NOTA DE ENTREGA: NEUTRALIDADE DA FAMILY JOURNEY
+
+Esta nota registra a entrega mais recente sem transformar este handoff histórico em ponto de retomada concorrente. A fonte operacional continua sendo `PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+- Commit local: `5dee9e0ad585e676aff2cf01df2027dcfead3483` (`fix: neutralize young learner journey projection`).
+- A lacuna funcional encontrada durante a recuperação da PR #42 foi corrigida no componente compartilhado `components/dashboard/young-learner-journey-dashboard.tsx`.
+- `JourneyPresentationConfig` separa layout compartilhado de rota, identidade, evidências e copy específicos do aluno.
+- A configuração histórica de Gustavo permanece somente em `app/journey/gustavo-5-lessons-7q4m9/page.tsx`; o dashboard privado não aponta mais para a jornada de Gustavo por hardcode.
+- Novo self-test: `scripts/young-learner-journey-presentation-self-test.mjs` — PASS.
+- `student-dashboard-contract-self-test.mjs` e `git diff --check` — PASS.
+- O teste de projeção canônica ficou bloqueado pela ausência de `typescript`/dependências no checkout; o witness redaction ficou bloqueado pela ausência de `artifacts/golden-runtime-witness.json`. Essas limitações não foram promovidas a falha da correção.
+- Nenhum push, deploy, migration, escrita em Production, reprocessamento de aluno ou descongelamento de automação foi realizado.
+
+Para a retomada seguinte, ler primeiro o ponto único e usar a matriz `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. Não procurar no Drive os seis documentos históricos já recuperados e validados; qualquer reconciliação de Drive deve permanecer investigação separada e explicitamente 1:1 quando aplicável.
