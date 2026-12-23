@@ -710,7 +710,7 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 
 - PR #42 — mapeamento refinado: Eduarda experienceMode substitui dashboardExperience; concept-vs-language e try-first estão representados em objetivo/foco/próxima ação/tracker. Louise tem correspondências prováveis de trackers e legacySourceGaps substitui historicalMemory. Validar evidência por lessonId antes de decisão final; nenhum JSON sobrescrito.
 
-- PRs #59/#60: não mergear separadamente; absorvidas pela #65 merged, que integrou shared runner e canonical dashboard bridge. #61 Phase 1 e #64 Phase 2 também absorvidas pela #65. Main read-back confirma APIs, store, dispatcher, migrations e self-tests. Exact-head CI/Preview históricos passaram; Production migration e Pipedream/Neon real não provados. Próxima prioridade pendente: #42.
+- PRs #59/#60: não mergear separadamente; absorvidas pela #65 merged, que integrou shared runner e canonical dashboard bridge. #61 Phase 1 e #64 Phase 2 também absorvidas pela #65. Main read-back confirma APIs, store, dispatcher, migrations e self-tests. Exact-head CI/Preview históricos passaram; Production migration e Pipedream/Neon real não provados. A #42 recebeu decisão técnica final; follow-ups de produto permanecem na matriz. Próxima PR da fila: #193.
 
 - Novo achado de UI #42: EvidenceStatus na main só renderiza not-available; para teacher-validated/portfolio-confirmed retorna null e CurrentStateCard usa borda neutra. O firewall removeu labels técnicos, mas o sinal visual azul de confirmação docente precisa ser preservado em linguagem learner-friendly. Lacuna registrada na matriz; sem alteração de UI nesta rodada.
 
