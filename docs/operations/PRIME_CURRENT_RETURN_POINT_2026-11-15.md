@@ -1542,3 +1542,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 ## 2026-12-23 — encerramento da PR #215
 - PR #215 fechada sem merge; read-back confirmou closed/merged=false, head 0802035e99c452d7b44f624373f08089d860a0be; comentário publicado.
 - tailwind-merge 3.7.3 é para Tailwind 4; repositório mantém Tailwind 3.4.17, cujo README do pacote indica permanecer em tailwind-merge 2.6.0. Lockfile também remove Prisma CLI; quatro gates exact-head e Vercel falham. Próxima PR nominal: #216.
+
+
+## 2026-12-23 — encerramento da PR #205
+- PR #205 fechada sem merge; GitHub read-back confirmou closed/merged=false, head 1165a1c6c3cc322c910249c5a6bc005dd60c5df4; comentário publicado.
+- sharp 0.35.6, autoprefixer 10.7.1 e postcss 8.5.35 são updates razoáveis em si, mas esta branch também remove Prisma CLI e o lockfile; os quatro gates exact-head e Vercel falham; base 194 commits atrás. Recriar os updates na main atual, sem remover dependência alheia ao escopo, e validar no mesmo SHA.
+- #216 não aparece na checklist de 77 PRs e GitHub retorna 404; próximo item listado é #217.
