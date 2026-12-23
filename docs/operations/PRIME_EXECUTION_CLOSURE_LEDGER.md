@@ -728,13 +728,22 @@ A #42 está closed/unmerged no GitHub. Sua disposição técnica final é **não
 
 - PR #197: não mergear head 193 commits behind; rebase/revalidate. Três workflows exact-head SUCCESS, Preview rate-limited. Remove Firestore dashboard runtime; preserve historical snapshots, static 410 diagnostic and upsert-student-firestore maintenance script plus firebase-admin dependency while it exists. No data writes. Próxima PR: #198.
 
+- PR #198: não mergear checkpoint documental stale/redundante (2 ahead/162 behind). Afirmação sobre transcript fallback está falsa na main atual: sourceFileId obrigatório, sem parseTranscriptPayload. Três workflows SUCCESS e Preview READY reportado não validam conteúdo obsoleto. Próxima PR: #199.
+
+- PR #199: não mergear apêndice em handoff histórica. Code-path atual confirmado: webhook/cron chamam reconcileDriveTranscripts quando freeze=false; com freeze=true, webhook reconhece sem executar e cron 503. Manual route exige sourceFileId e não tem parseTranscriptPayload. Não é prova de runtime. Próxima PR: #200.
+
+- PR #200: candidata a merge após rebase e rerun exact-head. Atualiza upload-artifact v4→v7 em três workflows; quatro checks SUCCESS, Preview READY reportado, runners ubuntu-latest, archive default. Recomendar pin SHA nos dois `@v7`. Nenhum merge executado. Próxima PR: #201.
+
+- PR #201: não mergear até resolver Family Portfolio generated drift. Cinco workflows SUCCESS, um FAILURE no drift gate; checkout v7 e self-test passaram. O generator altera o Family Edition de Gustavo; não regenerar conteúdo learner automaticamente como parte do bump. Revisão própria, rebase e rerun. Próxima PR: #202.
+
 
 ### 2026-12-23 — Execução inicial do Plano de Cobertura de Runtime da PR #42
 
-- Baseline de código desta execução: `main` em `e6c1aef3a69f7dda588c5abd61910faf207f211d`; branch isolada `fix/pr42-runtime-coverage-phase1-2026-12-23`. O ledger foi sincronizado com o estado posterior de `main` em `49f54af9f0d279bfaa74492720832ca52918c5de` para preservar as atualizações documentais concorrentes até a revisão da PR #197.
+- Baseline de código desta execução: `e6c1aef3a69f7dda588c5abd61910faf207f211d`; branch isolada `fix/pr42-runtime-coverage-phase1-2026-12-23`. Este registro foi construído a partir do Closure Ledger da `main` em `95e2671840a5742f60baeb6e812ba16dfbaf533c`, preservando também as atualizações de revisão até a PR #201.
 - A matriz especializada recebeu status individual dos dez RTs e dos quinze cenários contratuais, com separação entre contrato, implementação, self-test e witness de runtime. Os critérios não comprovados continuam explicitamente abertos.
 - Foi implementado guard fail-closed para os dois witnesses PostgreSQL. O ambiente precisa ser `NODE_ENV=test` e ambas as URLs (quando definidas) precisam apontar exatamente para `prime_runtime_witness` em `localhost:5432`, com fixture dedicada. A verificação acontece antes de migration ou Prisma.
-- O self-test de neutralidade da Journey foi conectado ao comando `student-dashboard:self-test`, e `learning-narrative:self-test` foi adicionado ao workflow Student Dashboard Contract para executar os testes pedagógicos de domínio já existentes. Isso não afirma portabilidade Family Journey com duas configurações nem runtime E2E.
-- **Aguardando CI no SHA exato do branch.** A quota Vercel previamente documentada continua sendo limitação de Preview e não autoriza inferir Production.
+- O self-test do guard foi executado isoladamente em Node v22.16.0 com URLs sintéticas: **PASS** para o alvo permitido e **PASS** para as recusas negativas. Nenhuma conexão a banco foi aberta neste teste local.
+- O self-test de neutralidade da Journey foi conectado ao comando `student-dashboard:self-test`; `learning-narrative:self-test` também foi adicionado ao workflow Student Dashboard Contract. São testes estruturais/de domínio, não prova de runtime E2E.
+- **CI GitHub do SHA exato:** nenhum workflow run foi associado ao head durante esta verificação; portanto, CI integrado permanece **NÃO VERIFICADO**. A quota Vercel previamente documentada continua bloqueando Preview.
 - RT-02/03/04/05/06/08/09/10, a portabilidade Family Journey e o replay cego reexecutado continuam abertos conforme a matriz. RT-03 (versionamento imutável do Class Report) e RT-09/10 (awareness/comunicação persistidas) exigem desenho/revisão própria antes de qualquer migration.
 - Nenhuma migration, Production write, alteração de learner, ingestão/retry real, publicação, comunicação externa, deploy ou alteração de `PIPELINE_AUTOMATION_FROZEN=true` foi executada.
