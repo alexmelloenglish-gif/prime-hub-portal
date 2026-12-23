@@ -85,7 +85,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #219 | closed_unmerged | fix(db): reconcile legacy authority schema already present in Production | CLOSED_NO_MERGE_REBASE_REQUIRED | checksum/schema parity comprovados; draft 175 behind; audit 2 critical/15 high |
 | #220 | closed_unmerged | fix(authority): make canonical teacher decisions atomic and payload-bound | CLOSED_NO_MERGE_TESTS_REQUIRED | CAS bem desenhado, mas apenas self-test estrutural; falta teste transacional/concurrency e escopo teacher |
 | #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
-| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | revisão profunda pendente |
+| #222 | open_draft | fix(safety): enforce operational freeze on ordinary manual run and retry routes | REVIEWED_FINAL_DISPOSITION | finding real; 3 workflows passam; keep open como candidata após teste de rota 503/zero side effect, rebase, Preview e review |
 | #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | revisão profunda pendente |
 | #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | revisão profunda pendente |
 | #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
@@ -625,3 +625,10 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - #60: `lib/canonical-dashboard-bridge.ts` existe na main; mantém a regra de exigir Portfolio + Learning Intelligence VERIFIED para o mesmo canonicalRecordId. A presença do bridge não prova que cada aluno tenha projeção publicada.
 - #61: main contém `lib/agent-coordination/store.ts` e endpoints de events/ACK. Neon Production read-only confirma migrations Phase 1 e Phase 2 aplicadas em 30/09. Existe 1 evento `VALIDATION_REQUESTED` com ACKNOWLEDGED, dispatchAttempts=1, claimedBy=null, sem erro final. Isso prova registro/ACK persistido, não Pipedream delivery, wake externo ou Machine run.
 - Comentários finais publicados nas três PRs. Nenhuma escrita, migration, trigger, dispatch, retry ou alteração de freeze foi executada nesta auditoria.
+
+
+### Fechamento da auditoria individual — PR #222
+- GitHub permanece OPEN/DRAFT; head `b23794dbfa2b70600fab22cea01004470150663e`, 6 commits ahead / 175 behind; `mergeable=true`, sem review aprovada. Comentário publicado (ID 7982623198).
+- Finding confirmado na main: `PIPELINE_AUTOMATION_FROZEN=true`, mas endpoints ordinários manual/retry e Server Action não verificavam freeze; inbox mostrava Process. PR adiciona 503 no API, redirect na action e esconde botão; sourceFileId obrigatório permanece.
+- Três workflows exact-head SUCCESS; Vercel CANCELED, sem Preview. Self-test é estrutural; falta teste de rota/ação que prove 503/redirect e zero chamadas ao worker/retry/Drive. Destino: manter como candidata de segurança, não mergear head atual; rebase, teste dinâmico, Preview e review.
+- Nenhum run, retry, ingestão, migration, Production write, deploy, dado de aluno ou mudança do freeze executada.
