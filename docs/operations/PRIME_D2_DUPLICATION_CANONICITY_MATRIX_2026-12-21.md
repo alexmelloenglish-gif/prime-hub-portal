@@ -173,7 +173,7 @@ D2 permanece IN PROGRESS globalmente. Esta classificação resolve a função e 
 
 ## 13. D2 — sobreposição concreta encontrada na PR #221 (2026-12-23)
 
-A PR #221 (OPEN / DRAFT / UNMERGED; base antiga `5a262...`, branch divergente da `main` atual) contém duplicação comprovada e sobreposição analítica:
+A PR #221 (OPEN / DRAFT / UNMERGED; head `eef5b9c0c4aa630b2498e4cee7f607dd55bf9a73`, base antiga `5a262...`, 104 commits ahead / 8 behind da `main` atual) contém duplicação comprovada e sobreposição analítica:
 
 1. **Seis duplicatas exatas de proveniência:** os arquivos históricos adicionados em caminhos antigos na branch possuem os mesmos blob SHAs/conteúdo que os seis arquivos já presentes em `docs/architecture/provenance/pr-42-2026-09-20/` na `main`. Não são novas versões; não reincorporar.
 2. **Dois documentos de análise PR #42:** `PR42_RECOVERY_MATRIX_2026-12-23.md` e `PRIME_PR42_REQUIREMENT_RECONCILIATION_2026-12-23.md` repetem os mesmos 17 blocos, 15 critérios Golden Witness, lacunas de #30/#46 e ações. A matriz da branch contém seções extras sobre #227 e detalhes por arquivo; a análise separada repete grande parte da matriz. Consolidar por delta exclusivo numa única matriz especializada.
