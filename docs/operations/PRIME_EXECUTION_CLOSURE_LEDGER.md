@@ -725,3 +725,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #195: preservar Lot H como candidata, mas não mergear head 185 commits behind. Quatro workflows exact-head SUCCESS, npm ci PASS. Artifact audit conferido: 8 moderate/0 high/0 critical production-only; 19 moderate no install tree completo. Preview rate-limited. Rebase e revalidação obrigatórios; main ainda sem OIDC/PostCSS/overrides. Próxima PR: #196.
 
 - PR #196: não mergear head 189 commits behind. Três workflows exact-head SUCCESS; inventário limitado e self-test presentes. Faltam os scripts npm privacy:inventory e privacy:inventory:self-test de #100/#107 e deve ser preservado o critério de aceite mais completo de #100. Retention policy é proposta, sem execução. Rebase/restore/revalidate. Próxima PR: #197.
+
+- PR #197: não mergear head 193 commits behind; rebase/revalidate. Três workflows exact-head SUCCESS, Preview rate-limited. Remove Firestore dashboard runtime; preserve historical snapshots, static 410 diagnostic and upsert-student-firestore maintenance script plus firebase-admin dependency while it exists. No data writes. Próxima PR: #198.
