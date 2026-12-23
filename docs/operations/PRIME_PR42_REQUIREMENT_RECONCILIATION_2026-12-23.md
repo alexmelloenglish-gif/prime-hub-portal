@@ -162,3 +162,20 @@ Este bloco **supersede** as disposições provisórias anteriores deste document
 - #226 fechada como duplicata: helpers ObservationDebt/self-correction iguais à #223; TESTED_PARTIAL sem successor e evidenceRefs blank não são bloqueados.
 - Nenhuma migration, canonicalização, replay, Teacher Authority, ingestão, retry, Production/Neon write, learner-data mutation, deploy ou unfreeze ocorreu.
 
+
+
+## 2026-12-23 — validação individual das propostas de recuperação #223–#226
+
+Este addendum supersede qualquer disposição provisória anterior que recomendava manter #224/#225/#226 abertas como PRs independentes.
+
+- #223 permanece a única lane de recuperação #30/#42/#46/#52, OPEN/DRAFT, sem merge. Quatro workflows exact-head SUCCESS; Preview não verificado no SHA atual. Corrigir evidência Cláudio, normalização CEFR, validação de fonte formal, escopo teacher→learner, G2 runtime witness, ObservationDebt e fixture non-lossy.
+- Cláudio: Neon Production read-only confirmou transcript cmtcalwpt000219r457hlsba9 (93.426 chars), sourceFileId e driveFolderId, identityVerified=true e triageStatus=usable_transcript; pipeline run falhou Gemini 403. effectiveAt NULL, recordedAt 19/08, metadata sem classDate/pedagogicalDate/attendanceStatus/attendanceSource e sem AttendanceRecord em 17/08. Data pedagógica e presença não podem ser tratadas como confirmadas sem fonte primária externa. A fonte está recuperada/elegível, não replayada; primaryReplayIncluded é rótulo contraditório.
+- Gustavo: canonical longitudinal atual em Neon contém CEFR A1. O pacote gustavo-drummond-v2 envia 'CEFR A1 — progressing toward A2' e levelDecision=no_change. O guard G2 compara strings literalmente e exigiria formal_assessment, embora não haja mudança de banda; package sourceReferences são google_drive_document. Normalizar banda CEFR ou omitir display label do campo de nível.
+- O self-test G2 não exercita a regra real em runtime. canAuthorizeCefrTransition aceita assessmentProcess sem assessmentReference, enquanto assertFormalAssessmentCefrTransition exige assessmentReference em sourceReferences formal_assessment. O G2 runtime proof não cobre baseline, no-change, transição válida e rejeições por fonte ausente/mismatch.
+- A autoridade do reviewer verifica role teacher/admin e payload exato, mas não demonstra atribuição do professor ao learner. Documentar política global ou implementar scope check antes de canonicalizar.
+- ObservationDebt é helper puro, não persistido. TESTED_PARTIAL fecha mesmo sem successorDebt; evidenceRefs=[''] passa por verificação apenas de length. Exigir refs não vazias/validadas e successor ou debt aberto. Self-correction continua event-only, sem estágio/proficiency.
+- #224 foi fechada sem merge: Prompt2 AI Draft mantém documentStatus=draft, authorityStatus=non_authoritative e implementationStatus=not_proven; self-test idêntico ao #223 não cobre a nova regra. Portar seletivamente com teste de não exposição ao learner até published.
+- #225 foi fechada como duplicata: canonicalization/contract/G2 test blobs idênticos à #223; workflow remove Teacher Intelligence, G2 contract e Learning Narrative gates, reduzindo cobertura.
+- #226 foi fechada como duplicata: helpers ObservationDebt/self-correction idênticos à #223; Dependency Audit falha e os dois negativos (blank refs/partial sem successor) não são cobertos.
+- Nenhum canonical record, ValidationTask, CEFR, learner portfolio, transcript replay, Production/Neon write ou teacher authorization foi criado/alterado durante a auditoria.
+
