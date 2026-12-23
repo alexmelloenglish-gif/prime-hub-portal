@@ -72,7 +72,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
 | #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
-| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | revisão profunda pendente |
+| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
 | #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
 | #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
 | #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | revisão profunda pendente |
@@ -423,3 +423,26 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Nenhuma alteração foi feita na PR #207, na main, em Production, banco, migrations, secrets ou automação durante esta auditoria.
 
 **Próxima PR ainda pendente na sequência nominal:** #208. A auditoria global das 77 continua aberta; esta decisão é triagem da #207, não autorização de merge.
+
+
+## Fechamento da auditoria profunda — PR #208 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #208 | NÃO MERGEAR COMO ESTÁ — REBASE + RESTAURAR PRISMA CLI + RESOLVER NODE ENGINE + EXACT-HEAD CI | PR aberta, não draft, head `ae22da13bc0bbf7d7cb40b200225155c2965497e`, base registrada `e160611fe6b453c5386793589d47990fbaf3d28a`; comparação com a main consultada (`6e3529ecc556c73b82e11091cd3f9fce675645e6`) = 1 ahead / 193 behind. Delta: `package.json` eleva `firebase-admin` de `^13.8.0` para `^14.7.0`; `package-lock.json` atualiza 536 entradas e remove 770, incluindo novamente o pacote CLI `prisma@5.22.0`. O projeto mantém Node `22.x`, enquanto a resolução do Firebase Admin 14.7.0 inclui `@firebase/util@1.15.4` com engine declarado `node >=24.12.0`. |
+
+### Evidência exact-head
+- npm install concluiu, mas emitiu `EBADENGINE` para `@firebase/util@1.15.4`: exigido Node >=24.12.0, runner Node v22.24.0.
+- Student Dashboard Contract — FAILURE no TypeScript, com o mesmo padrão de tipos Prisma ausentes observado em #207; os gates seguintes não foram alcançados.
+- Golden Runtime Witness e Coordination Runtime Witness — FAILURE na materialização do schema: `npx prisma` baixou implicitamente `prisma@8.0.0-rc.46` e o comando existente `prisma db push` foi rejeitado (`CLI.V7_COMMAND`).
+- Dependency Audit Report — FAILURE no gate high/critical; artifact gerado (ID `17588495855`), mas conteúdo do relatório não foi inspecionado nesta revisão. Não atribuir os advisories exclusivamente ao Firebase Admin.
+- Vercel — deployment associado reportado como ERROR; Preview não validado.
+- Reviews/threads: nenhuma review submetida e nenhum thread inline retornado. Dependabot também reporta labels `dependencies` e `security` ausentes; questão administrativa separada.
+
+### Decisão e próximo passo
+- Além do bloqueio Prisma repetido de #207, esta PR introduz uma incompatibilidade explícita de engine transitiva com o Node 22 declarado/configurado. O warning não prova sozinho falha de runtime, mas impede aceitar o pacote sem resolver a matriz de engines.
+- Rebasear na main atual; corrigir manifest/lockfile para declarar Prisma CLI estável compatível com `@prisma/client`; avaliar Firebase Admin 14.7.0 e todas as engines transitivas contra Node 22. Não elevar Node para 24 como atalho sem decisão arquitetural e validação do ambiente Vercel.
+- Reexecutar os quatro workflows, auditoria de dependências e Preview no mesmo SHA; inspecionar o artifact de auditoria e separar vulnerabilidades herdadas das introduzidas/resolvidas pelo bump.
+- Nenhuma alteração foi feita na PR #208, na main, em Production, banco, migrations, secrets ou automação durante esta auditoria.
+
+**Próxima PR ainda pendente na sequência nominal:** #209.
