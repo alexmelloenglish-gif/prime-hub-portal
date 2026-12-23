@@ -471,3 +471,38 @@ Este handoff permanece histórico e subordinado ao ponto único de retomada. A d
 - Estimativa preliminar de recuperação integral: 13–29 dias úteis, sujeita à revisão após Fase 0/1; não é promessa de data.
 - Segurança: main/Production/Neon/dados de alunos/freeze não foram alterados nesta sessão. Nenhum merge, migration, retry, ingestão, publicação ou execução real foi autorizado.
 
+
+
+---
+
+## 2026-12-23 — CORREÇÃO DO SNAPSHOT E RESULTADO DA EXTRAÇÃO INDEPENDENTE
+
+O snapshot anterior de 146 PRs ficou desatualizado durante a própria auditoria: novas PRs foram abertas (#225 e #226) e a PR #223 recebeu novos commits. A leitura paginada mais recente do GitHub retornou:
+
+- **148 PRs totais**.
+- **133 PRs autorais**: 71 merged, 31 abertas e 31 fechadas sem merge.
+- **77 PRs não mergeadas no total**, incluindo 62 autorais e 15 Dependabot.
+- **180 branches remotas**.
+- **33 branches sem correspondência exata com o campo head.ref de qualquer PR**. Isto confirma a contagem anterior de 33, mas a composição nominal foi atualizada no novo relatório.
+
+Os registros detalhados foram criados nesta branch:
+- `PRIME_UNMERGED_PR_AUDIT_2026-12-23.md`
+- `PRIME_UNMERGED_PR_INDEX_2026-12-23.csv` (77 PRs)
+- `PRIME_ORPHAN_BRANCH_AUDIT_2026-12-23.md` (33 branches)
+- `PRIME_RECONCILIATION_MATRIX_SPEC_2026-12-23.md`
+
+**Importante:** o CSV é um índice verificável de 77 PRs com metadados oficiais, não uma auditoria semântica concluída. Os campos de conteúdo, sucessora, commits exclusivos, presença na main, testes e destino permanecem pendentes até a leitura dos diffs e comparações. Não contar 77 PRs como 77 entregas perdidas.
+
+### Sobreposição objetiva identificada: PRs #223–#226
+
+A leitura dos endpoints de arquivos/diffs mostrou:
+- #223 contém, além da recuperação documental/corpus e extração pedagógica, mudanças de guardrail CEFR em `lib/canonical-learning-record-contract.ts`, `lib/canonicalization.ts` e `scripts/canonicalization-g2-self-test.mjs`. A #225 contém as mesmas quatro áreas/alterações como PR separada. Classificação inicial: **sobreposição de implementação; #225 parece subconjunto da #223**, pendente de comparação integral de commits e conteúdo.
+- #223 contém `lib/narrative/observation-debt.ts`, `lib/narrative/self-correction.ts`, workflow, `package.json` e teste de guardrails. A #226 contém novamente esses dois módulos e parte da mesma integração de workflow/package/teste. Classificação inicial: **sobreposição substancial; #226 parece subconjunto da #223**, mas o self-test tem conteúdo diferente e precisa ser reconciliado por assertions.
+- #224 contém ampliação separada dos contratos/prompts não-lossy e do self-test Teacher Intelligence. #223 também toca os mesmos arquivos `lib/pipeline/contracts.ts`, `lib/pipeline/prompts.ts` e `scripts/teacher-intelligence-self-test.mjs`. A #224 não deve ser descartada: seu delta exclusivo precisa ser preservado e consolidado.
+- Nenhuma dessas quatro PRs foi mesclada. Não fechar ou mesclar automaticamente; primeiro consolidar o delta semântico e as assertions sem duplicação.
+
+A extração também confirmou que a #223 atualizada passou a conter alterações que antes estavam descritas como frentes separadas. Portanto, o registro anterior que tratava #223/#224 como as únicas linhas de recuperação estava incompleto: #225/#226 agora precisam constar do grafo de sucessoras/duplicatas.
+
+### Correção de prioridade
+
+A Fase 0 permanece aberta. O próximo trabalho deve completar a auditoria de conteúdo das 77 PRs e comparar as 33 branches sem PR correspondente com main e entre si. Só depois a matriz de requisitos poderá receber estado final. A Fase 1 não pode ser considerada concluída com base apenas no inventário de metadados.
