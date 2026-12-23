@@ -530,6 +530,6 @@ Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #
 
 - Ler `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md` antes de retomar a PR #42.
 - Os seis documentos históricos estão arquivados somente na branch #223, head `1aa37e682c89df677125242aa4bbc49f16cfad61`; ainda não estão na main.
-- PR #227, head `b19f665e42c4623104314cc885310fbf8e26183d`, inicia a separação do layout e protege a rota familiar por relação de acesso canônica. CI desse head ainda precisa ser confirmado.
+- PR #227, head `189c35c98be1423d2dd0cd8f5eef836411246c22`, inicia a separação do layout e protege a rota familiar por relação de acesso canônica. CI desse head ainda precisa ser confirmado.
 - Idempotência adicionada até aqui é somente de reconciliação pura da projeção; não é prova de ingestão/retry/persistência.
 - Não mesclar #223/#227, não implantar, não escrever em Production/Neon, não reprocessar alunos e não alterar `PIPELINE_AUTOMATION_FROZEN=true` sem nova autorização e provas exigidas.
