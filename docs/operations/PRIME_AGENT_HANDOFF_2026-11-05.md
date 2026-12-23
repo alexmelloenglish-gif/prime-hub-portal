@@ -493,3 +493,7 @@ A PR #64 recebeu decisão individual: não mergear separadamente, pois a Phase 2
 
 ### 2026-12-23 — nota histórica adicional: PR #66
 A PR #66 foi classificada como witness absorvido pela #65, sem merge separado. O runtime witness passou em Postgres descartável; a versão atual na main usa learner sintético e redaction self-test, diferente do head histórico com identificador/e-mail de learner realista. Production não foi tocada. O ponto único e a checklist canônica registram a decisão e a próxima PR (#67).
+
+
+### 2026-12-23 — nota histórica adicional: PR #67
+A #67 foi classificada como witness absorvido pela #65, sem merge separado. Os dois runs do workflow no head exato passaram; o witness de coordenação foi executado em Postgres descartável e HTTPS local. A prova não ativa integração externa nem Production. O ponto único e a checklist canônica registram a decisão e a próxima PR (#68).
