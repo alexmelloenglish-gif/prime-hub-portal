@@ -74,7 +74,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
 | #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
 | #209 | closed_unmerged | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | CLOSED_NO_MERGE | Prisma CLI removido; exact-head CI falha; API getVercelOidcToken requer teste específico em nova PR |
-| #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
+| #210 | closed_unmerged | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | CLOSED_NO_MERGE | Prisma CLI removido; TS7 fora do peer range do parser; exact-head CI falha |
 | #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | revisão profunda pendente |
 | #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | revisão profunda pendente |
 | #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | revisão profunda pendente |
@@ -458,3 +458,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: `closed`, `merged=false`, head `896c4dc07084a625bb52870630566a18de97c4b6`. Comentário de decisão publicado (ID `7982188831`).
 - Razão: lockfile remove Prisma CLI 5.22.0, indispensável aos comandos existentes; os quatro workflows exact-head falham, com TypeScript Prisma sem tipos e witnesses baixando Prisma 8 RC incompatível com `prisma db push`; Dependency Audit gate falha; Vercel FAILURE; branch 1 ahead/194 behind. Node >=22 do OIDC 6.x não é o bloqueio (é compatível com Node 22 do projeto). API `getVercelOidcToken` usada em `lib/drive-reconciliation.ts` requer teste explícito numa nova PR; não declarei quebra sem evidência.
 - Próxima PR nominal: #210.
+
+
+### Registro de encerramento operacional — PR #210
+- GitHub read-back: `closed`, `merged=false`, head `982ac623e57e9bc546c56e355c42e56d8a31f051`; comentário de decisão publicado (ID `7982202553`).
+- Fundamentação: lockfile remove Prisma CLI 5.22.0; exact-head Student Dashboard Contract falha com tipos Prisma ausentes, Golden/Coordination Runtime falham com Prisma 8 RC sem `prisma db push`, Dependency Audit falha no gate high/critical, Vercel FAILURE; além disso `@typescript-eslint/parser@8.76.0` declara peer TypeScript `<6.1.0`, incompatível com TypeScript 7.1.2. Branch 1 ahead/194 behind; sem review aprovada.
+- Reconsiderar somente como migração coordenada de toolchain, não bump isolado. Próxima PR nominal: #211.
