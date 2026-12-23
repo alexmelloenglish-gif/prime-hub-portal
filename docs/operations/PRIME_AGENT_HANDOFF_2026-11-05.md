@@ -545,3 +545,7 @@ A #107 não deve ser mergeada em paralelo com #196. Preservar os scripts npm de 
 
 ### 2026-12-23 — nota histórica adicional: PRs #169–#178
 #169/#170 não devem ser mergeadas; #170 tinha classificação false-current corrigida na #178. #169 altera o audit gate para delta e não deve ser adotado sem decisão de política. #171 é snapshot documental stale; #175 é diagrama único candidato após rebase; #176 freeze duplicado pela #222; #177 duplicata da #168; #178 tem provenance/admin labeling útil, mas é stale, mantém fallback raw-body e adiciona ponto de retorno concorrente. Main ainda contém Firebase Admin runtime/writer. Para integração futura, combinar #197 runtime isolation, #178 mixed/admin status, #222 freeze e #192 sourceFileId fail-closed. Próxima PR: #192.
+
+
+### 2026-12-23 — nota histórica adicional: PR #192
+A #192 foi superseded pela #206 merged. O manual Learning Machine endpoint agora exige sourceFileId canônico e rejeita body sem ele; o behavioral self-test confirma ausência do fallback raw transcript. Isso não descongela nem autoriza execução. Próxima PR: #193.
