@@ -186,3 +186,69 @@ A classificação anterior que dizia que a recuperação #42 estava concluída e
 5. Atualizar esta matriz, o ponto único e a checklist a cada lote concluído. Só então registrar decisão final da #42 na fila das 77.
 
 Nenhum merge da branch histórica, reprocessamento de learner, alteração de perfil, migration, Production write, deploy ou unfreeze é autorizado por esta auditoria.
+
+## 9. Resultados da reconciliação semântica inicial — 2026-12-23
+
+### 9.1 Inventário cronológico dos 23 commits da PR #42
+
+Todos os commits pertencem à branch histórica e culminam no head 520e22d836ffe719a413c0a4213efbf6f0f8bff2:
+
+1. 9d4796a3a1 — handoff de Awareness e Golden Witness.
+2. c4da1b1148 — contrato Unified Lesson & Portfolio vNext.
+3. c34d3d96c4 — comparação do replay cego de Gustavo com Golden Witness.
+4. 08295335f5 — comparação cross-executor Perplexity/Golden Witness.
+5. fd90af1212 — recuperação de Latent Learning Threads.
+6. 7e5c9d393a — validação do histórico de sete aulas de Eduarda.
+7. ae0e328e3a — normalização de Eduarda na jornada young learner.
+8. 930aa543fa — dashboard young learner evidence-driven/reusable.
+9. eda1a62ef8 — narrativa familiar de Eduarda.
+10. 1d73a83250 — separação da narrativa familiar da linguagem de validação interna.
+11. d3996266bc — projection-language firewall.
+12. 31bc8dcad2 — remoção de labels internos de autoridade do dashboard.
+13. a67fa52ef9 — tradução de estados de progresso para a interface learner.
+14. 000ffd05e0 — estados técnicos de validação fora do dashboard learner.
+15. 34e5def673 — stress test de replay de fontes de Louise.
+16. 933aeb7164 — limites internos de evidência fora de Class Reports learner-facing.
+17. bf14f8e359 — narrativa da aula em vez de boundary text interno.
+18. c40a4e68da — correção do replay de Louise para os PDFs originais de junho.
+19. c2739531ad — reparo do dashboard após o presentation firewall.
+20. 973dcf83b5 — remoção de transformador familiar sem uso.
+21. 1ac4a872ba — semântica de ausência de evidência e estado retido.
+22. 79740c1250 — recuperação do registro de fontes Louise e artifacts de revisão docente.
+23. 520e22d836 — canonicalização de Louise após aprovação docente.
+
+Este inventário garante que nenhum commit seja omitido; não substitui a revisão linha a linha dos patches.
+
+### 9.2 Código de apresentação: resultado comparativo confirmado
+
+- O componente histórico da #42 contém lógica específica de Gustavo (isGustavo, rota de check-in e exemplos de jornada) e não deve ser copiado para a main.
+- A main atual contém JourneyPresentationConfig no componente compartilhado. O dashboard privado chama o componente sem configuração específica; a rota familiar de Gustavo injeta configuração própria. O componente compartilhado não contém os nomes Carol/Guilherme nem a rota fixa de Gustavo.
+- O self-test scripts/young-learner-journey-presentation-self-test.mjs existe na main e verifica a separação do componente e a configuração específica da rota.
+- #217 é uma tentativa anterior de generalização com shape de apresentação diferente (familyLabel, checkInHref, evidenceCards); #227 é posterior e adiciona resolução autenticada de conta→learner, familyMode, Class Reports publicados e self-test. Nenhuma está mergeada. Não integrar #217/#227 sem reconciliar seus contratos com JourneyPresentationConfig atual; #227 é a candidata mais recente para a fronteira de acesso/portabilidade, mas sua troca de contrato não pode apagar configurações específicas já publicadas.
+- A neutralização do componente foi incorporada à main nos commits de recuperação publicados; isso encerra a cópia do código antigo, não a auditoria dos requisitos de apresentação da #42.
+
+### 9.3 Eduarda — diferenças de dados que exigem preservação seletiva
+
+Os dois JSONs têm o mesmo studentId; ambos preservam sete registros de attendance e sete Class Reports. A main atual acrescenta campos de fronteira de identidade e evidência/status nas prioridades, portanto o JSON histórico não deve substituir o atual.
+
+Entretanto, a comparação por ID encontrou conteúdo exclusivo na versão histórica: progress trackers concept-vs-language e try-first, ausentes como registros separados na main; e o objeto dashboardExperience, ausente na main.
+
+A main tem trackers adicionais de independent-listening e independent-task-performance, não presentes na versão histórica. Os status dos três trackers correspondentes também diferem entre as versões. Os objetivos principais de Eduarda permanecem presentes nos dois lados.
+
+Decisão provisória: não sobrescrever o JSON da main nem descartar os dois conceitos exclusivos. Mapear concept-vs-language e try-first contra os Class Reports, prioridades e próximos passos atuais; se não houver equivalência explícita, incorporar como memória/evidência rastreável sem inventar novo estado nem alterar autoridade docente. dashboardExperience precisa ser comparado com a projeção atual antes de decidir se é legado de apresentação ou conteúdo pedagógico.
+
+### 9.4 Louise — diferenças de dados que exigem reconciliação, não cherry-pick
+
+Os dois JSONs preservam o mesmo studentId, o mesmo nível atual B1 e o mesmo alvo B2, e quatro lesson IDs correspondentes (02/03, 22/04, 01/06 e 20/07). A main atual mantém quatro Class Reports publicados com esses lesson IDs, porém usa IDs/títulos de apresentação diferentes e adiciona source hashes, lessonRecords, legacySourceGaps e vNextEvidencePolicy.
+
+A branch histórica contém cinco progress trackers, incluindo trilhas explícitas de fluency/professional English/structured opinion; a main mantém quatro trackers com IDs e rótulos revisados. A branch tinha sourceDocumentId nos quatro registros de attendance; na main esses vínculos estão nos lessonRecords, acompanhados de sourceHash, não nos objetos de attendance. A branch tinha duas entradas historicalMemory para fontes legadas não recuperadas; a main representa os mesmos limites por legacySourceGaps (16/03 e 10/08). A branch tem quatro objetivos, enquanto a main atual mantém três; structured-opinion existe na projeção atual como prioridade, mas a equivalência dos demais itens precisa ser rastreada.
+
+Decisão provisória: a proveniência de fonte não foi simplesmente apagada: os quatro lessonRecords atuais contêm sourceDocumentId e sourceHash; os gaps históricos também foram remodelados na main. Não copiar os registros de attendance da branch. Ainda é necessário mapear as trilhas e objetivos exclusivos para confirmar se o significado pedagógico está integralmente representado. Preservar B1/B2 como está; nenhum avanço de CEFR decorre desta análise.
+
+### 9.5 O que esta rodada prova — e o que ainda não prova
+
+Confirmado: seis documentos históricos preservados; 23 commits e 12 paths inventariados; componente compartilhado atual neutralizado; identidade canônica de Eduarda/Louise preservada; quatro lesson IDs de Louise mantidos; fontes Louise presentes nos lessonRecords atuais; dois gaps legados explicitamente representados.
+
+Ainda aberto: equivalência semântica de concept-vs-language, try-first e dashboardExperience de Eduarda; equivalência dos trackers e objetivos históricos de Louise; portabilidade real de uma segunda configuração familiar; critérios Golden Witness que ainda não têm teste executável; lifecycle persistido de Awareness; confirmação de todos os limites de narrativa e publicação por audiência.
+
+Estado da PR #42 continua IN_PROGRESS_DEEP_REVIEW. Não aumentar a contagem de decisões finais das 77 PRs até resolver essas lacunas e concluir a comparação de sucessoras. Nenhum JSON foi alterado nesta rodada.
