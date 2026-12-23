@@ -642,3 +642,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - G2: package Gustavo V2 envia `CEFR A1 — progressing toward A2` contra último canonical `CEFR A1`, com `levelDecision=no_change`; comparação literal dispara formal assessment guard e rejeita payload. G2 runtime proof não testa essa regra; helper/teste permite assessmentProcess sem assessmentReference, enforcement real exige sourceReference formal_assessment. Falta também escopo de teacher→learner.
 - ObservationDebt permite TESTED_PARTIAL fechar sem successor e evidenceRefs blank; helpers não persistem. Prompt non-lossy é instrução/static test, falta fixture runtime.
 - Dependency Audit artifact ainda reporta 2 critical/15 high; scripts-only detector não é remediação. Corrigir, rebase, 4 workflows + Preview + review no mesmo SHA. Nenhum replay/canonicalization/CEFR/Production write.
+
+
+### Registro de encerramento operacional — PR #224
+- GitHub read-back: closed, merged=false, head 7630199a4f73dfd3c225df75f25997b6aaf1d539; comentário publicado (ID 7982726892).
+- Diff altera contracts/prompts/self-test; não implementa novo teacher-review gate. Prompt2 permite AI Draft não autorizado, mas runPromptTwo mantém documentStatus=draft, authorityStatus=non_authoritative, implementationStatus=not_proven. Quatro workflows SUCCESS e Preview READY.
+- Self-test é idêntico ao da #223 e não testa o novo comportamento Prompt2. Fechada sem merge separado por overlap direto com #223; portar seletivamente AI Draft com teste integrado de draft/nonauthoritative e filtro published-only do learner dashboard. Draft, 44 ahead/175 behind, sem review.
