@@ -1430,12 +1430,12 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 20 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64 e #66.
+- 21 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66 e #67.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **21/77 com destino registrado; 56/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- **22/77 com destino registrado; 55/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
-- Próxima PR para auditoria individual: **#67**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
+- Próxima PR para auditoria individual: **#68**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
 
 ### Limites
 Nenhuma PR adicional foi mergeada ou fechada nesta rodada. Nenhum deploy, migration, Production write, Pipedream/wake activation, retry, ingestão, provisionamento ou alteração de dados foi executado. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não declarar concluídas as 77 auditorias até cada linha receber evidência e decisão própria.
@@ -1445,3 +1445,6 @@ A #64 foi fechada sem merge próprio e absorvida pela #65 merged. Implementa cla
 
 ### Decisão individual adicional — PR #66
 A #66 foi fechada sem merge próprio; seu Golden Runtime Witness foi portado e rerun na integração #65. O workflow exato #66 passou e registrou read-back de ponta a ponta em Postgres descartável; a #65 também registrou witness integrado e rehearsal combinado de migrations SUCCESS. A main atual contém o harness/workflow em versão sanitizada, usando learner sintético e redaction self-test. O head histórico da #66 continha identificador/e-mail de learner realista; não reintroduzir esses valores. Nenhuma Production foi tocada. Não reaplicar migration nem executar witness em Production.
+
+### Decisão individual adicional — PR #67
+A #67 foi fechada sem merge separado; o witness de Coordination Bus foi portado e rerun na #65 integrada. Dois workflows no SHA exato #67 passaram. O harness provou, em Postgres descartável e HTTPS local, persistência/deduplicação, claim/lease, wake com segredo, ACK e retry após falha 503. A main contém workflow/harness; artifact JSON fica no Actions artifact, não no repositório. Não houve ativação externa nem Production touch.
