@@ -685,7 +685,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Vercel deployment rate-limit status on the first head is not a successful Preview or Production deployment.
 
 **Closure criteria still open**
-- Current-head TypeScript, Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness and dependency-audit disposition.
+- Human review of the account/profile access mapping on the family route and exact-head Preview; the Vercel rate limit currently blocks Preview verification.
 - Full source/lesson/version idempotency and persistent read-back witness (disposable environment only).
 - Remaining Golden Witness acceptance criteria and independent blind Family Journey portability.
 - Persisted Awareness lifecycle and teacher-authority chain.
