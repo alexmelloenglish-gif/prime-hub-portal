@@ -18,6 +18,7 @@ assert(service.includes("sourceType.trim().toLowerCase() === 'formal_assessment'
 assert(service.includes('pedagogicallyAuthorized !== true'), 'CEFR transition must require pedagogical authorization')
 assert(service.includes('explicitProfileUpdate !== true'), 'CEFR transition must require explicit profile update')
 assert(service.includes('previousLongitudinal'), 'CEFR transition must compare against the previously persisted longitudinal level')
+assert(service.includes('A first canonical CEFR assignment also needs an authorized formal assessment'), 'an initial CEFR baseline must not bypass formal-assessment authority')
 
 assert(service.includes("Prisma.TransactionIsolationLevel.Serializable"), 'canonicalization must use SERIALIZABLE transaction isolation')
 assert(service.includes("tx.canonicalLearningRecord.create"), 'canonical record create must occur inside transaction callback')
