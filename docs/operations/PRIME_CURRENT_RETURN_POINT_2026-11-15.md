@@ -1430,9 +1430,9 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 43 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177 e #178.
+- 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **44/77 com destino registrado; 33/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- **45/77 com destino registrado; 32/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1484,3 +1484,6 @@ A #168 é duplicata exata da #177 (mesmos blobs em package.json, lockfile e regi
 
 ### Decisões individuais adicionais — PRs #169–#178
 #169/#170: não mergear; branches antigas, a #170 ainda classificava status failed/processing como current; #178 corrige com published-only/mixed. #169 altera dependency gate para delta, o que enfraquece bloqueio high/critical preexistente; não adotar sem política. #171: pacote documental de 11/11–16/11 é stale e já foi superseded por docs de 21/12; não reaplicar snapshots. #175: MERGE CANDIDATE após rebase; diagrama único e correto, afirma E2E pendente. #176: freeze duplicado pela #222/#178; não mergear separadamente. #177: duplicata exata da #168; não mergear. #178: não mergear em bloco; preservar mixed data status/admin labels, mas remover payload fallback e ponto de retorno duplicado; freeze usar #222 e runtime isolation comparar com #197. Main ainda contém Firebase Admin runtime e writer legado. Próxima PR: #192.
+
+### Decisão individual adicional — PR #192
+A #192 foi absorvida pela #206 merged (`047bccae41c6c46ff9380873f42e143e7cc4a942`). A rota manual agora exige sourceFileId canônico, retorna 400 se ausente e não aceita parseTranscriptPayload; self-test cobre ambos. Nenhuma execução foi acionada e o freeze permanece. Próxima PR: #193.
