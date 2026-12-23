@@ -581,3 +581,6 @@ A #193 contém a autorização manual one-shot source-bound com token em SHA-256
 
 ### 2026-12-23 — auditoria PR #194
 A #194 era documental (um arquivo, quatro commits, 300 commits atrás da main). O relatório detalhado de reconciliação Neon foi preservado integralmente na main em `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`, com nota explícita de que é snapshot read-only de 21/12 e não autorização de escrita. A branch #194 não precisa ser mergeada. O relatório mantém 4 hashes históricos sem fonte, contraction legacy e nullability drift em aberto; nenhum write/DDL/migration Production ocorreu. Próxima PR: #195.
+
+### 2026-12-23 — auditoria PR #195
+A remediação Lot H é necessária, mas o head atual está 185 commits atrás da main; não mergear sem rebase. Quatro workflows exact-head SUCCESS e npm ci PASS. O artifact de audit foi baixado e lido: 8 moderate, 0 high, 0 critical no production-only audit; 19 moderate apareceram no log do install tree completo. Os oito pacotes afetados concentram-se em firebase-admin/Google Cloud/gaxios. Preview Vercel rate-limited. Main ainda não recebeu as versões/overrides; #197 ainda mantém firebase-admin no script legado. Rebasear e rerodar. Nenhuma dependência foi alterada na main. Próxima PR: #196.
