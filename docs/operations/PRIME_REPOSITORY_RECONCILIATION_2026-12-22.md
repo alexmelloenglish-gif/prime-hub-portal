@@ -795,3 +795,27 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - Após as atualizações documentais, a própria PR #221 avançou para um head posterior a eb82fff779f15084f1695d18980154f026487e88. O compare mais recente ainda precisa ser renovado após este novo commit. O último compare verificado foi diverged, 200 commits ahead / 175 behind, merge base 5a2626109c615cb6e5679024e587552345e2662a. Não mergear esta branch como está; manter o registro de auditoria e exigir port/rebase documental controlado.
 - Contagem viva permanece 152 totais: 71 merged + 81 não mergeadas (66 autorais + 15 Dependabot), 34 abertas e 47 fechadas sem merge.
 - Nenhum merge, deployment, Production/Neon write, migration, learner-data mutation, retry, ingestion, Teacher Authority action ou unfreeze ocorreu. Fase 0 e Fase 1 continuam abertas.
+
+
+## 2026-12-23 — errata de estado após auditoria individual e read-back
+
+Este bloco **supersede** as disposições provisórias anteriores deste documento para as PRs abaixo. O registro antigo permanece como snapshot histórico, não como estado atual.
+
+- Live GitHub: 152 PRs totais; 71 merged; 81 não mergeadas (66 autorais + 15 Dependabot); 23 abertas (todas autorais) e 58 fechadas sem merge (43 autorais + 15 Dependabot).
+- Checklist original: 77 PRs únicas, 77/77 com disposição final, zero PENDING. O CSV de índice tem 81 linhas por incluir #227–#230, follow-ups posteriores ao snapshot original.
+- #59/#60/#61: absorvidas pela #65 merged. Neon Production read-only confirmou migrations do shared runner/Coordination Bus aplicadas; 24 PipelineRuns, zero shared_machine e zero normalizedRunIdentity; um evento VALIDATION_REQUESTED ACKNOWLEDGED não prova wake externo/Pipedream nem execução da Machine.
+- #193/#194: fechadas sem merge/superseded. #193 preserva mecanismo one-shot, mas branch stale, migration sem CHECKs estáticos e falta teste HTTP; #194 já está incorporada à main com addendum de provenance.
+- #195 permanece aberta como candidata única Lot H: 0 high/critical e 8 moderate no audit de produção, mas 230 commits behind, sem Preview e sem review; exige rebase/lockfile/Preview/review.
+- #196 permanece aberta como candidata de privacidade; inventário bounded, não DLP abrangente; retenção é PROPOSTA NÃO APROVADA e não pode ser operacionalizada.
+- #197 fechada como superseded pela #230; a sucessora #230 tem 3/3 workflows SUCCESS, Preview não verificado e ainda falha em provenance: PortfolioProjection precisa corresponder a Class Report publicado, itens Neon/snapshot precisam de origem individual, estado mixed e falha parcial de query precisam ser representados.
+- #198/#199 fechadas como snapshots obsoletos; main exige sourceFileId e não contém transcript fallback; PR #192 está CLOSED/UNMERGED. Handoff de setembro permanece histórico.
+- #200/#202/#203/#204 fechadas para consolidação de actions; #201 fechada por Generated Portfolio Drift do Family Edition de Gustavo. Nenhum action bump foi merged por esta rodada.
+- #207–#215 e #217–#220: disposições finais individuais na checklist e comentários de cada PR. #217–#220 foram fechadas sem merge; preservar deltas úteis somente em lanes rebaseadas e com os testes indicados.
+- #221 permanece OPEN/DRAFT como workspace documental; head 2f68c9612cf99bbf1c0194336fb2a75a543a3cec, 227 ahead/177 behind, mergeable=false. Não integrar como monólito; portar/rebasear documentação em PR limpa.
+- #222 permanece OPEN/DRAFT como candidata de segurança para freeze; precisa teste de rota 503/redirect e zero side effects, rebase, Preview e review.
+- #223 permanece OPEN/DRAFT como candidata única de recuperação #30/#42/#46/#52, mas não mergeável no head atual: source/date/attendance Cláudio não comprovados, replay não executado, CEFR textual A1 vs A1-progressing mismatch, G2 sem runtime witness, teacher scope não definido, ObservationDebt aceita evidenceRefs blank e partial sem successor, prompt non-lossy sem fixture runtime.
+- #224 fechada sem merge: Prompt2 AI Draft útil, mas não implementa novo teacher-review gate e self-test não cobre a mudança; portar seletivamente para #223 com filtro published-only.
+- #225 fechada como duplicata: canonicalization/contract/G2 test blobs iguais à #223; workflow remove três gates da #223; bug de CEFR literal permanece.
+- #226 fechada como duplicata: helpers ObservationDebt/self-correction iguais à #223; TESTED_PARTIAL sem successor e evidenceRefs blank não são bloqueados.
+- Nenhuma migration, canonicalização, replay, Teacher Authority, ingestão, retry, Production/Neon write, learner-data mutation, deploy ou unfreeze ocorreu.
+
