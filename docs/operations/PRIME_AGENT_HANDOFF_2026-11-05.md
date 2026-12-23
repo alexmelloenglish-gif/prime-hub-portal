@@ -608,3 +608,6 @@ Download-artifact 8.0.2 em dependency-audit-auto; quatro workflows exact-head SU
 
 ### 2026-12-23 — auditoria PR #203
 Setup-node v4→v7 em seis workflows. Cinco passaram; Student Family Portfolio Supervision falhou no mesmo Generated Portfolio Drift de Gustavo já identificado em #201; checkout/setup-node/install/generation/self-test passaram. Não é incompatibilidade do action. Consolidar com #200–#202 em um lote de actions, rebasear e resolver o drift de conteúdo separadamente. Nenhuma alteração de workflow/learner foi feita. Próxima PR: #204.
+
+### 2026-12-23 — auditoria PR #204
+GitHub-script v7.1→v9.0 em dependency-audit-auto. Quatro workflows exact-head SUCCESS e Preview READY reportado. Script usa require node:fs/node:crypto e APIs injetadas github/context, não require('@actions/github') nem redeclara getOctokit; breaking change não afeta o uso atual. Consolidar com #200–#203 após rebase e resolução do Family Portfolio drift de #201/#203. Nenhuma alteração de workflow feita. Próxima PR: #205.
