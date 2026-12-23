@@ -1602,3 +1602,8 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #197 fechada sem merge; read-back confirmou closed/merged=false, head 2c43edc9c7b360c816e01e9580abce8915407a74. Comentário publicado.
 - A remoção Firebase Admin/Firestore é válida, mas a branch está 230 commits behind e foi substituída pela #230 sobre main atual. #230 ainda herda bloqueios de provenance: PortfolioProjection sem vínculo a Class Report publicado, mistura de itens Neon/snapshot sem origem por item, ausência de estado mixed e tratamento incorreto de falha parcial de consulta. Corrigir e validar na #230; não usar #197 isoladamente.
 - Preservar script de manutenção Firestore e dependência; nenhuma credencial, Firestore, Neon, Production ou freeze foi alterado.
+
+
+## 2026-12-23 — encerramento da PR #198
+- PR #198 fechada sem merge; read-back confirmou closed/merged=false, head 032d208f596c68eeadabeb2f27971e8e9fa2780f. Comentário publicado.
+- Checkpoint documental de 21/12 substituído pelo ponto único/audit register atual da main. A afirmação de transcript fallback na rota manual é falsa no código atual: main exige sourceFileId. Fechada como superseded; não reaplicar snapshot.
