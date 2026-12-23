@@ -273,3 +273,79 @@ A leitura atual de main confirmou que components/dashboard/student-dashboard-pri
 Follow-ups que continuam abertos no produto: (1) restaurar um sinal visual azul para teacher-validated/portfolio-confirmed sem expor labels internos; (2) completar os testes executáveis dos 15 critérios Golden Witness; (3) materializar/provar lifecycle persistido de Awareness; (4) validar segunda configuração Family Journey com contrato compatível com JourneyPresentationConfig; (5) fechar a verificação de equivalência de trackers/objetivos por lessonId para Eduarda/Louise. Nenhum desses pontos autoriza alterar learner data sem revisão e aprovação próprias.
 
 A #42 recebe decisão técnica final na fila das 77 PRs. Isso não fecha os follow-ups do produto nem certifica runtime/Production. Nenhum merge da branch histórica, learner write, migration ou deploy foi executado.
+
+
+## 11. Execução do plano de cobertura de runtime — 23/12/2026
+
+**Baseline desta execução:** `main` em `e6c1aef3a69f7dda588c5abd61910faf207f211d`.  
+**Branch de trabalho:** `fix/pr42-runtime-coverage-phase1-2026-12-23`.  
+**Natureza:** primeira fatia executável e fail-closed; não é declaração de encerramento dos 10 RTs nem dos 15 cenários do contrato.
+
+### 11.1 O que o código atual realmente prova
+
+A leitura foi feita contra o código de `main`, não contra a documentação ou os branches antigos:
+
+- `scripts/golden-runtime-witness.ts` já executa um cenário sintético em PostgreSQL descartável, cria o estado canônico autorizado no fixture, verifica G3/G4/G5, lê de volta registros persistidos e repete o mesmo run. O replay retorna duplicata e as contagens antes/depois permanecem iguais. Isso cobre **uma fatia** de RT-01, não todos os invariantes de presença, relatório e memória exigidos pelo plano.
+- `scripts/pipeline-retry-state-witness.ts` já cobre tentativa falha, retry legado, claim concorrente único no Shared Learning Machine, replay de run concluído/em processamento e transcript órfão. O provider é interceptado e retorna 503. Isso prova a máquina de tentativas nesses cenários; não prova retry da etapa de publicação RT-05.
+- `scripts/lesson-observability-self-test.mjs` e `scripts/lesson-digest-self-test.mjs` cobrem a distinção entre oportunidade planejada, oportunidade criada e evidência ligada. Quando a oportunidade não acontece, o resultado é `not_observable`, sem inferir incapacidade. São testes de domínio/candidato, não prova de efeitos persistidos sobre presença, Class Report ou Portfolio.
+- `scripts/learning-narrative-machine-self-test.mjs` cobre produção com suporte, ajuste do aprendiz, participação em Science por meio do inglês e lembrança parcial/reconstruída com prompts. Preserva limites de evidência e revisão docente; não é replay independente da Family Journey.
+- `scripts/pedagogical-processing-semantics-self-test.mjs` verifica que estágios são candidatos não autoritativos, condicionais e não promovidos por contagem isolada.
+- `scripts/young-learner-journey-presentation-self-test.mjs` verifica neutralidade estrutural do componente compartilhado e mantém a configuração de Gustavo na rota própria. É um teste estático de separação, não renderização real de duas configurações com pacotes canônicos distintos; esta execução o liga ao comando `student-dashboard:self-test` e, por consequência, ao gate de dashboard no CI.
+
+### 11.2 Status individual dos dez critérios runtime
+
+| Critério | Estado confirmado na main | Evidência e limite |
+|---|---|---|
+| RT-01 — replay da mesma aula | **PARCIAL** | Golden Runtime Witness faz replay idempotente e read-back em PostgreSQL descartável; Retry State Witness cobre retries/claim concorrente. Falta provar conjuntamente uma única presença, Class Report corrente e memória cumulativa para o mesmo lessonId sob todos os caminhos e falhas previstos. |
+| RT-02 — rejeição de interpretação e dependentes | **NÃO COBERTO** | A rejeição de ReviewTask altera a etapa do run/tarefa. Não foi encontrada propagação executável que invalide todas as propostas dependentes de uma interpretação rejeitada. |
+| RT-03 — correção versionada de relatório | **BLOQUEADO POR MODELO** | `ClassReportProjection` tem unicidade por aluno/aula e o fluxo faz update da mesma projeção. O schema lido não fornece histórico imutável de versões do Class Report. Não escrever teste que simule versionamento inexistente. |
+| RT-04 — fonte antiga fora de ordem | **NÃO COBERTO** | `Transcript` armazena `effectiveAt` e `recordedAt`, mas não foi identificada uma asserção runtime que demonstre ordenação pedagógica por `effectiveAt` sem perder o horário de registro. |
+| RT-05 — retry de publicação após falha | **PARCIAL / NÃO CERTIFICADO** | O fluxo grava eventos de publicação com deduplicação e reabre a etapa quando a publicação falha, mas a publicação e a aplicação do patch não formam uma única transação demonstrada. Falta witness de falha induzida + retry sem nova decisão + read-back sem duplicata. |
+| RT-06 — proposta baseada em memória obsoleta | **NÃO COBERTO** | O G2 protege a versão canônica no momento da canonicalização; isso não prova reconciliação de uma proposta pendente construída sobre memória N depois de o estado avançar para N+1. |
+| RT-07 — planejado não é realizado | **PARCIAL** | Os testes de observabilidade/digest impedem attainment quando a oportunidade planejada não foi criada. Falta prova integrada de que isso não gera attendance, Class Report, memória observada ou conclusão persistida. |
+| RT-08 — coerência das três projeções | **PARCIAL** | Há contratos por audiência, projeção canônica e neutralidade estrutural da Journey. Falta gerar Teacher/Learner/Family a partir do mesmo pacote autorizado e comparar datas, evidência, suporte, incerteza e claims. |
+| RT-09 — publicado, mas não visualizado | **NÃO IMPLEMENTADO / NÃO PROVADO** | O contrato descreve AVAILABLE/SENT/DELIVERED/VIEWED/PARENT_AWARE/ACKNOWLEDGED. O schema e o código consultados não demonstram store/eventos persistidos de view e awareness. |
+| RT-10 — comunicação isolada do estado pedagógico | **NÃO IMPLEMENTADO / NÃO PROVADO** | O contrato separa comunicação e pedagogia, mas não foi localizado serviço/modelo de Family Communication Candidate, confirmação, transporte ou feedback familiar persistido. Nenhuma mensagem deve ser enviada. |
+
+### 11.3 Os quinze cenários adicionais do contrato
+
+| # | Cenário | Estado desta verificação |
+|---:|---|---|
+| 1 | Revisitar tema sem mudança de estado | **PARCIAL** — o Golden Witness preserva estado/priority anteriores quando o payload canônico não propõe mudança; falta cenário explícito de revisita no Class Report e arquivo. |
+| 2 | Nenhuma correção registrada | **NÃO COBERTO** — os testes encontrados cobrem exemplos com evidência de ajuste, não a ausência de correção como estado não conclusivo. |
+| 3 | Ajuste após pista do professor | **PARCIAL** — Lesson Digest separa resposta independente, resposta após pista e ação docente; falta afirmar a preservação do texto exato da primeira tentativa e da resposta posterior em runtime persistido. |
+| 4 | Maior complexidade com mais suporte | **NÃO COBERTO** — não há teste localizado que mantenha complexidade e suporte como dimensões independentes. |
+| 5 | Ciência com scaffolding | **PARCIAL** — narrativa sintética separa participação em Science usando inglês de domínio independente do conteúdo; não é certificação longitudinal/runtime. |
+| 6 | Lembrança parcial posterior | **PARCIAL** — fixture narrativa registra parte recuperada e parte reconstruída com prompts; falta read-back persistido e limite por área. |
+| 7 | Sem oportunidade de demonstrar | **PARCIAL** — `not_observable` é testado; o estado persistido `NOT_TESTED`/equivalente e seus efeitos downstream não são. |
+| 8 | Fonte duplicada/retry | **PARCIAL** — coberto pelos dois witnesses PostgreSQL nos caminhos descritos em RT-01; não cobre todas as projeções e presença no conjunto de operações. |
+| 9 | Fonte indisponível | **NÃO COBERTO** — não foi certificado fallback por snapshot de continuidade autorizado, com versão, proveniência e motivo explícito. |
+| 10 | Acesso do responsável | **PARCIAL** — G6 define relação autorizada, revogação, auditoria e resolução ambígua fail-closed; os self-tests incluem fixtures/estrutura, mas não fecham todos os cenários runtime de relação ausente, revogada, cross-tenant e recurso indevido. |
+| 11 | Responsável não visualiza | **NÃO IMPLEMENTADO / NÃO PROVADO** — depende do lifecycle persistido de RT-09 e da tarefa limitada de follow-up. |
+| 12 | Ack ou discordância do responsável | **NÃO IMPLEMENTADO / NÃO PROVADO** — não foi localizado feedback familiar persistido e isolado da Teacher Authority. |
+| 13 | Aula ordinária | **PARCIAL** — o Golden Witness Shared Machine não publica Class Report legado automaticamente nesse cenário; não existe prova de ausência de todos os transportes de mensagem/PDF. |
+| 14 | Fechamento de ciclo significativo | **NÃO IMPLEMENTADO / NÃO PROVADO** — candidato de comunicação, confirmação docente, validação de destinatário/canal e transporte simulado ainda não têm fluxo executável localizado. |
+| 15 | Replay independente de Gustavo | **HISTÓRICO PRESERVADO; NOVA PROVA NÃO EXECUTADA** — a comparação cega Manus/Perplexity continua preservada como artefato histórico; não foi reexecutado o gerador Family Journey recebendo somente pacote canônico congelado + contrato, com referência oculta. |
+
+### 11.4 Implementação executada nesta branch
+
+1. Criado `scripts/runtime-witness-database-guard.mjs`. Ele só aceita o alvo exato do serviço PostgreSQL descartável do workflow: `postgresql://prime:prime@localhost:5432/prime_runtime_witness?schema=public`, com `NODE_ENV=test`. Host remoto, banco diferente, credenciais diferentes, porta diferente, parâmetros extras ou URLs ausentes são recusados.
+2. Criado `scripts/runtime-witness-database-guard-self-test.mjs` com casos positivos e negativos para URL ausente/malformada, host remoto, banco Production, credenciais, porta, loopback alternativo, query adicional, NODE_ENV e divergência de DATABASE_URL_UNPOOLED.
+3. Os dois harnesses PostgreSQL chamam o guard antes de abrir Prisma. O workflow roda o self-test e valida o ambiente antes de materializar schema ou executar migration — sempre no serviço descartável que ele próprio inicia.
+4. `student-dashboard:self-test` agora inclui `young-learner-journey-presentation-self-test.mjs`, para que a neutralidade estrutural da jornada não fique fora do gate automatizado.
+
+**Comandos desta fatia:** `npm run runtime-witness:db-guard:self-test`; `node scripts/runtime-witness-database-guard.mjs` dentro do workflow com as duas URLs do serviço; `npm run student-dashboard:self-test`; além dos workflows Golden Runtime Witness e Student Dashboard Contract no SHA exato.
+
+**Validação exata do branch:** pendente até os workflows do novo head terminarem. Nenhum PASS de CI é antecipado nesta matriz.
+
+### 11.5 Fases ainda abertas e limites
+
+- Fase 0 — baseline e mapeamento dos cenários: **executada nesta rodada**; este bloco registra o baseline e separa regra, código, teste e runtime.
+- Fase 1 — testes determinísticos de domínio: **parcial**; os testes existentes foram identificados e a neutralidade da Journey foi conectada ao gate. Os cenários ausentes acima continuam ausentes.
+- Fase 2 — integração RT-01/03/04/05/06 em banco descartável: **parcial**; os witnesses atuais executam idempotência e retry de tentativa. RT-03/04/05/06 ainda não têm witness específico.
+- Fase 3 — Family Journey independente a partir de duas entradas canônicas: **não executada**.
+- Fase 4 — lifecycle persistido de awareness e comunicação simulada: **não executada**.
+- Fase 5 — replay independente cego a partir do pacote canônico congelado: **histórico preservado; nova execução não feita**.
+- Fase 6 — CI/Preview: CI aguarda resultado do SHA exato desta branch; Preview/Vercel continua sujeito ao bloqueio documentado de quota. Nenhum status de Production é inferido.
+
+**Não executado:** migration, alteração de schema, Production write, acesso ou mutação de dados de learner, ingestão/retry real, publicação, envio a família, deploy ou alteração de `PIPELINE_AUTOMATION_FROZEN=true`. O próximo avanço de RT-03/09/10 requer desenho/revisão própria de modelos/serviços e autorização antes de qualquer migration.
