@@ -1715,3 +1715,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #225
 - PR #225 fechada sem merge; read-back confirmou closed/merged=false, head 340a8953742b3b996d7a679bce7dea8242f46c6e; comentário publicado.
 - Contrato/canonicalization/G2 self-test são blobs idênticos à #223; workflow #225 remove três gates de #223 e reduz cobertura. Fechada como duplicada. O guard CEFR compartilhado compara strings literais e bloqueia `A1`→`A1 — progressing toward A2` mesmo com `no_change`; falta runtime witness. Corrigir na #223, não reaplicar #225.
+
+
+## 2026-12-23 — encerramento da PR #226
+- PR #226 fechada sem merge; read-back confirmou closed/merged=false, head 17de07fe5c1e24ddc9261813a26f532c68be7635; comentário publicado.
+- Helpers de ObservationDebt/self-correction são idênticos à #223; #223 tem gates mais completos. #226 falha Dependency Audit e não tem Preview; helpers não persistem. Corrigir em #223 refs vazias, TESTED_PARTIAL sem successor e existência de evidenceId; manter event-only sem estágio de proficiência.
