@@ -96,7 +96,15 @@ export async function recordTeacherAuthorityDecision(input: {
     }
 
     const update = await tx.validationTask.updateMany({
-      where: { id: task.id, status: 'pending', decision: null },
+      where: {
+        id: task.id,
+        status: 'pending',
+        decision: null,
+        // Prevent a concurrent pending-task refresh from changing the payload
+        // or its provenance after the hash was checked above.
+        suggestedValue: { equals: suggestedValue },
+        evidence: { equals: task.evidence },
+      },
       data: {
         status: input.decision,
         decision: input.decision,
