@@ -1548,3 +1548,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #205 fechada sem merge; GitHub read-back confirmou closed/merged=false, head 1165a1c6c3cc322c910249c5a6bc005dd60c5df4; comentário publicado.
 - sharp 0.35.6, autoprefixer 10.7.1 e postcss 8.5.35 são updates razoáveis em si, mas esta branch também remove Prisma CLI e o lockfile; os quatro gates exact-head e Vercel falham; base 194 commits atrás. Recriar os updates na main atual, sem remover dependência alheia ao escopo, e validar no mesmo SHA.
 - #216 não aparece na checklist de 77 PRs e GitHub retorna 404; próximo item listado é #217.
+
+
+## 2026-12-23 — encerramento da PR #217
+- PR #217 fechada sem merge separado; read-back confirmou closed/merged=false, head 1dfd8c93d6569fe01ff788602e76aa480ab1be60. Comentário de decisão publicado.
+- Preservar seletivamente UI learner-neutral, evidência somente de Class Reports publicados e remoção de progresso fixo na lane #218. Antes de integração, ocultar também a seção NOW IT’S YOUR TURN em publicMode e manter guard de relação persistida; #217 e #218 alteram a mesma rota. Três checks passaram e Preview foi publicado, mas sem teste de autorização dinâmica; branch draft e 175 commits behind.
+- Próxima PR nominal: #218.
