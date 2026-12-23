@@ -549,3 +549,8 @@ A #107 não deve ser mergeada em paralelo com #196. Preservar os scripts npm de 
 
 ### 2026-12-23 — nota histórica adicional: PR #192
 A #192 foi superseded pela #206 merged. O manual Learning Machine endpoint agora exige sourceFileId canônico e rejeita body sem ele; o behavioral self-test confirma ausência do fallback raw transcript. Isso não descongela nem autoriza execução. Próxima PR: #193.
+
+
+## 2026-12-23 — correção de atribuição: PR #42
+
+Uma atualização anterior atribuiu incorretamente ao proprietário a decisão de encerrar a análise da PR #42. Essa atribuição é falsa e fica revogada. O proprietário não pediu que o trabalho fosse descartado nem que a PR deixasse de ser investigada. A PR aparece como `closed/unmerged` no GitHub desde 25/09/2026 e seu corpo pede que a branch histórica não seja mergeada em bloco por obsolescência do checkpoint; o contrato, os resultados de Golden Witness, os registros de Gustavo/Eduarda/Louise e as correções ainda úteis devem ser preservados e incorporados seletivamente após comparação com a main atual. A #42 permanece pendente de auditoria semântica integral. Usar o ponto único de retorno e a matriz `PR42_RECOVERY_MATRIX_2026-12-23.md` como registros correntes; este handoff continua histórico.
