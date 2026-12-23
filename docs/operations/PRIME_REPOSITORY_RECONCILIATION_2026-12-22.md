@@ -30,10 +30,11 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais não merged (26 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
 ## 3. PRs abertas — 26 registros autorais (+ 15 Dependabot)
-| #218 | Autorização de rotas + witness G6 conta-aluno | OPEN/DRAFT | 11/0 | Inclui witness Postgres descartável; 5 checks do head atual queued |
+| #218 | Autorização de rotas por relação persistida | OPEN/DRAFT | 12/0 | Inclui bloqueio de Cláudio sem vínculo e assertions estruturais por rota; checks exatos reexecutando |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
-| #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; 4/4 checks PASS |
-| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 33/0 | Documento de reconciliação + archive dos addenda #171 + D0-D3; 3 arquivos, sem código |
+| #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 11/0 | Port seletivo da #110; CAS agora compara payload + evidence; checks exatos reexecutando |
+| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 35/0 | Documento de reconciliação + archive dos addenda #171 + D0-D3; 3 arquivos, sem código |
+| #222 | Freeze operacional nas rotas manuais comuns e retry | OPEN/DRAFT | 6/0 | Port seletivo da #176; fecha bypass das rotas comuns; CI queued, sem abrir exceção de witness |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 7/0 | Remove CTA learner-only da rota family; 4/4 checks aprovados |
 
 
@@ -51,7 +52,7 @@ A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais nã
 | #177 | Remediação Lot H | OPEN | 3/177 | Concorrente/predecessora de #195; não mesclar lockfile antigo |
 | #176 | Freeze operacional e proveniência Dashboard | OPEN | 12/177 | Sobrepõe #178/#193/#197 |
 | #171 | Reconciliação documental Issue #58 | OPEN | 24/177 | Claims precisam ser confrontados com #112 e prova atual |
-| #175 | Diagrama da cadeia pedagógica | OPEN | 2/177 | Mermaid conceitualmente útil; HTML logo path corrigido para /brand/...; checks reexecutando no head atual; PNG binário precisa validação visual |
+| #175 | Diagrama da cadeia pedagógica | OPEN | 3/177 | Mermaid conceitualmente útil; HTML logo path corrigido para ../../public/brand/...; PNG inspecionado e legível; checks reexecutando no head atual |
 | #170 | Isolamento de snapshots históricos | OPEN | 3/178 | Sobrepõe #169/#178/#197 |
 | #169 | Remoção Firebase Admin runtime | OPEN | 37/178 | Linha antiga/ampla; #197 é candidato mais estreito |
 | #168 | Remediação Lot H | OPEN | 7/178 | Linha antiga; sobreposta por #177/#195 |
@@ -194,21 +195,21 @@ A leitura da API do GitHub foi repetida após o merge da PR #206 e após a abert
 
 | Medida | Valor atual |
 |---|---:|
-| PRs no repositório (todas as páginas da API) | 143 |
-| PRs autorais totais | 128 |
+| PRs no repositório (todas as páginas da API) | 144 |
+| PRs autorais totais | 129 |
 | PRs autorais merged | 71 |
-| PRs autorais abertas | 26 |
+| PRs autorais abertas | 27 |
 | PRs autorais fechadas sem merge | 31 |
-| PRs não merged de autoria do proprietário | 57 |
+| PRs não merged de autoria do proprietário | 58 |
 | PRs Dependabot abertas/não merged | 15 |
-| Total de PRs não merged, incluindo Dependabot | 72 |
-| Branches totais | 175 |
-| Branches não-main | 174 |
+| Total de PRs não merged, incluindo Dependabot | 73 |
+| Branches totais | 176 |
+| Branches não-main | 175 |
 | Branches Dependabot | 15 |
 | Branches sem PR correspondente | 33 |
 | Branches sem PR correspondente, excluindo a branch deste inventário | 33 |
 
-A contagem anterior de 52 autorais não merged estava correta para o instante anterior à criação das #217 e #218. O universo atual é 57 PRs autorais não merged (26 abertas + 31 fechadas sem merge). Não há 69 tarefas: 15 são atualizações automáticas de dependências e há sobreposições/sucessões entre PRs autorais.
+A contagem anterior de 52 autorais não merged estava correta para o instante anterior à criação das #217 e #218. O universo atual é 58 PRs autorais não merged (27 abertas + 31 fechadas sem merge). Não há 69 tarefas: 15 são atualizações automáticas de dependências e há sobreposições/sucessões entre PRs autorais.
 
 ### 11.1 Novas PRs de correção
 
@@ -265,7 +266,7 @@ Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válid
 **Detalhe do artefato de audit de #219:** os dois pacotes classificados como critical são `cross-spawn` e `websocket-driver`. Os 12 pacotes high são `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/cli-config`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js` e `zod`. O relatório marca correção disponível para todos; `@vercel/oidc` requer 6.0.7 (major) e `next` 16.5.3 (major) para resolver parte das cadeias. Portanto, a falha é dívida real do baseline de dependências, não falha da migration/schema #219.
 
 - **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Student Dashboard Contract, Agent Coordination Bus, Coordination Runtime Witness e Golden Runtime Witness passaram; `Read-only production dependency audit` falhou com 38 vulnerabilidades (15 high, 2 critical, 20 moderate, 1 low). Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. A falha não é causada pela migration; indica dívida de dependências no baseline. #195 é a candidata de correção que reduz o audit para 8 moderadas/0 high no head observado, mas precisa rebase. Recomendação: não mesclar #219 antes de resolver o audit ou de uma decisão explícita de exceção; não executar migration em Production.
-- **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; os quatro checks observados (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. O read-only dependency audit não foi emitido para esse head. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata forte a merge após revisão técnica do serviço e confirmação da política de audit.
+- **#220:** 11 commits ahead, 0 behind, 4 arquivos. Head `d354c78d...`; GitHub informa mergeable=true. O serviço agora faz compare-and-set sobre status/decision **e** os valores JSON exatos de `suggestedValue` e `evidence`, fechando a corrida em que um upsert poderia alterar o payload entre a leitura/hash e a decisão. Os checks estão sendo reexecutados no novo head. Recomendação: candidata forte a merge depois dos checks e da revisão de role/escopo do professor.
 
 Checks lidos diretamente nos heads atuais:
 
@@ -477,7 +478,12 @@ Esses resultados confirmam que checks verdes e `mergeable=true` não bastam para
 - **#110:** contém três deltas distintos. (1) `lib/teacher-authority-decision.ts` foi portado e adaptado na #220; (2) `lib/dashboard-access-boundary.ts` e `scripts/g6-account-learner-authorization-witness.ts` não existem na main, mas o resolver atual `lib/learner-account-resolution.ts` e a #218 cobrem parte do limite de autorização; é necessário comparar a semântica e acrescentar testes de rota antes de portar; (3) `lib/meet-attendance-collector.ts` já existe na main, portanto não copiar sem delta concreto. A PR #110 tem 4 checks verdes no head observado, mas está 188 commits atrás; mergeable=true não torna seguro o branch inteiro.
 - **#111:** é majoritariamente regressão/witness suite. O Golden Runtime e Coordination Witness passam, mas o audit de dependências falha. A main já tem parte dos testes de retry e runtime; os casos de isolamento de estudante devem ser comparados com os testes de auth atuais, não transplantados cegamente.
 - **#217/#218:** #217 neutraliza conteúdo de aluno na projeção compartilhada. #218 adiciona autorização persistida às rotas de jornada; porém seu CI atual falha no read-only dependency audit e não adiciona teste dedicado de rota para learner/responsável/conta não relacionada. A existência de G6 witness na #110 não prova que os novos handlers de #218 estão cobertos. Antes de merge, adicionar testes de autorização de rota e verificar sessão→User.id.
-- **#220:** port seletivo da decisão Teacher Authority de #110. Os quatro checks atuais passaram. A revisão final deve examinar a imutabilidade do payload entre leitura/hash e update condicional, além de role global versus vínculo do professor com o learner, antes de recomendar merge.
+- **#220:** port seletivo da decisão Teacher Authority de #110. Os quatro checks atuais passaram. A revisão final deve confirmar que o filtro JSON `equals` é aceito pelo Prisma/DB no head exato e decidir role global versus vínculo do professor com o learner.
+
+
+- **#222:** 6 commits ahead, 0 behind, 5 arquivos. Head `b23794db...`; GitHub informa mergeable=true; Preview Comments passou e Student Dashboard Contract + dois witnesses estavam queued. Portou seletivamente a proteção da #176: bloqueia API manual comum, retry e server action com o freeze atual; o inbox informa pausa e oculta Process. O self-test foi atualizado para exigir freeze. A exceção one-shot da #193 não foi incluída; se autorizada futuramente, deverá ser endpoint distinto com emissão/revogação auditável de token. Recomendação: candidata importante de segurança; manter Draft até os checks exatos passarem e revisar se a mensagem do freeze corresponde ao comportamento operacional esperado.
+- **#218:** foi acrescentado ao Student Dashboard Contract um conjunto de assertions estruturais para todas as rotas protegidas e para o fail-closed do resolver. Isso não substitui testes dinâmicos com sessões/contas reais; os checks reexecutam no head `4ecb8a50...`.
+- **#175:** o PNG foi aberto e inspecionado: é legível, com cadeia pedagógica, separação entre evidência/interpretação/autoridade/memória e aviso de E2E pendente. O HTML passou a referenciar o logo por caminho relativo ao repositório. O head atual está 3 ahead/177 behind; não mesclar até CI concluir. O conteúdo é conceitual e deve permanecer subordinado aos ADRs/contratos da main.
 
 ### 11.14 PRs de documentação e evidência operacional
 
