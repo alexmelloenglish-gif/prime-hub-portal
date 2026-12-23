@@ -713,3 +713,31 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Read-only production dependency audit — PASS; dependency issue upsert skipped because no dependency manifest/lockfile changed.
 - Vercel — FAILURE due deployment rate limit; exact-head Preview not verified.
 - The six PR #42 provenance documents and README are present on PR #223 branch only. Their source/destination blob SHAs match; PR #223 remains OPEN / DRAFT / UNMERGED.
+
+
+## 2026-12-23 — retomada executada: correção de estado e próximo ciclo F0/F1
+
+Esta nota prevalece sobre qualquer snapshot anterior conflitante nos cinco documentos de continuidade.
+
+### Estado confirmado nesta retomada
+- Inventário GitHub de referência consultado anteriormente nesta mesma auditoria: 148 PRs totais; 133 autorais (71 merged, 31 abertas, 31 fechadas sem merge) e 15 Dependabot; 77 PRs não mergeadas no total. 180 branches remotas; 33 sem correspondência exata com `head.ref` de PR. Os 77 manifestos de arquivos foram consultados, mas isso não equivale à leitura semântica dos 77 patches.
+- PR #223: head validado `4d449527dcde60c202b3da8b90977a30956fb12c`; quatro workflows GitHub no SHA exato concluídos com SUCCESS (Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness e Dependency Audit Report). O relatório de auditoria ainda registra baseline de 38 findings (15 high, 2 critical, 20 moderate, 1 low); sucesso do workflow não significa remediação. Preview Vercel desse SHA: NOT VERIFIED / rate limited. PR permanece OPEN/DRAFT/UNMERGED.
+- PR #227: head `189c35c98be1423d2dd0cd8f5eef836411246c22`; três workflows GitHub no SHA exato concluídos com SUCCESS (Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness). Preview Vercel: NOT VERIFIED / rate limited. PR permanece OPEN/DRAFT/UNMERGED.
+- Na rota familiar da #227, a evidência é o resolver existente `getStudentDashboardState(session.user)`, com verificação do `studentId` esperado e falha fechada. Não descrever isso como prova de uma relação canônica formal aluno-conta, nem como certificação completa de autorização de responsável.
+- A PR #223 atual avançou além do snapshot antigo de `1aa37e6...` para `4d44952...`. O arquivo de proveniência #42 permanece na branch da #223, não em `main`; o SHA `1aa37e6...` é histórico, não o head atual.
+- #224–#226 continuam sobrepostas à #223; #224 contém delta/assertions que precisam ser comparados e preservados. Nenhuma deve ser mergeada ou fechada por inferência.
+
+### Correção obrigatória de leitura
+- A nota anterior que indicava como próxima ação “fechar CI” da #227 está superada: os três workflows exatos acima já passaram. O bloqueio remanescente dessa fatia é Preview não verificado por rate limit e revisão humana; não se deve repetir CI como tarefa pendente.
+- Qualquer contagem anterior de 146 PRs / 75 não mergeadas está superada pelo snapshot de 148 / 77 descrito acima.
+- Qualquer uso da expressão “canonical learner-access resolver” deve ser corrigido para “resolver existente de conta autenticada para perfil, com verificação do studentId”, sem elevar o alcance da evidência.
+
+### Próximas execuções obrigatórias — sem desvio de escopo
+1. Fase 0: ler semanticamente cada patch das 77 PRs não mergeadas; comparar commits/ancestry e deltas exclusivos com `main`; registrar sucessoras, duplicatas, ports seletivos, obsoletas e evidência histórica preservada.
+2. Fase 0: comparar as 33 branches sem PR head correspondente com `main` e entre si; classificar commits exclusivos, branches vazias/ancestrais, aliases e destino recomendado.
+3. Fase 1: expandir a matriz parcial para unidades de requisito atômicas e mapear cada uma para fonte histórica, estado em `main`, teste, evidência runtime e lacuna; não usar presença documental como prova de comportamento.
+4. Consolidar #223–#226 por delta semântico e assertions, sem merge. Manter #227 separada como correção funcional ainda sem Preview validado.
+5. Atualizar este ponto, Audit Register, Repository Reconciliation, Handoff e Closure Ledger após cada lote material, com commit SHA e read-back efetivo.
+
+### Limites preservados
+Nenhum merge, deploy, Production/Neon write, migration, learner data write, ingestion, retry, execução manual, alteração de autorização ou mudança em `PIPELINE_AUTOMATION_FROZEN=true`. CI sintético não equivale a Preview, runtime autenticado ou E2E real. Fase 0 e Fase 1 permanecem ABERTAS.
