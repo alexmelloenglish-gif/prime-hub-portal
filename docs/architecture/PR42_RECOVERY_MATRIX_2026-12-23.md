@@ -11,6 +11,8 @@
 
 A PR #42 foi preservada como proveniência arquitetural. Seus seis documentos históricos agora estão em [`docs/architecture/provenance/pr-42-2026-09-20/`](provenance/pr-42-2026-09-20/). A UI/runtime histórica e os dois JSONs individuais não foram copiados.
 
+A consulta ao Google Drive localizou artefatos derivados relacionados, mas não cópias 1:1 com esses seis nomes. A comparação de IDs, hashes, escopo e status está em [`PR42_DRIVE_RECONCILIATION_2026-12-23.md`](PR42_DRIVE_RECONCILIATION_2026-12-23.md).
+
 A `main` possui um contrato posterior, [`UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md`](UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md), que é a referência semântica atual. A presença de um conceito nesse contrato não prova que seu runtime esteja implementado. A classificação abaixo separa contrato, documentação, código e prova de execução.
 
 **Estados usados:**
