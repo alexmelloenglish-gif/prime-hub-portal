@@ -1432,7 +1432,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
-- **49/77 com decisão técnica final registrada; 28/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
+- **50/77 com decisão técnica final registrada; 27/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1525,3 +1525,6 @@ A remediação Lot H continua necessária: main ainda usa OIDC 3.8.4/PostCSS ant
 
 ### PR #196 — decisão técnica final
 Não mergear o head atual (8 ahead/189 behind). O inventário limitado e o self-test são úteis; 3 workflows exact-head SUCCESS. Porém, #196 e main não têm os scripts npm `privacy:inventory`/`privacy:inventory:self-test` existentes em #100/#107, e a consolidação deve preservar o critério de aceite e escopo detalhado de #100. A política de retenção permanece proposta, sem execução ou aprovação. Rebase, restauração dos scripts e revalidação necessários. Contagem: 49/77 decisões finais, 28 pendentes. Próxima PR: #197.
+
+### PR #197 — decisão técnica final
+É a sucessora funcional estreita de #169 para remover Firestore do dashboard runtime e distinguir current/historical/unavailable. Não mergear o head atual (17 ahead/193 behind); rebasear e revalidar. Três workflows exact-head SUCCESS; Preview rate-limited. Preservar snapshots históricos e o script separado `scripts/upsert-student-firestore.mjs` (ele ainda faz upsert Firestore), mantendo `firebase-admin` enquanto esse script existir. O predecessor #169 é amplo demais e não deve ser integrado em pacote. Nenhuma escrita foi feita. Contagem: 50/77 decisões finais, 27 pendentes. Próxima PR: #198.
