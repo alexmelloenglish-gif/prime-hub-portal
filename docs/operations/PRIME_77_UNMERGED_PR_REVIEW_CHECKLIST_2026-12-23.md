@@ -34,7 +34,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | revisão profunda pendente |
 | #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_65 |
 | #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
-| #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
+| #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
 | #73 | closed | Restore Portal do aluno button position | PENDING | revisão profunda pendente |
 | #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **21/77 com destino registrado; 56/77 aguardam auditoria profunda.** (20 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **22/77 com destino registrado; 55/77 aguardam auditoria profunda.** (21 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64 e #66 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66 e #67 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64 e #66 foram auditadas individualmente e receberam deci
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#67**.
+- Próxima PR da fila: **#68**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -219,3 +219,15 @@ As PRs #59, #60, #61, #64 e #66 foram auditadas individualmente e receberam deci
 - A prova é de runtime isolado em banco descartável e não autoriza migration, replay ou escrita em Production.
 - A ausência do artifact JSON no repositório main é esperada: é evidência de execução anexada ao workflow, não fixture versionada. Não tratar 404 do caminho `artifacts/golden-runtime-witness.json` na main como falha do witness.
 - Próxima PR da fila: **#67**.
+
+## Fechamento da auditoria profunda — PR #67 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #67 | NÃO MERGEAR SEPARADAMENTE — WITNESS ABSORVIDO PELA #65 | PR fechada sem merge; head `5cb5048efc4f848bc2348ded3a43ed7b83102a99`, 2 arquivos próprios: workflow `Coordination Runtime Witness` e harness de 324 linhas. O compare herda Phase 1/2 (#61/#64) e adiciona o witness; não interpretar os 29 commits ahead / 489 behind como 29 commits exclusivos. Dois runs do workflow no SHA foram SUCCESS (`36195151304` e `36363675565`). O harness usa Postgres descartável e HTTPS local com certificado efêmero para validar evento persistido/deduplicado, claim/lease exclusivo, entrega wake com segredo, validação do ponteiro GitHub, ACK persistido, falha HTTP 503 com liberação do lease e retry. Comentário da PR registra que foi superseded pela #65, onde o witness foi portado e passou no candidato integrado `1f704ab97ac858fbad54a01126f12293e6f39358`. A main atual contém o workflow e harness; #65 é merged. Não mergear separadamente nem inferir ativação de agente externo/Production. |
+ 
+### Limites da prova da #67
+- O runtime witness é local/isolado e não comprova integração com Pipedream ou endpoint externo real; o comentário #68 posterior detalha a mesma execução e não deve ser contado como outro runtime witness.
+- Artifact JSON é publicado como workflow artifact, não versionado em `main`; 404 ao procurar `artifacts/coordination-runtime-witness.json` como arquivo do repositório não invalida o run.
+- Nenhuma migration, wake secret, configuração externa ou Production foi alterada nesta auditoria.
+- Próxima PR da fila: **#68**.
