@@ -537,3 +537,7 @@ A #107 não deve ser mergeada em paralelo com #196. Preservar os scripts npm de 
 
 ### 2026-12-23 — nota histórica adicional: PRs #108–#111
 #108 é um umbrella obsoleto e não deve ser mergeado como pacote; preservar apenas deltas únicos em PRs focadas e não tratar Item 8 como autorização Production. #109/#111 são suites/witnesses complementares, com dependency audit FAILURE (snapshot 27 advisories: 3 critical, 13 high, 10 moderate, 1 low). #110 contém implementação central, mas mantém três findings P2: recovery pós-G5, newline inválido do artifact G6 e erro de identity retornando 500; também não prova teacher→learner assignment. Não mergear nenhum deles isoladamente; consolidar uma única lane com correções e exact-head CI sobre main atual. Próxima PR: #168.
+
+
+### 2026-12-23 — nota histórica adicional: PR #168
+#168 e #177 têm blobs idênticos nos três arquivos; não mergear nenhum dos dois. #195 reaplica Lot H sobre base mais recente, adiciona overrides adicionais e permanece Draft com Preview rate-limited e 8 moderate em produção. A #195 será auditada na sua posição da checklist. Próxima PR: #169.
