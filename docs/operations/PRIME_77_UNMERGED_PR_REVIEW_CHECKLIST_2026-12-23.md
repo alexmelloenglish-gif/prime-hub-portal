@@ -63,7 +63,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #195 | open_draft | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | única candidata Lot H; 0 high/critical prod, 8 moderate; 230 commits behind e Preview rate-limited; rebase + Preview + review antes do merge |
 | #196 | open_draft | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | candidata a merge após rebase/review; inventário limitado e self-test seguros; retenção permanece proposta não aprovada |
 | #197 | closed_unmerged | refactor: remove Firebase Admin from dashboard runtime | CLOSED_SUPERSEDED_BY_230 | branch original stale; sucessora limpa #230; falta provenance mixed e gate published Class Report |
-| #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | revisão profunda pendente |
+| #198 | closed_unmerged | docs(ops): refresh canonical Machine-proof return point | CLOSED_SUPERSEDED | checkpoint 21/12 substituído pela main; alegação de transcript fallback já falsa |
 | #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | revisão profunda pendente |
 | #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | revisão profunda pendente |
 | #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
@@ -565,3 +565,8 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A remoção Firebase Admin/Firestore é direção correta; três workflows exact-head SUCCESS. Vercel Preview não validado por rate limit. Branch 17 ahead/230 behind, sem review; fechada como superseded pela #230, criada sobre main atual.
 - Bloqueios herdados que #230 deve corrigir: PortfolioProjection usada sem vínculo a Class Report publicado; `classReports` mistura Neon e snapshot sem proveniência por item; status sem `mixed`; falha parcial de query pode rotular estado incorretamente; self-test deve afirmar substituição da política `dashboardSourcePolicy` pelo allowlist.
 - Preservar writer de manutenção Firestore e dependência; não remover scripts, não tocar em credenciais, Firestore, Neon, Production ou freeze. #230 é candidata, ainda não aprovada; CI/Preview do head final pendentes.
+
+
+### Registro de encerramento operacional — PR #198
+- GitHub read-back: closed, merged=false, head 032d208f596c68eeadabeb2f27971e8e9fa2780f; comentário publicado (ID 7982501400).
+- Os dois documentos da PR foram substituídos por versões posteriores na main. A afirmação de que a rota manual aceitava transcript fallback sem sourceFileId está obsoleta: o arquivo atual da main exige sourceFileId e não contém parseTranscriptPayload(body). Três workflows e Preview histórico passaram, mas não tornam o checkpoint atual. Fechada como superseded; não copiar nem reintroduzir snapshot.
