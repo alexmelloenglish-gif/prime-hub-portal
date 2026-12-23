@@ -251,7 +251,7 @@ Confirmado: seis documentos históricos preservados; 23 commits e 12 paths inven
 
 Ainda aberto: equivalência semântica de concept-vs-language, try-first e dashboardExperience de Eduarda; equivalência dos trackers e objetivos históricos de Louise; portabilidade real de uma segunda configuração familiar; critérios Golden Witness que ainda não têm teste executável; lifecycle persistido de Awareness; confirmação de todos os limites de narrativa e publicação por audiência.
 
-Estado da PR #42 continua IN_PROGRESS_DEEP_REVIEW. Não aumentar a contagem de decisões finais das 77 PRs até resolver essas lacunas e concluir a comparação de sucessoras. Nenhum JSON foi alterado nesta rodada.
+A PR #42 tem REVIEWED_FINAL_DISPOSITION: não mergear a branch histórica em bloco; preservar e integrar seletivamente. As lacunas listadas permanecem follow-ups do produto, não pendência de decisão sobre o destino da PR. Nenhum JSON foi alterado nesta rodada.
 
 ### 9.6 Refinamento do mapeamento dos campos exclusivos
 
