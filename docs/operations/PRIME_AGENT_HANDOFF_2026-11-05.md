@@ -553,7 +553,7 @@ A #192 foi superseded pela #206 merged. O manual Learning Machine endpoint agora
 
 ## 2026-12-23 — correção de atribuição: PR #42
 
-Uma atualização anterior atribuiu incorretamente ao proprietário a decisão de encerrar a análise da PR #42. Essa atribuição é falsa e fica revogada. O proprietário não pediu que o trabalho fosse descartado nem que a PR deixasse de ser investigada. A PR aparece como `closed/unmerged` no GitHub desde 25/09/2026 e seu corpo pede que a branch histórica não seja mergeada em bloco por obsolescência do checkpoint; o contrato, os resultados de Golden Witness, os registros de Gustavo/Eduarda/Louise e as correções ainda úteis devem ser preservados e incorporados seletivamente após comparação com a main atual. A #42 permanece pendente de auditoria semântica integral. Usar o ponto único de retorno e a matriz `PR42_RECOVERY_MATRIX_2026-12-23.md` como registros correntes; este handoff continua histórico.
+Uma atualização anterior atribuiu incorretamente ao proprietário a decisão de encerrar a análise da PR #42. Essa atribuição é falsa e fica revogada. O proprietário não pediu que o trabalho fosse descartado nem que a PR deixasse de ser investigada. A PR aparece como `closed/unmerged` no GitHub desde 25/09/2026 e seu corpo pede que a branch histórica não seja mergeada em bloco por obsolescência do checkpoint; o contrato, os resultados de Golden Witness, os registros de Gustavo/Eduarda/Louise e as correções ainda úteis devem ser preservados e incorporados seletivamente após comparação com a main atual. A #42 recebeu decisão técnica final de destino: não mergear a branch histórica em bloco; preservar e incorporar seletivamente. Follow-ups de produto permanecem abertos na matriz especializada. Usar o ponto único de retorno e a matriz `PR42_RECOVERY_MATRIX_2026-12-23.md` como registros correntes; este handoff continua histórico.
 
 
 ### 2026-12-23 — complemento de auditoria PR #42
@@ -571,3 +571,7 @@ A matriz especializada registra as correspondências prováveis e as validaçõe
 
 ### 2026-12-23 — decisão final de destino da PR #42
 A auditoria comparou os 23 commits e 12 caminhos. Decisão: não mergear a branch histórica como pacote; preservar os seis documentos no arquivo de proveniência, manter a neutralização do componente já publicada na main e não sobrescrever os perfis de Eduarda/Louise. O conteúdo foi mapeado para os contratos atuais; lacunas restantes são follow-ups explícitos (sinal visual azul de confirmação docente, Golden Witness executável, Awareness persistida e portabilidade Family Journey). Esta é decisão de destino da PR, não declaração de conclusão do produto. O fechamento GitHub de 25/09 não foi ordem do proprietário para descartar trabalho.
+
+
+### 2026-12-23 — fechamento da decisão de destino da PR #42
+A decisão técnica foi registrada: não mergear a branch histórica como pacote; preservar os seis documentos, incorporar a neutralização já publicada e manter follow-ups explícitos de produto. Isso não significa que Awareness, Golden Witness ou Family Journey estejam integralmente implementados. A próxima PR na fila das 77 é #193.
