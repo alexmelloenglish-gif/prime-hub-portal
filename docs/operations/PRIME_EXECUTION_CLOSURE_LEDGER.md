@@ -735,3 +735,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #200: candidata a merge após rebase e rerun exact-head. Atualiza upload-artifact v4→v7 em três workflows; quatro checks SUCCESS, Preview READY reportado, runners ubuntu-latest, archive default. Recomendar pin SHA nos dois `@v7`. Nenhum merge executado. Próxima PR: #201.
 
 - PR #201: não mergear até resolver Family Portfolio generated drift. Cinco workflows SUCCESS, um FAILURE no drift gate; checkout v7 e self-test passaram. O generator altera o Family Edition de Gustavo; não regenerar conteúdo learner automaticamente como parte do bump. Revisão própria, rebase e rerun. Próxima PR: #202.
+
+- PR #202: candidata após rebase, consolidar com #200/#201 porque todos alteram workflows; download-artifact v8.0.2, quatro workflows SUCCESS, Preview READY reportado, digest mismatch fail-closed. Family Portfolio drift de #201 precisa de resolução separada. Próxima PR: #203.
