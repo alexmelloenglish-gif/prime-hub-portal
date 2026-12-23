@@ -73,7 +73,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
 | #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
 | #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
-| #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
+| #209 | closed_unmerged | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | CLOSED_NO_MERGE | Prisma CLI removido; exact-head CI falha; API getVercelOidcToken requer teste específico em nova PR |
 | #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
 | #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | revisão profunda pendente |
 | #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | revisão profunda pendente |
@@ -452,3 +452,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub confirmou `state=closed`, `merged=false`, head `ae22da13bc0bbf7d7cb40b200225155c2965497e`, encerrada em 2026-12-23.
 - Comentário de auditoria publicado na conversa da PR (comment ID `7982171294`) com decisão e evidências. A atualização do Firebase Admin permanece elegível para nova PR corrigida; esta implementação específica está rejeitada.
 - Próxima PR nominal: #209. Não contar #208 como apenas parcialmente examinada: revisão e disposição concluídas.
+
+
+### Registro de encerramento operacional — PR #209
+- GitHub read-back: `closed`, `merged=false`, head `896c4dc07084a625bb52870630566a18de97c4b6`. Comentário de decisão publicado (ID `7982188831`).
+- Razão: lockfile remove Prisma CLI 5.22.0, indispensável aos comandos existentes; os quatro workflows exact-head falham, com TypeScript Prisma sem tipos e witnesses baixando Prisma 8 RC incompatível com `prisma db push`; Dependency Audit gate falha; Vercel FAILURE; branch 1 ahead/194 behind. Node >=22 do OIDC 6.x não é o bloqueio (é compatível com Node 22 do projeto). API `getVercelOidcToken` usada em `lib/drive-reconciliation.ts` requer teste explícito numa nova PR; não declarei quebra sem evidência.
+- Próxima PR nominal: #210.
