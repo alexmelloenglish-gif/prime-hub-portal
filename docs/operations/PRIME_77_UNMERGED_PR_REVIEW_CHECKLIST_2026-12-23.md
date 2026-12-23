@@ -80,7 +80,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #213 | closed_unmerged | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | CLOSED_NO_MERGE | Node 26 types vs runtime Node 22; Prisma CLI removido; exact-head gates falham |
 | #214 | closed_unmerged | chore(deps): bump react-dom and @types/react-dom | CLOSED_NO_MERGE | React 18 mantido vs ReactDOM19 peer React19; tipos 18 vs tipos DOM19; Prisma CLI removido; CI falha |
 | #215 | closed_unmerged | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | CLOSED_NO_MERGE | tailwind-merge 3 requer Tailwind4; projeto permanece Tailwind3; Prisma CLI removido; CI falha |
-| #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | revisão profunda pendente |
+| #217 | closed_unmerged | fix(journey): remove learner-specific content from shared projection | CLOSED_NO_SEPARATE_MERGE | delta útil absorver na #218; prompt de autoavaliação ainda visível em publicMode; rota sem guard próprio |
 | #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | revisão profunda pendente |
 | #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | revisão profunda pendente |
 | #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | revisão profunda pendente |
@@ -505,3 +505,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 1165a1c6c3cc322c910249c5a6bc005dd60c5df4; comentário publicado (ID 7982297724).
 - Decisão: rejeitar esta implementação, preservando os updates de sharp 0.35.6, autoprefixer 10.7.1 e postcss 8.5.35 para nova PR sobre main atual. O diff também remove Prisma CLI e lockfile; quatro gates exact-head e Vercel falham; branch 1 ahead/194 behind. Não há incompatibilidade de major comprovada nos três updates anunciados; o bloqueio é a remoção não relacionada do Prisma CLI e a base obsoleta.
 - A sequência nominal da checklist salta de #215 para #217; #216 não consta do conjunto auditado e o endpoint GitHub para #216 retorna 404. Próximo item listado: #217.
+
+
+### Registro de encerramento operacional — PR #217
+- GitHub read-back: closed, merged=false, head 1dfd8c93d6569fe01ff788602e76aa480ab1be60; comentário publicado (ID 7982316999).
+- Decisão: não mergear separadamente. Preservar componente learner-neutral, Class Reports apenas publicados e remoção do progresso fictício na lane #218; corrigir prompt learner-only ainda renderizado em publicMode e incorporar autorização persistida. Os três workflows do head passaram e Preview foi publicado, mas isso não cobre autorização dinâmica; branch draft, 175 commits behind e overlap direto com #218.
+- Próxima PR nominal: #218.
