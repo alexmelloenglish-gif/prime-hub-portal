@@ -659,3 +659,57 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+## 2026-12-23 — PR42 recovery: archive provenance + bounded implementation
+
+**Workstream:** PR #42 recovery (historical provenance + first implementation slice)  
+**State:** IN PROGRESS — no closure claim.
+
+**Documentary recovery**
+- PR #223 branch `restore/pedagogical-guardrails-2026-12-23`, head `1aa37e682c89df677125242aa4bbc49f16cfad61`.
+- Six PR #42 documents moved into `docs/architecture/provenance/pr-42-2026-09-20/` and `machine-results/`; source and destination blob SHAs read back equal. README records historical head `520e22d836ffe719a413c0a4213efbf6f0f8bff2`, closed/unmerged status, and evidence boundaries.
+- Archive is on PR #223 branch only; not on main. No merge.
+
+**Implementation candidate**
+- PR #227 branch `fix/pr42-learner-journey-data-driven-2026-12-23`, head `189c35c98be1423d2dd0cd8f5eef836411246c22`.
+- Removes Gustavo-specific learner/family names, examples, check-in route and fixed progress percentage from the reusable component; reads displayed information from the supplied learner projection.
+- Family route resolves the authenticated account through `getStudentDashboardState`, fails closed when access is absent, and checks the intended canonical `studentId`.
+- Adds a regression self-test and extends the pure projection reconciliation test for deterministic replay, non-mutation and stable lesson identity deduplication.
+- `package.json` restored to main content; test is wired directly in Student Dashboard Contract workflow.
+
+**Exact validation history**
+- Earlier #227 head `a7b480afa7d856cb31170a2dc6edbe37d12e131a`: Golden Runtime Witness PASS; Coordination Runtime Witness PASS; TypeScript FAIL because the existing family route passed `publicMode` not accepted by the refactored component; Dependency Audit FAIL because the temporary scripts-only `package.json` change triggered the baseline vulnerability gate (15 high, 2 critical, 20 moderate, 1 low). These are not passes for the current head.
+- The missing mode was restored as `familyMode`; route authorization was added; `package.json` reverted; the regression self-test moved to a direct workflow step.
+- New head `189c35c98be1423d2dd0cd8f5eef836411246c22`: fresh GitHub Actions run still pending at this ledger update. No test result is claimed for this head.
+- Vercel deployment rate-limit status on the first head is not a successful Preview or Production deployment.
+
+**Closure criteria still open**
+- Human review of the account/profile access mapping on the family route and exact-head Preview; the Vercel rate limit currently blocks Preview verification.
+- Full source/lesson/version idempotency and persistent read-back witness (disposable environment only).
+- Remaining Golden Witness acceptance criteria and independent blind Family Journey portability.
+- Persisted Awareness lifecycle and teacher-authority chain.
+- No Production, Neon, migration, ingestion, retry, learner mutation, deployment or automation unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` remains.
+
+
+## 2026-12-23 — PR #227 exact-head CI result
+
+- Exact SHA: `189c35c98be1423d2dd0cd8f5eef836411246c22`.
+- **Student Dashboard Contract: PASS.** TypeScript, Student Dashboard v1.0 self-test, Young Learner Journey regression guard, canonical strict, G6 authority, shared Learning Machine and Next build all passed.
+- **Golden Runtime Witness: PASS.** Disposable PostgreSQL baseline/migrations, Golden witness, redaction and retry-state witness completed.
+- **Coordination Runtime Witness: PASS.** Isolated coordination schema, ephemeral HTTPS receiver and active coordination/wake/ACK witness completed.
+- No production dependency audit ran on this head because `package.json` was restored byte-for-byte to main and no dependency manifest/lockfile delta remained.
+- **Vercel: FAILURE — deployment rate limited.** The exact head has no verified Preview deployment. Do not describe the UI as visually/runtime-preview validated.
+- PR #227 remains OPEN / DRAFT / UNMERGED. No Production deployment, Production/Neon write, migration, learner mutation, ingestion, retry or freeze change.
+- Remaining closure work: independent Family Journey portability, all outstanding Golden Witness criteria, persisted Awareness lifecycle, and end-to-end source/lesson/version idempotency beyond pure projection reconciliation.
+
+
+## 2026-12-23 — PR #223 provenance archive exact-head validation
+
+- Exact archive head: `1aa37e682c89df677125242aa4bbc49f16cfad61`.
+- Student Dashboard Contract — PASS.
+- Golden Runtime Witness — PASS.
+- Coordination Runtime Witness — PASS.
+- Read-only production dependency audit — PASS; dependency issue upsert skipped because no dependency manifest/lockfile changed.
+- Vercel — FAILURE due deployment rate limit; exact-head Preview not verified.
+- The six PR #42 provenance documents and README are present on PR #223 branch only. Their source/destination blob SHAs match; PR #223 remains OPEN / DRAFT / UNMERGED.

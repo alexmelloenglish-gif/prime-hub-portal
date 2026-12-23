@@ -41,6 +41,7 @@ Este é o registro único de trabalho para auditoria documental, reconciliação
 | D1 | Links internos e referências cruzadas | CLOSED — internal navigation | 112/112 documentos no escopo original cobertos: 100 documentos gerais + 12 artefatos individuais preservados, auditados somente quanto à navegação. Nos 12: 29 ocorrências/23 destinos externos únicos, 0 links locais, 0 destinos locais ausentes, 0 âncoras locais quebradas. Nos 100: resolução local previamente conferida; varredura de fragmentos não encontrou referências locais com `#`. | Nenhuma ação interna pendente. Auditoria HTTP/autenticação dos destinos externos está fora do escopo D1 e não foi declarada concluída. | Registros de fechamento com escopo, contagens, limites e read-back |
 | D2 | Duplicidade e canonicidade | IN PROGRESS — three passes recorded | Inventário 100/100; version/adoption boundaries; governance naming collision; recovery, product, pipeline, dashboard-layer e current-state/proof/closure responsibilities crosswalk registrados na matriz D2 | Completar matriz integral de função/autoridade dos 100 documentos; revisar famílias restantes de audit/reconnection/implementation; obter decisão do owner para qualquer canonicalização | Matriz D2 dedicada + decisões explícitas; nenhuma remoção/movimentação sem autorização |
 | D3 | Governança e arquitetura | NOT STARTED | Leitura integral dos contratos não revisados; comparação com ADR-004, Issue #112 e Closure Ledger | Priorizar contratos normativos e gates ativos | Lista de conflitos concretos com fonte/linha, decisão e correção |
+| R1 | Reconciliação de PRs e branches fora da main | IN PROGRESS | 123 PRs autorais: 71 merged, 21 abertas, 31 fechadas sem merge; 33 branches órfãs sem PR autoral correspondente; inventário em PRIME_REPOSITORY_RECONCILIATION_2026-12-22.md | Executar matriz requisito→main para #42/#46/#49/#52/#18/#19/#30/#35/#36/#37/#39/#40 e classificar 33 branches órfãs | Cada requisito com estado, evidência, destino e read-back; nenhuma branch inteira mesclada por conveniência |
 | T1 | Quatro migrations históricas não recuperadas | BLOCKED | Fontes/arquivos e SHA-256 das quatro migrations | Continuar busca em fontes não cobertas, PRs, branches, artifacts e arquivos locais | 20/20 hashes comprovados; sem alegar exaustividade sem evidência |
 | T2 | Drift Prisma/Neon | BLOCKED | Origem/consumidores de `transcripts.pipelineRunId`; quatro modelos de autoridade; nulabilidade | Rastrear commits e migrations; preparar diff aditivo não aplicado | Diferenças explicadas e plano revisável; sem escrita Production |
 | T3 | Witness runtime real | BLOCKED | Autorizações, fonte/identidade aprovadas, migrations/schema reconciliados, gates | Não executar até bloqueios fechados e aprovação explícita | Trace real completo com read-back e prova de autoridade humana |
@@ -402,3 +403,147 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+### 2026-12-22 — R1 opened: repository-wide PR/branch reconciliation
+
+- Baseline read from GitHub: main 5a2626109c615cb6e5679024e587552345e2662a.
+- Completed the quantitative inventory of all 123 owner-authored PRs, 15 Dependabot PRs, 170 branches, and 33 non-Dependabot branches without a matching owner PR head.
+- Classified all 21 open and 31 closed-unmerged owner PRs by initial disposition and overlap; compared all 52 unmerged PR heads against current main.
+- Compared all 33 orphan branches against current main; aliases, branches with zero unique commits, and branches with unique work are distinguished in the inventory.
+- Created the detailed matrix at docs/operations/PRIME_REPOSITORY_RECONCILIATION_2026-12-22.md on branch docs/prime-repository-reconciliation-2026-12-22. File read-back succeeded.
+- R1 remains IN PROGRESS: quantitative coverage is complete; requirement-level semantic reconciliation and owner decisions are not.
+- No merge, deployment, Production/Neon write, migration, learner-data change, source trigger, Teacher Authority action, or freeze change occurred.
+
+
+---
+
+## 2026-12-23 — INVENTÁRIO INTEGRAL DE OMISSÕES: ESCOPO, ESTADO E REGRA DE CONTINUIDADE
+
+**Diretriz do proprietário:** não avançar para descobertas novas nem para funcionalidades novas enquanto o trabalho histórico já identificado não estiver integralmente inventariado, reconciliado e resolvido. A PR #42 é apenas uma das fontes; não representa o universo da omissão.
+
+### Contagem viva do repositório (GitHub, 23/12/2026)
+
+- 146 PRs no repositório: 131 autorais + 15 Dependabot.
+- PRs autorais: 71 merged, 29 abertas e 31 fechadas sem merge.
+- PRs não mergeadas: 60 autorais + 15 Dependabot = 75 registros.
+- As 75 PRs não equivalem a 75 entregas independentes: existem duplicatas, sucessoras, branches obsoletas, ports seletivos e trabalho já presente na main.
+- Esta contagem inclui as novas PRs #223 e #224. O inventário quantitativo anterior de 144 PRs / 129 autorais / 27 abertas foi supersedido.
+- A lista integral de PRs foi paginada na API do GitHub (146 registros, páginas 1 e 2). As 33 branches órfãs sem PR autoral, já listadas na seção 5 deste inventário, ainda precisam de read-back atualizado; não declarar essa contagem como atualizada em 23/12.
+
+### Frentes históricas que entram no inventário de omissão
+
+1. **Portfolio vNext / Awareness / memória longitudinal:** #42; contrato unificado, Lesson Archive + Cumulative Learning Memory, separação Projection ≠ Communication, NOW/RECENT/MEMORY, evidências históricas e artefatos de Gustavo, Eduarda e Louise. Parte documental foi recuperada em #221/#223; falta reconciliação de requisito→implementação→teste→runtime.
+2. **Guardrails pedagógicos:** #46; autoridade formal para CEFR, self-correction longitudinal e ObservationDebt. Código/self-test recuperados na #223; persistência e integração ao shared runner ainda não comprovadas.
+3. **Extração pedagógica não-lossy:** #30; campos de learner production, successful production, errors/instability, support/scaffolding, uptake, corrections, boundaries e next verification; ausência de mudança canônica não pode apagar informação pedagógica. Contrato/prompt recuperados na #223 e ampliação/testes em #224; há sobreposição direta entre as duas PRs e não se deve contar como duas entregas.
+4. **Corpus e proveniência Cláudio:** #49/#52; inventário de fontes, replay, auditoria de pasta compartilhada, registro histórico e projeção candidata. Artefatos recuperados na #223; PENDING_TEACHER_AUTHORITY permanece e nenhum estado canônico é autorizado.
+5. **Candidate / Review / Publication Firewall:** #18/#19; captura Meet/Gemini isolada, CandidateRecord, revisão append-only, autoridade docente e firewall de publicação. A migration histórica foi aplicada em Production; quatro tabelas antigas e candidato Preview foram observados. Falta reconciliar lifecycle e schema atuais sem reviver a stack obsoleta.
+6. **G6 / identidade / autorização:** #35/#36/#37 e sucessoras; relação conta→aluno, vínculo docente/responsável, isolamento A→A/A→B, preflight e prova de runtime. #217/#218 fazem parte da sequência atual, mas CI estrutural não equivale a E2E autenticado.
+7. **Governança e constituição da jornada:** #39/#40; canon de governança, master auditor, contextualização da aprendizagem, finalidade da tarefa, linguagem como meio de expressão e versões de Class Report/Portfolio/Dashboard. Requer matriz de adoção e gaps de runtime/renderização.
+8. **Auditoria de evidência piloto:** #20 e documentos associados; claims, fontes primárias, limites e proveniência. Preservar como evidência histórica; não promover resumo/claim sem fonte.
+9. **Learning Machine / runner / retry / coordenação:** #59, #61/#64/#67/#68, #87/#89/#91/#93, #104/#105, #108–#111 e #206. Distinguir código integrado, sucessões, witnesses sintéticos, triggers conectados e execução real; preservar o shared runner existente, sem reconstrução.
+10. **Issue #58 / encerramento operacional:** #108–#111 e Issue #58; retry, autoridade, isolamento, provider resilience, CI, closure ledger e gates A/B/C. As branches antigas não devem ser mescladas em bloco; #220 já porta parte de Teacher Authority.
+11. **Autorização one-shot do witness manual:** #193; ciclo completo de emissão, validade, consumo, revogação e auditoria ainda incompleto. Não aplicar migration nem provisionar token.
+12. **Neon / Prisma / migrations:** #194/#219 e fontes históricas; 20/20 migrations finalizadas no ledger, apenas 16/20 hashes historicamente comprovados; quatro arquivos-fonte/hash pendentes, quatro tabelas de autoridade fora do schema Prisma principal no snapshot anterior, `transcripts.pipelineRunId` e duas diferenças de nulabilidade. Revalidar estado atual antes de qualquer alteração.
+13. **Privacidade / retenção:** #100/#107/#196; inventário limitado, política, TTL, retenção, exclusão/anonymização e áudio. Proposta não é política aprovada nem execução.
+14. **Firebase / snapshots / freeze / disponibilidade:** #169/#170/#176/#178/#197; remover dependências de runtime histórico, distinguir dados Neon atuais de snapshots e preservar freeze/proveniência. Comparar sucessoras sem mesclar branches amplas.
+15. **Segurança e dependências:** #168/#177/#195 e 15 PRs Dependabot abertas; classificar por dependência, severidade, sobreposição e compatibilidade. Não tratar PR aberta como vulnerabilidade resolvida.
+16. **Produto, dashboard e jornadas:** #1, #53–#57, #60/#62/#63/#74–#86, #95–#97 e #175; transcript draft, UI, journeys, family editions, missão, navegação e comunicação. Separar requisitos já incorporados de deltas ainda exclusivos.
+17. **Governança documental e anti-retrabalho:** D0–D3, T1–T3, Issue #112, Closure Ledger, índice e ponto único; D2/D3 continuam incompletos, quatro migrations seguem bloqueadas e o witness real não está provado.
+18. **Branches órfãs sem PR autoral:** 33 identificadas no inventário anterior, incluindo branches de auditoria/corpus, teacher-review UI/API, dossiês, handoffs incompletos, analytics, candidate de Eduarda, Railway e reconexão. Cada branch deve ser classificada por delta exclusivo e destino; aliases com zero commits ahead não são trabalho novo.
+
+### Recuperação já executada nesta sessão — 23/12
+
+- PR #223, branch `restore/pedagogical-guardrails-2026-12-23`, head `4ce0c0a3c737ad344e212253fb3721750dc04401`: recuperação seletiva de código/self-test #46, contrato/prompt #30, seis documentos históricos #42 e cinco artefatos de corpus/proveniência #52. PR Draft, não merged; CI ainda não foi confirmado como concluído. ObservationDebt persistente/shared-runner permanece pendente.
+- PR #224, branch `repair/non-lossy-pedagogical-extraction-2026-12-23`, head `b8db933bf9f869b9da58e788573973521485ca40`: amplia contrato/prompt #30 e acrescenta assertions ao Teacher Intelligence self-test. Draft, não merged; CI exato ainda pendente. Sobrepõe `lib/pipeline/contracts.ts` e `lib/pipeline/prompts.ts` da #223; consolidar em uma única linha antes de qualquer merge.
+- PR #221 já contém inventário anterior de PRs/branches, matriz de requisitos #42, registro D0–D3/T1–T3 e arquivos históricos. Seu inventário quantitativo anterior foi atualizado aqui; sua reconciliação semântica ainda não está concluída.
+- Nenhuma destas PRs foi mergeada nesta sessão. Nenhuma alteração foi feita em main, Production, Neon, dados de alunos ou freeze.
+
+### Roadmap e cronograma de execução (estimativas de planejamento, não promessas de data)
+
+| Fase | Escopo de saída | Estimativa de esforço | Critério de passagem |
+|---|---|---:|---|
+| 0 — Congelar o inventário | Fechar contagem PR/branches/commits; reconciliar as 75 PRs não mergeadas, 33 branches órfãs e os artefatos documentais sem criar backlog paralelo | 1–2 dias | Cada registro classificado e ligado a requisitos/deltas; duplicatas e sucessoras identificadas |
+| 1 — Requisitos históricos | Matriz completa #42/#46/#30/#49/#52/#18/#19/#20/#35–#40; requisito→main→teste→runtime | 2–4 dias | Nenhum requisito sem estado, fonte e destino |
+| 2 — Recuperação de implementação | Consolidar #223/#224; ObservationDebt/runner; candidate-review; G6; governança/narrativa; ports seletivos | 3–7 dias | PRs focadas, testes de domínio e sem atalhos candidate→canonical |
+| 3 — Infra/schema e segurança | Quatro migrations/hashes; drift Prisma/Neon; lifecycle #193; privacidade/retenção; Firebase/snapshots; dependências | 3–6 dias | Diff aditivo revisável, checksums e schema explicados; nenhuma escrita Production não autorizada |
+| 4 — Regressão e encerramento | Reconciliar #108–#111/Issue #58, CI exact-SHA, isolamento autenticado, Teacher Authority e gates | 2–5 dias | Testes reproduzíveis e cada gate A/B/C com prova própria |
+| 5 — Witness real controlado | Uma execução ponta a ponta autorizada, sem descongelar automação global; read-back de fonte até Portfolio/Dashboard | 1–3 dias após bloqueios | Trace real persistido, identidade e autoridade humana comprovadas |
+| 6 — Fechamento e handoff | Atualizar ponto único, handoff, register, Closure Ledger, Issue #112 e matriz de evidências; fechar/superar PRs/branches | 1–2 dias | Read-back dos documentos e nenhuma divergência de status |
+
+**Estimativa agregada inicial:** 13–29 dias úteis de trabalho efetivo, com dependências externas e gates de autorização podendo ampliar o calendário. A estimativa só pode ser refinada depois da Fase 0 e da matriz da Fase 1. Não há promessa de data final antes de medir o delta real.
+
+### Regra de parada e prioridade
+
+A sequência acima é uma fila de recuperação, não autorização para novas funcionalidades. A Fase 0 e a Fase 1 têm prioridade exclusiva até o inventário fechar. Não abrir frentes novas, não reprocessar alunos, não aplicar migrations, não fazer merge/deploy/Production writes e não remover `PIPELINE_AUTOMATION_FROZEN=true` sem autorização explícita. O trabalho só conta como recuperado quando o estado correspondente for comprovado; documentação, branch, CI sintético e PR aberta não equivalem a runtime concluído.
+
+
+---
+
+## 2026-12-23 — CORREÇÃO DO SNAPSHOT E RESULTADO DA EXTRAÇÃO INDEPENDENTE
+
+O snapshot anterior de 146 PRs ficou desatualizado durante a própria auditoria: novas PRs foram abertas (#225 e #226) e a PR #223 recebeu novos commits. A leitura paginada mais recente do GitHub retornou:
+
+- **148 PRs totais**.
+- **133 PRs autorais**: 71 merged, 31 abertas e 31 fechadas sem merge.
+- **77 PRs não mergeadas no total**, incluindo 62 autorais e 15 Dependabot.
+- **180 branches remotas**.
+- **33 branches sem correspondência exata com o campo head.ref de qualquer PR**. Isto confirma a contagem anterior de 33, mas a composição nominal foi atualizada no novo relatório.
+
+Os registros detalhados foram criados nesta branch:
+- `PRIME_UNMERGED_PR_AUDIT_2026-12-23.md`
+- `PRIME_UNMERGED_PR_INDEX_2026-12-23.csv` (77 PRs)
+- `PRIME_ORPHAN_BRANCH_AUDIT_2026-12-23.md` (33 branches)
+- `PRIME_RECONCILIATION_MATRIX_SPEC_2026-12-23.md`
+
+**Importante:** o CSV é um índice verificável de 77 PRs com metadados oficiais, não uma auditoria semântica concluída. Os campos de conteúdo, sucessora, commits exclusivos, presença na main, testes e destino permanecem pendentes até a leitura dos diffs e comparações. Não contar 77 PRs como 77 entregas perdidas.
+
+### Sobreposição objetiva identificada: PRs #223–#226
+
+A leitura dos endpoints de arquivos/diffs mostrou:
+- #223 contém, além da recuperação documental/corpus e extração pedagógica, mudanças de guardrail CEFR em `lib/canonical-learning-record-contract.ts`, `lib/canonicalization.ts` e `scripts/canonicalization-g2-self-test.mjs`. A #225 contém as mesmas quatro áreas/alterações como PR separada. Classificação inicial: **sobreposição de implementação; #225 parece subconjunto da #223**, pendente de comparação integral de commits e conteúdo.
+- #223 contém `lib/narrative/observation-debt.ts`, `lib/narrative/self-correction.ts`, workflow, `package.json` e teste de guardrails. A #226 contém novamente esses dois módulos e parte da mesma integração de workflow/package/teste. Classificação inicial: **sobreposição substancial; #226 parece subconjunto da #223**, mas o self-test tem conteúdo diferente e precisa ser reconciliado por assertions.
+- #224 contém ampliação separada dos contratos/prompts não-lossy e do self-test Teacher Intelligence. #223 também toca os mesmos arquivos `lib/pipeline/contracts.ts`, `lib/pipeline/prompts.ts` e `scripts/teacher-intelligence-self-test.mjs`. A #224 não deve ser descartada: seu delta exclusivo precisa ser preservado e consolidado.
+- Nenhuma dessas quatro PRs foi mesclada. Não fechar ou mesclar automaticamente; primeiro consolidar o delta semântico e as assertions sem duplicação.
+
+A extração também confirmou que a #223 atualizada passou a conter alterações que antes estavam descritas como frentes separadas. Portanto, o registro anterior que tratava #223/#224 como as únicas linhas de recuperação estava incompleto: #225/#226 agora precisam constar do grafo de sucessoras/duplicatas.
+
+### Correção de prioridade
+
+A Fase 0 permanece aberta. O próximo trabalho deve completar a auditoria de conteúdo das 77 PRs e comparar as 33 branches sem PR correspondente com main e entre si. Só depois a matriz de requisitos poderá receber estado final. A Fase 1 não pode ser considerada concluída com base apenas no inventário de metadados.
+
+
+## 2026-12-23 — execução da matriz e manifesto das PRs
+
+A auditoria independente executou leitura read-only dos manifestos de arquivos das **77 PRs não mergeadas (77/77)**, incluindo 62 PRs autorais e 15 Dependabot. Isso significa que os caminhos alterados e estatísticas por arquivo foram consultados para todas as 77; **não** significa que os 77 diffs foram semanticamente reconciliados ou que os commits exclusivos foram comparados à main.
+
+Arquivos de trabalho adicionados:
+- `PRIME_UNMERGED_PR_FILE_MANIFEST_COVERAGE_2026-12-23.md`: cobertura dos 77 manifestos e agrupamento por domínio.
+- `PRIME_RECONCILIATION_MATRIX_SEED_2026-12-23.csv`: primeira matriz por requisito, explicitamente parcial.
+- `PRIME_223_226_CONSOLIDATION_2026-12-23.md`: sobreposição e plano de consolidação.
+- `PRIME_UNMERGED_PR_AUDIT_2026-12-23.md` e `PRIME_UNMERGED_PR_INDEX_2026-12-23.csv`: índice das 77 PRs.
+- `PRIME_ORPHAN_BRANCH_AUDIT_2026-12-23.md`: nomes/SHAs das 33 branches sem PR head correspondente.
+
+Snapshot corrigido: 148 PRs totais; 133 autorais (71 merged, 31 abertas, 31 fechadas sem merge); 77 não mergeadas no total; 180 branches remotas; 33 branches sem PR head correspondente.
+
+A Fase 0 ainda não está fechada: falta ler e comparar semanticamente todos os patches, mapear commits exclusivos/ancestry/sucessoras, comparar as 33 branches órfãs com main e entre si, e ampliar a matriz para cada requisito independente. A Fase 1 ainda não está fechada: main/test/runtime não estão mapeados para todos os requisitos.
+
+Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #225 repete o guardrail CEFR da #223; #226 repete módulos de ObservationDebt/self-correction e parte dos gates; #224 contém delta não-lossy que precisa ser preservado. Não mesclar nem fechar antes da consolidação e checks no SHA final.
+
+
+## 2026-12-23 — PR42-RECOVERY-01 — arquivo histórico e primeira correção funcional
+
+**Status:** IN PROGRESS — documentação reconciliada; primeira correção funcional em CI.
+
+**Evidência:**
+- Matriz específica: `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`.
+- Seis documentos históricos preservados em `docs/architecture/provenance/pr-42-2026-09-20/` na branch #223, head `1aa37e682c89df677125242aa4bbc49f16cfad61`. Blobs de origem/destino conferidos; README registra que a pasta ainda não está na main.
+- PR #227, head `189c35c98be1423d2dd0cd8f5eef836411246c22`: layout data-driven, rota familiar fail-closed via resolver de acesso canônico, teste estrutural e replay puro da reconciliação de projeção.
+- O pacote `package.json` foi restaurado exatamente ao conteúdo da main; o novo teste está conectado diretamente ao workflow Student Dashboard Contract.
+
+**Limites / não encerrado:**
+- CI GitHub do head `189c35c98be1423d2dd0cd8f5eef836411246c22` confirmado: Student Dashboard Contract PASS, Golden Runtime Witness PASS, Coordination Runtime Witness PASS. Vercel: FAILURE por rate limit; Preview não verificado.
+- Teste adicionado cobre determinismo, não mutação e deduplicação na fronteira de projeção; não cobre idempotência end-to-end de ingestão/escrita/retry/read-back.
+- Family Journey de cinco seções, executor independente cego, Awareness lifecycle persistido e isolamento de comunicação ainda não comprovados.
+- Critérios Golden Witness 4–8, 10 e 13–15 continuam pendentes de cenários próprios; demais critérios também não formam uma suíte completa.
+- Nenhum merge, deploy, Production write, migration, ingestion, retry ou unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
