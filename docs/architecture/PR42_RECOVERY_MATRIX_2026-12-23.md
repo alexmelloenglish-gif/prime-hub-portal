@@ -125,3 +125,38 @@ Executado nesta recuperação:
 - self-tests de projeção e contrato executados com sucesso; o witness redaction ficou bloqueado pela ausência pré-existente de `artifacts/golden-runtime-witness.json` no checkout.
 
 Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixtures/testes determinísticos sobre os contratos e modelos que já existem, começando pela idempotência e pela prova de renderização com uma segunda configuração. Essa próxima etapa deve atualizar o registro único e o Closure Ledger com commit, teste e read-back.
+
+
+---
+
+## 7. Correção de publicação e localização documental — 2026-12-23
+
+### Estado corrigido
+
+A entrega foi publicada em `origin/main`. O HEAD consultado da `main` é `50f1ced65ac428538315efeb2de1a1ed2a59fa6b`; a comparação de `main` com esse commit retornou `identical`. A tag anotada `v1.0.0` existe e aponta para o mesmo SHA, mas está unsigned.
+
+Commits da entrega:
+- `445047380d2b71adf5b0750e592da8625c5ce0f3` — recuperação da proveniência;
+- `83533be22576df431ee7a2c0f1c00ad8388243e3` — reconciliação documental Drive;
+- `5dee9e0ad585e676aff2cf01df2027dcfead3483` — neutralização do dashboard compartilhado;
+- `50f1ced65ac428538315efeb2de1a1ed2a59fa6b` — handoff/ponto de retorno.
+
+A declaração anterior de “commit local / sem push” foi substituída por este estado posterior de publicação; os registros anteriores são preservados como histórico.
+
+### Função dos documentos — sem concorrência
+
+| Caminho | Função | Autoridade |
+|---|---|---|
+| `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` | Estado atual, limites e próxima ação | Único ponto de retorno; atualizar na main |
+| `docs/operations/PRIME_AGENT_HANDOFF_2026-11-05.md` | História da transição e decisões de novembro/dezembro | Histórico; não duplicar estado corrente |
+| `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md` | Requisitos, evidências e lacunas técnicas da #42 | Registro especializado da entrega |
+| `docs/architecture/PR42_DRIVE_RECONCILIATION_2026-12-23.md` | Correspondência/ausência de artefatos relacionados no Drive | Investigação Drive separada |
+| `docs/architecture/provenance/pr-42-2026-09-20/` | Seis arquivos recuperados do commit histórico | Proveniência imutável/histórica, não handoff |
+
+O resumo apresentado pelo proprietário é um resumo de handoff da entrega, não um novo artefato canônico a criar. Seu estado atual fica resumido no ponto único; a análise permanece na matriz e na reconciliação especializada. A investigação do Drive não substitui a proveniência Git.
+
+### Validações e limitações
+
+Manter os resultados já registrados: neutralidade da jornada, contrato do dashboard e `git diff --check` PASS; projeção canônica bloqueada por dependências ausentes; witness redaction bloqueado pela ausência de `artifacts/golden-runtime-witness.json`; TypeScript integral inconclusivo. Não declarar runtime/Production nem suíte completa.
+
+Não houve migration, Production write, reprocessamento de aluno ou alteração do freeze. A recuperação #42 está concluída; não reabrir nem repetir a recuperação dos seis arquivos. A continuidade é a reconciliação #217/#227, sem merge/fechamento automático.
