@@ -60,7 +60,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
 | #193 | closed_unmerged | Reconcile canonical manual witness with durable one-shot authorization | CLOSED_NO_MERGE_REBASE_REQUIRED | one-shot G6 witness passou em Postgres descartável; branch 352 behind; migration sem CHECK; fluxo HTTP não testado |
 | #194 | closed_unmerged | docs: record Neon Production reconciliation — 2026-12-21 | CLOSED_SUPERSEDED_CONTENT_IN_MAIN | arquivo integralmente incorporado à main com provenance addendum; sem delta exclusivo |
-| #195 | open | fix(security): apply Lot H remediation to current main | PENDING | revisão profunda pendente |
+| #195 | open_draft | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | única candidata Lot H; 0 high/critical prod, 8 moderate; 230 commits behind e Preview rate-limited; rebase + Preview + review antes do merge |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | revisão profunda pendente |
 | #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | revisão profunda pendente |
@@ -544,3 +544,10 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head bfa437fa359feae811037ab9f17e10d89575106e; comentário publicado (ID 7982421530).
 - A PR altera apenas `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`. O blob da main contém integralmente todo o conteúdo do head e acrescenta provenance addendum que declara a incorporação documental sem merge da PR e sem nova leitura Neon. Nenhum delta exclusivo; branch 350 commits behind, draft, sem review. Fechada como superseded; não mergear nem reaplicar.
 - O snapshot de 21/12 continua histórico. Uma rechecagem read-only em 23/12 confirmou a migration authority e seu checksum, mas não revalida todo o inventário do documento.
+
+
+### Fechamento da auditoria individual — PR #195
+- GitHub permanece open/draft; head `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`, 5 commits ahead / 230 behind; sem review aprovada. Comentário de auditoria publicado (ID 7982453217).
+- Diff de 2 arquivos. `npm ci` e os quatro workflows exact-head passaram. Artifact de auditoria de produção (ID `17416261376`, digest `sha256:6f47119fd3ddecf0a7981727009984e8b16e9f8dacfe82f4544132986f132931`) confirma 8 moderate, 0 high, 0 critical; a árvore completa reportou 19 moderate incluindo dev.
+- Corrige drift package.json/package-lock do Prisma CLI ao declarar `prisma@5.22.0` em devDependencies; atualiza OIDC para 4.0.8 e PostCSS 8.5.23; aplica overrides Lot H. A API `getVercelOidcToken` permanece suportada em @vercel/oidc 4.x.
+- Vercel Preview não produzido por limite `api-deployments-free-per-day`; não é falha de build, mas Preview não validado. Não mergear este head: rebase/recomposição na main atual, lockfile reconciliado, npm ci + quatro workflows + Preview + review. Manter #195 como única candidata Lot H; não substituir por #168/#177 nem usar Firebase Admin 14.7.0 sem resolver Node 24.12.
