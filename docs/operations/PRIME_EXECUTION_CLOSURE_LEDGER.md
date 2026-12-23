@@ -707,3 +707,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 
 
 - PR #42 — rodada de reconciliação semântica: 23 commits/12 caminhos inventariados; código antigo do componente não deve ser cherry-picked porque main já contém JourneyPresentationConfig e configuração específica na rota pública; #217/#227 precisam ser reconciliadas com esse contrato. Eduarda: 7 attendances/7 reports mantidos, mas trackers concept-vs-language, try-first e dashboardExperience históricos exigem mapeamento. Louise: B1/B2 e quatro lesson IDs mantidos; fonte documentada em lessonRecords e gaps em legacySourceGaps; trackers/objetivos exigem mapeamento. Sem alteração de dados. #42 continua IN_PROGRESS_DEEP_REVIEW; não contar como decisão final.
+
+- PR #42 — mapeamento refinado: Eduarda experienceMode substitui dashboardExperience; concept-vs-language e try-first estão representados em objetivo/foco/próxima ação/tracker. Louise tem correspondências prováveis de trackers e legacySourceGaps substitui historicalMemory. Validar evidência por lessonId antes de decisão final; nenhum JSON sobrescrito.
