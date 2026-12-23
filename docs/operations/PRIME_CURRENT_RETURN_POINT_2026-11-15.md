@@ -4,7 +4,8 @@
 **Última atualização operacional:** 23 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
-**HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`
+**HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`  
+**HEAD da `main` lido imediatamente antes desta sincronização documental (23/12/2026):** `6e3529ecc556c73b82e11091cd3f9fce675645e6` — `docs: record PR 205 disposition` (HEAD do repositório; não é SHA de Production).  
 **Produção:** [www.primedigitalhub.com.br](https://www.primedigitalhub.com.br)
 
 ## Como usar este documento — porta única de entrada
@@ -1551,4 +1552,17 @@ Não mergear até resolver o Family Portfolio drift e consolidar com #200–#202
 Candidata após rebase e consolidação com #200–#203. Atualiza github-script 7.1→9.0 com SHA pin; quatro workflows SUCCESS, Preview READY reportado. O script atual usa require de node:fs/crypto e APIs injetadas github/context; não usa require('@actions/github') nem declara getOctokit, portanto não aciona a breaking change identificada. Node24 do action é suportado por ubuntu-latest. Consolidar com os demais bumps e resolver Family Portfolio drift antes do gate final. Contagem: 57/77 decisões finais, 20 pendentes. Próxima PR: #205.
 
 ### PR #205 — decisão técnica final
-Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile remove o Prisma CLI local: os runtime witnesses baixaram prisma@8.0.0-rc.46 e falharam em `prisma db push`; #195 deve fornecer CLI 5.22.0. Student Dashboard TypeScript também falhou com múltiplos TS7006/TS2339. Artifact audit exato: 25 vulneráveis (2 critical, 10 high, 12 moderate, 1 low); Vercel ERROR. Recriar lockfile junto com #195, manter PostCSS 8.5.35 e rerodar tudo até high/critical zero. Contagem: 58/77 decisões finais, 19 pendentes. Próxima PR: #206.
+Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile remove o Prisma CLI local: os runtime witnesses baixaram prisma@8.0.0-rc.46 e falharam em `prisma db push`; #195 deve fornecer CLI 5.22.0. Student Dashboard TypeScript também falhou com múltiplos TS7006/TS2339. Artifact audit exato: 25 vulneráveis (2 critical, 10 high, 12 moderate, 1 low); Vercel ERROR. Recriar lockfile junto com #195, manter PostCSS 8.5.35 e rerodar tudo até high/critical zero. Contagem atualizada: 58/80 decisões finais, 22 pendentes. A #206 já está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`; próxima PR não auditada: #207.
+
+
+## 2026-12-23 — sincronização do inventário e dos registros de continuidade
+
+- **HEAD de entrada desta sincronização:** `6e3529ecc556c73b82e11091cd3f9fce675645e6` — `docs: record PR 205 disposition`, datado de `2026-12-23T06:19:10Z`. É o HEAD do repositório antes deste commit documental, não um SHA de Production.
+- **Inventário vivo confirmado pela API do GitHub:** 80 PRs não mergeadas: 65 autorais + 15 Dependabot; 49 abertas (34 autorais + 15 Dependabot) e 31 fechadas sem merge.
+- A checklist original de 77 itens foi atualizada com as três PRs posteriores #227–#229. As três permanecem OPEN/PENDING; não foram auditadas nesta sincronização e não receberam decisão presumida.
+- **Progresso:** 58/80 PRs têm decisão técnica final registrada; 22/80 permanecem pendentes. A decisão da #205 é não mergear o head atual; preservar os bumps úteis e reconstruir o lockfile em conjunto com #195, com Prisma CLI 5.22.0 e nova validação.
+- **Correção da fila:** #206 está CLOSED/MERGED no commit `047bccae41c6c46ff9380873f42e143e7cc4a942`; portanto, a próxima PR não auditada é #207 (head `4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`).
+- #221 permanece OPEN/DRAFT/UNMERGED. Seus documentos de branch não substituem os canônicos; esta atualização é publicada diretamente em `main`.
+- A sequência da investigação permanece: revisar cada PR individualmente, comparar diff/ancestry/main/sucessoras, examinar checks no SHA exato e registrar destino fundamentado. Não declarar conclusão até todas as 80 decisões estarem documentadas.
+- **Limites preservados:** `PIPELINE_AUTOMATION_FROZEN=true`; nenhuma alteração de código, merge, deploy, migration, Production/Neon write, ingestão, retry, provisionamento ou alteração de dados de aluno foi executada.
+- Registros sincronizados neste commit: ponto único, checklist das PRs, Closure Ledger e handoff histórico. O Audit Register D0–D3 permanece em sua trilha própria e não foi alterado por esta atualização.

@@ -742,4 +742,13 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 
 - PR #204: candidata após rebase/consolidação com #200–#203. github-script v9 compatível com o script atual (node:fs/crypto e github/context injetados; sem require('@actions/github')); quatro workflows SUCCESS. Family Portfolio drift bloqueia o lote. Próxima PR: #205.
 
-- PR #205: não mergear. Quatro workflows FAILURE, Vercel ERROR; audit artifact: 2 critical/10 high/12 moderate/1 low. Prisma CLI ausente leva npx a baixar Prisma 8 RC e quebra `db push`; TS também falha com muitos TS7006/TS2339. Preservar bumps úteis e consolidar com #195/Prisma CLI 5.22.0. Próxima PR: #206.
+- PR #205: não mergear. Quatro workflows FAILURE, Vercel ERROR; audit artifact: 2 critical/10 high/12 moderate/1 low. Prisma CLI ausente leva npx a baixar Prisma 8 RC e quebra `db push`; TS também falha com muitos TS7006/TS2339. Preservar bumps úteis e consolidar com #195/Prisma CLI 5.22.0. Próxima PR: #207. A #206 já está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`.
+
+
+### 2026-12-23 — atualização do inventário de PRs não mergeadas
+
+- Inventário vivo confirmado: 80 PRs não mergeadas (65 autorais + 15 Dependabot), com 49 abertas e 31 fechadas sem merge.
+- A checklist-base de 77 PRs recebeu as três novas PRs #227–#229; todas seguem OPEN/PENDING para auditoria individual. Não há decisão de merge registrada para elas.
+- 58/80 decisões técnicas finais; 22/80 pendentes. A #205 permanece NÃO MERGEAR no head atual; preservar os bumps úteis e reconstruir o lockfile com #195/Prisma CLI 5.22.0 antes de nova validação.
+- #206 está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`; próxima PR não auditada: #207 (head `4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`).
+- A atualização é documental. Nenhum merge, deploy, Production/Neon write, migration, ingestão, retry, provisionamento, alteração de dados de aluno ou mudança de freeze ocorreu. `PIPELINE_AUTOMATION_FROZEN=true` permanece.

@@ -613,4 +613,13 @@ Setup-node v4→v7 em seis workflows. Cinco passaram; Student Family Portfolio S
 GitHub-script v7.1→v9.0 em dependency-audit-auto. Quatro workflows exact-head SUCCESS e Preview READY reportado. Script usa require node:fs/node:crypto e APIs injetadas github/context, não require('@actions/github') nem redeclara getOctokit; breaking change não afeta o uso atual. Consolidar com #200–#203 após rebase e resolução do Family Portfolio drift de #201/#203. Nenhuma alteração de workflow feita. Próxima PR: #205.
 
 ### 2026-12-23 — auditoria PR #205
-Bump sharp/autoprefixer/PostCSS: não mergear o head atual. Quatro workflows falharam e Vercel retornou ERROR. Artifact audit exato: 2 critical/10 high/12 moderate/1 low. Runtime witnesses tentaram instalar Prisma 8.0.0-rc.46 por falta de CLI local e falharam em `prisma db push`; #195 precisa fixar Prisma CLI 5.22.0. Student Dashboard TypeScript falhou com muitos TS7006/TS2339. Preservar os bumps úteis, regenerar lockfile junto com #195 e rerodar audit/TS/witnesses. Nenhum write Production. Próxima PR: #206.
+Bump sharp/autoprefixer/PostCSS: não mergear o head atual. Quatro workflows falharam e Vercel retornou ERROR. Artifact audit exato: 2 critical/10 high/12 moderate/1 low. Runtime witnesses tentaram instalar Prisma 8.0.0-rc.46 por falta de CLI local e falharam em `prisma db push`; #195 precisa fixar Prisma CLI 5.22.0. Student Dashboard TypeScript falhou com muitos TS7006/TS2339. Preservar os bumps úteis, regenerar lockfile junto com #195 e rerodar audit/TS/witnesses. Nenhum write Production. Próxima PR: #207. A #206 já está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`.
+
+
+### 2026-12-23 — nota histórica de continuidade após PR #205
+
+A atualização de 23/12 confirmou o HEAD da `main` em `6e3529ecc556c73b82e11091cd3f9fce675645e6` antes da sincronização documental (`docs: record PR 205 disposition`). O inventário-base de 77 PRs foi ampliado com as três PRs autorais #227–#229, totalizando 80 PRs não mergeadas (65 autorais + 15 Dependabot): 49 abertas e 31 fechadas sem merge. O progresso registrado é 58/80 decisões finais e 22 pendentes; #227–#229 permanecem PENDING, sem auditoria individual nesta nota.
+
+A PR #206 já foi merged no commit `047bccae41c6c46ff9380873f42e143e7cc4a942`; a próxima revisão pendente é #207. Para o estado corrente, contagem, fila e próxima ação, prevalecem exclusivamente `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` e a checklist `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`. Este handoff continua sendo registro histórico, não uma fonte operacional concorrente.
+
+Nenhuma alteração de código, merge adicional, deploy, migration, Production/Neon write, ingestão, retry, provisionamento ou alteração de learner data ocorreu nesta atualização. `PIPELINE_AUTOMATION_FROZEN=true` permanece.

@@ -1,6 +1,6 @@
-# PRIME — Checklist individual das 77 PRs não mergeadas
+# PRIME — Checklist individual das 80 PRs não mergeadas
 
-Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 PRs Dependabot. Cada PR tem registro próprio. “Analisada” só será marcada após exame de diff, estado atual da main, sobreposições/sucessoras, testes e evidências disponíveis. A comparação main...head é uma fotografia de divergência e não prova isoladamente trabalho exclusivo.
+Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependabot). Refresh do inventário vivo em 23/12/2026: as PRs autorais #227, #228 e #229 foram abertas após o snapshot-base, elevando o total para 80 PRs não mergeadas (65 autorais + 15 Dependabot). O caminho do arquivo mantém o identificador histórico do snapshot de 77; o conteúdo e as contagens desta versão refletem 80. Cada PR tem registro próprio. “Analisada” só será marcada após exame de diff, estado atual da main, sobreposições/sucessoras, testes e evidências disponíveis. A comparação main...head é uma fotografia de divergência e não prova isoladamente trabalho exclusivo.
 
 ## Critérios por PR
 - [ ] Objetivo e histórico examinados
@@ -90,6 +90,9 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | revisão profunda pendente |
 | #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
 | #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
+| #227 | open | PR #42 recovery: make young learner journey data-driven | PENDING | revisão profunda pendente |
+| #228 | open | docs: record PR #169 audit and focused successor | PENDING | revisão profunda pendente |
+| #229 | open | test: execute first PR #42 runtime coverage safety slice | PENDING | revisão profunda pendente |
 
 ## Progresso verificável desta rodada
 - #1: diff de 3 arquivos e comparação main...head examinados. Ainda falta validar comportamento/testes atuais; não decidir integração.
@@ -164,10 +167,10 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 **Autoridade operacional:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Esta checklist registra o progresso por PR; não substitui o ponto único.
 
 ### Contagem corrigida
-- 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
+- Snapshot-base: 77 PRs (62 autorais + 15 Dependabot). Inventário vivo verificado nesta atualização: **80 PRs não mergeadas** (65 autorais + 15 Dependabot), sendo 49 abertas (34 autorais + 15 Dependabot) e 31 fechadas sem merge (todas autorais).
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **58/77 com decisão técnica final registrada; 19/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 58 `REVIEWED_FINAL_DISPOSITION` e 19 sem decisão final.
+- **58/80 com decisão técnica final registrada; 22/80 aguardam revisão profunda.** Contagem recalculada a partir das 80 linhas únicas da lista nominal: 58 `REVIEWED_FINAL_DISPOSITION` e 22 sem decisão final. As três novas PRs #227–#229 entram como `PENDING`, sem decisão presumida.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -569,4 +572,13 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 - Student Dashboard Contract: TypeScript falhou com múltiplos TS7006 (implicit any) em `lib/pipeline/run.ts`, `lib/student-data.ts` e `lib/teacher-intelligence.ts`, além de propriedades inexistentes em objetos `{}`. A causa raiz exata não foi isolada; não atribuir automaticamente ao bump de sharp/postcss.
 - Dependency Audit: gate bloqueou por 2 critical/10 high; não tratar a elevação de PostCSS isolada como remediação completa.
 
-**Destino:** preservar os três bumps como úteis, mas reconstruir o lockfile junto com #195 (OIDC/security overrides e Prisma CLI 5.22.0), manter PostCSS 8.5.35, rerodar npm ci, TypeScript, runtime witnesses e audit até high/critical zero. Não integrar este lockfile atual. Nenhum banco, migration, Production ou learner foi alterado. Próxima PR: #206.
+**Destino:** preservar os três bumps como úteis, mas reconstruir o lockfile junto com #195 (OIDC/security overrides e Prisma CLI 5.22.0), manter PostCSS 8.5.35, rerodar npm ci, TypeScript, runtime witnesses e audit até high/critical zero. Não integrar este lockfile atual. Nenhum banco, migration, Production ou learner foi alterado. Próxima PR: #207. A #206 já está CLOSED/MERGED no commit `047bccae41c6c46ff9380873f42e143e7cc4a942` e não integra o inventário não mergeado.
+
+
+## Atualização do inventário vivo — 2026-12-23
+
+- A checklist-base de 77 PRs foi ampliada com #227, #228 e #229; o total atual é 80 PRs não mergeadas (65 autorais + 15 Dependabot).
+- #206 está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`; não é a próxima PR nem pertence ao conjunto não mergeado.
+- #227 (`189c35c98be1423d2dd0cd8f5eef836411246c22`), #228 (`8d2bcfe3a650c01face470411776d7bbb1efffed`) e #229 (`6f7ba2c6f553c3a9ceba991a964b34db8af981c3`) permanecem OPEN e PENDING para auditoria individual. Nenhuma decisão de merge foi inferida.
+- Progresso atual: 58/80 decisões finais; 22/80 pendentes. Próxima PR ainda não auditada na ordem da checklist: #207 (`4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`).
+- Esta atualização corrige o snapshot de contagem; não declara concluída a auditoria semântica dos patches, das branches órfãs ou da matriz requisito→main→teste→runtime.
