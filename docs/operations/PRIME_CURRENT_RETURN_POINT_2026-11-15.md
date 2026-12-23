@@ -1531,3 +1531,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #213 fechada sem merge; GitHub read-back confirmou closed/merged=false, head 294ef4fb6b5d1ac64706f79c55281c0646495280. Comentário de decisão publicado.
 - @types/node 26 não acompanha runtime Node 22.x; além disso o lockfile remove Prisma CLI e os quatro gates exact-head falham; Vercel FAILURE. Recriar com tipos Node 22, Prisma CLI explícito e gates verdes no mesmo SHA.
 - Próxima PR nominal: #214. Nenhuma alteração em Production, banco, migrations, secrets ou dados de alunos.
+
+
+## 2026-12-23 — encerramento da PR #214
+- PR #214 fechada sem merge; read-back confirmou closed/merged=false, head 77a7dfc22ddffee9dd34a99e1a46bdf8a0ba7fd9. Comentário publicado.
+- ReactDOM 19 e tipos DOM19 não podem entrar com React 18 e @types/react 18: peer ranges incompatíveis; lockfile remove Prisma CLI; quatro gates exact-head falham e Vercel não passou. Nova tentativa exige atualização coordenada dos quatro pacotes React e compatibilidade Next/NextAuth, além de Prisma CLI explícito.
+- Próxima PR nominal: #215.
