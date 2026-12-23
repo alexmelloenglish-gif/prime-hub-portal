@@ -83,7 +83,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #217 | closed_unmerged | fix(journey): remove learner-specific content from shared projection | CLOSED_NO_SEPARATE_MERGE | delta útil absorver na #218; prompt de autoavaliação ainda visível em publicMode; rota sem guard próprio |
 | #218 | closed_unmerged | fix(auth): enforce persisted learner relations on journey routes | CLOSED_NO_MERGE_REBASE_REQUIRED | resolver/witness G6 úteis; draft 175 behind; dynamic route tests faltam; audit 2 critical/15 high |
 | #219 | closed_unmerged | fix(db): reconcile legacy authority schema already present in Production | CLOSED_NO_MERGE_REBASE_REQUIRED | checksum/schema parity comprovados; draft 175 behind; audit 2 critical/15 high |
-| #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | revisão profunda pendente |
+| #220 | closed_unmerged | fix(authority): make canonical teacher decisions atomic and payload-bound | CLOSED_NO_MERGE_TESTS_REQUIRED | CAS bem desenhado, mas apenas self-test estrutural; falta teste transacional/concurrency e escopo teacher |
 | #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
 | #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | revisão profunda pendente |
 | #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | revisão profunda pendente |
@@ -525,3 +525,10 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A verificação read-only em Neon Production confirmou migration aplicada, checksum exato, quatro tabelas com contagens 1/0/0/0 e candidate ainda `candidate` + `requiresReview=true`. Student Dashboard Contract self-test PASS, Agent Coordination Bus SUCCESS, Golden Runtime SUCCESS, Coordination Runtime SUCCESS, Preview DEPLOYED.
 - Não mergear este head: draft, 175 commits behind, sem review e Dependency Audit FAILURE (38 vulnerabilidades: 2 critical, 15 high, 20 moderate, 1 low). Preservar migration SQL exata e modelos `@@ignore` para PR nova sobre main após remediação/review da baseline de dependências. Nenhuma escrita Production.
 - Próxima PR nominal: #220.
+
+
+### Registro de encerramento operacional — PR #220
+- GitHub read-back: closed, merged=false, head c07fb887393ab12aaa6cdaa9e6a5fd8d8247b8ec; comentário publicado (ID 7982380765).
+- Três workflows funcionais SUCCESS e Preview DEPLOYED. A lógica CAS/transação é promissora, mas o novo self-test é estrutural; G2 runtime proof testa canonicalizeLearningRecord, não recordTeacherAuthorityDecision. Não há testes de concorrência, replay, payload mutado, persistência do evento nem escopo de professor por aluno. Serviço checa role persistido teacher/admin, mas não atribuição/escopo. Draft, 175 commits behind, sem review.
+- Reapresentar após rebase com testes de integração em DB descartável e política explícita de escopo do professor. Nenhuma decisão de professor ou ValidationTask alterada.
+- Próxima PR da lista: verificar sequência da checklist; #221 é o branch documental que contém este próprio registro, não tratar como PR de produto.
