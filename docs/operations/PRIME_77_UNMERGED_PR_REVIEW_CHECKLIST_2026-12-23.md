@@ -76,7 +76,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #209 | closed_unmerged | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | CLOSED_NO_MERGE | Prisma CLI removido; exact-head CI falha; API getVercelOidcToken requer teste específico em nova PR |
 | #210 | closed_unmerged | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | CLOSED_NO_MERGE | Prisma CLI removido; TS7 fora do peer range do parser; exact-head CI falha |
 | #211 | closed_unmerged | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | CLOSED_NO_MERGE | Prisma 7 sem CLI correspondente/config migration; exact-head gates falham |
-| #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | revisão profunda pendente |
+| #212 | closed_unmerged | chore(deps): bump next from 15.5.29 to 16.5.3 | CLOSED_NO_MERGE | Next 16 major sem migração coordenada; Prisma CLI removido; exact-head CI/Vercel falham |
 | #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | revisão profunda pendente |
 | #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | revisão profunda pendente |
 | #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | revisão profunda pendente |
@@ -470,3 +470,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head e53e2bab97a7bf70e64c9576bc11b6b6fe495ed6; comentário publicado (ID 7982223290).
 - Razão: bump isolado do Client 5→7 sem Prisma CLI 7 correspondente e sem prisma.config.ts; schema mantém url/directUrl no datasource; build e scripts ainda invocam prisma generate/db push/migrate/studio. Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falharam; Vercel FAILURE. Node 22 é compatível com engine declarada pelo Client 7; não é o bloqueio. Main já tem drift preexistente: package.json sem Prisma CLI explícito e lockfile antigo contendo Prisma 5.22.0.
 - Reconsiderar apenas como migração coordenada com config, CLI, Client, schema e gates exact-SHA. Próxima PR nominal: #212.
+
+
+### Registro de encerramento operacional — PR #212
+- GitHub read-back: closed, merged=false, head 02445a168a0f65621bb3d88c1105f274cb18127a; comentário publicado (ID 7982236508).
+- Razão: atualização Next 15→16 sem migração coordenada de React 18/eslint-config-next 15/código e config; lockfile remove Prisma CLI ainda necessário pelos scripts; quatro workflows exact-head e Vercel reportam FAILURE; branch 1 ahead/194 behind, sem review aprovada. Release body inclui correções de segurança High no Next 16.5.2, então a atualização deve ser refeita com validação, não abandonada.
+- Próxima PR nominal: #213.
