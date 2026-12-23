@@ -239,6 +239,7 @@ const driveEventRoute = readFileSync('app/api/webhooks/drive-events/route.ts', '
 const driveCronRoute = readFileSync('app/api/cron/drive-transcripts/route.ts', 'utf8')
 const manualRoute = readFileSync('app/api/admin/learning-machine/run/route.ts', 'utf8')
 const manualAction = readFileSync('app/dashboard/admin/intelligence/machine/actions.ts', 'utf8')
+const machinePage = readFileSync('app/dashboard/admin/intelligence/machine/page.tsx', 'utf8')
 const driveReconciliation = readFileSync('lib/drive-reconciliation.ts', 'utf8')
 const retryRoute = readFileSync('app/api/admin/pipeline/retry/route.ts', 'utf8')
 const retryEligibility = readFileSync('lib/pipeline/retry-eligibility.ts', 'utf8')
@@ -348,6 +349,8 @@ assert.match(
   /PIPELINE_AUTOMATION_FROZEN/,
   'The ordinary Learning Machine server action must preserve the operational freeze',
 )
+assert.match(machinePage, /PIPELINE_AUTOMATION_FROZEN/, 'The admin inbox must display the operational freeze')
+assert.match(machinePage, /source\.state === 'not_ingested' && !PIPELINE_AUTOMATION_FROZEN/, 'The admin inbox must hide ordinary process controls while frozen')
 assert.match(
   manualRoute,
   /prepareDriveTranscriptPayload\(sourceFileId/,
