@@ -82,7 +82,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #215 | closed_unmerged | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | CLOSED_NO_MERGE | tailwind-merge 3 requer Tailwind4; projeto permanece Tailwind3; Prisma CLI removido; CI falha |
 | #217 | closed_unmerged | fix(journey): remove learner-specific content from shared projection | CLOSED_NO_SEPARATE_MERGE | delta útil absorver na #218; prompt de autoavaliação ainda visível em publicMode; rota sem guard próprio |
 | #218 | closed_unmerged | fix(auth): enforce persisted learner relations on journey routes | CLOSED_NO_MERGE_REBASE_REQUIRED | resolver/witness G6 úteis; draft 175 behind; dynamic route tests faltam; audit 2 critical/15 high |
-| #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | revisão profunda pendente |
+| #219 | closed_unmerged | fix(db): reconcile legacy authority schema already present in Production | CLOSED_NO_MERGE_REBASE_REQUIRED | checksum/schema parity comprovados; draft 175 behind; audit 2 critical/15 high |
 | #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | revisão profunda pendente |
 | #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
 | #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | revisão profunda pendente |
@@ -518,3 +518,10 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Preservar resolver persistido e G6 witness: os três workflows funcionais passaram, Preview Ready; witness sintético passou. A leitura estática de auth.ts e consulta read-only Neon confirmaram a relação de IDs persistidos para as duas contas do Gustavo (responsável AUTHORIZED_ACCESS; aluno LEARNER_SELF).
 - Não mergear este head: draft, 175 commits behind, sem review; faltam testes dinâmicos por rota/sessão. Dependency Audit exact-head: 38 vulnerabilidades (2 critical, 15 high, 20 moderate, 1 low), enquanto o body dizia 2 critical/12 high. Recriar sobre main após baseline de dependências remediada e executar os testes dinâmicos no mesmo SHA. Não provisionar relações nem tocar Production.
 - Próxima PR nominal: #219.
+
+
+### Registro de encerramento operacional — PR #219
+- GitHub read-back: closed, merged=false, head 89a6cf29eda1d3fa34521641f6ba871dc93f2ad5; comentário publicado (ID 7982362435).
+- A verificação read-only em Neon Production confirmou migration aplicada, checksum exato, quatro tabelas com contagens 1/0/0/0 e candidate ainda `candidate` + `requiresReview=true`. Student Dashboard Contract self-test PASS, Agent Coordination Bus SUCCESS, Golden Runtime SUCCESS, Coordination Runtime SUCCESS, Preview DEPLOYED.
+- Não mergear este head: draft, 175 commits behind, sem review e Dependency Audit FAILURE (38 vulnerabilidades: 2 critical, 15 high, 20 moderate, 1 low). Preservar migration SQL exata e modelos `@@ignore` para PR nova sobre main após remediação/review da baseline de dependências. Nenhuma escrita Production.
+- Próxima PR nominal: #220.
