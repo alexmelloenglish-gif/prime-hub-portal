@@ -664,7 +664,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 41/77 PRs com decisão técnica final registrada; 36/77 aguardam revisão profunda, incluindo a #42. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
+- 44/77 PRs com decisão técnica final registrada; 33/77 aguardam revisão profunda, incluindo a #42. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
 - Próxima PR na fila: #193. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
@@ -709,3 +709,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #42 — rodada de reconciliação semântica: 23 commits/12 caminhos inventariados; código antigo do componente não deve ser cherry-picked porque main já contém JourneyPresentationConfig e configuração específica na rota pública; #217/#227 precisam ser reconciliadas com esse contrato. Eduarda: 7 attendances/7 reports mantidos, mas trackers concept-vs-language, try-first e dashboardExperience históricos exigem mapeamento. Louise: B1/B2 e quatro lesson IDs mantidos; fonte documentada em lessonRecords e gaps em legacySourceGaps; trackers/objetivos exigem mapeamento. Sem alteração de dados. #42 continua IN_PROGRESS_DEEP_REVIEW; não contar como decisão final.
 
 - PR #42 — mapeamento refinado: Eduarda experienceMode substitui dashboardExperience; concept-vs-language e try-first estão representados em objetivo/foco/próxima ação/tracker. Louise tem correspondências prováveis de trackers e legacySourceGaps substitui historicalMemory. Validar evidência por lessonId antes de decisão final; nenhum JSON sobrescrito.
+
+- PRs #59/#60: não mergear separadamente; absorvidas pela #65 merged, que integrou shared runner e canonical dashboard bridge. #61 Phase 1 e #64 Phase 2 também absorvidas pela #65. Main read-back confirma APIs, store, dispatcher, migrations e self-tests. Exact-head CI/Preview históricos passaram; Production migration e Pipedream/Neon real não provados. Próxima prioridade pendente: #42.
