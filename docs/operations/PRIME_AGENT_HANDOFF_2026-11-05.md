@@ -575,3 +575,6 @@ A auditoria comparou os 23 commits e 12 caminhos. Decisão: não mergear a branc
 
 ### 2026-12-23 — fechamento da decisão de destino da PR #42
 A decisão técnica foi registrada: não mergear a branch histórica como pacote; preservar os seis documentos, incorporar a neutralização já publicada e manter follow-ups explícitos de produto. Isso não significa que Awareness, Golden Witness ou Family Journey estejam integralmente implementados. A próxima PR na fila das 77 é #193.
+
+### 2026-12-23 — auditoria PR #193
+A #193 contém a autorização manual one-shot source-bound com token em SHA-256, consumo atômico, expiração curta e testes em Postgres descartável. Quatro workflows exact-head passaram; não houve witness Production e o Preview READY reportado não foi vinculado ao SHA atual. Não mergear como está: faltam revogação e audit trail duráveis; authorized_by não é comparado com requestedBy; migration não contém CHECK constraints apesar de a documentação afirmar que o banco rejeita dados inválidos; falha de aquisição Drive consome o token. Os freeze changes da #193 duplicam a #222. Preservar a autorização e consolidar em uma única lane com #222 após correções. Nenhuma migration/token/source/Teacher Authority foi executada. Próxima PR: #194.
