@@ -404,3 +404,11 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 
 ## Correção de governança — PR #42 (2026-12-23)
 A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogada. O usuário não determinou descartar nem deixar de analisar a #42. A PR está `closed/unmerged` no GitHub desde 25/09/2026, e seu próprio corpo histórico diz para não fazer merge integral da branch obsoleta; isso NÃO elimina o dever de recuperar e incorporar seletivamente o trabalho válido. A #42 permanece na fila de 77 e não recebe decisão final até a reconciliação semântica de todos os 23 commits e 12 caminhos, comparação com main e PRs sucessoras (#217, #223, #227 e demais relacionadas), incluindo o conteúdo histórico de Gustavo, Eduarda e Louise. Nenhum trabalho do usuário deve ser descartado por causa do estado fechado da PR.
+
+
+### PR #42 — resultado da primeira comparação semântica (ainda sem decisão final)
+- O componente atual na main usa JourneyPresentationConfig; a configuração de Gustavo está isolada na rota pública. O componente histórico com lógica fixa de Gustavo não deve ser cherry-picked.
+- #217 e #227 ainda não estão mergeadas e têm contratos de apresentação diferentes; reconciliar com o contrato atual antes de qualquer integração.
+- Eduarda: 7 attendances e 7 reports permanecem; os conceitos concept-vs-language, try-first e dashboardExperience da branch não aparecem como registros separados na main. Não descartar sem mapear equivalência.
+- Louise: B1/B2 e quatro lesson IDs permanecem; sourceDocumentIds/sourceHashes estão nos lessonRecords atuais e os gaps antigos aparecem em legacySourceGaps. Ainda mapear progress trackers e objetivos exclusivos.
+- Nenhum JSON foi alterado. A #42 continua pendente; contagem permanece 41 decisões finais / 77 e 36 pendências.
