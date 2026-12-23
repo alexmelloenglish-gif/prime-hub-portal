@@ -533,3 +533,7 @@ A #104 foi superseded pela #105 merged. #105 corrigiu os findings de self-test, 
 
 ### 2026-12-23 — nota histórica adicional: PR #107
 A #107 não deve ser mergeada em paralelo com #196. Preservar os scripts npm de inventário na #196, que já acrescenta o gate CI; também restaurar os critérios de escopo/aceitação mais completos da #100 antes de merge. Prazos de retenção permanecem proposta sem aprovação. Próxima PR: #108.
+
+
+### 2026-12-23 — nota histórica adicional: PRs #108–#111
+#108 é um umbrella obsoleto e não deve ser mergeado como pacote; preservar apenas deltas únicos em PRs focadas e não tratar Item 8 como autorização Production. #109/#111 são suites/witnesses complementares, com dependency audit FAILURE (snapshot 27 advisories: 3 critical, 13 high, 10 moderate, 1 low). #110 contém implementação central, mas mantém três findings P2: recovery pós-G5, newline inválido do artifact G6 e erro de identity retornando 500; também não prova teacher→learner assignment. Não mergear nenhum deles isoladamente; consolidar uma única lane com correções e exact-head CI sobre main atual. Próxima PR: #168.
