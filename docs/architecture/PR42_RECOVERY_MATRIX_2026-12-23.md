@@ -171,7 +171,7 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 
 ### Próxima sequência
 
-1. Fechar CI do head atualizado de #227 e corrigir qualquer falha real.
+1. Revisar a autorização da rota familiar e obter Preview exato; o CI do head atual já passou.
 2. Completar idempotência de origem/lesson/version com cenário persistido e read-back descartável, sem tocar em Production.
 3. Implementar os critérios Golden Witness pendentes em fixtures independentes.
 4. Construir prova cega de portabilidade da Family Journey a partir de entrada canônica, sem a prosa Golden Witness como input.
@@ -196,7 +196,7 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 
 3. **`components/dashboard/student-dashboard-primitives.tsx` — preservar proteções posteriores.** A main reintroduziu/expandiu `EvidenceStatus` para sinalizar indisponibilidade e aplica `learnerFacingText` e `learnerFacingNextAction`. A versão histórica removia os estados de evidência da UI. A decisão atual é manter a separação de estado/evidência e não restaurar a remoção; verificar que rótulos internos não vazem para a projeção learner/family.
 
-4. **`components/dashboard/young-learner-journey-dashboard.tsx` — problema concreto de generalização.** Na main, o componente contém o nome Gustavo na reflexão, a referência nominal “Carol & Guilherme” e a rota check-in de Gustavo. A versão histórica tinha melhoras parciais (nome dinâmico, contagem dinâmica, rota condicionada por `studentId`), mas ainda mantinha a rota e dados de Gustavo. A #227 é a correção seletiva: dados vêm do learner recebido, o layout compartilhado não contém nomes de familiares nem a rota específica, e a rota familiar usa o resolver de acesso. A correção não deve ser considerada concluída até CI e revisão da autorização.
+4. **`components/dashboard/young-learner-journey-dashboard.tsx` — problema concreto de generalização.** Na main, o componente contém o nome Gustavo na reflexão, a referência nominal “Carol & Guilherme” e a rota check-in de Gustavo. A versão histórica tinha melhoras parciais (nome dinâmico, contagem dinâmica, rota condicionada por `studentId`), mas ainda mantinha a rota e dados de Gustavo. A #227 é a correção seletiva: dados vêm do learner recebido, o layout compartilhado não contém nomes de familiares nem a rota específica, e a rota familiar usa o resolver existente de conta/perfil autorizado (`getStudentDashboardState`) e confere o `studentId` esperado. O CI do head atual passou; a revisão humana da autorização e o Preview continuam pendentes.
 
 5. **`data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` — preservar dados e identidade atuais.** As duas versões contêm os mesmos sete IDs de aula, sete presenças e sete Class Reports. A PR histórica ajustou copy em português e status de alguns itens para `Growing`; a main atual acrescenta `learnerEmail`, `studentEmailOwnership`, `accountContactEmail`, `responsibleAdult` e `identityBoundary`, além de dois itens específicos de desempenho independente no tracker. Não há justificativa para substituir o arquivo atual. Qualquer alteração de copy deve manter os sete registros e a separação entre aprendiz e conta do responsável.
 
@@ -206,13 +206,13 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 
 - PR #227: `fix/pr42-learner-journey-data-driven-2026-12-23`, aberta, Draft, sem merge.
 - Head observado nesta reconciliação: `189c35c98be1423d2dd0cd8f5eef836411246c22`.
-- No instante da leitura, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness estavam `in_progress`; nenhum resultado final é reivindicado.
+- Resultado do head `189c35c98be1423d2dd0cd8f5eef836411246c22`: Student Dashboard Contract PASS (TypeScript, contratos, teste da jornada, canonical strict, G6, Shared Learning Machine e Next build); Golden Runtime Witness PASS; Coordination Runtime Witness PASS. Vercel FAILURE por rate limit; Preview exato não verificado.
 - A mudança cobre a generalização do componente e o gate de autorização familiar. Não cobre os critérios Golden Witness restantes, persistência de Awareness, nem prova end-to-end de ingestão/idempotência.
 
 ### Decisão
 
 - **Não restaurar** os seis arquivos históricos como snapshot.
 - **Preservar** a main nos caminhos de dashboard, primitives, identidade e dados dos alunos, salvo correções seletivas justificadas por teste.
-- **Corrigir** a generalização da Young Learner Journey por #227, condicionada a CI e revisão.
+- **Corrigir** a generalização da Young Learner Journey por #227: CI passou; merge continua condicionado a revisão humana da autorização e a Preview exato.
 - **Revalidar** o transporte de `Next verification` e a linguagem de badges por audiência como itens explícitos, sem misturar com a mudança de dados.
 - A PR #42 permanece fonte histórica de requisitos e decisões, não uma release pendente para merge integral.
