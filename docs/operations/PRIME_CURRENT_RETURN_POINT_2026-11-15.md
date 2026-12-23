@@ -1508,3 +1508,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #210 fechada sem merge; GitHub read-back confirmou `closed`, `merged=false`, head `982ac623e57e9bc546c56e355c42e56d8a31f051`; comentário com a decisão publicado.
 - Bump TypeScript 7.1.2 rejeitado como mudança isolada: lockfile remove Prisma CLI; exact-head falha nos Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit; Vercel FAILURE; `@typescript-eslint/parser@8.76.0` declara peer TypeScript <6.1.0. Nova tentativa exige migração coordenada da toolchain, Prisma CLI explícito e todos os gates verdes no mesmo SHA.
 - Próxima PR nominal: #211. Nenhuma alteração em Production, banco, migrations, secrets ou dados de alunos.
+
+
+## 2026-12-23 — encerramento da PR #211
+- PR #211 fechada sem merge; GitHub read-back confirmou closed/merged=false, head e53e2bab97a7bf70e64c9576bc11b6b6fe495ed6. Comentário de decisão publicado.
+- Prisma Client 7.10.1 isolado não é migração Prisma 7: o lockfile perde Prisma CLI; não há prisma.config.ts; schema mantém url/directUrl no datasource; build/scripts exigem prisma generate, db push, migrate e studio. Os quatro gates exact-head falham e Vercel reporta FAILURE. Node 22 atende ao engine do Client 7; não foi a causa.
+- O drift de Prisma CLI na main é preexistente e deve ser corrigido por migração coordenada, sem tocar no banco Production. Próxima PR nominal: #212.
