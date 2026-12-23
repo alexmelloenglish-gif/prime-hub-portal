@@ -23,7 +23,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #37 | closed | Phase 7: G6 runtime proof instrumentation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #39 | closed | Governance: establish PRIME system control layer and master auditor | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED |
 | #40 | closed | docs: constitutional learning journey and contextual narrative contracts | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE |
-| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | IN_PROGRESS_DEEP_REVIEW | GitHub PR closed/unmerged on 25/09/2026; NOT closed at user's request. Full architectural/code/data reconciliation and selective incorporation remain mandatory. |
+| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_BRANCH_SELECTIVE_PRESERVATION_OPEN_FOLLOWUPS |
 | #46 | closed | feat: enforce CEFR, self-correction and ObservationDebt guardrails | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #49 | closed | vNext: inventory and reprocess Cláudio primary sources | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #52 | closed | Cláudio vNext: clean recovery on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE |
@@ -403,7 +403,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 
 
 ## Correção de governança — PR #42 (2026-12-23)
-A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogada. O usuário não determinou descartar nem deixar de analisar a #42. A PR está `closed/unmerged` no GitHub desde 25/09/2026, e seu próprio corpo histórico diz para não fazer merge integral da branch obsoleta; isso NÃO elimina o dever de recuperar e incorporar seletivamente o trabalho válido. A #42 permanece na fila de 77 e não recebe decisão final até a reconciliação semântica de todos os 23 commits e 12 caminhos, comparação com main e PRs sucessoras (#217, #223, #227 e demais relacionadas), incluindo o conteúdo histórico de Gustavo, Eduarda e Louise. Nenhum trabalho do usuário deve ser descartado por causa do estado fechado da PR.
+A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogada. O usuário não determinou descartar nem deixar de analisar a #42. A PR está `closed/unmerged` no GitHub desde 25/09/2026, e seu próprio corpo histórico diz para não fazer merge integral da branch obsoleta; isso NÃO elimina o dever de recuperar e incorporar seletivamente o trabalho válido. A revisão semântica da #42 recebeu decisão de destino: não mergear a branch histórica inteira; preservar documentos e resultados, manter código/data atual da main e encaminhar lacunas específicas para correções/testes focalizados. Isso é decisão sobre a PR, não declaração de que todas as capacidades estão implementadas. Nenhum trabalho do usuário deve ser descartado por causa do estado fechado da PR.
 
 
 ### PR #42 — resultado da primeira comparação semântica (ainda sem decisão final)
@@ -427,3 +427,7 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 **Limite comum:** #65 comprova integração no repositório; não comprova migration Production, secret externo, GitHub→Pipedream→Neon real, ACK em Neon ou wake automático. Nenhuma migration Production ou ativação foi executada nesta revisão. Próxima pendência a concluir: #42, que continua IN_PROGRESS_DEEP_REVIEW.
 
 - Novo achado de UI #42: EvidenceStatus na main só renderiza not-available; para teacher-validated/portfolio-confirmed retorna null e CurrentStateCard usa borda neutra. O firewall removeu labels técnicos, mas o sinal visual azul de confirmação docente precisa ser preservado em linguagem learner-friendly. Lacuna registrada na matriz; sem alteração de UI nesta rodada.
+
+
+## Decisão final da PR #42 — 2026-12-23
+**NÃO MERGEAR A BRANCH HISTÓRICA COMO PACOTE. PRESERVAR E INCORPORAR SELETIVAMENTE.** Os 23 commits/12 caminhos foram inventariados e comparados com a main e sucessoras. Os seis documentos estão preservados no diretório de proveniência; a semântica dos 17 blocos e 15 critérios está mapeada na matriz; a neutralização do componente compartilhado já está na main via JourneyPresentationConfig; os dois perfis de learner não serão sobrescritos e seus conteúdos foram mapeados para estruturas atuais. Os pontos ainda sem prova ficam como follow-ups explícitos: sinal visual azul de confirmação docente; testes executáveis faltantes do Golden Witness; lifecycle persistido de Awareness; prova de segunda configuração Family Journey; validação final da equivalência de trackers/objetivos por lessonId. O estado closed/unmerged do GitHub não foi decisão do usuário. Não houve alteração de dados, merge da branch histórica ou deploy. A #42 passa a contar como PR tecnicamente revisada com destino final, sem significar encerramento das lacunas do produto.
