@@ -704,3 +704,6 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 
 ### Correção de estado — PR #42 — 2026-12-23
 A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietário. Revisão integral continua obrigatória; não contar como decisão final. Preservar e reconciliar os 23 commits/12 caminhos, os seis documentos arquivados, a comparação Golden Witness e os resultados de Gustavo, Eduarda e Louise. Não fazer merge da branch histórica inteira; incorporar seletivamente os elementos válidos após comparação com main e sucessoras. Contagem da checklist: 41 decisões finais / 77; 36 pendentes, incluindo #42.
+
+
+- PR #42 — rodada de reconciliação semântica: 23 commits/12 caminhos inventariados; código antigo do componente não deve ser cherry-picked porque main já contém JourneyPresentationConfig e configuração específica na rota pública; #217/#227 precisam ser reconciliadas com esse contrato. Eduarda: 7 attendances/7 reports mantidos, mas trackers concept-vs-language, try-first e dashboardExperience históricos exigem mapeamento. Louise: B1/B2 e quatro lesson IDs mantidos; fonte documentada em lessonRecords e gaps em legacySourceGaps; trackers/objetivos exigem mapeamento. Sem alteração de dados. #42 continua IN_PROGRESS_DEEP_REVIEW; não contar como decisão final.
