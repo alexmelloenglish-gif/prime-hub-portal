@@ -731,3 +731,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #198: não mergear checkpoint documental stale/redundante (2 ahead/162 behind). Afirmação sobre transcript fallback está falsa na main atual: sourceFileId obrigatório, sem parseTranscriptPayload. Três workflows SUCCESS e Preview READY reportado não validam conteúdo obsoleto. Próxima PR: #199.
 
 - PR #199: não mergear apêndice em handoff histórica. Code-path atual confirmado: webhook/cron chamam reconcileDriveTranscripts quando freeze=false; com freeze=true, webhook reconhece sem executar e cron 503. Manual route exige sourceFileId e não tem parseTranscriptPayload. Não é prova de runtime. Próxima PR: #200.
+
+- PR #200: candidata a merge após rebase e rerun exact-head. Atualiza upload-artifact v4→v7 em três workflows; quatro checks SUCCESS, Preview READY reportado, runners ubuntu-latest, archive default. Recomendar pin SHA nos dois `@v7`. Nenhum merge executado. Próxima PR: #201.
