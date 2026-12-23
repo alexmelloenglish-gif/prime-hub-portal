@@ -65,7 +65,7 @@ assert(authorityDecision.includes('prisma.$transaction'), 'teacher decision must
 assert(authorityDecision.includes('tx.validationTask.updateMany'), 'teacher decision must use a conditional update')
 assert(authorityDecision.includes("status: 'pending'"), 'decision must win only from the pending state')
 assert(authorityDecision.includes("suggestedValue: { equals: suggestedValue }"), 'decision CAS must bind to the exact payload whose hash was checked')
-assert(authorityDecision.includes("evidence: { equals: task.evidence }"), 'decision CAS must bind to the exact authority provenance whose hash was checked')
+assert(/evidence: \{ equals: task\.evidence(?: as Prisma\.InputJsonValue)? \}/.test(authorityDecision), 'decision CAS must bind to the exact authority provenance whose hash was checked')
 assert(authorityDecision.includes("canonicalAuthorityDraftHash(suggestedValue"), 'decision must validate the exact suggested payload hash')
 assert(authorityDecision.includes("['teacher', 'admin'].includes(reviewer.role)"), 'reviewer authority must come from persisted User role')
 assert(authorityDecision.includes("['PipelineRun', 'TeacherDecisionPackage'].includes(task.entityType)"), 'canonical decisions must be limited to supported authority task entities')
