@@ -489,3 +489,7 @@ Na rodada de 23/12, #59, #60 e #61 receberam decisão individual: não mergear s
 
 ### 2026-12-23 — nota histórica adicional: PR #64
 A PR #64 recebeu decisão individual: não mergear separadamente, pois a Phase 2 do Coordination Bus foi absorvida pela #65 merged. O workflow do SHA exato da #64 passou; a #68 documenta witness runtime isolado completo, sem tocar Production. Para estado atual e checklist, consultar exclusivamente o ponto único e `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`. Próxima PR auditada será #66.
+
+
+### 2026-12-23 — nota histórica adicional: PR #66
+A PR #66 foi classificada como witness absorvido pela #65, sem merge separado. O runtime witness passou em Postgres descartável; a versão atual na main usa learner sintético e redaction self-test, diferente do head histórico com identificador/e-mail de learner realista. Production não foi tocada. O ponto único e a checklist canônica registram a decisão e a próxima PR (#67).
