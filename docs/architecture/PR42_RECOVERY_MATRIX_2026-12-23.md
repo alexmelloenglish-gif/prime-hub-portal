@@ -149,7 +149,7 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 - PR #227: https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/227
 - Branch: `fix/pr42-learner-journey-data-driven-2026-12-23`
 - Base: `5a2626109c615cb6e5679024e587552345e2662a`
-- Head registrado neste adendo: `b19f665e42c4623104314cc885310fbf8e26183d`
+- Head registrado neste adendo: `189c35c98be1423d2dd0cd8f5eef836411246c22`
 - Estado: OPEN / DRAFT / UNMERGED.
 - A tela Young Learner passou a consumir os campos do learner recebido, sem nomes de familiares, rota de check-in, exemplos de fala ou percentual de progresso específicos de Gustavo codificados no layout.
 - A rota familiar deixou de carregar diretamente o JSON de Gustavo. Agora resolve a conta autenticada por `getStudentDashboardState(session.user)`, falha fechada sem acesso e confere o `studentId` canônico esperado.
