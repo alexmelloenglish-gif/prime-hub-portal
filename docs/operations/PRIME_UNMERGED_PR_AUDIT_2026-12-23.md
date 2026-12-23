@@ -18,3 +18,27 @@ O CSV anexo registra as 77 PRs não mergeadas e seus metadados oficiais. A audit
 
 ## Regra
 Não executar merges, migrations, deploys, produção, retries, ingestão ou mudanças no freeze. A auditoria é read-only.
+
+
+## 2026-12-23 — comparação de branches e blobs #223–#226 (read-only)
+
+Comparação GitHub `main...branch` (branches divergentes; `behind_by=167` em todos os quatro snapshots):
+- #223 `restore/pedagogical-guardrails-2026-12-23`: 43 commits ahead; 26 caminhos no diff da branch contra main. Head confirmado por workflows: `4d449527dcde60c202b3da8b90977a30956fb12c`.
+- #224 `repair/non-lossy-pedagogical-extraction-2026-12-23`: 4 commits ahead; 4 caminhos.
+- #225 `repair/cefr-transition-authority-guardrail-2026-12-23`: 6 commits ahead; 4 caminhos.
+- #226 `repair/observation-debt-evidence-guardrails-2026-12-23`: 10 commits ahead; 5 caminhos.
+
+Comparação exata de blob SHA (não apenas nome de arquivo):
+- #223 e #225 têm blobs idênticos para `lib/canonical-learning-record-contract.ts`, `lib/canonicalization.ts` e `scripts/canonicalization-g2-self-test.mjs`. Isso confirma igualdade do conteúdo atual desses três arquivos, não prova que todos os commits/efeitos de #225 sejam redundantes.
+- #223 e #226 têm blobs idênticos para `lib/narrative/observation-debt.ts` e `lib/narrative/self-correction.ts`. Ambos não existem em `main` no snapshot comparado.
+- #223 e #224 têm blob idêntico em `scripts/teacher-intelligence-self-test.mjs`; os arquivos `lib/pipeline/contracts.ts` e `lib/pipeline/prompts.ts` têm blobs diferentes nas duas branches. Portanto, o self-test não contém delta exclusivo de #224 no head comparado; o contrato/prompt exige revisão semântica, não descarte por contagem de linhas.
+- #223 e #226 diferem no self-test `scripts/pedagogical-guardrails-self-test.mjs` (195 linhas em #223 versus 164 em #226, conforme manifestos). O delta de assertions precisa ser enumerado antes de classificar #226 como superseded.
+- #223 também tem integração adicional em workflow e alteração de `package.json`; verificar linha a linha para separar gate/test wiring de alteração de dependências/scripts. Não inferir equivalência total de #226 apenas porque os dois módulos de domínio coincidem.
+
+Conclusão desta rodada: há evidência objetiva de sobreposição integral em arquivos específicos, mas não há base para fechar #224–#226 como duplicatas completas. #223 é a linha consolidada candidata; os deltas de prompts/contratos e assertions ainda precisam de adjudicação. Nenhum merge/close executado.
+
+## Próximo lote F0
+1. Enumerar por diff de conteúdo as assertions exclusivas de #226 versus #223 e a semântica das diferenças de prompt/contract #224.
+2. Reconciliar os demais 58 patches autorais e 15 Dependabot individualmente contra main, sucessoras e commits exclusivos.
+3. Para as 33 branches sem PR head correspondente, recuperar SHA, compare main...branch e agrupar por commits/tree/blobs equivalentes.
+4. Só então atualizar a matriz de requisito para status final; não converter os 20 itens-semente em inventário completo.
