@@ -2,6 +2,7 @@ import fs from 'node:fs'
 
 const service = fs.readFileSync('lib/canonicalization.ts', 'utf8')
 const schema = fs.readFileSync('prisma/schema.prisma', 'utf8')
+const learningRecordContract = fs.readFileSync('lib/canonical-learning-record-contract.ts', 'utf8')
 const migration = fs.readFileSync('prisma/migrations/20260918051500_add_canonical_learning_record/migration.sql', 'utf8')
 const authorityReview = fs.readFileSync('lib/canonical-authority-review.ts', 'utf8')
 const validationPage = fs.readFileSync('app/dashboard/admin/intelligence/validation/[taskId]/page.tsx', 'utf8')
@@ -10,6 +11,13 @@ const runtimeProof = fs.readFileSync('lib/g2-runtime-proof.ts', 'utf8')
 function assert(condition, message) {
   if (!condition) throw new Error(`G2 self-test failed: ${message}`)
 }
+
+assert(learningRecordContract.includes('CanonicalCefrTransitionAuthority'), 'canonical learner-state change must type the formal-assessment authority envelope')
+assert(service.includes('assertFormalAssessmentCefrTransition'), 'G2 must guard real CEFR level changes before canonical persistence')
+assert(service.includes("sourceType.trim().toLowerCase() === 'formal_assessment'"), 'CEFR transition must reference an exact formal-assessment source')
+assert(service.includes('pedagogicallyAuthorized !== true'), 'CEFR transition must require pedagogical authorization')
+assert(service.includes('explicitProfileUpdate !== true'), 'CEFR transition must require explicit profile update')
+assert(service.includes('previousLongitudinal'), 'CEFR transition must compare against the previously persisted longitudinal level')
 
 assert(service.includes("Prisma.TransactionIsolationLevel.Serializable"), 'canonicalization must use SERIALIZABLE transaction isolation')
 assert(service.includes("tx.canonicalLearningRecord.create"), 'canonical record create must occur inside transaction callback')
