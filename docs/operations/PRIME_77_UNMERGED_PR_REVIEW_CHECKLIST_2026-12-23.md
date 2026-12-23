@@ -88,7 +88,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #222 | open_draft | fix(safety): enforce operational freeze on ordinary manual run and retry routes | REVIEWED_FINAL_DISPOSITION | finding real; 3 workflows passam; keep open como candidata após teste de rota 503/zero side effect, rebase, Preview e review |
 | #223 | open_draft | restore: recover PRIME pedagogical and Portfolio vNext work | REVIEWED_FINAL_DISPOSITION | candidata única para #30/#42/#46/#52; 4 workflows passam; bloqueios source/attendance, CEFR mismatch, ObservationDebt e sem Preview |
 | #224 | closed_unmerged | fix(pipeline): preserve non-lossy pedagogical extraction | CLOSED_CONSOLIDATE_223 | Prompt2 AI Draft useful but self-test does not cover it; overlap contracts/prompts with #223 |
-| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
+| #225 | closed_unmerged | fix(authority): require formal assessment for CEFR transitions | CLOSED_DUPLICATE_OF_223 | canonicalization/contract/self-test blobs idênticos; workflow remove gates #223; CEFR literal mismatch e sem runtime witness |
 | #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
 
 ## Progresso verificável desta rodada
@@ -648,3 +648,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 7630199a4f73dfd3c225df75f25997b6aaf1d539; comentário publicado (ID 7982726892).
 - Diff altera contracts/prompts/self-test; não implementa novo teacher-review gate. Prompt2 permite AI Draft não autorizado, mas runPromptTwo mantém documentStatus=draft, authorityStatus=non_authoritative, implementationStatus=not_proven. Quatro workflows SUCCESS e Preview READY.
 - Self-test é idêntico ao da #223 e não testa o novo comportamento Prompt2. Fechada sem merge separado por overlap direto com #223; portar seletivamente AI Draft com teste integrado de draft/nonauthoritative e filtro published-only do learner dashboard. Draft, 44 ahead/175 behind, sem review.
+
+
+### Registro de encerramento operacional — PR #225
+- GitHub read-back: closed, merged=false, head 340a8953742b3b996d7a679bce7dea8242f46c6e; comentário publicado (ID 7982755515).
+- Os três arquivos de contrato/canonicalization/G2 self-test são idênticos aos da #223. O workflow #225 remove três gates da #223 (Teacher Intelligence, G2 canonical contract, Learning Narrative) e os substitui por um único G2 gate; cobertura menor. Fechada como duplicada.
+- O código comum tem bug: string CEFR `A1` vs `A1 — progressing toward A2` dispara transição apesar de `levelAssessment=no_change`; não há G2 runtime witness. Corrigir somente na #223 com normalização, fonte formal persistida e testes de Postgres descartável.
