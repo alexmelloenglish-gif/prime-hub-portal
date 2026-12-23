@@ -599,3 +599,6 @@ Não mergear apêndice na handoff histórica de 21/09. O fato válido foi verifi
 
 ### 2026-12-23 — auditoria PR #200
 Dependabot bump actions/upload-artifact v4→v7 em três workflows; quatro workflows exact-head SUCCESS e Preview READY reportado. Jobs usam ubuntu-latest e mantêm archive default, compatível com os paths atuais. Candidata a merge após rebase/sync e rerun exact-head. Recomenda-se pin SHA completo nos dois usos `@v7` para consistência; não é blocker funcional comprovado. Nenhum merge foi executado. Próxima PR: #201.
+
+### 2026-12-23 — auditoria PR #201
+Checkout v4→v7: cinco workflows passaram; Student Family Portfolio Supervision falhou no Generated Portfolio Drift gate. Checkout, geração e self-test passaram; o drift é no conteúdo gerado do Family Edition de Gustavo. Não alterar conteúdo de learner automaticamente para fazer Dependabot passar; reconciliar separadamente, depois rebase/rerun. Preview READY reportado. Nenhum dado foi alterado. Próxima PR: #202.
