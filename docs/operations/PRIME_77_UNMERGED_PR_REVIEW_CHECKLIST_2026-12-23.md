@@ -33,7 +33,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | revisão profunda pendente |
 | #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | revisão profunda pendente |
 | #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_65 |
-| #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | PENDING | revisão profunda pendente |
+| #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
 | #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
 | #73 | closed | Restore Portal do aluno button position | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **20/77 com destino registrado; 57/77 aguardam auditoria profunda.** (19 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **21/77 com destino registrado; 56/77 aguardam auditoria profunda.** (20 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61 e #64 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64 e #66 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,4 +206,16 @@ As PRs #59, #60, #61 e #64 foram auditadas individualmente e receberam decisão 
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#66**.
+- Próxima PR da fila: **#67**.
+
+## Fechamento da auditoria profunda — PR #66 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #66 | NÃO MERGEAR SEPARADAMENTE — WITNESS ABSORVIDO PELA #65 | PR fechada sem merge, head `ff0ce74a9378548aeed1bd97a1d76b71fcd2425e`, 4 arquivos: workflow Golden Runtime Witness, harness de 636 linhas, alias loader e schema-base descartável de 598 linhas. O workflow exato `36194719921` terminou SUCCESS e produziu artifact `golden-runtime-witness` (digest `sha256:626c8f38f54a0c9b284bb45d55d4ee40b3d6c934d11d12200a3cf998a53fb2fc`). O witness usou Postgres descartável, aplicou a migration compartilhada após materializar a baseline histórica, e registrou read-back de PipelineRun, Teacher Authority, canonical record, G3, G4, G5, Class Report, dashboard bridge, replay idempotente e manifesto; Production não foi tocada. Comentário de fechamento diz que o harness foi portado para a #65 e rerun no candidato integrado `1f704ab97ac858fbad54a01126f12293e6f39358`; #65 registra os dois runtime witnesses e rehearsal combinado de migrations SUCCESS. Os arquivos do harness/workflow existem na main atual. **Correção de privacidade importante:** o head histórico #66 continha identificador e e-mail de learner realistas (Gustavo/Carol); a versão atual na main foi sanitizada para `stu_runtime_witness_synthetic` e `golden.learner@invalid.test`, com etapa de redaction self-test no workflow. Não reintroduzir o head antigo nem dados reais em fixtures. |
+ 
+### Limites da prova da #66
+- O compare main...head é divergente (13 commits ahead / 448 behind); o delta é um harness de witness, não feature de produto.
+- A prova é de runtime isolado em banco descartável e não autoriza migration, replay ou escrita em Production.
+- A ausência do artifact JSON no repositório main é esperada: é evidência de execução anexada ao workflow, não fixture versionada. Não tratar 404 do caminho `artifacts/golden-runtime-witness.json` na main como falha do witness.
+- Próxima PR da fila: **#67**.
