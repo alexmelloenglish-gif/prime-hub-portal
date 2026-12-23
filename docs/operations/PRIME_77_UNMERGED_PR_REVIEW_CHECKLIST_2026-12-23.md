@@ -67,7 +67,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #199 | closed_unmerged | docs(ops): correct Machine and automatic-entry evidence | CLOSED_SUPERSEDED_OBSOLETE | apêndice em handoff histórico contém fallback/estado #192 falsos; ponto atual é autoridade |
 | #200 | closed_unmerged | chore(deps): bump actions/upload-artifact from 4 to 7 | CLOSED_CONSOLIDATE_200_204 | quatro workflows passaram; Preview READY; consolidar com #201–204 e pin SHA completo |
 | #201 | closed_unmerged | chore(deps): bump actions/checkout from 4 to 7 | CLOSED_NO_MERGE_PORTFOLIO_DRIFT | cinco workflows passaram; sexto falhou no drift Family Edition Gustavo; separar conteúdo do bump |
-| #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
+| #202 | closed_unmerged | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | CLOSED_CONSOLIDATE_200_204 | download v8.0.2 compatível; quatro workflows e Preview passam; workflow sobreposto |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
 | #205 | closed_unmerged | chore(deps): bump the npm-patch-and-minor group with 3 updates | CLOSED_NO_MERGE | updates razoáveis, mas branch antiga remove Prisma CLI fora do escopo; exact-head CI/Vercel falham |
@@ -602,3 +602,8 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 5b94fe6c0b61b721990a87bf0b347472f5ca2a63; comentário publicado (ID 7982541603).
 - Cinco workflows SUCCESS e Vercel Preview READY. O sexto falhou no Generated Portfolio Drift gate: generator alterou o Family Edition de Gustavo (narrativa, evidências, níveis e próximo passo). Isso não é falha do checkout v7; é alteração pedagógica real que exige revisão separada. Não sobrescrever portfólio como side effect de dependency bump.
 - Fechada sem merge; preservar checkout v7 no lote consolidado #200/#202/#203/#204, pinado por SHA completo, após rebase e resolução independente do drift familiar.
+
+
+### Registro de encerramento operacional — PR #202
+- GitHub read-back: closed, merged=false, head 9b24701ca7a992445b5fc8e7ed8d10f3fa30a4bb; comentário publicado (ID 7982552689).
+- Atualização download-artifact v8.0.2 por SHA completo compatível com o único caller (name/path; ZIP padrão); quatro workflows SUCCESS e Preview READY. Fechada sem merge separado porque sobrepõe `dependency-audit-auto.yml` com #200/#203/#204; consolidar actions após rebase e review. #201 permanece bloqueada por drift pedagógico independente.
