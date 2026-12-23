@@ -14,6 +14,13 @@ const progressStateSource = await readFile(new URL('lib/progress-states.ts', roo
 const progressBadgeSource = await readFile(new URL('components/dashboard/progress-state-badge.tsx', root), 'utf8')
 const progressTrackerSource = await readFile(new URL('components/dashboard/progress-tracker.tsx', root), 'utf8')
 const studentDataSource = await readFile(new URL('lib/student-data.ts', root), 'utf8')
+const journeyAccessSource = await readFile(new URL('lib/journey-access.ts', root), 'utf8')
+const learnerResolutionSource = await readFile(new URL('lib/learner-account-resolution.ts', root), 'utf8')
+const gustavoFamilyRoute = await readFile(new URL('app/journey/gustavo-5-lessons-7q4m9/page.tsx', root), 'utf8')
+const gustavoCheckInPage = await readFile(new URL('app/journey/gustavo-5-lessons-7q4m9/check-in/page.tsx', root), 'utf8')
+const gustavoCheckInApi = await readFile(new URL('app/api/journey/gustavo/check-in/route.ts', root), 'utf8')
+const claudioJourneyRoute = await readFile(new URL('app/journey/claudio-bittencourt/page.tsx', root), 'utf8')
+const gustavoPortfolioRoute = await readFile(new URL('app/portfolio/gustavo-7q4m9/page.tsx', root), 'utf8')
 
 assert.equal(italo.studentId, 'stu_fb5b64e3437e')
 assert.equal(italo.studentEmail, 'itallopires17@gmail.com')
@@ -185,6 +192,19 @@ assert.ok(!studentDataSource.includes('AI Class Report Draft'))
 assert.ok(!studentDataSource.includes('pipeline-draft-'))
 assert.ok(studentDataSource.includes("asString(profile?.dashboardSourcePolicy) !== 'authorized_repository_snapshot'"))
 assert.ok(studentDataSource.includes("reason: 'firestore_unavailable'"))
+
+
+assert.ok(journeyAccessSource.includes('resolveAuthorizedLearnerRelation'), 'journey access must use the persisted account-to-learner resolver')
+assert.ok(journeyAccessSource.includes("resolution.status === 'NOT_OBSERVABLE'"), 'unavailable authority source must fail closed')
+assert.ok(journeyAccessSource.includes("resolution.status !== 'AUTHORIZED'"), 'missing learner relation must fail closed')
+assert.ok(learnerResolutionSource.includes('userId: account.accountId'), 'learner relation lookup must bind to persisted account ID')
+assert.ok(learnerResolutionSource.includes("status: 'ACTIVE'"), 'only active account-to-learner relations may authorize')
+assert.ok(gustavoFamilyRoute.includes("['AUTHORIZED_ACCESS']"), 'Gustavo family journey must require responsible-adult authorization')
+assert.ok(gustavoCheckInPage.includes("['LEARNER_SELF']"), 'Gustavo check-in page must require learner self-access')
+assert.ok(gustavoCheckInApi.includes("['LEARNER_SELF']"), 'Gustavo check-in API must require learner self-access')
+assert.ok(claudioJourneyRoute.includes("['LEARNER_SELF']"), 'Claudio journey must require learner self-access')
+assert.ok(claudioJourneyRoute.includes('resolveJourneyAccess'), 'Claudio route must fail closed through persisted relation resolver')
+assert.ok(gustavoPortfolioRoute.includes('resolveJourneyAccess'), 'Gustavo portfolio route must require persisted relation')
 
 console.log('Student Dashboard Presentation Contract v1 self-test passed: NOW/RECENT/MEMORY + Eduarda pedagogical What Changed + learner-facing authority labels + hidden technical evidence language + preserved learning history.')
 
