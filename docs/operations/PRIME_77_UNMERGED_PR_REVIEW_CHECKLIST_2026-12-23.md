@@ -59,7 +59,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
 | #193 | closed_unmerged | Reconcile canonical manual witness with durable one-shot authorization | CLOSED_NO_MERGE_REBASE_REQUIRED | one-shot G6 witness passou em Postgres descartável; branch 352 behind; migration sem CHECK; fluxo HTTP não testado |
-| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | revisão profunda pendente |
+| #194 | closed_unmerged | docs: record Neon Production reconciliation — 2026-12-21 | CLOSED_SUPERSEDED_CONTENT_IN_MAIN | arquivo integralmente incorporado à main com provenance addendum; sem delta exclusivo |
 | #195 | open | fix(security): apply Lot H remediation to current main | PENDING | revisão profunda pendente |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | revisão profunda pendente |
@@ -538,3 +538,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 72974f525d5cccc9a5fbd30d53ef37c78d9b3388; comentário publicado (ID 7982406757).
 - Golden Runtime Witness, Agent Coordination Bus, Coordination Runtime Witness e Student Dashboard Contract SUCCESS; Preview DEPLOYED. Witness descartável provou consumo único sob concorrência, replay/source incorretos/expirados/overlong rejeitados e nenhum token bruto persistido. Neon Production read-only confirmou tabela ausente; nenhuma migration/token foi aplicada.
 - Não mergear head: 352 commits behind, draft, sem review; migration não tem CHECK constraints para metadados estáticos e docs afirmam incorretamente que o DB rejeita inserts inválidos; teste de serviço não cobre rota HTTP completa. Preservar mecanismo one-shot para rebase/recomposição, reconciliando #192/#206 e freeze #222. Nenhum source executado, Production alterada ou freeze removido.
+
+
+### Registro de encerramento operacional — PR #194
+- GitHub read-back: closed, merged=false, head bfa437fa359feae811037ab9f17e10d89575106e; comentário publicado (ID 7982421530).
+- A PR altera apenas `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`. O blob da main contém integralmente todo o conteúdo do head e acrescenta provenance addendum que declara a incorporação documental sem merge da PR e sem nova leitura Neon. Nenhum delta exclusivo; branch 350 commits behind, draft, sem review. Fechada como superseded; não mergear nem reaplicar.
+- O snapshot de 21/12 continua histórico. Uma rechecagem read-only em 23/12 confirmou a migration authority e seu checksum, mas não revalida todo o inventário do documento.
