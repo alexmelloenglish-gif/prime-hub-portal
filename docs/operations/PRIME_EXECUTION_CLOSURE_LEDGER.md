@@ -664,7 +664,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 45/77 PRs com decisão técnica final registrada; 32/77 aguardam revisão profunda. A #42 tem decisão técnica final e follow-ups abertos. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
+- 46/77 PRs com decisão técnica final registrada; 31/77 aguardam revisão profunda. A #42 tem decisão técnica final e follow-ups abertos. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
 - Próxima PR na fila: #193. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
@@ -717,3 +717,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #42: destino final — não mergear branch histórica em bloco; seis documentos preservados, contratos/Golden Witness mapeados, componente neutralizado na main, dados Eduarda/Louise reconciliados sem sobrescrita. Follow-ups: sinal visual azul de confirmação docente, testes Golden Witness, Awareness persistida e portabilidade Family Journey. Decisão técnica da PR não equivale a conclusão do produto.
 
 - Próxima PR da fila após as decisões #42/#59–#61: #193.
+
+- PR #193: não mergear como está; preservar one-shot source-bound e consolidar com #222. Quatro workflows exact-head SUCCESS, Golden Runtime Witness em Postgres descartável; Preview READY sem vínculo explícito ao SHA atual. Bloqueios: sem revogação/audit trail, sem binding authorized_by=requestedBy, migration sem CHECK constraints e token consumido antes do fetch Drive. Nada provisionado/executado. Próxima PR: #194.
