@@ -1430,12 +1430,12 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 31 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104 e #107.
+- 35 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110 e #111.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **32/77 com destino registrado; 45/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- **36/77 com destino registrado; 41/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
-- Próxima PR para auditoria individual: **#108**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
+- Próxima PR para auditoria individual: **#168**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
 
 ### Limites
 Nenhuma PR adicional foi mergeada ou fechada nesta rodada. Nenhum deploy, migration, Production write, Pipedream/wake activation, retry, ingestão, provisionamento ou alteração de dados foi executado. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não declarar concluídas as 77 auditorias até cada linha receber evidência e decisão própria.
@@ -1475,3 +1475,6 @@ A #104 foi superseded e absorvida pela #105 merged (`c7b63aad7f16b506d5856791dd2
 
 ### Decisão individual adicional — PR #107
 A #107 não deve ser mergeada separadamente: seus scripts npm são exclusivos úteis a preservar na #196. Os workflows exatos passaram, mas o Student Dashboard Contract da #107 não incluiu o privacy self-test. #196 adiciona esse gate, mas precisa receber os scripts npm e o conteúdo detalhado de escopo/aceitação da #100 antes do merge. Política ainda proposta, sem execução de retenção. Próxima PR: #108.
+
+### Decisões individuais adicionais — PRs #108–#111
+#108: não mergear o umbrella de 37 arquivos; preservar separadamente guard G6 da rota Gustavo e generic provider-health endpoint, ambos ausentes da main, e rejeitar documentação Item 8 que conflita com Issue #112. #109/#111: não mergear em paralelo; preservar seus witnesses/specs na consolidação com #110; ambos tiveram audit failure com 27 advisories de produção no snapshot de 06/11. #110: implementação central candidata, mas não mergear enquanto persistirem três findings P2 (recovery pós-G5, JSON newline do G6 artifact, status 500 para conflito de identity), sem escopo teacher→learner demonstrado e com dependency report-only que mostrou 3 critical/13 high. As quatro branches estão 253 commits atrás da main; #108 não tem workflow no head atual. Próxima PR: #168.
