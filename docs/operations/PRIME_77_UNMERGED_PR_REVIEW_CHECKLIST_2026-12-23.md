@@ -59,7 +59,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
 | #193 | open | Reconcile canonical manual witness with durable one-shot authorization | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CONSOLIDATE_WITH_222_AUTH_LIFECYCLE_GAPS |
-| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | revisão profunda pendente |
+| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE_REPORT_IN_MAIN_NO_BRANCH_MERGE |
 | #195 | open | fix(security): apply Lot H remediation to current main | PENDING | revisão profunda pendente |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **46/77 com decisão técnica final registrada; 31/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 46 `REVIEWED_FINAL_DISPOSITION` e 31 sem decisão final.
+- **47/77 com decisão técnica final registrada; 30/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 47 `REVIEWED_FINAL_DISPOSITION` e 30 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -451,3 +451,12 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 5. A #193 contém os mesmos freeze changes de #222 nos quatro caminhos de manual/retry/UI. Não manter duas cópias concorrentes: consolidar em uma só lane, preservando o endpoint one-shot como exceção explicitamente autorizada e mantendo as rotas ordinárias bloqueadas.
 
 **Destino:** manter #193 sem merge isolado; transportar a autorização one-shot para consolidação com #222 após implementar revogação/audit trail e binding de identidade. Migration continua não aplicada; nenhum token/linha foi provisionado; nenhum source foi executado; nenhuma Teacher Authority foi criada; nenhum merge/deploy/Production write ocorreu. Próxima PR: #194.
+
+
+## Fechamento da auditoria profunda — PR #194 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #194 | NÃO MERGEAR A BRANCH DOCUMENTAL — RELATÓRIO ÚNICO PRESERVADO NA MAIN | PR aberta/draft, head `bfa437fa359feae811037ab9f17e10d89575106e`, 4 commits/1 arquivo, compare 4 ahead/300 behind. Três workflows GitHub Actions no SHA exato SUCCESS (Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract); Vercel bot reportou Preview READY, sem necessidade de tratá-lo como Production. O único arquivo não existia na main e contém evidência detalhada que não estava no ponto único: 20/20 migrations finalizadas, 16/20 checksums verificados, quatro fontes históricas ausentes; 31 tabelas/424 colunas Production versus 27 modelos/373 campos Prisma; quatro tabelas físicas de autoridade sem modelos; 98/98 índices esperados presentes e 117 físicos; cinco triggers de autoridade habilitados; um candidate persisted sem review/canonicalization/projection; `transcripts.pipelineRunId` classificado como resíduo da migration expand-phase, com contraction ainda não localizada. O relatório foi copiado integralmente para `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` na main pelo commit `7e1e84963c8f551cfc9df01daacb7e5d1753a391`, com nota de proveniência e limite temporal. A PR original não precisa ser mergeada para preservar o relatório. |
+
+**Limite:** o documento é snapshot read-only de 21/12/2026; não é nova leitura do Neon em 23/12, não fecha T1/T2, não prova teacher lifecycle/E2E e não autoriza migration/DDL. Quatro hashes, contraction e nullability drift permanecem abertos. Nenhuma escrita Production ocorreu. Próxima PR: #195.
