@@ -1432,7 +1432,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
-- **48/77 com decisão técnica final registrada; 29/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
+- **49/77 com decisão técnica final registrada; 28/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1522,3 +1522,6 @@ O relatório Neon detalhado foi preservado integralmente na main em `docs/operat
 
 ### PR #195 — decisão técnica final
 A remediação Lot H continua necessária: main ainda usa OIDC 3.8.4/PostCSS antigo e não tem os overrides. Não mergear o head atual (5 ahead/185 behind); rebasear e revalidar. Quatro workflows exact-head passaram, npm ci passou. O artifact audit foi inspecionado: 8 moderate, 0 high, 0 critical (firebase-admin/Google Cloud/gaxios chain); o install log mostrou 19 moderate no tree completo, distinto do audit production-only. Vercel Preview rate-limited. #197 ainda mantém firebase-admin no script legado; não declarar zero vulnerabilidades. Nenhuma dependência foi alterada nesta revisão. Contagem: 48/77 decisões finais, 29 pendentes. Próxima PR: #196.
+
+### PR #196 — decisão técnica final
+Não mergear o head atual (8 ahead/189 behind). O inventário limitado e o self-test são úteis; 3 workflows exact-head SUCCESS. Porém, #196 e main não têm os scripts npm `privacy:inventory`/`privacy:inventory:self-test` existentes em #100/#107, e a consolidação deve preservar o critério de aceite e escopo detalhado de #100. A política de retenção permanece proposta, sem execução ou aprovação. Rebase, restauração dos scripts e revalidação necessários. Contagem: 49/77 decisões finais, 28 pendentes. Próxima PR: #197.
