@@ -1489,3 +1489,10 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - Correção transversal antes de reconsiderar qualquer uma: declarar Prisma CLI estável e alinhado com `@prisma/client` no manifest, regenerar lockfile consistente, preservar os comandos existentes e validar engines transitivas; rebasear e repetir todos os gates no mesmo SHA. Não elevar Node nem mudar para Prisma 8 como correção ad hoc.
 - **Próxima PR da fila: #209.**
 - Registros detalhados, com logs exact-head e destinos, estão na checklist individual. Escritas documentais realizadas somente no branch da PR #221; read-back confirmou os blobs. Main e Production não foram alteradas; nenhum merge, deploy, migration, write de banco, learner state ou freeze foi executado.
+
+
+## 2026-12-23 — encerramento da PR #208
+- PR #208 foi fechada sem merge após revisão individual completa. GitHub read-back confirmou `closed`, `merged=false`, head `ae22da13bc0bbf7d7cb40b200225155c2965497e`.
+- Fundamentação: lockfile remove Prisma CLI necessário; exact-head falha nos quatro workflows; Prisma 8 RC baixado implicitamente não aceita `prisma db push`; árvore inclui `@firebase/util@1.15.4` exigindo Node >=24.12 enquanto projeto declara Node 22.x; Vercel ERROR; PR divergida 1 ahead/194 behind e sem review aprovada. Comentário detalhado publicado na PR.
+- Esta decisão rejeita a implementação da PR, não a atualização futura do Firebase Admin. Uma nova PR deverá corrigir Prisma/lockfile, resolver compatibilidade de engines e passar os gates no mesmo SHA.
+- Checklist e ponto de retorno atualizados neste branch documental; próximo item nominal #209.
