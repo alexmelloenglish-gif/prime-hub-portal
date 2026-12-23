@@ -1649,3 +1649,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #199
 - PR #199 fechada sem merge; read-back confirmou closed/merged=false, head 3f07b7a88af9c0b3ae1ad2ffe1f5375a51c03c99. Comentário publicado.
 - Apêndice de handoff histórico foi rejeitado por afirmar fallback de transcript inexistente na main e estado incorreto da #192. O code path webhook/cron quando freeze false é verdadeiro, mas não prova execução Production; freeze permanece true. Não copiar o apêndice; ponto único atual permanece autoridade.
+
+
+## 2026-12-23 — encerramento da PR #200
+- PR #200 fechada sem merge próprio; read-back confirmou closed/merged=false, head 25f8a71712ca8c09ecc7792b45398f39bd1614b8. Comentário publicado.
+- Upload-artifact v7 compatível com uso atual (archive default ZIP; glob múltiplo no Golden); quatro workflows SUCCESS e Preview READY. Consolidar com #201–#204 em um lote, pinando todos os actions por SHA completo e reexecutando os gates no mesmo SHA.
