@@ -1659,3 +1659,13 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #201
 - PR #201 fechada sem merge; read-back confirmou closed/merged=false, head 5b94fe6c0b61b721990a87bf0b347472f5ca2a63; comentário publicado.
 - Cinco workflows SUCCESS e Preview READY; o sexto falhou no Generated Portfolio Drift gate. O generator alterou material pedagógico do Family Edition de Gustavo; requer revisão de evidência/owner, não pode ser absorvido automaticamente num bump de checkout. Preservar checkout v7 no lote #200/#202/#203/#204 e resolver portfólio separadamente.
+
+
+## 2026-12-23 — read-back final desta rodada: #230 CI e estado real da PR #221
+
+- PR #230, SHA exato 3105b341688821e014526b21be19afeb7708aa43: **3/3 workflows GitHub Actions SUCCESS** — Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness. Isto fecha a validação GitHub desta fatia; não prova Preview nem Production.
+- A tentativa de verificar deployment/Preview #230 via Vercel não foi autorizada pelo escopo da equipe prime-digital-hun-dasboard (403). Portanto Preview permanece **NÃO VERIFICADO**; não houve criação de deployment, reautorização ou alteração de projeto.
+- PR #229 SHA 6f7ba2c6f553c3a9ceba991a964b34db8af981c3: nenhuma workflow run foi retornada na consulta exact-head mais recente; CI integrado continua NÃO VERIFICADO. O guard isolado permanece PASS.
+- Após as atualizações documentais, a própria PR #221 avançou para head eb82fff779f15084f1695d18980154f026487e88. Compare contra main acc5799ad9676ca42fd0fd92477e9b3be1258a94: diverged, **200 commits ahead / 175 behind**, merge base 5a2626109c615cb6e5679024e587552345e2662a. Não mergear esta branch como está; manter o registro de auditoria e exigir port/rebase documental controlado.
+- Contagem viva permanece 152 totais: 71 merged + 81 não mergeadas (66 autorais + 15 Dependabot), 34 abertas e 47 fechadas sem merge.
+- Nenhum merge, deployment, Production/Neon write, migration, learner-data mutation, retry, ingestion, Teacher Authority action ou unfreeze ocorreu. Fase 0 e Fase 1 continuam abertas.
