@@ -192,3 +192,29 @@ for (const filename of fs.readdirSync(path.join(root, 'data/students')).filter(n
   profiles++
 }
 console.log(`Canonical document -> dashboard projection: PASS (${profiles} student profiles; identity, action metadata, deduplication, temporal boundaries and Rafael display curation)`)
+
+
+// PR42: reconciliation replay idempotency and source immutability.
+const pr42AttendanceSnapshot = JSON.stringify(student.attendanceOverview)
+const pr42AttendanceFirst = reconcileAttendanceForProjection(student)
+const pr42AttendanceSecond = reconcileAttendanceForProjection({ ...student, attendanceOverview: structuredClone(student.attendanceOverview) })
+assert.deepEqual(pr42AttendanceSecond, pr42AttendanceFirst, 'Attendance reconciliation must be deterministic across repeated runs')
+assert.equal(JSON.stringify(student.attendanceOverview), pr42AttendanceSnapshot, 'Attendance reconciliation must not mutate source data')
+
+const pr42ReportsSnapshot = JSON.stringify(student.classReports)
+const pr42ReportsFirst = reconcileClassReportsForProjection(student.classReports)
+const pr42ReportsSecond = reconcileClassReportsForProjection(structuredClone(student.classReports))
+assert.deepEqual(pr42ReportsSecond, pr42ReportsFirst, 'Class Report reconciliation must be deterministic across repeated runs')
+assert.equal(JSON.stringify(student.classReports), pr42ReportsSnapshot, 'Class Report reconciliation must not mutate source data')
+
+const pr42AttendanceDuplicates = [
+  { ...student.attendanceOverview[0], id: 'attendance-view-a', lessonId: 'pr42-stable-lesson' },
+  { ...student.attendanceOverview[0], id: 'pipeline-view-b', lessonId: 'pr42-stable-lesson' },
+]
+assert.equal(reconcileAttendanceForProjection({ ...student, attendanceOverview: pr42AttendanceDuplicates }).length, 1, 'Stable canonical lesson identity must deduplicate distinct view IDs')
+
+const pr42ReportDuplicates = [
+  { ...student.classReports[0], id: 'report-view-a', lessonId: 'pr42-stable-lesson' },
+  { ...student.classReports[0], id: 'report-view-b', lessonId: 'pr42-stable-lesson' },
+]
+assert.equal(reconcileClassReportsForProjection(pr42ReportDuplicates).length, 1, 'Stable canonical lesson identity must deduplicate distinct report IDs')
