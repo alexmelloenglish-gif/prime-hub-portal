@@ -1596,3 +1596,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - Destino: manter aberta/draft como candidata a merge após rebase e review; não operacionalizar a política. Head `387b874030bf9a9a2c419f8e104270b862aaf76f`, 8 ahead/230 behind. Comentário publicado.
 - Inventário limitado a git ls-files, padrões de e-mail/Google Docs e output só agregado; explicitamente não é DLP abrangente. Três workflows SUCCESS e Vercel Preview READY. Workflow da main preservado com um step novo.
 - Retenção 12/24 meses, 90 dias áudio, 180 dias eventos é PROPOSTA NÃO APROVADA; nenhum TTL, deletion, anonymization, migration, job ou write. Rebase/review e gates no mesmo SHA antes do merge.
+
+
+## 2026-12-23 — encerramento da PR #197
+- PR #197 fechada sem merge; read-back confirmou closed/merged=false, head 2c43edc9c7b360c816e01e9580abce8915407a74. Comentário publicado.
+- A remoção Firebase Admin/Firestore é válida, mas a branch está 230 commits behind e foi substituída pela #230 sobre main atual. #230 ainda herda bloqueios de provenance: PortfolioProjection sem vínculo a Class Report publicado, mistura de itens Neon/snapshot sem origem por item, ausência de estado mixed e tratamento incorreto de falha parcial de consulta. Corrigir e validar na #230; não usar #197 isoladamente.
+- Preservar script de manutenção Firestore e dependência; nenhuma credencial, Firestore, Neon, Production ou freeze foi alterado.
