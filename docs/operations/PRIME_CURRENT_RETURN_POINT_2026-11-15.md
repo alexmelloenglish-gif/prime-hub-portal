@@ -1479,3 +1479,13 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - **Próxima PR na fila nominal: #208.** Prosseguir com diff, ancestry, main atual, sucessoras/sobreposições, comentários/reviews, workflows exact-head e destino individual. Não tratar os manifests 77/77 como revisão semântica completa.
 - Estado de segurança inalterado: nenhuma PR mergeada/fechada por esta auditoria; nenhuma alteração em Production, Neon, banco, migrations, secrets, dados de alunos ou `PIPELINE_AUTOMATION_FROZEN`.
 - Esta atualização foi gravada no branch documental `docs/prime-repository-reconciliation-2026-12-22` da PR #221 e submetida a read-back; não foi mergeada na main.
+
+
+## 2026-12-23 — auditoria individual das PRs #207 e #208
+
+- Checklist avançada com decisões profundas para #207 e #208; ambas permanecem abertas e **não devem ser mergeadas como estão**.
+- #207 (Lucide 0.344.0 → 1.94.0): além do bump, o lockfile remove Prisma CLI 5.22.0. Os workflows exact-head falharam: TypeScript sem tipos Prisma gerados; Golden/Coordination tentaram baixar Prisma 8.0.0-rc.46, incompatível com o comando `prisma db push`; audit high/critical; Vercel ERROR. Head `4a973bf7...`, 1 ahead / 193 behind da main consultada.
+- #208 (Firebase Admin 13.8.0 → 14.7.0): repete a remoção do Prisma CLI e as mesmas falhas de TypeScript/witnesses; adicionalmente, a resolução trouxe `@firebase/util@1.15.4` exigindo Node >=24.12.0 enquanto o projeto/runner usa Node 22.24.0 (EBADENGINE). Audit high/critical; Vercel ERROR. Head `ae22da13...`, 1 ahead / 193 behind.
+- Correção transversal antes de reconsiderar qualquer uma: declarar Prisma CLI estável e alinhado com `@prisma/client` no manifest, regenerar lockfile consistente, preservar os comandos existentes e validar engines transitivas; rebasear e repetir todos os gates no mesmo SHA. Não elevar Node nem mudar para Prisma 8 como correção ad hoc.
+- **Próxima PR da fila: #209.**
+- Registros detalhados, com logs exact-head e destinos, estão na checklist individual. Escritas documentais realizadas somente no branch da PR #221; read-back confirmou os blobs. Main e Production não foram alteradas; nenhum merge, deploy, migration, write de banco, learner state ou freeze foi executado.
