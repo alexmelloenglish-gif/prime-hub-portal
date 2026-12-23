@@ -86,7 +86,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #220 | closed_unmerged | fix(authority): make canonical teacher decisions atomic and payload-bound | CLOSED_NO_MERGE_TESTS_REQUIRED | CAS bem desenhado, mas apenas self-test estrutural; falta teste transacional/concurrency e escopo teacher |
 | #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
 | #222 | open_draft | fix(safety): enforce operational freeze on ordinary manual run and retry routes | REVIEWED_FINAL_DISPOSITION | finding real; 3 workflows passam; keep open como candidata após teste de rota 503/zero side effect, rebase, Preview e review |
-| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | revisão profunda pendente |
+| #223 | open_draft | restore: recover PRIME pedagogical and Portfolio vNext work | REVIEWED_FINAL_DISPOSITION | candidata única para #30/#42/#46/#52; 4 workflows passam; bloqueios source/attendance, CEFR mismatch, ObservationDebt e sem Preview |
 | #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | revisão profunda pendente |
 | #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
 | #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
@@ -632,3 +632,13 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Finding confirmado na main: `PIPELINE_AUTOMATION_FROZEN=true`, mas endpoints ordinários manual/retry e Server Action não verificavam freeze; inbox mostrava Process. PR adiciona 503 no API, redirect na action e esconde botão; sourceFileId obrigatório permanece.
 - Três workflows exact-head SUCCESS; Vercel CANCELED, sem Preview. Self-test é estrutural; falta teste de rota/ação que prove 503/redirect e zero chamadas ao worker/retry/Drive. Destino: manter como candidata de segurança, não mergear head atual; rebase, teste dinâmico, Preview e review.
 - Nenhum run, retry, ingestão, migration, Production write, deploy, dado de aluno ou mudança do freeze executada.
+
+
+### Fechamento da auditoria individual — PR #223
+- GitHub permanece OPEN/DRAFT; head `1aa37e682c89df677125242aa4bbc49f16cfad61`, 43 commits ahead / 175 behind; sem review. Comentário publicado (ID 7982685991).
+- Quatro workflows exact-head SUCCESS. Vercel Preview não verificado no SHA atual (rate limit); Preview READY citado pertence a SHA anterior.
+- Recuperação de #30/#42/#46/#52 é valiosa e concentrada; manter branch como candidata única, não mergear head atual.
+- Neon read-only confirmou transcript Cláudio `cmtcalwpt000219r457hlsba9`, 93.426 chars, sourceFileId/Drive ID e identityVerified/triageStatus; pipeline run falhou Gemini 403. `effectiveAt` nulo, `recordedAt` 19/08, sem attendance metadata e sem AttendanceRecord em 17/08; data/presença precisam de prova independente. `primaryReplayIncluded` contradiz replay ainda pendente.
+- G2: package Gustavo V2 envia `CEFR A1 — progressing toward A2` contra último canonical `CEFR A1`, com `levelDecision=no_change`; comparação literal dispara formal assessment guard e rejeita payload. G2 runtime proof não testa essa regra; helper/teste permite assessmentProcess sem assessmentReference, enforcement real exige sourceReference formal_assessment. Falta também escopo de teacher→learner.
+- ObservationDebt permite TESTED_PARTIAL fechar sem successor e evidenceRefs blank; helpers não persistem. Prompt non-lossy é instrução/static test, falta fixture runtime.
+- Dependency Audit artifact ainda reporta 2 critical/15 high; scripts-only detector não é remediação. Corrigir, rebase, 4 workflows + Preview + review no mesmo SHA. Nenhum replay/canonicalization/CEFR/Production write.
