@@ -743,3 +743,13 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #204: candidata após rebase/consolidação com #200–#203. github-script v9 compatível com o script atual (node:fs/crypto e github/context injetados; sem require('@actions/github')); quatro workflows SUCCESS. Family Portfolio drift bloqueia o lote. Próxima PR: #205.
 
 - PR #205: não mergear. Quatro workflows FAILURE, Vercel ERROR; audit artifact: 2 critical/10 high/12 moderate/1 low. Prisma CLI ausente leva npx a baixar Prisma 8 RC e quebra `db push`; TS também falha com muitos TS7006/TS2339. Preservar bumps úteis e consolidar com #195/Prisma CLI 5.22.0. Próxima PR: #206.
+
+### 2026-12-23 — reconciliação do novo relatório de status da PR #42
+
+Baseline da auditoria PR42: `main` `80d66cb9d015aa3871ea4a26fd1c1478144160af`; o read-back remoto atual é `6e3529ecc556c73b82e11091cd3f9fce675645e6`, com decisões até #205 e próxima PR #206. O histórico entre esses baselines é documental; a comparação detalhada da #42 continua delimitada ao snapshot auditado, sem alegar nova revisão de runtime/Preview. Snapshot remoto de #221/#223–#227, heads/checks e limites está detalhado na matriz `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. Os seis documentos de proveniência estão na main e seus blobs conferem com #223 e com os caminhos originais de #221; #221 reapresenta cópias redundantes.
+
+A #227 tem três workflows exact-head SUCCESS e melhora o gate da rota familiar via `getStudentDashboardState`; a `main` ainda usa sessão mais um perfil JSON fixo. Checks e self-tests locais não provam autorização em sessão real, todos os casos negativos, Preview, Production ou cobertura executável completa dos dez cenários Golden Witness ainda pendentes. O Preview atual não foi revalidado.
+
+Prioridade atual por orientação do proprietário: concluir Fase 0/Fase 1 do inventário e da reconciliação histórica, sem iniciar frente funcional. A cópia do Return Point lida na branch #221 relata 77 PRs, 33 branches sem PR e sobreposição #223–#226; esses itens ainda são entradas a reconciliar, não estado canônico confirmado. Próxima ação: validar read-only o manifesto e branches contra GitHub/main, mapear commits/deltas/ancestry/sucessoras e consolidar as sobreposições; completar o mapa requisito→main→teste→runtime. Após essas fases, retomar a fila sequencial a partir da PR #206, somente como auditoria. A revisão de autorização/#227 fica adiada até a prioridade Fase 0/Fase 1 avançar.
+
+Nenhum merge, deploy, migration, banco/Production write, learner real ou alteração do freeze ocorreu. Checkpoint documental; os follow-ups de produto continuam abertos. Ponto único de retomada: `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.

@@ -273,3 +273,33 @@ A leitura atual de main confirmou que components/dashboard/student-dashboard-pri
 Follow-ups que continuam abertos no produto: (1) restaurar um sinal visual azul para teacher-validated/portfolio-confirmed sem expor labels internos; (2) completar os testes executáveis dos 15 critérios Golden Witness; (3) materializar/provar lifecycle persistido de Awareness; (4) validar segunda configuração Family Journey com contrato compatível com JourneyPresentationConfig; (5) fechar a verificação de equivalência de trackers/objetivos por lessonId para Eduarda/Louise. Nenhum desses pontos autoriza alterar learner data sem revisão e aprovação próprias.
 
 A #42 recebe decisão técnica final na fila das 77 PRs. Isso não fecha os follow-ups do produto nem certifica runtime/Production. Nenhum merge da branch histórica, learner write, migration ou deploy foi executado.
+
+
+## 11. Reavaliação do novo relatório de status — 2026-12-23
+
+**Snapshot de leitura:** `main` em `80d66cb9d015aa3871ea4a26fd1c1478144160af`; consulta read-only às PRs e aos check-runs do GitHub em 23/12/2026. O relatório local `PR42_reavaliacao_plano_apos_anexo_2026-12-23.md` e o texto de status anexado foram confrontados com essa revisão, não com o snapshot anterior `e651df0...`.
+
+### Achados corrigidos e confirmados
+
+- **Proveniência:** a afirmação do anexo de que os seis documentos não estavam na `main` está desatualizada e incorreta para o snapshot corrente. Os seis estão em `docs/architecture/provenance/pr-42-2026-09-20/`. Os seis blobs são idênticos entre `main`, #223 no destino `provenance/` e #221 nos caminhos históricos originais. Portanto, a #221 reapresenta cópias exatas nos caminhos antigos; não se deve reintegrá-las nem duplicar a proveniência. A #223 também contém a cópia arquivada já presente em `main`.
+- **PR #42:** GitHub confirma CLOSED / UNMERGED desde 25/09/2026, head `520e22d836ffe719a413c0a4213efbf6f0f8bff2`. Isso mantém a decisão documental vigente: não integrar o branch histórico em bloco; preservar e incorporar seletivamente.
+- **PR #221:** OPEN / DRAFT / UNMERGED, head `bca11a3e2864576f4e86ffb7f1c46dfe052add52`, base declarada `5a2626109c615cb6e5679024e587552345e2662a`; nenhum check-run listado nesta consulta. O branch ainda contém os seis arquivos sob os caminhos históricos originais. Não é prova de que faltem na `main`.
+- **PR #223:** OPEN / DRAFT / UNMERGED, head `1aa37e682c89df677125242aa4bbc49f16cfad61`, base declarada `5a2626109c615cb6e5679024e587552345e2662a`; cinco check-runs: quatro SUCCESS e um SKIPPED (`Upsert high/critical dependency issues`). A existência dos checks não autoriza merge nem prova Preview/runtime.
+- **PR #224:** OPEN / DRAFT / UNMERGED, head `7630199a4f73dfd3c225df75f25997b6aaf1d539`, base declarada `5a2626109c615cb6e5679024e587552345e2662a`; três check-runs SUCCESS (Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract).
+- **PR #225:** OPEN / DRAFT / UNMERGED, head `340a8953742b3b996d7a679bce7dea8242f46c6e`, mesma base declarada; três check-runs SUCCESS (Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract).
+- **PR #226:** OPEN / DRAFT / UNMERGED, head `17de07fe5c1e24ddc9261813a26f532c68be7635`, mesma base declarada; quatro check-runs SUCCESS, um FAILURE (`Read-only production dependency audit`) e um SKIPPED (`Upsert high/critical dependency issues`). O FAILURE impede descrever o conjunto como verde.
+- **PR #227:** OPEN / DRAFT / UNMERGED, head `189c35c98be1423d2dd0cd8f5eef836411246c22`, base declarada `5a2626109c615cb6e5679024e587552345e2662a`; Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness estão SUCCESS. Os três checks não constituem prova de sessão autenticada real nem de Preview visual.
+
+### Revisão da alegação funcional da #227
+
+Na `main` observada, a rota exige sessão, mas importa um JSON fixo (`carolvdrummond-gmail-com.firestore.json`, atribuído na página à jornada de Gustavo), parseia esse perfil e não resolve uma relação ativa conta→learner antes de compor a projeção. No head #227, a página chama `getStudentDashboardState(session.user)` e falha fechada se não houver acesso, estudante ou correspondência com o `studentId` esperado. Isso é uma melhoria relevante de boundary no código, não uma certificação de toda a autorização: a revisão estática e os self-tests não substituem casos de integração/ sessão nem confirmação do Preview.
+
+Na cópia descartável do head #227 foram executados anteriormente `young-learner-journey-projection-self-test.mjs`, `npm run student-dashboard:self-test` e `npm run canonical:validate:strict`; resultados PASS, com zero erros e dois avisos preexistentes relativos a Rafael no validador estrito. Esse resultado é local/sintético. A tabela de testes no texto de status anexado está sem resultados individuais; não usá-la como evidência adicional. O bloqueio de Vercel/Preview descrito no anexo não foi revalidado nesta consulta e, portanto, fica registrado como relato do snapshot do anexo, não como status externo atual confirmado.
+
+### Decisão e próximo passo da frente #42
+
+À luz da orientação mais recente do proprietário, a prioridade é concluir Fase 0 e Fase 1 da recuperação histórica antes de iniciar qualquer frente funcional. Os três documentos lidos pelo proprietário estão na branch #221 (head `bca11a3e2864576f4e86ffb7f1c46dfe052add52`), não na `main`; seus snapshots de 77 PRs, 33 branches e sobreposição #223–#226 são insumos a reconciliar, não estado canônico automaticamente confirmado. A própria branch contém afirmações já superadas nesta leitura sobre proveniência ausente na `main` e CI da #227 pendente.
+
+**Próxima ação executável:** continuar a reconciliação read-only do inventário da Fase 0 — validar contra fontes atuais o manifesto das 77 PRs e as 33 branches sem PR, mapear ancestry/sucessoras e consolidar os deltas #223–#226 — e então seguir a fila canônica sequencial a partir da #196, somente como auditoria de conteúdo/diff, sem implementar ou integrar. A Fase 1 permanece aberta até mapear requisito→main→teste→runtime. A revisão específica de autorização da #227 e seus testes sintéticos ficam adiados até o fechamento das prioridades Fase 0/Fase 1. Não fazer merge, deploy, acesso a learner real ou escrita Production.
+
+Os dez critérios Golden Witness indicados nas seções anteriores continuam sem cobertura executável completa; os checks da #227 e o replay puro não os fecham. Permanecem também os follow-ups de Awareness persistida, portabilidade Family Journey e mapeamento semântico por lessonId, mas não são a próxima frente enquanto Fase 0/Fase 1 tiverem prioridade exclusiva. Nenhum código, JSON de aluno, banco, migration, Production ou freeze foi alterado nesta revisão documental.
