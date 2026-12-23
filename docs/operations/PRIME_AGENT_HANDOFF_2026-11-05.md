@@ -587,3 +587,6 @@ A remediação Lot H é necessária, mas o head atual está 185 commits atrás d
 
 ### 2026-12-23 — auditoria PR #196
 O inventário limitado e o self-test passam em 3 workflows exact-head, mas a branch está 189 commits atrás. O head e a main não contêm os scripts npm privacy:inventory e privacy:inventory:self-test que existem em #100/#107; o workflow chama node diretamente e não os substitui como interface operacional. Preservar também o critério de aceite e escopo mais completo de #100. A política de retenção continua proposta, sem aprovação nem execução. Rebasear, restaurar scripts npm e revalidar. Próxima PR: #197.
+
+### 2026-12-23 — auditoria PR #197
+#197 é a sucessora funcional estreita de #169 para remover Firestore do dashboard runtime e expor current/historical/unavailable data status. Três workflows exact-head passaram; Preview rate-limited. Não mergear o head 193 commits atrás; rebase e revalidação necessários. Preservar snapshots históricos e o script separado scripts/upsert-student-firestore.mjs, que ainda usa Firebase Admin para upsert; não remover a dependência enquanto o script existir. Nenhuma escrita Firestore/Neon/Production ou learner foi feita. Próxima PR: #198.
