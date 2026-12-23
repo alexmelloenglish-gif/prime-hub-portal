@@ -467,3 +467,12 @@ Esta nota registra a entrega mais recente sem transformar este handoff históric
 - Nenhum push, deploy, migration, escrita em Production, reprocessamento de aluno ou descongelamento de automação foi realizado.
 
 Para a retomada seguinte, ler primeiro o ponto único e usar a matriz `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. Não procurar no Drive os seis documentos históricos já recuperados e validados; qualquer reconciliação de Drive deve permanecer investigação separada e explicitamente 1:1 quando aplicável.
+
+
+---
+
+## 2026-12-23 — CORREÇÃO HISTÓRICA DO STATUS DE PUBLICAÇÃO DA PR #42
+
+A nota de 23/12 acima registrou corretamente os testes e a implementação, mas ficou desatualizada quanto ao estado de publicação. **Correção:** os commits foram publicados em `origin/main`; o HEAD atual consultado é `50f1ced65ac428538315efeb2de1a1ed2a59fa6b`, e a tag anotada `v1.0.0` aponta para esse mesmo commit (tag sem assinatura). A frase anterior “Commit local” / “Nenhum push” é uma fotografia pré-publicação e não descreve o estado atual.
+
+Este handoff continua sendo histórico. Para estado, bloqueios e próxima ação, usar exclusivamente `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. A matriz técnica é `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`; a reconciliação de Drive é separada em `docs/architecture/PR42_DRIVE_RECONCILIATION_2026-12-23.md`. Não criar um segundo handoff/ponto de retorno nem copiar para cá o estado corrente inteiro.
