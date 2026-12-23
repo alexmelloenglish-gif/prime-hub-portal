@@ -664,9 +664,9 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 43/77 PRs com decisão técnica individual registrada; #42 segue encerrada por orientação do proprietário e não conta como auditoria técnica. 33 PRs ainda aguardam auditoria profunda.
+- 44/77 PRs com decisão técnica individual registrada; #42 segue encerrada por orientação do proprietário e não conta como auditoria técnica. 32 PRs ainda aguardam auditoria profunda.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
-- Próxima PR na fila: #192. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
+- Próxima PR na fila: #193. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
 - PR #64: não mergear separadamente; Phase 2 absorvida pela #65. Workflow exato SUCCESS e witness isolado #68 SUCCESS; nenhum Production touch. Código/migration Phase 2 presentes na main. Próxima PR: #66.
@@ -698,3 +698,5 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - PR #168: não mergear; duplicata exata da #177, superseded pela lane #195 baseada em main mais recente. #195 ainda Draft, Preview rate-limited e 8 moderate em produção; aguarda auditoria própria. Próxima PR: #169.
 
 - PRs #169–#178: #169/#170 não mergear; #170 false-current corrigida na #178; #169 delta audit gate não adotar sem política. #171 stale docs, #175 diagrama único candidato após rebase, #176 freeze duplicado por #222, #177 duplicata #168, #178 provenance/admin labels úteis mas stale e com raw-body fallback/return point concorrente. Main ainda contém Firebase Admin runtime/writer. Próxima PR: #192.
+
+- PR #192: não mergear separadamente; fail-closed sourceFileId canônico absorvido pela #206 merged. Self-test confirma remoção do raw-body fallback. Nenhuma execução/unfreeze. Próxima PR: #193.
