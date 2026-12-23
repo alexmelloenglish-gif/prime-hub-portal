@@ -70,7 +70,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
-| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
+| #205 | closed_unmerged | chore(deps): bump the npm-patch-and-minor group with 3 updates | CLOSED_NO_MERGE | updates razoáveis, mas branch antiga remove Prisma CLI fora do escopo; exact-head CI/Vercel falham |
 | #207 | closed_unmerged | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
 | #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
 | #209 | closed_unmerged | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | CLOSED_NO_MERGE | Prisma CLI removido; exact-head CI falha; API getVercelOidcToken requer teste específico em nova PR |
@@ -499,3 +499,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 0802035e99c452d7b44f624373f08089d860a0be; comentário publicado (ID 7982281686).
 - Razão: tailwind-merge 3.7.3 suporta Tailwind CSS 4.0–4.3; projeto permanece em Tailwind CSS 3.4.17, para o qual o mantenedor indica tailwind-merge 2.6.0. Lockfile remove Prisma CLI; quatro gates exact-head falham e Vercel não passou. Sem review aprovada; branch 1 ahead/194 behind.
 - Próxima PR nominal: #216.
+
+
+### Registro de encerramento operacional — PR #205
+- GitHub read-back: closed, merged=false, head 1165a1c6c3cc322c910249c5a6bc005dd60c5df4; comentário publicado (ID 7982297724).
+- Decisão: rejeitar esta implementação, preservando os updates de sharp 0.35.6, autoprefixer 10.7.1 e postcss 8.5.35 para nova PR sobre main atual. O diff também remove Prisma CLI e lockfile; quatro gates exact-head e Vercel falham; branch 1 ahead/194 behind. Não há incompatibilidade de major comprovada nos três updates anunciados; o bloqueio é a remoção não relacionada do Prisma CLI e a base obsoleta.
+- A sequência nominal da checklist salta de #215 para #217; #216 não consta do conjunto auditado e o endpoint GitHub para #216 retorna 404. Próximo item listado: #217.
