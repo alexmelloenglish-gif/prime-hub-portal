@@ -529,3 +529,21 @@ Snapshot corrigido: 148 PRs totais; 133 autorais (71 merged, 31 abertas, 31 fech
 A Fase 0 ainda não está fechada: falta ler e comparar semanticamente todos os patches, mapear commits exclusivos/ancestry/sucessoras, comparar as 33 branches órfãs com main e entre si, e ampliar a matriz para cada requisito independente. A Fase 1 ainda não está fechada: main/test/runtime não estão mapeados para todos os requisitos.
 
 Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #225 repete o guardrail CEFR da #223; #226 repete módulos de ObservationDebt/self-correction e parte dos gates; #224 contém delta não-lossy que precisa ser preservado. Não mesclar nem fechar antes da consolidação e checks no SHA final.
+
+
+## 2026-12-23 — PR42-RECOVERY-01 — arquivo histórico e primeira correção funcional
+
+**Status:** IN PROGRESS — documentação reconciliada; primeira correção funcional em CI.
+
+**Evidência:**
+- Matriz específica: `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`.
+- Seis documentos históricos preservados em `docs/architecture/provenance/pr-42-2026-09-20/` na branch #223, head `1aa37e682c89df677125242aa4bbc49f16cfad61`. Blobs de origem/destino conferidos; README registra que a pasta ainda não está na main.
+- PR #227, head `b19f665e42c4623104314cc885310fbf8e26183d`: layout data-driven, rota familiar fail-closed via resolver de acesso canônico, teste estrutural e replay puro da reconciliação de projeção.
+- O pacote `package.json` foi restaurado exatamente ao conteúdo da main; o novo teste está conectado diretamente ao workflow Student Dashboard Contract.
+
+**Limites / não encerrado:**
+- CI do head atual #227 ainda não foi confirmado.
+- Teste adicionado cobre determinismo, não mutação e deduplicação na fronteira de projeção; não cobre idempotência end-to-end de ingestão/escrita/retry/read-back.
+- Family Journey de cinco seções, executor independente cego, Awareness lifecycle persistido e isolamento de comunicação ainda não comprovados.
+- Critérios Golden Witness 4–8, 10 e 13–15 continuam pendentes de cenários próprios; demais critérios também não formam uma suíte completa.
+- Nenhum merge, deploy, Production write, migration, ingestion, retry ou unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
