@@ -733,3 +733,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #199: não mergear apêndice em handoff histórica. Code-path atual confirmado: webhook/cron chamam reconcileDriveTranscripts quando freeze=false; com freeze=true, webhook reconhece sem executar e cron 503. Manual route exige sourceFileId e não tem parseTranscriptPayload. Não é prova de runtime. Próxima PR: #200.
 
 - PR #200: candidata a merge após rebase e rerun exact-head. Atualiza upload-artifact v4→v7 em três workflows; quatro checks SUCCESS, Preview READY reportado, runners ubuntu-latest, archive default. Recomendar pin SHA nos dois `@v7`. Nenhum merge executado. Próxima PR: #201.
+
+- PR #201: não mergear até resolver Family Portfolio generated drift. Cinco workflows SUCCESS, um FAILURE no drift gate; checkout v7 e self-test passaram. O generator altera o Family Edition de Gustavo; não regenerar conteúdo learner automaticamente como parte do bump. Revisão própria, rebase e rerun. Próxima PR: #202.
