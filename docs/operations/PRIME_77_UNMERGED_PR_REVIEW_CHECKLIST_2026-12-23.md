@@ -19,9 +19,9 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #20 | closed | docs: partial pilot evidence audit — not Diego/Eduarda proof source | REVIEWED_DIFF_AND_MAIN_DELTA | Important evidence governance and longitudinal pilot records; verify which docs/tests remain in current main and preserve claim boundaries. |
 | #30 | closed | fix(pipeline): make rigorous pedagogical extraction the default path | REVIEWED_DIFF_AND_MAIN_DELTA | Non-lossy extraction fields/prompts remain relevant; reconcile with #223/#224 and current pipeline before disposition. |
 | #35 | closed | Phase 3: Young Learner access — Gustavo/Carol + Eduarda/Michelle | REVIEWED_DIFF_AND_MAIN_DELTA | Contains authorized account-learner relation contracts and provisioning scripts; compare with G6 current relation model; provisioning script is not authorization to run. |
-| #36 | closed | G6: close Dashboard consumer authority after studentId resolution | PENDING | undefined |
-| #37 | closed | Phase 7: G6 runtime proof instrumentation | PENDING | undefined |
-| #39 | closed | Governance: establish PRIME system control layer and master auditor | PENDING | undefined |
+| #36 | closed | G6: close Dashboard consumer authority after studentId resolution | REVIEWED_DIFF_AND_MAIN_DELTA | undefined |
+| #37 | closed | Phase 7: G6 runtime proof instrumentation | REVIEWED_DIFF_AND_MAIN_DELTA | undefined |
+| #39 | closed | Governance: establish PRIME system control layer and master auditor | REVIEWED_DIFF_AND_MAIN_DELTA | undefined |
 | #40 | closed | docs: constitutional learning journey and contextual narrative contracts | PENDING | undefined |
 | #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | CLOSED_BY_USER_DIRECTION | User directed to treat PR #42 recovery as done; do not reopen. |
 | #46 | closed | feat: enforce CEFR, self-correction and ObservationDebt guardrails | PENDING | undefined |
@@ -101,3 +101,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 - #42: encerrada por orientação expressa do usuário; não reabrir esta pendência.
 
 **Limite do progresso:** as seis primeiras PRs acima tiveram diff e delta contra main examinados, mas ainda não têm certificação completa de testes/runtime nem decisão final. #42 está encerrada por orientação, não por nova auditoria técnica. As demais permanecem pendentes.
+
+- #36: diff de 8 arquivos examinados. Introduz consumidor G6 de dashboard ligado a relação de conta-aluno e projeção canônica; teste estrutural e gate de build adicionados. Comparação main...head mostra 10 commits à frente e 584 atrás, incluindo 8 caminhos no delta. Necessário validar compatibilidade com G6/authorization atual e testes no SHA.
+- #37: diff de 3 arquivos próprios examinado; acrescenta endpoint de preflight G6 somente Preview e self-test de leitura sem mutações. Comparação main...head herda #36 e mostra 13 commits à frente/584 atrás. É extensão de #36, não deve ser avaliada como entrega independente nem executada em Production.
+- #39: diff de 4 documentos de governança examinado. A proposta cria camada de orquestração, não substitui contratos de domínio; documentos são explicitamente PROPOSED. Comparação main...head mostra 4 commits à frente/582 atrás. Avaliar como referência documental e verificar se os princípios já foram absorvidos por governança mais recente.
