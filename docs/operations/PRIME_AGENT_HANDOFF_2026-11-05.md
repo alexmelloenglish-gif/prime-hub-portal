@@ -563,3 +563,6 @@ A reconciliação inicial confirmou que a main tem a versão neutralizada do com
 
 - Refinamento #42: Eduarda dashboardExperience foi substituído por experienceMode; concept-vs-language está no objetivo/foco/Geography; try-first está no nextAction e independent-task-performance. Louise: trackers fluency/professional-english/precision/lexical-retrieval têm correspondências prováveis em meaningful-fluency/professional-communication/precision/lexical-retrieval; structured-opinion foi movido para prioridade. historicalMemory foi convertido em legacySourceGaps. Ainda falta validar conteúdo/evidência por lessonId; nenhum JSON deve ser sobrescrito.
 A matriz especializada registra as correspondências prováveis e as validações ainda pendentes; não tratar renomeação de campo como prova de equivalência total.
+
+### 2026-12-23 — auditoria PRs #59–#61
+#59/#60 foram absorvidas pela #65 merged: shared Learning Machine runner e canonical dashboard bridge estão presentes na main, com migrations e self-tests. #61 Phase 1 e #64 Phase 2 também foram integradas pela #65; main contém endpoints, store, dispatcher, migration e testes. Os exact-head CI/Preview históricos passaram. A prova não abrange migration Production, Pipedream/Neon real nem wake automático. Não houve ativação ou escrita Production. A #42 continua como pendência prioritária da auditoria de 77 PRs.
