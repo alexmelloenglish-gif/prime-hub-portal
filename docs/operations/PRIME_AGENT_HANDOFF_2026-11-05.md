@@ -505,3 +505,7 @@ A #68 é duplicata exata da #67 (mesma branch, head, dois arquivos e workflows);
 
 ### 2026-12-23 — nota histórica adicional: PR #73
 A #73 foi encerrada sem merge e não deve ser reaberta: seu ajuste visual do botão Portal do aluno foi superado pelo header atual, que usa outro tratamento visual e ícone. Não aplicar o patch antigo. O ponto único e a checklist canônica registram a decisão e a próxima PR (#75).
+
+
+### 2026-12-23 — nota histórica adicional: PRs #75 e #77
+#75 e #77 foram fechadas sem merge individual e absorvidas pela #79 merged. O estado atual contém a limpeza de falhas técnicas preservando Audit, navegação de learner submissions para Review, cockpit alias e ajustes de legibilidade/contraste. Não reabrir branches antigas. O ponto único e a checklist canônica registram a decisão; próxima PR: #88.
