@@ -1455,3 +1455,12 @@ Esta nota prevalece sobre qualquer snapshot anterior conflitante nos cinco docum
 
 ### Limites preservados
 Nenhum merge, deploy, Production/Neon write, migration, learner data write, ingestion, retry, execução manual, alteração de autorização ou mudança em `PIPELINE_AUTOMATION_FROZEN=true`. CI sintético não equivale a Preview, runtime autenticado ou E2E real. Fase 0 e Fase 1 permanecem ABERTAS.
+
+
+## 2026-12-23 — F0: primeira comparação semântica #223–#226
+
+A comparação `main...branch` confirmou branches divergentes: #223 43 commits ahead / 167 behind; #224 4/167; #225 6/167; #226 10/167. Os manifestos de arquivos da comparação registraram respectivamente 26, 4, 4 e 5 caminhos alterados.
+
+Read-back por blob SHA confirmou: (a) #223=#225 nos três arquivos de guardrail G2/canonicalization; (b) #223=#226 nos dois módulos ObservationDebt/self-correction; (c) #223=#224 no Teacher Intelligence self-test. Não confirmou igualdade global das PRs: os prompts e contratos #223/#224 têm blobs diferentes; o self-test pedagógico #223/#226 é distinto (195 vs 164 linhas) e integração de workflow/package também difere. Portanto, #225 tem sobreposição exata nos três arquivos testados; #226 tem sobreposição exata nos dois módulos, mas delta de assertions/gates pendente; #224 ainda requer adjudicação semântica dos contratos/prompts. Nenhuma PR foi fechada ou mergeada.
+
+Esta é uma primeira fatia de F0, não auditoria completa das 77 PRs. F0/F1 continuam ABERTAS. A execução seguinte é enumerar assertions exclusivas #226, resolver diferenças de prompt/contract #224 e avançar no restante das PRs e nas 33 branches sem PR correspondente.
