@@ -332,7 +332,7 @@ A leitura foi feita contra o código de `main`, não contra a documentação ou 
 1. Criado `scripts/runtime-witness-database-guard.mjs`. Ele só aceita o alvo exato do serviço PostgreSQL descartável do workflow: `postgresql://prime:prime@localhost:5432/prime_runtime_witness?schema=public`, com `NODE_ENV=test`. Host remoto, banco diferente, credenciais diferentes, porta diferente, parâmetros extras ou URLs ausentes são recusados.
 2. Criado `scripts/runtime-witness-database-guard-self-test.mjs` com casos positivos e negativos para URL ausente/malformada, host remoto, banco Production, credenciais, porta, loopback alternativo, query adicional, NODE_ENV e divergência de DATABASE_URL_UNPOOLED.
 3. Os dois harnesses PostgreSQL chamam o guard antes de abrir Prisma. O workflow roda o self-test e valida o ambiente antes de materializar schema ou executar migration — sempre no serviço descartável que ele próprio inicia.
-4. `student-dashboard:self-test` agora inclui `young-learner-journey-presentation-self-test.mjs`, para que a neutralidade estrutural da jornada não fique fora do gate automatizado.
+4. `student-dashboard:self-test` agora inclui `young-learner-journey-presentation-self-test.mjs`. O workflow Student Dashboard Contract também executa `npm run learning-narrative:self-test`, colocando os testes existentes de evidência pedagógica/observabilidade/narrativa na CI; isso continua sendo cobertura de domínio, não runtime E2E.
 
 **Comandos desta fatia:** `npm run runtime-witness:db-guard:self-test`; `node scripts/runtime-witness-database-guard.mjs` dentro do workflow com as duas URLs do serviço; `npm run student-dashboard:self-test`; além dos workflows Golden Runtime Witness e Student Dashboard Contract no SHA exato.
 
@@ -341,7 +341,7 @@ A leitura foi feita contra o código de `main`, não contra a documentação ou 
 ### 11.5 Fases ainda abertas e limites
 
 - Fase 0 — baseline e mapeamento dos cenários: **executada nesta rodada**; este bloco registra o baseline e separa regra, código, teste e runtime.
-- Fase 1 — testes determinísticos de domínio: **parcial**; os testes existentes foram identificados e a neutralidade da Journey foi conectada ao gate. Os cenários ausentes acima continuam ausentes.
+- Fase 1 — testes determinísticos de domínio: **parcial**; os testes de evidência pedagógica/observabilidade/narrativa e neutralidade da Journey estão conectados ao workflow Student Dashboard Contract. Os cenários ausentes acima continuam ausentes.
 - Fase 2 — integração RT-01/03/04/05/06 em banco descartável: **parcial**; os witnesses atuais executam idempotência e retry de tentativa. RT-03/04/05/06 ainda não têm witness específico.
 - Fase 3 — Family Journey independente a partir de duas entradas canônicas: **não executada**.
 - Fase 4 — lifecycle persistido de awareness e comunicação simulada: **não executada**.
