@@ -402,3 +402,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+### 2026-12-23 — D4: auditoria profunda da PR #169 concluída
+
+- D4 — VERIFIED (escopo: disposição individual #169 e relação com #197). #169 OPEN/UNMERGED, head 090f8e514d50060b9755dec4f490491fdd68e127, 37 ahead / 251 behind da main 03fdf290c9d4086ca6d336c0452d816e961c0f35. Cinco workflows exatos passaram no head antigo; não validam main atual.
+- #197 é sucessora funcional mais estreita para remover Firebase do dashboard runtime e acrescentar classificação de disponibilidade. Preserva explicitamente o script de manutenção Firestore e a dependência firebase-admin. Compare atualizado: 17 ahead / 128 behind; três workflows exatos SUCCESS; Preview não verificado.
+- Main ainda importa firebase-admin em lib/student-data.ts; a lane de remoção runtime segue necessária, mas #169 não deve ser integrada como pacote. Próxima ação: reconciliação focada de #197 contra main atual.
+- Neon branch/database confirmados por management API; query SQL falhou com 401, sem execução. Vercel Production read-back: READY no SHA f8d4a75f1d8bb37cd4521623e686c6658cb14b49; main em 03fdf290c9d4086ca6d336c0452d816e961c0f35.
+- Nenhum dado de aluno, Production, OAuth, migration, freeze ou Teacher Authority foi alterado.
