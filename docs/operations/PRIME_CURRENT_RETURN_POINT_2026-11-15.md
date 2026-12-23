@@ -1430,7 +1430,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 36 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111 e #168.
+- 43 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177 e #178.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
 - **37/77 com destino registrado; 40/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
@@ -1481,3 +1481,6 @@ A #107 não deve ser mergeada separadamente: seus scripts npm são exclusivos ú
 
 ### Decisão individual adicional — PR #168
 A #168 é duplicata exata da #177 (mesmos blobs em package.json, lockfile e registro Lot H) e não deve ser mergeada. A #195 reaplica a remediação sobre base de 21/12, com versões mais recentes e quatro workflows SUCCESS, mas segue Draft, Preview rate-limited e 8 moderate em produção; será auditada individualmente depois. Não alterar dependências nesta etapa. Próxima PR: #169.
+
+### Decisões individuais adicionais — PRs #169–#178
+#169/#170: não mergear; branches antigas, a #170 ainda classificava status failed/processing como current; #178 corrige com published-only/mixed. #169 altera dependency gate para delta, o que enfraquece bloqueio high/critical preexistente; não adotar sem política. #171: pacote documental de 11/11–16/11 é stale e já foi superseded por docs de 21/12; não reaplicar snapshots. #175: MERGE CANDIDATE após rebase; diagrama único e correto, afirma E2E pendente. #176: freeze duplicado pela #222/#178; não mergear separadamente. #177: duplicata exata da #168; não mergear. #178: não mergear em bloco; preservar mixed data status/admin labels, mas remover payload fallback e ponto de retorno duplicado; freeze usar #222 e runtime isolation comparar com #197. Main ainda contém Firebase Admin runtime e writer legado. Próxima PR: #192.
