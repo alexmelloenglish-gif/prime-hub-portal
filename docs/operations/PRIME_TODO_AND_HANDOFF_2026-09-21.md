@@ -1416,3 +1416,17 @@ Nenhuma ingestão foi executada; nenhum dado de learner foi alterado; nenhuma Te
 ## 2026-12-21 — HISTORICAL BACKLOG NOTICE
 
 This large September TODO/handoff is preserved as historical backlog and provenance. Its checkboxes, PR states, execution order, immediate next actions and gate descriptions are NOT current assignments. Do not execute or revive a task from this file without reconciling it against the sole current return point, live PR/Issue evidence and Closure Ledger. This document is not a handoff authority and must not compete with `PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+
+---
+
+## 2026-12-23 — REDIRECIONAMENTO DO HANDOFF PARA O PONTO ÚNICO DE RETORNO
+
+Este arquivo é preservado como histórico e contexto; **não é mais a autoridade do estado corrente nem da fila operacional**. A referência única e atual é:
+
+- `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` — ler a seção mais recente datada antes de executar qualquer tarefa.
+- Checklist individual das 77 PRs: `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
+
+A revisão das PRs tem 15 decisões técnicas profundas concluídas (#1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55) e #42 encerrada por orientação expressa do proprietário. Portanto, 16/77 têm destino registrado e 61/77 permanecem pendentes de auditoria profunda. A checklist contém os pareceres e o ponto único contém a ordem de continuidade, as descobertas #223–#227 e os limites de execução.
+
+Não executar checkboxes, sequência ou “immediate next action” de seções históricas deste arquivo sem reconciliação explícita com o ponto único atual. Nenhum conteúdo histórico foi apagado ou reescrito nesta atualização.
