@@ -517,3 +517,7 @@ A #88 foi superseded pela #91 merged. A distinção Machine-linked versus histor
 
 ### 2026-12-23 — nota histórica adicional: PR #92
 A #92 foi superseded pela #93 merged. Drive webhook e cron foram conectados ao worker de reconciliação comum, mas o guard `PIPELINE_AUTOMATION_FROZEN=true` permanece ativo e bloqueia esses triggers. Não configurar nem ativar cron/webhook com base na prova de CI. Próxima PR da fila: #96; estado atual no ponto único/checklist.
+
+
+### 2026-12-23 — nota histórica adicional: PR #96
+A #96 foi fechada sem merge; seu documento foi portado pela #101 merged e atualizado na main. A conclusão antiga de 10/10 sobre visibilidade Neon foi supersedida pelo checkpoint de 21/12. Não reintroduzir o texto histórico. Próxima PR da fila: #100.
