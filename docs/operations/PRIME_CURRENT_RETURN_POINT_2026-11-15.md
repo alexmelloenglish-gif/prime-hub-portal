@@ -1560,3 +1560,10 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #218 fechada sem merge; read-back confirmou closed/merged=false, head 4ecb8a50da430441381c81abd5250b27c8f49397; comentário publicado.
 - Preservar resolver persistido e G6 witness. Golden, Coordination e Student Dashboard SUCCESS; G6 synthetic witness PASS; Preview Ready. auth.ts mapeia email→User.id→session.user.id quando DATABASE_URL existe; Neon Production read-only confirmou relações ativas e tipos esperados para as duas contas Gustavo. Ainda faltam testes dinâmicos de sessão/rota. PR draft e 175 commits behind.
 - Dependency Audit exact-head: 38 vulnerabilidades (2 critical, 15 high, 20 moderate, 1 low), diferente da contagem 2 critical/12 high no body. Recriar após rebase e baseline de dependências remediada; sem writes em Production. Próxima PR #219.
+
+
+## 2026-12-23 — encerramento da PR #219
+- PR #219 fechada sem merge; read-back confirmou closed/merged=false, head 89a6cf29eda1d3fa34521641f6ba871dc93f2ad5. Comentário de auditoria publicado.
+- Neon Production consultado somente leitura: migration `20260912031500_add_intelligence_authority_firewall` aplicada e checksum exato `3ef0165f...`; contagens das quatro tabelas 1/0/0/0; único candidate continua candidate/review-required. Self-test de checksum/modelos @@ignore passou; quatro workflows funcionais SUCCESS e Preview DEPLOYED.
+- Não integrar este head: draft e 175 commits behind; Dependency Audit exact-head FAILURE com 2 critical/15 high (38 totais). Preservar a fonte SQL exata e modelos ignored para nova PR após rebase e gate de segurança verde; nenhuma escrita Production.
+- Próxima PR nominal: #220.
