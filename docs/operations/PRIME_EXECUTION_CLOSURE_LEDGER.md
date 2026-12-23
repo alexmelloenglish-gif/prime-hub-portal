@@ -664,7 +664,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 47/77 PRs com decisão técnica final registrada; 30/77 aguardam revisão profunda. A #42 tem decisão técnica final e follow-ups abertos. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
+- 49/77 PRs com decisão técnica final registrada; 28/77 aguardam revisão profunda. A #42 tem decisão técnica final e follow-ups abertos. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
 - Próxima PR na fila: #193. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
@@ -722,13 +722,19 @@ A #42 está closed/unmerged no GitHub. Sua disposição técnica final é **não
 
 - PR #194: relatório Neon de 21/12 preservado integralmente na main (`docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`, commit `7e1e849...`). Não mergear branch documental 300 commits atrás. Snapshot read-only, não estado atual; 4 hashes históricos, contraction legacy e nullability drift seguem abertos. Sem Production write/DDL/migration. Próxima PR: #195.
 
+- PR #195: preservar Lot H como candidata, mas não mergear head 185 commits behind. Quatro workflows exact-head SUCCESS, npm ci PASS. Artifact audit conferido: 8 moderate/0 high/0 critical production-only; 19 moderate no install tree completo. Preview rate-limited. Rebase e revalidação obrigatórios; main ainda sem OIDC/PostCSS/overrides. Próxima PR: #196.
+
+- PR #196: não mergear head 189 commits behind. Três workflows exact-head SUCCESS; inventário limitado e self-test presentes. Faltam os scripts npm privacy:inventory e privacy:inventory:self-test de #100/#107 e deve ser preservado o critério de aceite mais completo de #100. Retention policy é proposta, sem execução. Rebase/restore/revalidate. Próxima PR: #197.
+
+- PR #197: não mergear head 193 commits behind; rebase/revalidate. Três workflows exact-head SUCCESS, Preview rate-limited. Remove Firestore dashboard runtime; preserve historical snapshots, static 410 diagnostic and upsert-student-firestore maintenance script plus firebase-admin dependency while it exists. No data writes. Próxima PR: #198.
+
 
 ### 2026-12-23 — Execução inicial do Plano de Cobertura de Runtime da PR #42
 
-- Baseline usado: `main` em `e6c1aef3a69f7dda588c5abd61910faf207f211d`; branch isolada `fix/pr42-runtime-coverage-phase1-2026-12-23`, sem merge.
-- A matriz especializada foi atualizada com status individual dos dez RTs, dos quinze cenários contratuais, evidências existentes e lacunas de implementação. Teste estático, self-test de domínio e witness em PostgreSQL descartável não são tratados como equivalentes a runtime completo.
+- Baseline de código desta execução: `main` em `e6c1aef3a69f7dda588c5abd61910faf207f211d`; branch isolada `fix/pr42-runtime-coverage-phase1-2026-12-23`. O ledger foi sincronizado com o estado posterior de `main` em `49f54af9f0d279bfaa74492720832ca52918c5de` para preservar as atualizações documentais concorrentes até a revisão da PR #197.
+- A matriz especializada recebeu status individual dos dez RTs e dos quinze cenários contratuais, com separação entre contrato, implementação, self-test e witness de runtime. Os critérios não comprovados continuam explicitamente abertos.
 - Foi implementado guard fail-closed para os dois witnesses PostgreSQL. O ambiente precisa ser `NODE_ENV=test` e ambas as URLs (quando definidas) precisam apontar exatamente para `prime_runtime_witness` em `localhost:5432`, com fixture dedicada. A verificação acontece antes de migration ou Prisma.
-- O self-test de neutralidade da Journey foi conectado ao comando `student-dashboard:self-test`; não se afirma portabilidade Family Journey com duas configurações.
+- O self-test de neutralidade da Journey foi conectado ao comando `student-dashboard:self-test`; isso não afirma portabilidade Family Journey com duas configurações.
 - **Aguardando CI no SHA exato do branch.** A quota Vercel previamente documentada continua sendo limitação de Preview e não autoriza inferir Production.
-- RT-02/03/04/05/06/08/09/10, a portabilidade Family Journey e o replay cego reexecutado continuam abertos conforme a matriz. RT-03 (versionamento imutável do Class Report) e RT-09/10 (awareness/comunicação persistidas) exigem decisão de schema/serviço própria e revisão antes de qualquer migration.
+- RT-02/03/04/05/06/08/09/10, a portabilidade Family Journey e o replay cego reexecutado continuam abertos conforme a matriz. RT-03 (versionamento imutável do Class Report) e RT-09/10 (awareness/comunicação persistidas) exigem desenho/revisão própria antes de qualquer migration.
 - Nenhuma migration, Production write, alteração de learner, ingestão/retry real, publicação, comunicação externa, deploy ou alteração de `PIPELINE_AUTOMATION_FROZEN=true` foi executada.
