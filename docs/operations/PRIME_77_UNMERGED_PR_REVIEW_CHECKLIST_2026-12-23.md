@@ -1,0 +1,103 @@
+# PRIME — Checklist individual das 77 PRs não mergeadas
+
+Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 PRs Dependabot. Cada PR tem registro próprio. “Analisada” só será marcada após exame de diff, estado atual da main, sobreposições/sucessoras, testes e evidências disponíveis. A comparação main...head é uma fotografia de divergência e não prova isoladamente trabalho exclusivo.
+
+## Critérios por PR
+- [ ] Objetivo e histórico examinados
+- [ ] Diff/arquivos/commits examinados
+- [ ] Main atual e sucessoras comparadas
+- [ ] Testes e evidências examinados
+- [ ] Necessidade e destino justificados
+
+## Lista nominal
+
+| PR | Estado GitHub | Título | Estado da análise | Avaliação inicial / próximo passo |
+|---:|---|---|---|---|
+| #1 | closed | fix: preserve transcript drafts through class report | REVIEWED_DIFF_AND_MAIN_DELTA | Need runtime/test evidence; candidate: preserve only if still missing in current extraction path. |
+| #18 | closed | NEW INTELLIGENCE: Candidate Record + Review Transition + publication firewall | REVIEWED_DIFF_AND_MAIN_DELTA | Unique candidate/review/canonicalization boundary; exact entities absent from current main per PR discussion. Reconcile against current authority architecture before any reuse. |
+| #19 | closed | NEW INTELLIGENCE: isolated Meet/Gemini capture to CandidateRecord | REVIEWED_DIFF_AND_MAIN_DELTA | Capture/provenance work stacked on #18; historical Preview deployment was blocked by Vercel quota and was not completed. Do not merge stacked implementation directly. |
+| #20 | closed | docs: partial pilot evidence audit — not Diego/Eduarda proof source | REVIEWED_DIFF_AND_MAIN_DELTA | Important evidence governance and longitudinal pilot records; verify which docs/tests remain in current main and preserve claim boundaries. |
+| #30 | closed | fix(pipeline): make rigorous pedagogical extraction the default path | REVIEWED_DIFF_AND_MAIN_DELTA | Non-lossy extraction fields/prompts remain relevant; reconcile with #223/#224 and current pipeline before disposition. |
+| #35 | closed | Phase 3: Young Learner access — Gustavo/Carol + Eduarda/Michelle | REVIEWED_DIFF_AND_MAIN_DELTA | Contains authorized account-learner relation contracts and provisioning scripts; compare with G6 current relation model; provisioning script is not authorization to run. |
+| #36 | closed | G6: close Dashboard consumer authority after studentId resolution | PENDING | undefined |
+| #37 | closed | Phase 7: G6 runtime proof instrumentation | PENDING | undefined |
+| #39 | closed | Governance: establish PRIME system control layer and master auditor | PENDING | undefined |
+| #40 | closed | docs: constitutional learning journey and contextual narrative contracts | PENDING | undefined |
+| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | CLOSED_BY_USER_DIRECTION | User directed to treat PR #42 recovery as done; do not reopen. |
+| #46 | closed | feat: enforce CEFR, self-correction and ObservationDebt guardrails | PENDING | undefined |
+| #49 | closed | vNext: inventory and reprocess Cláudio primary sources | PENDING | undefined |
+| #52 | closed | Cláudio vNext: clean recovery on current main | PENDING | undefined |
+| #53 | closed | Hotfix: keep Ítalo Next Step in mission workspace | PENDING | undefined |
+| #55 | closed | Cláudio: standalone Learning Journey Plan B | PENDING | undefined |
+| #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | undefined |
+| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | undefined |
+| #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | undefined |
+| #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | PENDING | undefined |
+| #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | PENDING | undefined |
+| #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | undefined |
+| #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | undefined |
+| #73 | closed | Restore Portal do aluno button position | PENDING | undefined |
+| #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | PENDING | undefined |
+| #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | PENDING | undefined |
+| #88 | closed | Teacher Intelligence: expose Machine lineage truth | PENDING | undefined |
+| #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | PENDING | undefined |
+| #96 | closed | Ops: persist infrastructure access recovery path | PENDING | undefined |
+| #100 | open | Add privacy retention foundation | PENDING | undefined |
+| #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | undefined |
+| #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | undefined |
+| #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | undefined |
+| #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | PENDING | undefined |
+| #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | PENDING | undefined |
+| #111 | open | test(engine): implement Issue 58 regression and closure suite | PENDING | undefined |
+| #168 | open | fix(security): complete Lot H dependency remediation | PENDING | undefined |
+| #169 | open | refactor: remove Firebase Admin dashboard runtime | PENDING | undefined |
+| #170 | open | fix: distinguish current Neon data from historical snapshots | PENDING | undefined |
+| #171 | open | Docs: reconcile Issue #58 current state and witness authority | PENDING | undefined |
+| #175 | open | docs: add pedagogical intelligence chain diagram | PENDING | undefined |
+| #176 | open | fix: enforce operational freeze and preserve dashboard provenance | PENDING | undefined |
+| #177 | open | security: apply Lot H dependency remediation to current main | PENDING | undefined |
+| #178 | open | fix: distinguish current Neon learning data from historical snapshots | PENDING | undefined |
+| #192 | closed | fix(machine): require canonical Drive source for manual execution | PENDING | undefined |
+| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | PENDING | undefined |
+| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | undefined |
+| #195 | open | fix(security): apply Lot H remediation to current main | PENDING | undefined |
+| #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | undefined |
+| #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | undefined |
+| #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | undefined |
+| #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | undefined |
+| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | undefined |
+| #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | undefined |
+| #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | undefined |
+| #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | undefined |
+| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | undefined |
+| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | undefined |
+| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | undefined |
+| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | undefined |
+| #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | undefined |
+| #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | undefined |
+| #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | undefined |
+| #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | undefined |
+| #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | undefined |
+| #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | undefined |
+| #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | undefined |
+| #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | undefined |
+| #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | undefined |
+| #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | undefined |
+| #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | undefined |
+| #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | undefined |
+| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | undefined |
+| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | undefined |
+| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | undefined |
+| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | undefined |
+| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | undefined |
+
+## Progresso verificável desta rodada
+- #1: diff de 3 arquivos e comparação main...head examinados. Ainda falta validar comportamento/testes atuais; não decidir integração.
+- #18: diff de contrato, serviço, migration, schema e self-test examinados; comparação main...head confirma 6 arquivos no delta. Comentário histórico afirma entidades específicas ausentes na main atual; precisa reconciliar com a arquitetura de autoridade atual.
+- #19: diff de captura Meet/Gemini, rotas Preview, WIF, gerador e self-tests examinados; comparação main...head confirma 16 arquivos no delta. Histórico registra que Preview não foi concluído por limite de deploy; não tratar como runtime-proven.
+- #20: 7 arquivos de auditoria/evidência e teste examinados; comparação main...head confirma delta documental/teste. Conteúdo preserva limites de prova dos pilotos; mapear documentos atuais antes de decidir.
+- #30: contratos e prompts de extração não-lossy examinados; comparação main...head confirma 2 arquivos no delta. Reconciliar com #223/#224.
+- #35: contratos de acesso de responsáveis/aluno, manifests e provisionamento examinados; comparação main...head confirma 9 arquivos no delta. Não executar script de provisionamento; comparar com G6 atual.
+- #42: encerrada por orientação expressa do usuário; não reabrir esta pendência.
+
+**Limite do progresso:** as seis primeiras PRs acima tiveram diff e delta contra main examinados, mas ainda não têm certificação completa de testes/runtime nem decisão final. #42 está encerrada por orientação, não por nova auditoria técnica. As demais permanecem pendentes.
