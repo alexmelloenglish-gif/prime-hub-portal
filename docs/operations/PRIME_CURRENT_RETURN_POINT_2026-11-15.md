@@ -1554,3 +1554,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #217 fechada sem merge separado; read-back confirmou closed/merged=false, head 1dfd8c93d6569fe01ff788602e76aa480ab1be60. Comentário de decisão publicado.
 - Preservar seletivamente UI learner-neutral, evidência somente de Class Reports publicados e remoção de progresso fixo na lane #218. Antes de integração, ocultar também a seção NOW IT’S YOUR TURN em publicMode e manter guard de relação persistida; #217 e #218 alteram a mesma rota. Três checks passaram e Preview foi publicado, mas sem teste de autorização dinâmica; branch draft e 175 commits behind.
 - Próxima PR nominal: #218.
+
+
+## 2026-12-23 — encerramento da PR #218
+- PR #218 fechada sem merge; read-back confirmou closed/merged=false, head 4ecb8a50da430441381c81abd5250b27c8f49397; comentário publicado.
+- Preservar resolver persistido e G6 witness. Golden, Coordination e Student Dashboard SUCCESS; G6 synthetic witness PASS; Preview Ready. auth.ts mapeia email→User.id→session.user.id quando DATABASE_URL existe; Neon Production read-only confirmou relações ativas e tipos esperados para as duas contas Gustavo. Ainda faltam testes dinâmicos de sessão/rota. PR draft e 175 commits behind.
+- Dependency Audit exact-head: 38 vulnerabilidades (2 critical, 15 high, 20 moderate, 1 low), diferente da contagem 2 critical/12 high no body. Recriar após rebase e baseline de dependências remediada; sem writes em Production. Próxima PR #219.
