@@ -1674,3 +1674,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #202
 - PR #202 fechada sem merge próprio; read-back confirmou closed/merged=false, head 9b24701ca7a992445b5fc8e7ed8d10f3fa30a4bb. Comentário publicado.
 - download-artifact v8.0.2 por SHA completo compatível com caller name/path; quatro workflows SUCCESS e Preview READY. Preservar no lote consolidado #200/#203/#204; rebase, pin SHA completo e revalidar no mesmo SHA.
+
+
+## 2026-12-23 — encerramento da PR #203
+- PR #203 fechada sem merge próprio; read-back confirmou closed/merged=false, head 308d3bbab198a646625ef5152df00420dcd4c99b. Comentário publicado.
+- setup-node v7 mantém Node22 para o projeto; cinco workflows SUCCESS, mas Family Portfolio drift falha no conteúdo de Gustavo; Preview READY. Preservar no lote consolidado #200/#202/#204, resolver o portfólio separadamente e revalidar todos os workflows.
