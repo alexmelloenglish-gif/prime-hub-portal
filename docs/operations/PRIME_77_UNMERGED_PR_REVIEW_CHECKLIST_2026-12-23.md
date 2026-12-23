@@ -13,22 +13,22 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 
 | PR | Estado GitHub | Título | Estado da análise | Avaliação inicial / próximo passo |
 |---:|---|---|---|---|
-| #1 | closed | fix: preserve transcript drafts through class report | REVIEWED_DIFF_AND_MAIN_DELTA | Need runtime/test evidence; candidate: preserve only if still missing in current extraction path. |
-| #18 | closed | NEW INTELLIGENCE: Candidate Record + Review Transition + publication firewall | REVIEWED_DIFF_AND_MAIN_DELTA | Unique candidate/review/canonicalization boundary; exact entities absent from current main per PR discussion. Reconcile against current authority architecture before any reuse. |
-| #19 | closed | NEW INTELLIGENCE: isolated Meet/Gemini capture to CandidateRecord | REVIEWED_DIFF_AND_MAIN_DELTA | Capture/provenance work stacked on #18; historical Preview deployment was blocked by Vercel quota and was not completed. Do not merge stacked implementation directly. |
-| #20 | closed | docs: partial pilot evidence audit — not Diego/Eduarda proof source | REVIEWED_DIFF_AND_MAIN_DELTA | Important evidence governance and longitudinal pilot records; verify which docs/tests remain in current main and preserve claim boundaries. |
-| #30 | closed | fix(pipeline): make rigorous pedagogical extraction the default path | REVIEWED_DIFF_AND_MAIN_DELTA | Non-lossy extraction fields/prompts remain relevant; reconcile with #223/#224 and current pipeline before disposition. |
-| #35 | closed | Phase 3: Young Learner access — Gustavo/Carol + Eduarda/Michelle | REVIEWED_DIFF_AND_MAIN_DELTA | Contains authorized account-learner relation contracts and provisioning scripts; compare with G6 current relation model; provisioning script is not authorization to run. |
-| #36 | closed | G6: close Dashboard consumer authority after studentId resolution | REVIEWED_DIFF_AND_MAIN_DELTA | undefined |
-| #37 | closed | Phase 7: G6 runtime proof instrumentation | REVIEWED_DIFF_AND_MAIN_DELTA | undefined |
-| #39 | closed | Governance: establish PRIME system control layer and master auditor | REVIEWED_DIFF_AND_MAIN_DELTA | undefined |
-| #40 | closed | docs: constitutional learning journey and contextual narrative contracts | PENDING | undefined |
+| #1 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — branch explicitly superseded; source-grounded draft preservation retained as invariant, old pipeline fallback and Node 22 lockfile change not revived. | Need runtime/test evidence; candidate: preserve only if still missing in current extraction path. |
+| #18 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — stale candidate/review schema and migration; uses legacy studentEmail identity and separate intelligence_* tables, superseded by current studentId/canonicalRecordId authority model. | Unique candidate/review/canonicalization boundary; exact entities absent from current main per PR discussion. Reconcile against current authority architecture before any reuse. |
+| #19 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — stacked on #18; Preview/WIF witness experiments and hard-coded Valeria routes are not a safe current runtime path; no successful deployment/runtime proof. | Capture/provenance work stacked on #18; historical Preview deployment was blocked by Vercel quota and was not completed. Do not merge stacked implementation directly. |
+| #20 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE — historical claim-governance audit, not a proof source; main already has Diego/Eduarda reconciliation and learner contract assertions. Do not merge the whole dated audit bundle. | Important evidence governance and longitudinal pilot records; verify which docs/tests remain in current main and preserve claim boundaries. |
+| #30 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — old pipeline implementation superseded; preserve NO MATERIAL STATE CHANGE != NO PEDAGOGICAL INFORMATION. Core contracts/prompts recovered in #223; #224 carries additional extraction assertions. | Non-lossy extraction fields/prompts remain relevant; reconcile with #223/#224 and current pipeline before disposition. |
+| #35 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_PARTIAL_ABSORPTION — manifests, young-learner contract, Eduarda identity annotations and young-learner self-test are in main. Provisioner and Phase-3 test are not. Do not run or merge stale provisioner without fresh read-only relation preflight. | Contains authorized account-learner relation contracts and provisioning scripts; compare with G6 current relation model; provisioning script is not authorization to run. |
+| #36 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — explicitly superseded G6 consumer implementation on obsolete main; do not revive old feature-gated dashboard/cutover. Use current authority workstream instead. | undefined |
+| #37 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — Preview-only read-only preflight never deployed; rate-limit blocked it and DB preflight was not executed. Historical instrumentation only. | undefined |
+| #39 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED — governance canon, auditor prompt, control center and anti-reinvestigation entry exist on main; canon/control center are ADOPTED. No merge needed. | undefined |
+| #40 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE — documentation semantics largely present on main (11/13 paths checked), but adoption remains PROPOSED and no runtime implementation is delivered. Do not merge whole PR; preserve missing handoff/source-reference separately for review. | undefined |
 | #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | CLOSED_BY_USER_DIRECTION | User directed to treat PR #42 recovery as done; do not reopen. |
-| #46 | closed | feat: enforce CEFR, self-correction and ObservationDebt guardrails | PENDING | undefined |
-| #49 | closed | vNext: inventory and reprocess Cláudio primary sources | PENDING | undefined |
-| #52 | closed | Cláudio vNext: clean recovery on current main | PENDING | undefined |
-| #53 | closed | Hotfix: keep Ítalo Next Step in mission workspace | PENDING | undefined |
-| #55 | closed | Cláudio: standalone Learning Journey Plan B | PENDING | undefined |
+| #46 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — old guardrail branch explicitly superseded. CEFR/self-correction/ObservationDebt code and self-test recovered in open #223; shared-runner persistence/read-back remains unproven. | undefined |
+| #49 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — stale stacked Cláudio replay superseded by clean #52 recovery; its artifacts are carried forward by #223. Candidate only; no canonical mutation. | undefined |
+| #52 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE — clean recovery of five Cláudio artifacts, now included in open #223. Main still lacks those corpus files; #223 is the consolidation destination, not this closed branch. | undefined |
+| #53 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — login callback and action-return fixes already exist in main; Firebase Admin removal does not (main still imports it) and is being handled by #169/#197. PR workflow failed. | undefined |
+| #55 | closed | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE — explicitly superseded by merged #57; current route is /journey/claudio-bittencourt. Old Plan B route/component are absent from main and PR workflow failed. | undefined |
 | #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | undefined |
 | #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | undefined |
 | #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | undefined |
@@ -121,3 +121,37 @@ O usuário informou que recuperou arquivos da PR #42 e criou localmente o commit
 Validações relatadas pelo usuário: aprovados `young-learner-journey-presentation-self-test.mjs`, `student-dashboard-contract-self-test.mjs` e `git diff --check`. Não concluídos: `canonical-dashboard-projection-self-test.mjs` (TypeScript ausente), `golden-runtime-witness-redaction-self-test.mjs` (artifact ausente) e `tsc --noEmit` (dependências ausentes e erros de ambiente). Esta é evidência reportada pelo usuário, ainda não verificada no GitHub porque o commit não foi enviado.
 
 Impacto na triagem: #42 permanece encerrada por orientação do usuário; o relato reduz a força da justificativa para integrar isoladamente a rota hardcoded da #55 e reforça a direção learner-neutral da #217. Não altera o status de auditoria dessas PRs nem comprova runtime/Production. A revisão de #55/#217 deve comparar esta implementação local assim que o diff estiver disponível; não presumir que o commit local esteja em main.
+
+
+## Fechamento da auditoria profunda — primeiras 15 PRs (2026-12-23)
+
+**As 15 PRs abaixo foram revisadas em profundidade e receberam destino individual.** Este registro substitui as marcações anteriores `REVIEWED_DIFF_AND_MAIN_DELTA`: aquelas marcações eram insuficientes e foram corrigidas. “Fechada” aqui significa decisão de triagem, não merge nem execução em Production.
+
+| PR | Decisão final | Fundamentação consolidada |
+|---:|---|---|
+| #1 | NÃO MERGEAR | A própria PR declara SUPERSEDED / DO NOT MERGE. O fallback antigo preservava trecho de transcript como candidato não validado; a regra semântica continua válida, mas o pipeline antigo e a alteração de Node 22 não devem voltar. Não houve workflow no SHA. |
+| #18 | NÃO MERGEAR | A própria PR declara arquitetura obsoleta. O schema introduz tabelas `intelligence_*` e usa `studentEmail` como identidade, incompatível com o modelo atual baseado em `studentId` e `canonicalRecordId`. Não houve workflow no SHA. |
+| #19 | NÃO MERGEAR | Stack dependente da #18; acrescenta captura Meet/Gemini e rotas de witness Preview específicas para Valeria, incluindo experimentos WIF. Comentários registram falha de deployment/limite de build; não há prova de runtime. Não houve workflow no SHA. |
+| #20 | PRESERVAR SELETIVAMENTE | Auditoria documental com aviso expresso para não ser usada como prova da claim Diego/Eduarda. Main contém a reconciliação Diego/Eduarda e os assertions do contrato do dashboard; a matriz consolidada e a auditoria semântica do Teacher Intelligence não estão todas no main. Não integrar o pacote datado como prova atual. Não houve workflow no SHA. |
+| #30 | NÃO MERGEAR | A implementação é de contrato de pipeline antigo e a própria PR a declara superseded. O princípio de extração não-lossy permanece obrigatório; contratos/prompts foram recuperados na #223 e a #224 adiciona assertions. Workflow Student Dashboard Contract: SUCCESS. |
+| #35 | PARCIALMENTE ABSORVIDA | Os manifests de Gustavo/Carol e Eduarda/Michelle, contrato de acesso e self-test de neutralidade estão em main. O provisioner transacional e o teste Phase 3 não estão. O provisioner faz criação de Users/relations/events, com read-back e rollback transacional; não executar sem preflight atual. Não houve workflow no SHA. |
+| #36 | NÃO MERGEAR | A própria PR declara implementação G6 obsoleta e não mergeável. A direção User → relation → studentId → projeção verificada continua, mas a implementação antiga/feature-gated não deve ser revivida. Workflow Student Dashboard Contract: SUCCESS. |
+| #37 | NÃO MERGEAR | Instrumentação somente Preview e leitura. O próprio checkpoint registra deployment não criado por build-rate-limit e banco não consultado; portanto não provou relações nem G5/G3 em runtime. Não houve workflow no SHA. |
+| #39 | JÁ COBERTA | Os três documentos centrais e o ponto de controle aparecem em main; o Governance Canon e o Control Center estão marcados ADOPTED. Conteúdo absorvido por outra sequência; não há motivo para merge duplicado. Workflow Student Dashboard Contract: SUCCESS. |
+| #40 | PRESERVAR SELETIVAMENTE | É documentação-only. 11 dos 13 caminhos verificados estão em main; dois artefatos históricos (handoff de execução e referência-fonte v2.1) não estão. Os contratos e a amendment continuam rotulados PROPOSED/PENDING, não são prova de implementação nem de adoção. Não mergear o pacote inteiro. Workflow Student Dashboard Contract: SUCCESS. |
+| #46 | NÃO MERGEAR | A própria PR declara branch superseded. As regras CEFR, autocorreção e ObservationDebt e seus módulos/self-test foram recuperados na #223. O próprio handoff da PR reconhece que integração ao shared runner, persistência e read-back ainda faltavam. Workflow Student Dashboard Contract: SUCCESS. |
+| #49 | NÃO MERGEAR | Replay antigo de Cláudio, com corpus parcial e candidato sem autoridade docente. A #52 é a recuperação limpa e a #223 já carrega os cinco artefatos. Não repetir a branch empilhada. Não houve workflow no SHA. |
+| #52 | NÃO MERGEAR SEPARADAMENTE | Recuperação documental limpa e authority-safe de cinco artefatos de Cláudio. Os cinco arquivos estão na #223 aberta; não estão em main. O destino é a consolidação #223, mantendo fontes ausentes como ausentes e candidato PENDING_TEACHER_AUTHORITY. Workflow Student Dashboard Contract: SUCCESS. |
+| #53 | NÃO MERGEAR | Correção do callback de /dashboard/action e allowlist de login já está em main. A remoção do Firebase Admin não está: main ainda importa `firebase-admin` e `getFirebaseFirestore`. A remoção atual é tratada pelas #169/#197. Workflow Student Dashboard Contract: FAILURE; logs antigos retornaram HTTP 410, portanto causa específica não confirmada. |
+| #55 | NÃO MERGEAR | A própria PR declara superseded pela #57, que está merged. Main tem `app/journey/claudio-bittencourt/page.tsx`; a rota antiga `claudio-learning-journey` e o componente Plan B não estão em main. Workflow Student Dashboard Contract: FAILURE; logs antigos retornaram HTTP 410, causa específica não confirmada. |
+
+### Estado dos workflows nos SHAs examinados
+- SUCCESS: #30, #36, #39, #40, #46, #52.
+- FAILURE: #53, #55 (logs expirados/HTTP 410; sem atribuir causa não comprovada).
+- Nenhum workflow encontrado para os SHAs: #1, #18, #19, #20, #35, #37, #49.
+
+### Correção de precisão
+- As PRs #1, #18, #19, #30, #36, #46 e #55 declaram explicitamente supersession/DO NOT MERGE em seus próprios corpos ou estado de sucessão.
+- #39 está coberta em main; #35 e #53 foram absorvidas parcialmente; #20 e #40 exigem preservação seletiva, não merge integral; #49/#52 têm destino consolidado na #223.
+- #42 não faz parte destas 15: continua encerrada por orientação expressa do usuário. O commit local `5dee9e0` informado pelo usuário ainda não foi enviado nem verificado remotamente.
+- Nenhuma destas análises autoriza merge, deploy, alteração de banco ou provisionamento.
