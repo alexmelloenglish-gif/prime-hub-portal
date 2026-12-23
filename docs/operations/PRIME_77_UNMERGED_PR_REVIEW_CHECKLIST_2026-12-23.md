@@ -81,7 +81,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #214 | closed_unmerged | chore(deps): bump react-dom and @types/react-dom | CLOSED_NO_MERGE | React 18 mantido vs ReactDOM19 peer React19; tipos 18 vs tipos DOM19; Prisma CLI removido; CI falha |
 | #215 | closed_unmerged | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | CLOSED_NO_MERGE | tailwind-merge 3 requer Tailwind4; projeto permanece Tailwind3; Prisma CLI removido; CI falha |
 | #217 | closed_unmerged | fix(journey): remove learner-specific content from shared projection | CLOSED_NO_SEPARATE_MERGE | delta útil absorver na #218; prompt de autoavaliação ainda visível em publicMode; rota sem guard próprio |
-| #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | revisão profunda pendente |
+| #218 | closed_unmerged | fix(auth): enforce persisted learner relations on journey routes | CLOSED_NO_MERGE_REBASE_REQUIRED | resolver/witness G6 úteis; draft 175 behind; dynamic route tests faltam; audit 2 critical/15 high |
 | #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | revisão profunda pendente |
 | #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | revisão profunda pendente |
 | #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
@@ -511,3 +511,10 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 1dfd8c93d6569fe01ff788602e76aa480ab1be60; comentário publicado (ID 7982316999).
 - Decisão: não mergear separadamente. Preservar componente learner-neutral, Class Reports apenas publicados e remoção do progresso fictício na lane #218; corrigir prompt learner-only ainda renderizado em publicMode e incorporar autorização persistida. Os três workflows do head passaram e Preview foi publicado, mas isso não cobre autorização dinâmica; branch draft, 175 commits behind e overlap direto com #218.
 - Próxima PR nominal: #218.
+
+
+### Registro de encerramento operacional — PR #218
+- GitHub read-back: closed, merged=false, head 4ecb8a50da430441381c81abd5250b27c8f49397; comentário publicado (ID 7982345199).
+- Preservar resolver persistido e G6 witness: os três workflows funcionais passaram, Preview Ready; witness sintético passou. A leitura estática de auth.ts e consulta read-only Neon confirmaram a relação de IDs persistidos para as duas contas do Gustavo (responsável AUTHORIZED_ACCESS; aluno LEARNER_SELF).
+- Não mergear este head: draft, 175 commits behind, sem review; faltam testes dinâmicos por rota/sessão. Dependency Audit exact-head: 38 vulnerabilidades (2 critical, 15 high, 20 moderate, 1 low), enquanto o body dizia 2 critical/12 high. Recriar sobre main após baseline de dependências remediada e executar os testes dinâmicos no mesmo SHA. Não provisionar relações nem tocar Production.
+- Próxima PR nominal: #219.
