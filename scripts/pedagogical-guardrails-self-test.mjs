@@ -72,6 +72,29 @@ assert.throws(
   }),
   /requires evidenceRefs or an explicit sourceQualityFailure/,
 )
+assert.throws(
+  () => reconcileObservationDebt({
+    debt,
+    currentLessonId: 'L4',
+    opportunityAssessment: 'OCCURRED',
+    resolution: 'TESTED_CONFIRMED',
+    sourceQualityFailure: 'The only source was corrupted and cannot substantiate the result.',
+    resultBoundary: 'No usable source evidence.',
+  }),
+  /must remain TESTED_UNRESOLVED/,
+)
+assert.throws(
+  () => reconcileObservationDebt({
+    debt,
+    currentLessonId: 'L3',
+    opportunityAssessment: 'AMBIGUOUS',
+    resolution: 'TESTED_UNRESOLVED',
+    evidenceRefs: ['E-L3-AMBIGUOUS'],
+    resultBoundary: 'Opportunity remains ambiguous.',
+    successorDebt: { ...debt, debtId: 'OD-PAST-03', parentDebtId: debt.debtId },
+  }),
+  /AMBIGUOUS opportunity remains open/,
+)
 
 assert.throws(
   () => reconcileObservationDebt({
@@ -133,6 +156,8 @@ assert.equal(selfCorrection.lessonCount, 2)
 assert.deepEqual(new Set(selfCorrection.manifestationTypes), new Set(['response_correction', 'lexical_correction']))
 assert.deepEqual(new Set(selfCorrection.supportContexts), new Set(['no model supplied', 'learner requested a word']))
 assert.deepEqual(selfCorrection.excludedEvidenceIds, ['E-L2-TEACHER'])
+assert.deepEqual(selfCorrection.events.map((event) => event.supportContext), ['no model supplied', 'learner requested a word'])
+assert.deepEqual(selfCorrection.events.map((event) => event.lessonId), ['L1', 'L2'])
 assert.equal('stage' in selfCorrection, false)
 assert.equal('authorityStatus' in selfCorrection, false)
 
