@@ -65,7 +65,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #197 | closed_unmerged | refactor: remove Firebase Admin from dashboard runtime | CLOSED_SUPERSEDED_BY_230 | branch original stale; sucessora limpa #230; falta provenance mixed e gate published Class Report |
 | #198 | closed_unmerged | docs(ops): refresh canonical Machine-proof return point | CLOSED_SUPERSEDED | checkpoint 21/12 substituído pela main; alegação de transcript fallback já falsa |
 | #199 | closed_unmerged | docs(ops): correct Machine and automatic-entry evidence | CLOSED_SUPERSEDED_OBSOLETE | apêndice em handoff histórico contém fallback/estado #192 falsos; ponto atual é autoridade |
-| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | revisão profunda pendente |
+| #200 | closed_unmerged | chore(deps): bump actions/upload-artifact from 4 to 7 | CLOSED_CONSOLIDATE_200_204 | quatro workflows passaram; Preview READY; consolidar com #201–204 e pin SHA completo |
 | #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
@@ -590,3 +590,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - #230: nova candidata baseada na main atual acc5799..., 15 ahead/0 behind. A remoção Firebase do runtime é reaplicada sem trazer o histórico inteiro de #197; a dependência e o script de manutenção são preservados. No read-back, Coordination SUCCESS; Student Dashboard e Golden em andamento. CI exato incompleto e Preview não verificado.
 - #221 branch documental: diverged 175 ahead/175 behind de main; não integrar sem rebase/port revisável. A contagem 181 branches/33 sem PR é o último inventário completo anterior e não foi renovada nesta rodada.
 - Nenhuma escrita em main, Production, Neon ou dados de learners; nenhum merge/deploy/migration/retry/ingestion/Teacher Authority; PIPELINE_AUTOMATION_FROZEN=true. Fase 0 e Fase 1 permanecem abertas.
+
+
+### Registro de encerramento operacional — PR #200
+- GitHub read-back: closed, merged=false, head 25f8a71712ca8c09ecc7792b45398f39bd1614b8; comentário publicado (ID 7982527110).
+- Upload Artifact v7 é compatível com uso atual: `archive=true` default preserva ZIP e Golden glob multiplo; quatro workflows exact-head SUCCESS, Preview READY. O uso do audit report já tem SHA pin; dois `@v7` restantes devem ser pinados.
+- Fechada sem merge separado porque #201–#204 alteram workflows sobrepostos e devem ser consolidadas em um único lote após rebase/review. Nenhum deploy Production ou alteração de automação foi feita.
