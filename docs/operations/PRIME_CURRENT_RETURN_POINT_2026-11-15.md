@@ -1,7 +1,7 @@
 # PRIME Digital Hub — ponto único de retomada
 
 **Documento-base:** 15 de novembro de 2026  
-**Última atualização operacional:** 21 de dezembro de 2026
+**Última atualização operacional:** 23 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`
@@ -1487,3 +1487,14 @@ A #168 é duplicata exata da #177 (mesmos blobs em package.json, lockfile e regi
 
 ### Decisão individual adicional — PR #192
 A #192 foi absorvida pela #206 merged (`047bccae41c6c46ff9380873f42e143e7cc4a942`). A rota manual agora exige sourceFileId canônico, retorna 400 se ausente e não aceita parseTranscriptPayload; self-test cobre ambos. Nenhuma execução foi acionada e o freeze permanece. Próxima PR: #193.
+
+
+## 2026-12-23 — correção obrigatória do status da PR #42 e fila de 77 PRs
+
+A anotação anterior de que a PR #42 estaria encerrada por orientação do proprietário estava errada. **Alexandre não pediu para descartar nem deixar de investigar a #42.** O que existe no GitHub é uma PR `closed/unmerged` desde 25/09/2026, cujo corpo diz que a branch de implementação daquele checkpoint não deve ser mergeada em bloco porque está obsoleta em relação à main. Isso não autoriza perder o trabalho: os contratos, resultados, evidências, código e dados da #42 devem ser reconciliados com a main e incorporados seletivamente onde ainda agregarem valor.
+
+Estado verificável desta retomada: head histórico `520e22d836ffe719a413c0a4213efbf6f0f8bff2`; 23 commits; 12 caminhos alterados. Os seis documentos históricos estão arquivados em `docs/architecture/provenance/pr-42-2026-09-20/`; a matriz especializada é `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. O inventário dos 23 commits e 12 caminhos está iniciado, mas a análise semântica completa e a reconciliação commit-a-commit ainda não estão concluídas. Não declarar #42 auditada nem encerrada.
+
+A checklist de 77 PRs foi recalculada por linhas únicas: 41/77 têm `REVIEWED_FINAL_DISPOSITION`; 36/77 ainda aguardam revisão profunda, incluindo #42. Próxima prioridade dentro da fila: concluir a reconciliação #42 sem perder conteúdo, depois seguir a ordem da checklist. Não sair da tarefa das 77 PRs até as 77 terem decisão individual documentada.
+
+**Regra:** closed no GitHub não significa trabalho descartado; DO NOT MERGE da branch histórica não significa DO NOT PRESERVE/INCORPORATE. Nenhum merge, deploy, migration, Production write, ingestão, replay de aluno ou unfreeze foi executado por esta correção documental.
