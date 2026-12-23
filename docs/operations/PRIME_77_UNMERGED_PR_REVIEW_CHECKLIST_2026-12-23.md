@@ -42,7 +42,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #88 | closed | Teacher Intelligence: expose Machine lineage truth | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_91 |
 | #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_93 |
 | #96 | closed | Ops: persist infrastructure access recovery path | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_CONTENT_PORTED_BY_101_AND_UPDATED |
-| #100 | open | Add privacy retention foundation | PENDING | revisão profunda pendente |
+| #100 | open | Add privacy retention foundation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE_IN_196 |
 | #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | revisão profunda pendente |
 | #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | revisão profunda pendente |
 | #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **29/77 com destino registrado; 48/77 aguardam auditoria profunda.** (28 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **30/77 com destino registrado; 47/77 aguardam auditoria profunda.** (29 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92 e #96 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96 e #100 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92 e #96 foram au
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#100**.
+- Próxima PR da fila: **#104**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -297,3 +297,18 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92 e #96 foram au
 - A #96 não contém secrets em plaintext; registra nomes de variáveis e IDs/locais operacionais.
 - O diagnóstico de 10/10/2026 é histórico e não deve prevalecer sobre o checkpoint de 21/12/2026.
 - Próxima PR da fila: **#100**.
+
+## Fechamento da auditoria profunda — PR #100 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #100 | NÃO MERGEAR COMO ESTÁ — PRESERVAR DELTAS EXCLUSIVOS NA CONSOLIDAÇÃO #196 | PR aberta, head `097c61db53ed885b5bc6e6269b0af399c57dc4cd`, 4 commits/4 arquivos. Cria proposta de política de retenção, inventário de arquivos rastreados e self-test limitado a e-mails/URLs Google Docs; não contém exclusão, migration, alteração de banco ou secret. A política lista 12 meses após fim de relação, 24 meses para fontes/evidências/projeções, 90 dias para áudio e 180 dias para eventos técnicos, mas esses prazos são propostas e não podem ser tratados como aprovados nem operacionalizados sem aprovação expressa do proprietário. O inventário é deliberadamente limitado: não inspeciona DB, storage remoto, áudio/imagens/PDFs, untracked, Git history ou conteúdo externo; arquivos ilegíveis são ignorados. O número local reportado (426 arquivos, 13 snapshots e 14 portfolios) não foi reproduzido no head atual da main e não é inventário global confirmado. |
+ 
+### Falhas, privacidade e sobreposição
+- Golden Runtime Witness do head #100 falhou no passo `Verify Golden witness artifact redaction`, run `42165135953`, job `127719733745`: o arquivo `scripts/golden-runtime-witness-redaction-self-test.mjs` não existia no checkout antigo. O witness/migrations anteriores passaram, mas o artifact foi enviado mesmo após a falha.
+- Os logs desse run imprimiram identificador e e-mail de learner realista (`stu_4c4da6c04ac4`, `carolvdrummond@gmail.com`). Isso é exposição de PII em log/artifact de Actions; não deve ser reproduzido. A main atual já usa fixture sintética e o redaction self-test. Nenhuma limpeza de artifact/log foi executada nesta auditoria.
+- #107 e #196 são lanes concorrentes sobre os mesmos três arquivos de política/inventário/self-test. #107 tem os scripts npm `privacy:inventory` e `privacy:inventory:self-test`, mas não inclui o gate de privacy no workflow Student Dashboard. #196 inclui o gate de CI (run `50750493899`: PASS), mas não inclui os scripts npm no `package.json`.
+- A versão #100 do documento tem conteúdo exclusivo útil: detalhamento explícito dos limites de leitura UTF-8/binários, critérios de aceite e necessidade de allowlist/policy adicional. A consolidação final deve preservar esse conteúdo, manter os scripts npm da #107 e o gate CI da #196. #100, #107 e #196 não devem ser mergeadas em paralelo.
+- Workflows #100: Student Dashboard Contract SUCCESS e Coordination Runtime Witness SUCCESS; Golden Runtime Witness FAILURE pelo arquivo de redaction ausente. Isso não é falha do scanner de privacidade; é uma falha de witness/harness na branch antiga.
+- **Destino:** não mergear #100 como está. Manter a análise e os critérios exclusivos para incorporação seletiva na lane única #196; aguardar revisão final da #107/#196 antes de decidir merge/fechamento. Não aprovar prazos de retenção nem executar exclusões.
+- Próxima PR da fila: **#104**.
