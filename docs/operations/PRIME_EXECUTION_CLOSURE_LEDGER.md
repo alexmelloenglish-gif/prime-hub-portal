@@ -702,3 +702,14 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Vercel: FAILURE — deployment rate limited.** The exact head has no verified Preview deployment. Do not describe the UI as visually/runtime-preview validated.
 - PR #227 remains OPEN / DRAFT / UNMERGED. No Production deployment, Production/Neon write, migration, learner mutation, ingestion, retry or freeze change.
 - Remaining closure work: independent Family Journey portability, all outstanding Golden Witness criteria, persisted Awareness lifecycle, and end-to-end source/lesson/version idempotency beyond pure projection reconciliation.
+
+
+## 2026-12-23 — PR #223 provenance archive exact-head validation
+
+- Exact archive head: `1aa37e682c89df677125242aa4bbc49f16cfad61`.
+- Student Dashboard Contract — PASS.
+- Golden Runtime Witness — PASS.
+- Coordination Runtime Witness — PASS.
+- Read-only production dependency audit — PASS; dependency issue upsert skipped because no dependency manifest/lockfile changed.
+- Vercel — FAILURE due deployment rate limit; exact-head Preview not verified.
+- The six PR #42 provenance documents and README are present on PR #223 branch only. Their source/destination blob SHAs match; PR #223 remains OPEN / DRAFT / UNMERGED.
