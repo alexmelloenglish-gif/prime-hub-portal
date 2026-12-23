@@ -739,3 +739,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #202: candidata após rebase, consolidar com #200/#201 porque todos alteram workflows; download-artifact v8.0.2, quatro workflows SUCCESS, Preview READY reportado, digest mismatch fail-closed. Family Portfolio drift de #201 precisa de resolução separada. Próxima PR: #203.
 
 - PR #203: não mergear até resolver Family Portfolio drift; cinco workflows SUCCESS, um FAILURE no mesmo drift gate de #201. Setup-node v7 passa; Node22 do projeto permanece. Consolidar com #200–#202 em lote único. Próxima PR: #204.
+
+- PR #204: candidata após rebase/consolidação com #200–#203. github-script v9 compatível com o script atual (node:fs/crypto e github/context injetados; sem require('@actions/github')); quatro workflows SUCCESS. Family Portfolio drift bloqueia o lote. Próxima PR: #205.
