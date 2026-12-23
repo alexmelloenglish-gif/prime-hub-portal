@@ -45,10 +45,10 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #100 | open | Add privacy retention foundation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE_IN_196 |
 | #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_105 |
 | #107 | open | Privacy: disclose bounded inventory scope on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_PRESERVE_NPM_SCRIPTS_IN_196 |
-| #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | revisão profunda pendente |
-| #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | PENDING | revisão profunda pendente |
-| #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | PENDING | revisão profunda pendente |
-| #111 | open | test(engine): implement Issue 58 regression and closure suite | PENDING | revisão profunda pendente |
+| #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UMBRELLA_SPLIT_SELECTIVE_PRESERVE |
+| #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATE_PRESERVE_UNIQUE_WITNESSES |
+| #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CORE_CANDIDATE_REQUIRES_FIXES |
+| #111 | open | test(engine): implement Issue 58 regression and closure suite | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATE_CONSOLIDATE_WITH_110 |
 | #168 | open | fix(security): complete Lot H dependency remediation | PENDING | revisão profunda pendente |
 | #169 | open | refactor: remove Firebase Admin dashboard runtime | PENDING | revisão profunda pendente |
 | #170 | open | fix: distinguish current Neon data from historical snapshots | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **32/77 com destino registrado; 45/77 aguardam auditoria profunda.** (31 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **36/77 com destino registrado; 41/77 aguardam auditoria profunda.** (35 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104 e #107 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110 e #111 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#108**.
+- Próxima PR da fila: **#168**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -338,3 +338,22 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A política de retenção continua proposta; prazos 12/24/90/180 dias/meses não aprovados para operação. Não implementar exclusão, anonimização, TTL ou alteração de dados com base nela.
 - #107 removeu a seção longa e os critérios de aceite explícitos presentes em #100; preservar esses critérios na consolidação final. A #196 é a única lane adequada para o gate CI, mas precisa recuperar os scripts npm e os detalhes de escopo/aceitação antes de qualquer merge.
 - **Destino:** manter #107 sem merge separado; transportar scripts npm para #196. Não fechar/mergear #107 automaticamente antes da consolidação final da #196. Próxima PR: **#108**.
+
+## Fechamento da auditoria profunda — PRs #108–#111 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #108 | NÃO MERGEAR COMO UMBRELLA — PRESERVAR APENAS DELTAS ÚNICOS EM PRs FOCADAS | PR aberta/draft, head atual `06bd1f39ff0b7e9213c93af4e87452b6d81ac8e4`, 82 commits, 37 arquivos, comparação 82 ahead / 253 behind main; nenhum workflow no head atual. O body ainda cita heads e baselines antigos. Grande parte da engine/testes foi repartida em #109–#111. Deltas não cobertos por elas nem pela main: (1) guard G6 na rota específica `/api/journey/gustavo/check-in`, que exige relação autorizada mas ainda usa identificador/answer-set/journeyKey fixos; (2) `lib/pipeline/provider-health.ts` e endpoint `/api/health/providers` protegido por `PRIME_HEALTH_TOKEN`, sem teste direto específico e ausente da main; (3) documentação Item 8. A documentação Item 8 contém uma afirmação histórica de autorização para teste sintético em Production, mas o próprio corpo da #108 reconhece conflito com Issue #112, que proíbe mutações Production; essa afirmação não é autorização executável e Gates A/B/C continuam BLOCKED/NOT STARTED. `vercel.json` também desativa deploy da branch específica, não é mudança a carregar para main. Não mergear o pacote de 37 arquivos. Preservar os dois deltas de código em PRs focadas, com teste/escopo próprio; rejeitar a cópia antiga do Item 8 e os artefatos/baselines obsoletos. |
+| #109 | NÃO MERGEAR SEPARADAMENTE — PRESERVAR WITNESSES EXCLUSIVOS NA CONSOLIDAÇÃO #110/#111 | PR aberta, head `f5cf950b3433e346bd8e5f5f5c6f4742bdc09b2f`, 25 commits/14 arquivos, 25 ahead / 253 behind. Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract SUCCESS; PRIME Production Dependency Audit FAILURE. O artifact reportou 27 advisories de produção no snapshot 06/11: 3 critical, 13 high, 10 moderate, 1 low. Conteúdo útil: `student-isolation-witness.ts` (relação A→A/A→B, guardian/revogação, seleção teacher/ambígua) e `providers-health-witness.ts`/self-test. Esses witnesses devem ser comparados e preservados onde acrescentem cobertura em relação ao G6 witness da #110 e aos specs da #111. A auditoria falha deliberadamente com high/critical; não ignorar nem chamar de correção. Não mergear #109 em paralelo. |
+| #110 | NÃO MERGEAR COMO ESTÁ — CANDIDATA DE IMPLEMENTAÇÃO CENTRAL, COM BLOQUEIOS | PR aberta, head `c7b2355702fce7d37026dad7c80bf4484afd8f32`, 38 commits/25 arquivos, 38 ahead / 253 behind. Os quatro workflows exatos terminaram SUCCESS, mas o Dependency Security Audit é apenas relatório e não gate: reportou 3 critical, 13 high, 10 moderate, 1 low e mesmo assim concluiu SUCCESS. Codex deixou três findings P2 ainda presentes no head atual: (1) após G5 VERIFIED e falha transitória de finalização, não há ação de recuperação; o formulário G5 desaparece e retry espera `ReviewTask/PublicationReviewApproved`, não `ValidationTask/TeacherAuthorityDecisionRecorded`; (2) G6 witness escreve `\\\\n` literal depois do JSON, não newline, tornando artifact inválido; (3) erro `Stored shared-run identity no longer matches the preserved transcript` não é classificado como conflito 409 e cai em 500. Adicionalmente, `recordTeacherAuthorityDecision` verifica apenas role teacher/admin, sem provar escopo de atribuição teacher→learner; precisa decisão de produto e teste fail-closed. O GET admin-only `meet-healthcheck` pode renovar token OAuth armazenado; isso é efeito externo e não foi invocado. A implementação de Teacher Authority/finalização, retry API, G6 boundary e Meet health é a principal base de código a preservar, mas só após corrigir os bloqueios, reconciliar com main atual e reexecutar exact-head CI. |
+| #111 | NÃO MERGEAR SEPARADAMENTE — CONSOLIDAR A SUÍTE DE REGRESSÃO COM #110 | PR aberta, head `1d331ea9db3d14790575ec95df74bffaedadd63a`, 29 commits/17 arquivos, 29 ahead / 253 behind. Golden Runtime Witness, Student Dashboard Contract e Coordination Runtime Witness SUCCESS; suíte PRIME 16/16 PASS. Dependency Audit FAILURE com o mesmo snapshot de 27 advisories (3 critical, 13 high, 10 moderate, 1 low). Specs de retry legado/compartilhado, GL-003, G6 e provider fallback são cobertura complementar importante para #110; contudo não substituem a implementação de Teacher Authority/finalização da #110, e o audit failure bloqueia a aceitação. Consolidar specs e witnesses com a #110, mantendo o gate de dependências bloqueante e exigindo reexecução contra main atual. |
+
+### Relação entre as quatro PRs e decisão de consolidação
+
+- As quatro branches partem do merge base antigo `c7b63aad7f16b506d5856791dd2a83ce840ece46` e estão 253 commits atrás da main consultada em 23/12. O head atual da #108 não tem workflows; não usar sucessos históricos de outros SHAs como prova atual.
+- #108 é o umbrella antigo; #109 e #111 são suites/witnesses parcialmente sobrepostos; #110 contém a implementação central. Não fazer quatro merges independentes.
+- Uma única integração futura precisa combinar: implementação da #110 corrigida; cobertura complementar de #109/#111; provider-health/Gustavo guard da #108 em PRs focadas; auditoria de dependências realmente bloqueante e atualizada; documentação de Issue #58 sem afirmar aceite Production.
+- Os resultados de dependências acima são snapshots de 06/11, não diagnóstico atual da main. Reexecutar sobre o SHA que for candidato a merge; não declarar remediado nem aceitar risco por agregados antigos.
+- Item 8 de Issue #58 permanece BLOCKED/NOT STARTED enquanto não houver autorização vigente e explícita, ambiente de teste separado e execução humana controlada. A documentação antiga não substitui isso.
+- Nenhuma migration, retry, OAuth refresh, healthcheck externo, learner/Teacher Authority write, deploy, merge ou alteração no freeze foi executada nesta auditoria.
+- Próxima PR da fila: **#168**.
