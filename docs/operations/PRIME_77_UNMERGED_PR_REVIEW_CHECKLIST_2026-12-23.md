@@ -70,7 +70,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_201_AFTER_REBASE |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_AND_CONSOLIDATION |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_203_AFTER_REBASE |
-| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
+| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_PRISMA_CLI_AND_SECURITY_AUDIT_BLOCKERS |
 | #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | revisão profunda pendente |
 | #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | revisão profunda pendente |
 | #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **57/77 com decisão técnica final registrada; 20/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 57 `REVIEWED_FINAL_DISPOSITION` e 20 sem decisão final.
+- **58/77 com decisão técnica final registrada; 19/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 58 `REVIEWED_FINAL_DISPOSITION` e 19 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -556,3 +556,17 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #204 | CANDIDATA APÓS REBASE — CONSOLIDAR COM #200–#203 | Dependabot, head `aeee62b91cf800af3a410e1da67f7edbfb790ae2`, 1 commit/1 arquivo, compare 1 ahead/185 behind. Atualiza `actions/github-script` 7.1.0→9.0.0 no `dependency-audit-auto.yml`, pin SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3`. Quatro workflows exact-head SUCCESS (Student Dashboard `51153397215`, Dependency Audit `51153397000`, Coordination `51153396996`, Golden `51153397059`); Vercel Preview READY reportado. Revisão do script atual confirma uso de `require('node:fs')`/`require('node:crypto')` e APIs injetadas `github`/`context`; não usa `require('@actions/github')`, nem redeclara `getOctokit`, portanto a breaking change v9 descrita não atinge o script atual. Runner ubuntu-latest suporta Node24. |
 
 **Consolidação:** #200–#204 atualizam actions em workflows sobrepostos; #201/#203 continuam bloqueados pelo Family Edition drift. Não integrar isoladamente. Consolidar upload/download/checkout/setup-node/github-script num único lote, com pins SHA completos e seis workflows verdes após resolver o drift e rebase. Nenhum workflow foi alterado nesta revisão. Próxima PR: #205.
+
+
+## Fechamento da auditoria profunda — PR #205 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #205 | NÃO MERGEAR — BLOQUEADA POR PRISMA CLI AUSENTE, TYPESCRIPT E 12 HIGH/2 CRITICAL | Dependabot, head `1165a1c6c3cc322c910249c5a6bc005dd60c5df4`, 1 commit/2 arquivos, compare 1 ahead/189 behind. Atualiza sharp 0.35.5→0.35.6, autoprefixer 10.4.16→10.7.1 e postcss 8.4.32→8.5.35. Quatro workflows exact-head FAILURE: Dependency Audit, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness; Vercel Deployment ERROR. O artifact audit (`17587411572`) foi baixado e lido: 25 pacotes vulneráveis — 2 critical, 10 high, 12 moderate, 1 low. Itens críticos incluem cross-spawn e websocket-driver; high incluem @vercel/oidc, @fastify/busboy, grpc-js, fast-xml-builder, form-data, node-forge, postcss e protobufjs. |
+
+### Falhas de CI comprovadas
+- Golden/Coordination: `npx prisma` não encontrou CLI local e instalou `prisma@8.0.0-rc.46`; `prisma db push` falhou porque esse comando não existe no Prisma 8. Isso ocorre porque o lockfile regenerado remove o pacote `prisma` local; #195 adiciona o CLI pinado 5.22.0 e precisa ser consolidada antes/ao mesmo tempo.
+- Student Dashboard Contract: TypeScript falhou com múltiplos TS7006 (implicit any) em `lib/pipeline/run.ts`, `lib/student-data.ts` e `lib/teacher-intelligence.ts`, além de propriedades inexistentes em objetos `{}`. A causa raiz exata não foi isolada; não atribuir automaticamente ao bump de sharp/postcss.
+- Dependency Audit: gate bloqueou por 2 critical/10 high; não tratar a elevação de PostCSS isolada como remediação completa.
+
+**Destino:** preservar os três bumps como úteis, mas reconstruir o lockfile junto com #195 (OIDC/security overrides e Prisma CLI 5.22.0), manter PostCSS 8.5.35, rerodar npm ci, TypeScript, runtime witnesses e audit até high/critical zero. Não integrar este lockfile atual. Nenhum banco, migration, Production ou learner foi alterado. Próxima PR: #206.
