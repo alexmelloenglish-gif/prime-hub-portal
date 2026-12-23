@@ -65,7 +65,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
 | #198 | open | docs(ops): refresh canonical Machine-proof return point | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DUPLICATE_DOC_CHECKPOINT |
 | #199 | open | docs(ops): correct Machine and automatic-entry evidence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_HANDOFF_APPEND_SELECTIVE_FACT |
-| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | revisão profunda pendente |
+| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_AFTER_REBASE_AND_EXACT_CI |
 | #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **52/77 com decisão técnica final registrada; 25/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 52 `REVIEWED_FINAL_DISPOSITION` e 25 sem decisão final.
+- **53/77 com decisão técnica final registrada; 24/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 53 `REVIEWED_FINAL_DISPOSITION` e 24 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -511,3 +511,12 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #199 | NÃO MERGEAR — NÃO ATUALIZAR HANDOFF HISTÓRICO COMO PONTO CORRENTE; PRESERVAR FATO NO PONTO ÚNICO | PR aberta/draft, 1 commit/1 arquivo, compare 1 ahead/166 behind. Três workflows exact-head SUCCESS e Vercel bot reporta Preview READY. O único arquivo é `PRIME_TODO_AND_HANDOFF_2026-09-21.md`, já marcado como backlog histórico e sem autoridade de handoff. A informação nova válida foi confirmada diretamente na main: webhook Drive e cron chamam `reconcileDriveTranscripts()` quando o freeze está false; webhook reconhece o evento sem executar enquanto congelado e cron retorna 503 freeze. O manual admin route atual exige `sourceFileId` e não contém `parseTranscriptPayload`, portanto a afirmação da PR de fallback caller-supplied está obsoleta/falsa para a main atual. |
 
 **Destino:** não integrar o apêndice na handoff histórica; registrar apenas a evidência de code path no ponto único atual, sem inferir execução automática real. `PIPELINE_AUTOMATION_FROZEN=true` permanece; nenhum webhook/cron/source foi acionado. Próxima PR: #200.
+
+
+## Fechamento da auditoria profunda — PR #200 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #200 | CANDIDATA A MERGE APÓS REBASE E NOVA VALIDAÇÃO EXACT-HEAD | Dependabot, head `25f8a71712ca8c09ecc7792b45398f39bd1614b8`, 1 commit/3 arquivos, compare 1 ahead/169 behind. Atualiza somente `actions/upload-artifact` de v4 para v7 nos workflows Golden Runtime Witness, Coordination Runtime Witness e Dependency Audit. Quatro workflows exact-head SUCCESS: Student Dashboard Contract (`51153351349`), Golden (`51153351411`), Coordination (`51153351423`) e Dependency Audit (`51153351516`). Vercel Preview READY reportado em `HDeESkJanFpHzX2AYADDppgQVN78`. Os três workflows usam `ubuntu-latest` e mantêm o padrão de archive default; não usam `archive:false`, então o glob múltiplo do Golden continua compatível com o comportamento de arquivo ZIP. A mudança é isolada de runtime/app/learner. |
+
+**Condição:** rebase/sync contra main atual e rerun dos quatro workflows. Por consistência de supply chain, considerar fixar também os dois `@v7` em SHA completo (o workflow de Dependency Audit já usa SHA `cf430e...`); isso é melhoria recomendada, não falha funcional comprovada. Nenhum merge foi executado nesta auditoria. Próxima PR: #201.
