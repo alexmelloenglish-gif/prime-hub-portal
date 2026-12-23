@@ -50,13 +50,13 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CORE_CANDIDATE_REQUIRES_FIXES |
 | #111 | open | test(engine): implement Issue 58 regression and closure suite | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATE_CONSOLIDATE_WITH_110 |
 | #168 | open | fix(security): complete Lot H dependency remediation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_DUPLICATE_OF_177_SUPERSEDED_BY_195 |
-| #169 | open | refactor: remove Firebase Admin dashboard runtime | PENDING | revisão profunda pendente |
-| #170 | open | fix: distinguish current Neon data from historical snapshots | PENDING | revisão profunda pendente |
-| #171 | open | Docs: reconcile Issue #58 current state and witness authority | PENDING | revisão profunda pendente |
-| #175 | open | docs: add pedagogical intelligence chain diagram | PENDING | revisão profunda pendente |
-| #176 | open | fix: enforce operational freeze and preserve dashboard provenance | PENDING | revisão profunda pendente |
-| #177 | open | security: apply Lot H dependency remediation to current main | PENDING | revisão profunda pendente |
-| #178 | open | fix: distinguish current Neon learning data from historical snapshots | PENDING | revisão profunda pendente |
+| #169 | open | refactor: remove Firebase Admin dashboard runtime | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SUPERSEDED_BY_178_197 |
+| #170 | open | fix: distinguish current Neon data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_FALSE_CURRENT_STATUS_FIXED_BY_178 |
+| #171 | open | Docs: reconcile Issue #58 current state and witness authority | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DOC_SNAPSHOT_SELECTIVE_ONLY |
+| #175 | open | docs: add pedagogical intelligence chain diagram | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_AFTER_REBASE |
+| #176 | open | fix: enforce operational freeze and preserve dashboard provenance | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_SUPERSEDED_BY_222 |
+| #177 | open | security: apply Lot H dependency remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_168_SUPERSEDED_BY_195 |
+| #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | PENDING | revisão profunda pendente |
 | #193 | open | Reconcile canonical manual witness with durable one-shot authorization | PENDING | revisão profunda pendente |
 | #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **37/77 com destino registrado; 40/77 aguardam auditoria profunda.** (36 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **44/77 com destino registrado; 33/77 aguardam auditoria profunda.** (43 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111 e #168 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177 e #178 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#169**.
+- Próxima PR da fila: **#192**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -370,3 +370,23 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - #168/#177 usam base antiga `fa2e028...`; não aplicar seus lockfiles sobre a main atual. #195 usa base mais recente (21/12), embora ainda esteja 124 commits atrás da main consultada em 23/12.
 - **Destino:** não mergear #168 nem #177. Preservar a intenção da remediação exclusivamente pela #195, sujeita à auditoria própria, revisão de advisories moderados e validação de Preview. Nenhum pacote/lockfile foi alterado nesta auditoria.
 - Próxima PR da fila: **#169**.
+
+## Fechamento da auditoria profunda — PRs #169, #170, #171, #175, #176, #177 e #178 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #169 | NÃO MERGEAR COMO ESTÁ — SUBSTITUÍDA PELAS LANES #178/#197 | PR aberta, 25 arquivos, head `090f8e514d50060b9755dec4f490491fdd68e127`, 37 ahead / 251 behind; cinco workflows SUCCESS. Remove Firestore runtime, adapter e scripts de escrita, altera snapshots para fonte histórica, separa contagem publicada e muda o dependency audit para comparação de delta com a base. A mudança do audit deixa de bloquear high/critical preexistentes e só bloqueia regressões; a main atual mantém gate read-only estrito para high/critical, sem auto-fix/push. Não adotar a flexibilização sem política explícita. A #178 contém a versão mais completa de data provenance/admin labels e #197 reimplementa a remoção do runtime sobre main mais recente. A decisão de manter ou remover o script de manutenção Firestore e sua dependência precisa ser explícita; #197 documenta que ainda existe um writer legado. Não mergear #169 isoladamente. |
+| #170 | NÃO MERGEAR — STATUS DE FRESCOR INCORRETO; CORRIGIDO NA #178 | PR aberta, 22 arquivos, head `f2aae0ba323085199f4d0c0af9b988a96aabbb4e`, 3 ahead / 251 behind. Quatro workflows SUCCESS; Dependency Audit Report FAILURE por high/critical no snapshot de dependências. Defeito funcional confirmado em `classifyAdminDataAvailability`: `Boolean(latestPipelineStatus)` classificava qualquer status — inclusive `failed`/tentativa — como dado atual; `learningRecordStatus` também virava ready por status de pipeline. A #178 corrige: somente published report conta para estado mixed; latest pipeline status isolado não torna o perfil atual. Não mergear #170. |
+| #171 | NÃO MERGEAR COMO SNAPSHOT DOCUMENTAL — PRESERVAR APENAS CORREÇÕES AINDA AUSENTES | PR aberta, 6 arquivos documentais, head `7e3798847e95a8e704e604beeb4e19358403d1c5`, 24 ahead / 250 behind, 3 workflows SUCCESS; Vercel deployment CANCELED, sem Preview URL. Contém 752 linhas append-only com reconciliação Issue #58/#112 e correção da distinção entre `/api/admin/process-drive` (503 sob freeze, sem payload) e `/api/admin/learning-machine/run` (session/admin, sem freeze no baseline e com payload fallback). O finding P2 foi respondido e a thread resolvida; o Codex review do SHA exato não encontrou issues. Porém, main já contém supersession addenda de 21/12 no protocolo GL-003, Runtime Register e Drive Trigger; o TODO histórico declara não ser autoridade; handoff e closure ledger foram atualizados diretamente nesta rodada. Não reaplicar os snapshots de 11/11–16/11 nem copiar as antigas contagens/status. Preservar apenas route-specific details que ainda sejam úteis e atuais. |
+| #175 | MERGE CANDIDATE APÓS REBASE — DOCUMENTAÇÃO/ASSET ÚNICO | PR aberta, 3 arquivos, head `7f77c2750a2e9a9bb721d988eb5c5567702ac0b9`, 3 ahead / 250 behind; três workflows SUCCESS e Vercel Preview READY. Adiciona PNG executivo, Mermaid editável e HTML/CSS determinístico da cadeia Aula real → Transcript/proveniência → Evidence → Learning Signal → Teacher Insight → Teacher Authority → Canonical Learning Record → Dashboard/Portfólio → próxima intervenção. O diagrama afirma explicitamente que o witness E2E real ainda está pendente; distingue a decisão do professor e o estado operacional do Dashboard da memória longitudinal do Portfólio. Os três caminhos são únicos e não foram encontrados na main. Recomenda-se preservar e integrar após rebase/confirmar asset e fontes, sem alterar código, arquitetura ou status de execução. Não foi mergeada nesta auditoria. |
+| #176 | NÃO MERGEAR SEPARADAMENTE — FREEZE ABSORVIDO PELA #222/#178 | PR aberta, 11 arquivos, head `24a5a4722c7358bf417f5e0525b10a44d9d4b566`, 12 ahead / 250 behind; três workflows SUCCESS. Protege REST manual, retry, Server Action e UI do inbox com `PIPELINE_AUTOMATION_FROZEN`, além de separar contagem de snapshot da contagem publicada e corrigir protocolo GL-003. A mesma proteção de código foi refeita sobre main mais recente na #222 (6 ahead / 73 behind, três workflows SUCCESS); #178 também a inclui. As correções de autoridade GL-003 já têm supersession mais recente em main (21/12). Não mergear #176 em paralelo; usar #222 como lane focada para freeze e preservar somente docs não cobertos. |
+| #177 | NÃO MERGEAR — DUPLICATA EXATA DA #168; SUPERSEDED PELA #195 | PR aberta, 3 arquivos, head `7ec40a595f1325b3e9d19c5d761dcfc0f62f538c`, 3 ahead / 250 behind; quatro workflows SUCCESS. Os três blob SHAs (`package.json`, `package-lock.json`, Lot H execution record) são idênticos aos da #168. A #195 reaplica Lot H sobre main mais recente e acrescenta overrides adicionais. Não mergear #177 nem reaplicar lockfile antigo. |
+| #178 | NÃO MERGEAR COMO ESTÁ — PRESERVAR PROVENIÊNCIA, NÃO O PACOTE | PR aberta, 32 arquivos, head `e909527400df00fb2dc5f71a8ed58cea57b2d900`, 49 ahead / 250 behind; cinco workflows SUCCESS. Traz o modelo mais completo de disponibilidade: Neon/current, mixed Neon + perfil histórico, historical snapshot e unavailable; somente published report projections estabelecem mixed; PortfolioProjection só é exposto quando `sourceRunId` corresponde a Class Report published. Corrige a falha da #170 e rotula contagens/estados no admin dashboard. Porém, o manual REST ainda aceita `parseTranscriptPayload(body)` quando `sourceFileId` não é enviado, violando a exigência de origem Drive canônica antes de qualquer futuro unfreeze. O freeze bloqueia o endpoint agora, mas não corrige o fallback latente. O Preview ficou BUILDING e Vercel events retornou 403; logs não inspecionados. Inclui `PRIME_CURRENT_RETURN_POINT_2026-11-23.md`, que criaria um segundo ponto concorrente; não integrar esse arquivo. Os controles de freeze devem vir da #222, a remoção runtime pode vir da #197, e o modelo mixed/admin provenance deve ser rebaseado como mudança focada. Não mergear #178 em bloco. |
+
+### Consolidação necessária — Firebase, snapshots e freeze
+- Main atual ainda contém `lib/firebase-admin.ts`, a rota de diagnóstico Firestore e o writer de manutenção; não afirmar que Firebase Admin foi removido da main.
+- #197 é a remoção runtime mais estreita e mais recente (2c43edc, 17 ahead / 128 behind), mas não contém o estado `mixed` nem os rótulos/admin counts da #178. Também preserva `scripts/upsert-student-firestore.mjs` e `firebase-admin` deliberadamente. #178 tem melhor provenance/admin labeling, mas é mais antigo e ainda tem fallback de payload.
+- A futura integração deve combinar: runtime isolation da #197; estados mixed/historical/unavailable e admin published-vs-historical da #178; freeze focado da #222; e política explícita sobre manter ou remover o writer Firestore legado. Nenhuma dessas PRs foi mergeada aqui.
+- O manual Learning Machine route ainda aceita payload fallback na main; antes de qualquer futuro unfreeze/manual witness, deve exigir canonical `sourceFileId`. A #192 é a próxima PR da fila e trata exatamente dessa fronteira.
+- Nenhuma execução, retry, OAuth refresh, migration, alteração de Firestore/Neon, deployment, merge ou unfreeze foi feita nesta auditoria.
+- Próxima PR da fila: **#192**.
