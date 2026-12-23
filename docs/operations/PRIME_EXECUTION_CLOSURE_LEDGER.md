@@ -664,9 +664,9 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 30/77 PRs com decisão técnica individual registrada; #42 segue encerrada por orientação do proprietário e não conta como auditoria técnica. 46 PRs ainda aguardam auditoria profunda.
+- 31/77 PRs com decisão técnica individual registrada; #42 segue encerrada por orientação do proprietário e não conta como auditoria técnica. 45 PRs ainda aguardam auditoria profunda.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
-- Próxima PR na fila: #107. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
+- Próxima PR na fila: #108. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
 - PR #64: não mergear separadamente; Phase 2 absorvida pela #65. Workflow exato SUCCESS e witness isolado #68 SUCCESS; nenhum Production touch. Código/migration Phase 2 presentes na main. Próxima PR: #66.
@@ -690,3 +690,5 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - PR #100: não mergear isoladamente; preservar conteúdo exclusivo na consolidação #196 com scripts npm de #107 e gate CI de #196. Prazos não aprovados. Golden Runtime Witness antigo falhou por redaction self-test ausente e imprimiu PII de learner em log/artifact; não reproduzir valores. Nenhuma remoção foi executada. Próxima PR: #104.
 
 - PR #104: não mergear separadamente; retry de Transcript órfão e witness redigido absorvidos pela #105 merged. Findings de regex, identidade e CJS/top-level-await corrigidos; exact-head workflows e witness descartável passaram. Próxima PR: #107.
+
+- PR #107: não mergear separadamente; preservar scripts npm de inventário na #196 e os critérios de escopo/aceitação exclusivos da #100. #107 workflows SUCCESS, mas sem privacy self-test no Student Dashboard workflow. Próxima PR: #108.
