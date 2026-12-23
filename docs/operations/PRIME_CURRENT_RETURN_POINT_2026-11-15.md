@@ -1331,7 +1331,7 @@ A lacuna funcional identificada na recuperação da PR #42 foi corrigida a parti
 - Branch: `main`, limpa após o commit funcional.
 - Push: não realizado.
 - Production/deployment: não alterado nem reivindicado.
-- Próximo passo: provar a portabilidade da Family Journey com uma segunda configuração em renderização real e, separadamente, continuar a suíte determinística dos critérios Golden Witness. Não reabrir a recuperação da PR #42 nem tratar artefatos do Drive como substitutos dos documentos históricos preservados.
+- Próximo passo: concluir a reconciliação semântica integral da PR #42, incluindo a portabilidade da Family Journey com uma segunda configuração em renderização real e a suíte determinística dos critérios Golden Witness. Não mergear a branch histórica em bloco; preservar e incorporar os requisitos e resultados válidos.
 
 
 ---
@@ -1379,7 +1379,7 @@ O diretório `docs/architecture/provenance/pr-42-2026-09-20/` foi lido no GitHub
 
 Nenhuma migration, escrita em Production, reprocessamento de aluno ou descongelamento de `PIPELINE_AUTOMATION_FROZEN=true` foi realizado. Não há declaração de deploy nesta entrega.
 
-A recuperação arquitetural/funcional da #42 está concluída e publicada. Não reabrir a #42 e não repetir a recuperação dos seis arquivos no Drive. A próxima frente é a reconciliação das PRs #217 e #227 contra a `main` publicada, conforme a matriz especializada e a evidência atual de cada head; nenhuma decisão de merge/fechamento está autorizada por esta atualização.
+A recuperação dos seis documentos históricos e a neutralização do componente compartilhado foram publicadas, mas isso NÃO encerra a auditoria da #42. Permanecem obrigatórias a reconciliação semântica dos 23 commits/12 caminhos, a incorporação de requisitos/testes ainda exclusivos e a comparação com #217/#223/#227. Não repetir cópias idênticas nem mergear a branch histórica em bloco.
 
 
 ---
@@ -1431,8 +1431,8 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
-- #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **45/77 com destino registrado; 32/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
+- **41/77 com decisão técnica final registrada; 36/77 aguardam revisão profunda**, incluindo #42. Contagem por 77 IDs únicos da checklist: 41 decisões finais e 36 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
