@@ -1525,3 +1525,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 ## 2026-12-23 — encerramento da PR #207
 - PR #207 fechada sem merge; read-back confirmou closed/merged=false, head 4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f; comentário de auditoria publicado.
 - Motivo: lockfile remove Prisma CLI requerido pelos scripts e workflows; Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falham; Vercel ERROR. Rejeitada esta implementação do bump Lucide, não o upgrade isolado após correção do contrato Prisma. Main tem drift preexistente: CLI ausente no package.json, presente no lockfile antigo.
+
+
+## 2026-12-23 — encerramento da PR #213
+- PR #213 fechada sem merge; GitHub read-back confirmou closed/merged=false, head 294ef4fb6b5d1ac64706f79c55281c0646495280. Comentário de decisão publicado.
+- @types/node 26 não acompanha runtime Node 22.x; além disso o lockfile remove Prisma CLI e os quatro gates exact-head falham; Vercel FAILURE. Recriar com tipos Node 22, Prisma CLI explícito e gates verdes no mesmo SHA.
+- Próxima PR nominal: #214. Nenhuma alteração em Production, banco, migrations, secrets ou dados de alunos.
