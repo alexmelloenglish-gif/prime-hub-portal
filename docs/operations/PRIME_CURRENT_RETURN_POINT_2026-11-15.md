@@ -1710,3 +1710,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #224
 - PR #224 fechada sem merge próprio; read-back confirmou closed/merged=false, head 7630199a4f73dfd3c225df75f25997b6aaf1d539. Comentário publicado.
 - Diff real é Prompt1/2 + contratos, não novo teacher-review gate. Prompt2 AI Draft mantém `draft`/`non_authoritative`/`not_proven`; quatro workflows e Preview passam, mas self-test não cobre nova regra. Portar seletivamente para #223 e testar draft não exposto ao learner antes de published. Sobreposição direta, branch draft e 175 behind.
+
+
+## 2026-12-23 — encerramento da PR #225
+- PR #225 fechada sem merge; read-back confirmou closed/merged=false, head 340a8953742b3b996d7a679bce7dea8242f46c6e; comentário publicado.
+- Contrato/canonicalization/G2 self-test são blobs idênticos à #223; workflow #225 remove três gates de #223 e reduz cobertura. Fechada como duplicada. O guard CEFR compartilhado compara strings literais e bloqueia `A1`→`A1 — progressing toward A2` mesmo com `no_change`; falta runtime witness. Corrigir na #223, não reaplicar #225.
