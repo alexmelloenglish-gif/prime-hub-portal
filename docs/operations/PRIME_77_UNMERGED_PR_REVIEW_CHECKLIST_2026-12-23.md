@@ -166,8 +166,8 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 ### Contagem corrigida
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
-- #42: IN_PROGRESS_DEEP_REVIEW; GitHub closed/unmerged, mas não dispensada pelo proprietário. Não contar como decisão técnica final até concluir a reconciliação de todos os 23 commits e 12 arquivos.
-- **44/77 com decisão técnica final registrada; 33/77 aguardam revisão profunda.** #42 está incluída nas 36 pendentes. Contagem recalculada a partir das 77 linhas únicas da checklist: 44 `REVIEWED_FINAL_DISPOSITION` e 33 sem decisão final.
+- #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
+- **45/77 com decisão técnica final registrada; 32/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 45 `REVIEWED_FINAL_DISPOSITION` e 32 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -424,7 +424,7 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #60 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | Head `a55657fb165989b8ca561a44acd7caf7826de246`, 4 commits/3 arquivos; compare 4 ahead/565 behind. Exact-head Student Dashboard Contract SUCCESS (`36164723293`) e Preview READY (`dpl_B1JLKDJ4cFW7qXPzDgLNaAXVAaei`). A main contém `canonical-dashboard-bridge.ts`, integração em `student-data.ts` e self-test de projeção. A #65 integrou o read bridge com #59. Não aplicar branch isolada. |
 | #61 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 JUNTO COM #64 | Head `66478b0f1dab001f193a33f27c5add6a85a36f81`, 13 commits/12 arquivos; compare 13 ahead/565 behind. Dois workflows exact-head SUCCESS (`36164112864`, `36164112870`) e Preview READY (`dpl_AtvXk4jt383qUTfuHL8AGVhA2GXH`). Main contém auth, contract, store, endpoints de events/ack, migration Phase 1 e self-test. A #64 Phase 2 também está fechada sem merge próprio e seu merge commit consta em #65; main contém dispatcher, claim route, active contract, dispatch core, self-test e migration Phase 2. #65 merged no commit acima. Não duplicar Phase 1/2. |
 
-**Limite comum:** #65 comprova integração no repositório; não comprova migration Production, secret externo, GitHub→Pipedream→Neon real, ACK em Neon ou wake automático. Nenhuma migration Production ou ativação foi executada nesta revisão. Próxima pendência a concluir: #42, que continua IN_PROGRESS_DEEP_REVIEW.
+**Limite comum:** #65 comprova integração no repositório; não comprova migration Production, secret externo, GitHub→Pipedream→Neon real, ACK em Neon ou wake automático. Nenhuma migration Production ou ativação foi executada nesta revisão. Próxima pendência da fila: #193.
 
 - Novo achado de UI #42: EvidenceStatus na main só renderiza not-available; para teacher-validated/portfolio-confirmed retorna null e CurrentStateCard usa borda neutra. O firewall removeu labels técnicos, mas o sinal visual azul de confirmação docente precisa ser preservado em linguagem learner-friendly. Lacuna registrada na matriz; sem alteração de UI nesta rodada.
 
