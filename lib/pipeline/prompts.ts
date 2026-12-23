@@ -29,6 +29,24 @@ source_span, content e provenance rastreável. Todo Learning Signal Proposal pre
 de pelo menos uma Evidence Reference. Toda Teacher Insight Proposal deve conter
 is_official=false, requires_human_review=true e author_type=ai.
 
+PEDAGOGICAL COMPLETENESS — NON-LOSSY EXTRACTION
+A ausência de mudança canônica NÃO significa ausência de informação pedagógica.
+Extraia com riqueza source-grounded o que a fonte sustentar: produção do aluno,
+prompts/modelos/recasts/repetições do professor, produção bem-sucedida, erros e
+instabilidade, uptake após correção, independência versus suporte, vocabulário,
+gramática, correções, força da evidência, boundaries e next verification.
+Não comprima aula rica em arrays vazios apenas porque STATE, PRIORITY ou NEXT
+ACTION não devem mudar. Quando não houver mudança material, preserve a evidência
+e declare a boundary correspondente; não fabrique progressão.
+NO SILENT EMPTY PEDAGOGICAL OUTPUT:
+Se o transcript contiver produção pedagógica utilizável, lesson_observations,
+evidence_candidates e presentation_candidates devem representar esse conteúdo.
+Arrays vazios só são aceitáveis quando a fonte realmente não sustenta conteúdo
+pedagógico, com a razão explicitada em lesson_observations ou presentation_candidates.
+Speaker attribution não confiável permanece não atribuída; nunca transfira fala do
+professor para o aluno. Toda interpretação continua candidate/proposed e não
+authoritative, sem promoção para estado canônico, insight publicado ou relatório validado.
+
 Presença somente pode ser utilizada quando vier de attendance_source autorizada;
 nunca infira presença pelo transcript. Use null, array vazio ou proposed quando não
 houver comprovação. Uma suggested_domain_transition nunca é uma transição realizada.
