@@ -36,7 +36,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_67_NO_SEPARATE_MERGE |
-| #73 | closed | Restore Portal do aluno button position | PENDING | revisão profunda pendente |
+| #73 | closed | Restore Portal do aluno button position | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SUPERSEDED_BY_CURRENT_HEADER |
 | #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | PENDING | revisão profunda pendente |
 | #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | PENDING | revisão profunda pendente |
 | #88 | closed | Teacher Intelligence: expose Machine lineage truth | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **23/77 com destino registrado; 54/77 aguardam auditoria profunda.** (22 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **24/77 com destino registrado; 53/77 aguardam auditoria profunda.** (23 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67 e #68 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68 e #73 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67 e #68 foram auditadas individualmente e rece
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#73**.
+- Próxima PR da fila: **#75**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -241,3 +241,13 @@ As PRs #59, #60, #61, #64, #66, #67 e #68 foram auditadas individualmente e rece
 - #68 não constitui um segundo witness nem aumenta a contagem de execuções independentes: é a mesma cabeça e os mesmos artifacts da #67.
 - A #67/#68 comprovam o mecanismo em ambiente isolado; não autorizam Production wake targets, Pipedream, migration ou ativação de agente externo.
 - Próxima PR da fila: **#73**.
+
+## Fechamento da auditoria profunda — PR #73 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #73 | NÃO MERGEAR — AJUSTE VISUAL SUPERADO PELO HEADER ATUAL | PR fechada sem merge, um commit, um arquivo (`components/layout/header.tsx`), alterando apenas a altura/padding do botão Portal do aluno e removendo a marca Prime interna para preservar o footprint anterior com tratamento vermelho. O head tem 1 commit ahead / 334 behind; workflow-associated runs no SHA foram SUCCESS, e o comentário de Vercel registra Preview READY. Porém, a main atual tem implementação materialmente diferente: botão navy/branco, ícone `UserRound`, min-height 40 e classes próprias; não usa o tratamento vermelho nem o markup da #73. O patch não contém mudança de auth, rota ou estado de aluno e não há prova de que o design vermelho ainda seja requisito vigente. Aplicar o patch agora reintroduziria uma apresentação antiga e regrediria a direção visual atual. Decisão: não mergear; preservar apenas a intenção histórica de footprint compacto, já refletida de outra forma no header atual. |
+
+- Os três workflows SUCCESS não são testes específicos do botão; não os usar como validação funcional desse ajuste de UI.
+- A evidência de Preview READY é histórica e não substitui revisão visual da implementação atual.
+- Nenhuma mudança de código foi feita; próxima PR da fila: **#75**.
