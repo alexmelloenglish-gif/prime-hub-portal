@@ -1514,3 +1514,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #211 fechada sem merge; GitHub read-back confirmou closed/merged=false, head e53e2bab97a7bf70e64c9576bc11b6b6fe495ed6. Comentário de decisão publicado.
 - Prisma Client 7.10.1 isolado não é migração Prisma 7: o lockfile perde Prisma CLI; não há prisma.config.ts; schema mantém url/directUrl no datasource; build/scripts exigem prisma generate, db push, migrate e studio. Os quatro gates exact-head falham e Vercel reporta FAILURE. Node 22 atende ao engine do Client 7; não foi a causa.
 - O drift de Prisma CLI na main é preexistente e deve ser corrigido por migração coordenada, sem tocar no banco Production. Próxima PR nominal: #212.
+
+
+## 2026-12-23 — encerramento da PR #212
+- PR #212 fechada sem merge; GitHub read-back confirmou closed/merged=false, head 02445a168a0f65621bb3d88c1105f274cb18127a. Comentário de decisão publicado.
+- Next 16.5.3 é atualização major com avisos de segurança relevantes no release body, mas PR não coordena React 18, eslint-config-next 15 e migração de aplicação; remove Prisma CLI do lockfile; quatro gates exact-head e Vercel falham. Exige nova migração coordenada com Prisma CLI e runtime gates verdes.
+- Próxima PR nominal: #213. Nenhuma alteração em Production, banco, migrations, secrets ou dados de alunos.
