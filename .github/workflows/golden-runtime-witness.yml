@@ -54,6 +54,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate runtime witness database guard
+        run: npm run runtime-witness:db-guard:self-test
+
+      - name: Fail closed unless DATABASE_URL targets disposable PostgreSQL
+        run: node scripts/runtime-witness-database-guard.mjs
+
       - name: Materialize exact pre-runner disposable baseline
         run: npx prisma db push --schema scripts/runtime-witness-baseline-schema.prisma --skip-generate
 
