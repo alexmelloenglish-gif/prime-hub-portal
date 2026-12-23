@@ -542,7 +542,7 @@ Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #
 - O pacote `package.json` foi restaurado exatamente ao conteúdo da main; o novo teste está conectado diretamente ao workflow Student Dashboard Contract.
 
 **Limites / não encerrado:**
-- CI do head atual #227 ainda não foi confirmado.
+- CI GitHub do head `189c35c98be1423d2dd0cd8f5eef836411246c22` confirmado: Student Dashboard Contract PASS, Golden Runtime Witness PASS, Coordination Runtime Witness PASS. Vercel: FAILURE por rate limit; Preview não verificado.
 - Teste adicionado cobre determinismo, não mutação e deduplicação na fronteira de projeção; não cobre idempotência end-to-end de ingestão/escrita/retry/read-back.
 - Family Journey de cinco seções, executor independente cego, Awareness lifecycle persistido e isolamento de comunicação ainda não comprovados.
 - Critérios Golden Witness 4–8, 10 e 13–15 continuam pendentes de cenários próprios; demais critérios também não formam uma suíte completa.
