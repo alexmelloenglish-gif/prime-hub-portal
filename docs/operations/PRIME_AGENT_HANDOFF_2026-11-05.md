@@ -485,3 +485,7 @@ Este handoff continua sendo histórico. Para estado, bloqueios e próxima ação
 A investigação individual das 77 PRs não mergeadas está em andamento. A checklist operacional canônica foi publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` na `main`; o ponto único de retorno registra a contagem, as decisões recentes e a próxima PR. Este handoff permanece histórico e não deve receber cópias concorrentes do estado operacional.
 
 Na rodada de 23/12, #59, #60 e #61 receberam decisão individual: não mergear separadamente, pois seus conteúdos foram integrados pela #65 (merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`). A #65 documenta validação integrada pré-Production; não houve migration nem ativação em Production. Próxima PR da fila: #64. Não marcar a auditoria global como concluída até as 77 decisões estarem fundamentadas.
+
+
+### 2026-12-23 — nota histórica adicional: PR #64
+A PR #64 recebeu decisão individual: não mergear separadamente, pois a Phase 2 do Coordination Bus foi absorvida pela #65 merged. O workflow do SHA exato da #64 passou; a #68 documenta witness runtime isolado completo, sem tocar Production. Para estado atual e checklist, consultar exclusivamente o ponto único e `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`. Próxima PR auditada será #66.
