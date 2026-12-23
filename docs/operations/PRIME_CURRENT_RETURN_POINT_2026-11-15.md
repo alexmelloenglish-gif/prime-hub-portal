@@ -1502,3 +1502,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #209 fechada sem merge; read-back GitHub confirmou `closed`, `merged=false`, head `896c4dc07084a625bb52870630566a18de97c4b6`. Comentário com a decisão foi publicado.
 - O bump @vercel/oidc 3.8.4→6.0.5 remove Prisma CLI 5.22.0 do lockfile; Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness e Dependency Audit falharam no exact-head; Vercel reportou FAILURE. A dependência exige Node >=22, alinhado ao projeto. O uso de `getVercelOidcToken` exige teste de compatibilidade API em nova PR, sem presumir quebra.
 - Nenhum merge, Production deploy, banco, migration, secret ou dado de aluno alterado. Próxima PR nominal: #210.
+
+
+## 2026-12-23 — encerramento da PR #210
+- PR #210 fechada sem merge; GitHub read-back confirmou `closed`, `merged=false`, head `982ac623e57e9bc546c56e355c42e56d8a31f051`; comentário com a decisão publicado.
+- Bump TypeScript 7.1.2 rejeitado como mudança isolada: lockfile remove Prisma CLI; exact-head falha nos Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit; Vercel FAILURE; `@typescript-eslint/parser@8.76.0` declara peer TypeScript <6.1.0. Nova tentativa exige migração coordenada da toolchain, Prisma CLI explícito e todos os gates verdes no mesmo SHA.
+- Próxima PR nominal: #211. Nenhuma alteração em Production, banco, migrations, secrets ou dados de alunos.
