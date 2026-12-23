@@ -521,3 +521,7 @@ A #92 foi superseded pela #93 merged. Drive webhook e cron foram conectados ao w
 
 ### 2026-12-23 — nota histórica adicional: PR #96
 A #96 foi fechada sem merge; seu documento foi portado pela #101 merged e atualizado na main. A conclusão antiga de 10/10 sobre visibilidade Neon foi supersedida pelo checkpoint de 21/12. Não reintroduzir o texto histórico. Próxima PR da fila: #100.
+
+
+### 2026-12-23 — nota histórica adicional: PR #100
+A #100 não deve ser mergeada isoladamente. Sua política de retenção e inventário têm deltas úteis, mas #107/#196 são lanes sobrepostas; consolidar uma única versão com os scripts npm, gate CI e limites completos do scanner. Os prazos permanecem propostas sem aprovação. O workflow antigo da #100 falhou porque faltava o redaction self-test e imprimiu PII de learner em log/artifact; não reproduzir nem executar novamente esse head. Nenhuma remoção de logs/artifact foi feita. Próxima PR: #104.
