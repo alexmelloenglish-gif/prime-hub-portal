@@ -1579,3 +1579,8 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #193 fechada sem merge; read-back confirmou closed/merged=false, head 72974f525d5cccc9a5fbd30d53ef37c78d9b3388. Comentário de decisão publicado.
 - O witness one-shot em Postgres descartável passou (concorrência, replay, source exato/incorreto, expiração, janela >15 min, nenhum token bruto); quatro workflows SUCCESS, Preview DEPLOYED. Neon Production read-only confirmou tabela ausente.
 - Não integrar head: 352 commits behind/draft; migration sem CHECKs e documentação incorreta sobre DB rejeitar inserts; falta teste HTTP end-to-end. Preservar serviço/witness para PR nova rebaseada e alinhada a #206/#222. Nenhum token, migration, source, dado de aluno ou alteração de freeze.
+
+
+## 2026-12-23 — encerramento da PR #194
+- PR #194 fechada sem merge; read-back confirmou closed/merged=false, head bfa437fa359feae811037ab9f17e10d89575106e; comentário publicado.
+- O único arquivo da PR já está integralmente na main, com provenance addendum explícito; não há delta exclusivo. Fechada como superseded, sem reaplicar. O relatório de 21/12 permanece snapshot histórico, não revalidação completa.
