@@ -93,3 +93,8 @@ Conclusão desta rodada: há evidência objetiva de sobreposição integral em a
 2. Reconciliar os demais 58 patches autorais e 15 Dependabot individualmente contra main, sucessoras e commits exclusivos.
 3. Para as 33 branches sem PR head correspondente, recuperar SHA, compare main...branch e agrupar por commits/tree/blobs equivalentes.
 4. Só então atualizar a matriz de requisito para status final; não converter os 20 itens-semente em inventário completo.
+
+
+## 2026-12-23 — assertions exclusivas identificadas em #223 vs #226
+
+Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou que a versão #223 tem três assertions de CEFR ausentes na versão #226: (1) `lesson_accumulation` não autoriza transição mesmo com assessmentReference, autorização pedagógica e update explícito; (2) `lesson_replay` sem avaliação formal deve retornar erro de formal assessment; (3) somente o caso `formal_assessment` com processo identificado, autorização pedagógica e update explícito passa. As demais seções de ObservationDebt/self-correction foram observadas em ambas; os dois módulos de domínio têm blobs idênticos. Portanto, o self-test #226 é um subconjunto do #223 no recorte verificado, e essas três assertions adicionais da #223 devem ser preservadas. Isso fecha a dúvida sobre esse delta específico, não prova persistência/shared-runner nem encerra a auditoria total.
