@@ -1697,3 +1697,11 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - Destino: manter aberta/draft como candidata de segurança; não mergear o head atual. Head `b23794dbfa2b70600fab22cea01004470150663e`, 6 ahead/175 behind, sem review. Comentário publicado.
 - A main tem freeze true, mas manual API, retry, Server Action e inbox ainda permitiam bypass. #222 adiciona 503/redirect/hide button sem mudar o freeze e preserva sourceFileId obrigatório. Três workflows SUCCESS; Vercel CANCELED. Falta teste dinâmico que prove 503/redirect e zero side effect. Rebase, testar, Preview e review antes de merge.
 - Nenhuma execução/retry/ingestão, migration, Production write ou alteração de learner data ocorreu.
+
+
+## 2026-12-23 — auditoria individual da PR #223
+- Destino: manter aberta/draft como candidata única de recuperação #30/#42/#46/#52; não mergear head `1aa37e682c89df677125242aa4bbc49f16cfad61` (43 ahead/175 behind, sem review). Comentário publicado.
+- Quatro workflows exact-head SUCCESS; Preview não verificado no SHA atual por rate limit.
+- Neon read-only confirmou transcript Cláudio de 93.426 chars e identity/sourceFileId; pipeline run 403. Não confirmou `effectiveAt`, data pedagógica ou attendance; sem AttendanceRecord 17/08. O candidate diz replay included, mas safeNextStep diz replay pendente. Rebaixar data/presença e corrigir nome/estado de replay.
+- G2 guard compara CEFR strings literalmente: canonical A1 vs package `A1 — progressing toward A2` com no_change dispara formal assessment requirement; G2 runtime não testa essa regra. Helper/teste diverge do enforcement. Reviewer role não prova assignment scope. ObservationDebt fecha TESTED_PARTIAL sem successor e aceita evidenceRefs vazia; helper não é persistência. Non-lossy prompt precisa fixture runtime.
+- Dependency Audit ainda reporta 2 critical/15 high; scripts-only detector não é remediação. Corrigir, rebase, repetir 4 workflows + Preview + review. Nenhuma replay/canonicalization/CEFR/Production write.
