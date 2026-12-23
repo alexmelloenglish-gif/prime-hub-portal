@@ -160,3 +160,29 @@ O resumo apresentado pelo proprietário é um resumo de handoff da entrega, não
 Manter os resultados já registrados: neutralidade da jornada, contrato do dashboard e `git diff --check` PASS; projeção canônica bloqueada por dependências ausentes; witness redaction bloqueado pela ausência de `artifacts/golden-runtime-witness.json`; TypeScript integral inconclusivo. Não declarar runtime/Production nem suíte completa.
 
 Não houve migration, Production write, reprocessamento de aluno ou alteração do freeze. A recuperação #42 está concluída; não reabrir nem repetir a recuperação dos seis arquivos. A continuidade é a reconciliação #217/#227, sem merge/fechamento automático.
+
+
+## 8. Correção de status e escopo de preservação — 2026-12-23
+
+A classificação anterior que dizia que a recuperação #42 estava concluída e que a PR não deveria ser reaberta foi excessiva. O usuário não pediu para descartar a PR nem o trabalho nela. O estado `closed/unmerged` do GitHub e a instrução do corpo histórico `DO NOT MERGE` aplicam-se à branch histórica como pacote; não significam que seus requisitos, resultados e correções devam ser abandonados.
+
+**Status desta investigação: EM ANDAMENTO — sem decisão final.** O inventário Git confirma 23 commits e 12 caminhos no head `520e22d836ffe719a413c0a4213efbf6f0f8bff2`. O inventário por commit e caminho foi recuperado, mas cada alteração ainda precisa ser classificada como: (a) já incorporada em main; (b) incorporada parcialmente; (c) substituída por contrato posterior; (d) ainda exclusiva e necessária; (e) histórica/candidata sujeita a autoridade; (f) mudança de código/dado obsoleta ou insegura para cherry-pick. Nenhum resultado de estudante ou contrato pode ser descartado sem apontar o destino exato e a evidência equivalente.
+
+### Preservação obrigatória
+
+- Contrato Unified Lesson & Portfolio vNext: mapear cláusula a cláusula contra o contrato canônico atual; quando houver semântica exclusiva, incorporar ao contrato atual e aos testes, mantendo o documento de 20/09 como proveniência.
+- Gustavo Golden Witness e comparação cross-executor: preservar diferenças factuais, divergências interpretativas, latent learning threads e limites do replay; não converter resultados candidatos em estado canônico sem autoridade docente.
+- Eduarda: preservar a validação longitudinal de sete aulas já existentes; não reprocessar nem substituir o perfil existente. Conferir se evidências, sinais, insights, prioridades e próxima verificação estão rastreáveis no estado atual.
+- Louise: preservar inventário de fontes, replay dos originais e limites de atribuição; distinguir resultados candidatos de decisões docentes e não perder as fontes de abril, junho e julho nem o 404 da fonte de agosto.
+- Projection-language firewall: preservar a distinção entre linguagem interna de autoridade/evidência e comunicação learner/family; comparar todas as alterações de UI contra a implementação atual `JourneyPresentationConfig` e PRs #217/#227.
+- Os dois JSONs de learner da PR #42 não devem ser copiados ou sobrescritos cegamente. Fazer diff semântico campo a campo e preservar o estado canônico aprovado da main, registrando separadamente qualquer conteúdo histórico ainda não representado.
+
+### Próximas etapas de auditoria da #42
+
+1. Examinar os 23 commits em ordem e associar cada commit aos arquivos/alterações exclusivas.
+2. Comparar os 12 caminhos do head com main atual, incluindo commits publicados posteriormente para neutralização do componente e correção de apresentação.
+3. Comparar o conteúdo exclusivo com #217, #223, #224, #225, #226, #227 e outras sucessoras, evitando duplicação sem perder critérios.
+4. Atualizar o contrato canônico, testes e registros de evidência onde houver lacunas comprovadas; não criar contratos concorrentes.
+5. Atualizar esta matriz, o ponto único e a checklist a cada lote concluído. Só então registrar decisão final da #42 na fila das 77.
+
+Nenhum merge da branch histórica, reprocessamento de learner, alteração de perfil, migration, Production write, deploy ou unfreeze é autorizado por esta auditoria.
