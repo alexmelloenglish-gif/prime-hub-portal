@@ -40,17 +40,26 @@ jobs:
       - name: TypeScript gate
         run: npx tsc --noEmit
 
+      - name: Teacher Intelligence and non-lossy extraction gate
+        run: npm run teacher-intelligence:self-test
+
       - name: Student Dashboard v1.0 contract gate
         run: npm run student-dashboard:self-test
 
       - name: Canonical strict gate
         run: npm run canonical:validate:strict
 
+      - name: G2 canonical contract and authority gate
+        run: npm run canonical-record-contract:self-test && npm run canonicalization:g2:self-test
+
       - name: G6 authority gate
         run: npm run g6:account-learner:self-test
 
       - name: Shared Learning Machine gate
         run: npm run shared-learning-machine:self-test
+
+      - name: Learning Narrative and pedagogical guardrails gate
+        run: npm run learning-narrative:self-test
 
       - name: Next build gate
         run: npx prisma generate && npx next build
