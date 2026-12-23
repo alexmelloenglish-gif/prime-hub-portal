@@ -17,25 +17,29 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 
 | Objeto | Quantidade |
 |---|---:|
-| PRs do proprietário | 129 |
+| PRs do proprietário | 133 |
 | PRs do proprietário merged | 71 |
-| PRs do proprietário abertas | 27 |
+| PRs do proprietário abertas | 31 |
 | PRs do proprietário fechadas sem merge | 31 |
 | PRs Dependabot abertas/não merged | 15 |
-| Branches no repositório | 176 |
-| Branches não-main e não-Dependabot | 160 |
+| Branches no repositório | 180 |
+| Branches não-main e não-Dependabot | 164 |
 | Branches sem PR autoral correspondente | 33 |
 | Branches Dependabot | 15 |
 
-A conta das PRs autorais fecha: 71 + 27 + 31 = 129. Os 58 registros autorais não merged (27 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
+A conta das PRs autorais fecha: 71 + 31 + 31 = 133. Os 62 registros autorais não merged (31 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
-## 3. PRs abertas — 27 registros autorais (+ 15 Dependabot)
+## 3. PRs abertas — 31 registros autorais (+ 15 Dependabot)
 | #218 | Autorização de rotas por relação persistida | OPEN/DRAFT | 12/0 | Inclui bloqueio de Cláudio sem vínculo e assertions estruturais por rota; checks exatos reexecutando |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 11/0 | Port seletivo da #110; CAS agora compara payload + evidence; checks exatos reexecutando |
 | #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 35/0 | Documento de reconciliação + archive dos addenda #171 + D0-D3; 3 arquivos, sem código |
 | #222 | Freeze operacional nas rotas manuais comuns e retry | OPEN/DRAFT | 6/0 | Port seletivo da #176; fecha bypass das rotas comuns; CI queued, sem abrir exceção de witness |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 7/0 | Remove CTA learner-only da rota family; 4/4 checks aprovados |
+| #223 | Recuperação consolidada de #30/#42/#46/#52 | OPEN/DRAFT | 27 commits / 23 arquivos | Linha única de recuperação: arquivos históricos, Cláudio, extração não-lossy, G2 CEFR, ObservationDebt e self-correction event-only; exact-head checks reexecutando |
+| #224 | Port isolado de extração pedagógica não-lossy | OPEN/DRAFT | 3 arquivos | 3 checks SUCCESS no head 7630199; código agora também incorporado à linha consolidada #223; não integrar em paralelo |
+| #225 | Guard CEFR ligado ao G2 | OPEN/DRAFT | 4 arquivos | 3 checks SUCCESS no head 340a895; regra exige avaliação formal até para baseline inicial; incorporado em #223 |
+| #226 | ObservationDebt e self-correction event-only | OPEN/DRAFT | 4 arquivos | Dashboard/Golden/Coordination SUCCESS, Read-only dependency audit FAILURE no head 17de07; lógica reforçada incorporada em #223 |
 
 
 | PR | Frente | Estado | Commits únicos vs main | Disposição inicial |
@@ -591,3 +595,23 @@ A API do GitHub retorna 144 PRs: 129 autorais (71 merged, 27 abertas, 31 fechada
 ### Regra de parada e prioridade
 
 A sequência acima é uma fila de recuperação, não autorização para novas funcionalidades. A Fase 0 e a Fase 1 têm prioridade exclusiva até o inventário fechar. Não abrir frentes novas, não reprocessar alunos, não aplicar migrations, não fazer merge/deploy/Production writes e não remover `PIPELINE_AUTOMATION_FROZEN=true` sem autorização explícita. O trabalho só conta como recuperado quando o estado correspondente for comprovado; documentação, branch, CI sintético e PR aberta não equivalem a runtime concluído.
+
+
+## 11.16 — Consolidação da recuperação pedagógica e revisão de contagem (23/12/2026)
+
+A recuperação inicialmente separada em branches #224–#226 foi confrontada com a PR #223, criada por outro fluxo e abrangendo #30/#42/#46/#52. Para não deixar código concorrente nos mesmos arquivos, os deltas mais restritivos foram portados para o branch da #223:
+
+- G2 canonicalization: CEFR baseline inicial e transições futuras exigem fonte formal_assessment vinculada, autorização pedagógica, update explícito do perfil e teacher decision aprovado.
+- ObservationDebt: NOT_OCCURRED permanece NOT_TESTED/OPEN; AMBIGUOUS permanece unresolved/OPEN; source-quality failure sem evidenceRefs não pode fechar a dívida; uma reconciliação exata por dívida no início da aula.
+- Self-correction: resumo event-only com learner-initiated, tipo, lição, condição, support context e evidenceId; sem buildSelfCorrectionStageAssessment e sem conversão de contagem em stage/proficiency.
+- Pipeline prompt: extraction, Class Report e coaching preservam conteúdo pedagógico source-grounded sem promover candidato; fala de professor ou speaker incerto não é atribuída ao aluno.
+- Student Dashboard Contract workflow: inclui gates explícitos de Teacher Intelligence/non-lossy extraction, G2 e Learning Narrative/pedagogical guardrails.
+
+**PR #223** está OPEN/DRAFT no head `c23362016f64257defe1193e1420991d377a9e90`, 27 commits, 23 arquivos, +2778/-12. Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness estão em execução; Read-only production dependency audit está queued no último read-back. Nenhuma integração em main ou Production ocorreu.
+
+**PRs #224–#226** permanecem abertas como branches de trabalho focalizadas até a validação final da #223. O conteúdo está incorporado na linha #223; não devem ser integradas em paralelo se a #223 passar e for aceita. Seus checks no último SHA focal: #224 3/3 SUCCESS; #225 3/3 SUCCESS; #226 Student Dashboard/Golden/Coordination SUCCESS, dependency audit FAILURE.
+
+### Contagem atualizada após abertura das PRs #223–#226
+
+A consulta paginada atual do GitHub retorna 148 PRs: 133 autorais (71 merged, 31 abertas, 31 fechadas sem merge) e 15 Dependabot. Portanto, 62 PRs autorais e 77 PRs no total permanecem não merged. O repositório tem 180 branches: 164 não-main/não-Dependabot e 15 Dependabot; 33 branches continuam sem PR autoral correspondente. Esses números contam registros GitHub, não 77 entregas independentes.
+
