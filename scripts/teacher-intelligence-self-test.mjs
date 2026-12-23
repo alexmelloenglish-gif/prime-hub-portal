@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises'
 
 const files = {
   intelligence: 'lib/teacher-intelligence.ts',
+  pipelineContracts: 'lib/pipeline/contracts.ts',
+  pipelinePrompts: 'lib/pipeline/prompts.ts',
   reviewAction: 'app/dashboard/admin/intelligence/review/actions.ts',
   reviewPage: 'app/dashboard/admin/intelligence/review/page.tsx',
   pipelineReview: 'app/dashboard/admin/review/review-queue-actions.tsx',
@@ -106,5 +108,23 @@ assert.match(source.intelligence, /MODEL PROVENANCE/, 'Runtime trace must expose
 assert.match(source.intelligence, /hasValidModelProvenance/, 'Teacher Intelligence must validate provenance by PRIME contract rather than one provider name')
 assert.doesNotMatch(allTeacherSource, /api\.openai\.com|api\.perplexity\.ai|generativelanguage\.googleapis\.com/, 'Teacher Intelligence must not call model providers directly')
 assert.doesNotMatch(allTeacherSource, /canonicalEvidenceCreated:\s*true/, 'Teacher Intelligence must not claim canonical Evidence creation')
+
+
+for (const field of [
+  'learner_production_candidates',
+  'successful_production_candidates',
+  'error_instability_candidates',
+  'support_scaffolding_candidates',
+  'uptake_candidates',
+  'correction_candidates',
+  'boundary_candidates',
+  'next_verification_candidates',
+]) {
+  assert.ok(source.pipelineContracts.includes(field), 'PromptOneOutput must type ' + field)
+}
+assert.match(source.pipelinePrompts, /PEDAGOGICAL COMPLETENESS — NON-LOSSY EXTRACTION/, 'Prompt 1 must preserve source-grounded pedagogical completeness')
+assert.match(source.pipelinePrompts, /NO SILENT EMPTY PEDAGOGICAL OUTPUT/, 'Prompt 1 must justify empty output when usable source material exists')
+assert.match(source.pipelinePrompts, /Speaker attribution não confiável permanece não atribuída/, 'Prompt 1 must not attribute uncertain teacher/speaker content to the learner')
+assert.match(source.pipelinePrompts, /implementation_status=not_proven/, 'Prompt 1 must remain explicitly non-authoritative and unproven')
 
 console.log('Teacher Intelligence static regression self-test: PASS')
