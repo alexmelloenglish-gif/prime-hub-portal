@@ -1584,3 +1584,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 ## 2026-12-23 — encerramento da PR #194
 - PR #194 fechada sem merge; read-back confirmou closed/merged=false, head bfa437fa359feae811037ab9f17e10d89575106e; comentário publicado.
 - O único arquivo da PR já está integralmente na main, com provenance addendum explícito; não há delta exclusivo. Fechada como superseded, sem reaplicar. O relatório de 21/12 permanece snapshot histórico, não revalidação completa.
+
+
+## 2026-12-23 — auditoria individual da PR #195
+- Destino: manter aberta/draft como única candidata de remediação Lot H; não mergear head atual. Head `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`, 5 ahead/230 behind, sem review. Comentário publicado.
+- Diff só package manifests/lock. `npm ci` e quatro workflows exact-head SUCCESS. Artifact `17416261376` confirma audit de produção com 8 moderate, 0 high, 0 critical; npm ci reportou 19 moderate na árvore completa. Declara Prisma CLI 5.22.0 explicitamente, OIDC 4.0.8 e PostCSS 8.5.23, com overrides Lot H.
+- Vercel Preview bloqueado por rate limit da conta (>100 deployments/day), não por erro de build; Preview permanece não validado. Rebase/regen lockfile sobre main atual, repetir quatro workflows, obter Preview e review antes de merge. Não promover 0 vulnerability: permanecem 8 moderate.
