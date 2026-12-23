@@ -566,3 +566,5 @@ A matriz especializada registra as correspondências prováveis e as validaçõe
 
 ### 2026-12-23 — auditoria PRs #59–#61
 #59/#60 foram absorvidas pela #65 merged: shared Learning Machine runner e canonical dashboard bridge estão presentes na main, com migrations e self-tests. #61 Phase 1 e #64 Phase 2 também foram integradas pela #65; main contém endpoints, store, dispatcher, migration e testes. Os exact-head CI/Preview históricos passaram. A prova não abrange migration Production, Pipedream/Neon real nem wake automático. Não houve ativação ou escrita Production. A #42 continua como pendência prioritária da auditoria de 77 PRs.
+
+- Novo achado de UI #42: EvidenceStatus na main só renderiza not-available; para teacher-validated/portfolio-confirmed retorna null e CurrentStateCard usa borda neutra. O firewall removeu labels técnicos, mas o sinal visual azul de confirmação docente precisa ser preservado em linguagem learner-friendly. Lacuna registrada na matriz; sem alteração de UI nesta rodada.
