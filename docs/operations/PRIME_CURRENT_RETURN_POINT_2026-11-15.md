@@ -1432,7 +1432,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
-- **54/77 com decisão técnica final registrada; 23/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
+- **55/77 com decisão técnica final registrada; 22/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1540,3 +1540,6 @@ Candidata a merge após rebase/sync e nova execução dos quatro workflows. Atua
 
 ### PR #201 — decisão técnica final
 Não mergear até resolver o drift do Family Portfolio. A atualização checkout v4→v7 passou em cinco workflows; o sexto falhou no Generated Portfolio Drift gate, não no checkout: o generator altera o Family Edition de Gustavo, com diferenças de narrativa/estados. O self-test passou. Não regenerar/alterar esse conteúdo automaticamente como parte de bump de action; revisão própria primeiro, depois rebase e rerun dos seis workflows. Preview READY reportado. Contagem: 54/77 decisões finais, 23 pendentes. Próxima PR: #202.
+
+### PR #202 — decisão técnica final
+Candidata a merge após rebase, mas consolidada com #200/#201 porque os três PRs alteram o workflow dependency-audit-auto. Download-artifact v8 usa digest mismatch fail-closed por padrão; workflow padrão ZIP compatível, runner ubuntu-latest/Node24; quatro workflows exact-head SUCCESS e Preview READY reportado. #201 ainda tem Family Portfolio drift failure, que precisa ser resolvido separadamente. Consolidar checkout v7 + upload v7 + download v8 numa só revisão. Contagem: 55/77 decisões finais, 22 pendentes. Próxima PR: #203.
