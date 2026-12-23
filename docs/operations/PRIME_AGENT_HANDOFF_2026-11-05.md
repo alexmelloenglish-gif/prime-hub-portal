@@ -605,3 +605,6 @@ Checkout v4→v7: cinco workflows passaram; Student Family Portfolio Supervision
 
 ### 2026-12-23 — auditoria PR #202
 Download-artifact 8.0.2 em dependency-audit-auto; quatro workflows exact-head SUCCESS e Preview READY reportado. O uso padrão de ZIP é compatível, digest mismatch agora falha fechado; runner ubuntu-latest suporta Node24. Não integrar isoladamente porque #200 e #201 também mudam esse workflow. Consolidar checkout v7 + upload v7 + download v8 em uma só atualização; resolver Family Portfolio drift de #201 antes dos gates finais. Nenhuma alteração de workflow foi feita nesta auditoria. Próxima PR: #203.
+
+### 2026-12-23 — auditoria PR #203
+Setup-node v4→v7 em seis workflows. Cinco passaram; Student Family Portfolio Supervision falhou no mesmo Generated Portfolio Drift de Gustavo já identificado em #201; checkout/setup-node/install/generation/self-test passaram. Não é incompatibilidade do action. Consolidar com #200–#202 em um lote de actions, rebasear e resolver o drift de conteúdo separadamente. Nenhuma alteração de workflow/learner foi feita. Próxima PR: #204.
