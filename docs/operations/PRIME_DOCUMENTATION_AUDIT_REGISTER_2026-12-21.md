@@ -412,3 +412,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Main ainda importa firebase-admin em lib/student-data.ts; a lane de remoção runtime segue necessária, mas #169 não deve ser integrada como pacote. Próxima ação: reconciliação focada de #197 contra main atual.
 - Neon branch/database confirmados por management API; query SQL falhou com 401, sem execução. Vercel Production read-back: READY no SHA f8d4a75f1d8bb37cd4521623e686c6658cb14b49; main em 03fdf290c9d4086ca6d336c0452d816e961c0f35.
 - Nenhum dado de aluno, Production, OAuth, migration, freeze ou Teacher Authority foi alterado.
+
+
+### 2026-12-23 — D5: tentativa de reconciliação #197 bloqueada por ownership
+
+- D5 — BLOCKED (não é falha de código): #197 re-read OPEN/DRAFT/unmerged; head 2c43edc9c7b360c816e01e9580abce8915407a74; GitHub mergeable=true, mas compare contra main 03fdf290c9d4086ca6d336c0452d816e961c0f35 permanece 17 ahead / 128 behind, base SHA antigo 2ffe483. Autor é a conta proprietária e não há transferência explícita de write ownership.
+- A sessão não dispõe de operação Git segura para fazer rebase/merge de três vias no branch do owner. Não trocar base da PR, copiar arquivos antigos integralmente, nem force-update do ref como substituto de rebase.
+- Patch de 9 arquivos revisado: remove Firestore do runtime, mantém script de manutenção e dependência, adiciona classificação current/historical/unavailable, aviso learner-facing, rota 410 e self-test. Main ainda contém o caminho Firestore; histórico Gustavo/Louise continua histórico pedagógico, não prova Machine.
+- Ação segura executada: registrar bloqueio e solicitar reconciliação controlada pelo owner na #197 e Issue #58. Código, main, Production, Neon, automação e dados pedagógicos intocados.
+- Para retomar: owner rebaseia/delega; revisar conflitos arquivo a arquivo; manter script; rodar 3 workflows no SHA reconciliado e obter Preview exato antes de qualquer merge.
