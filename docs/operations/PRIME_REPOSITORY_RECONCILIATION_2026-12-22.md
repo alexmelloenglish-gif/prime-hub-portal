@@ -668,3 +668,37 @@ Snapshot corrigido: 148 PRs totais; 133 autorais (71 merged, 31 abertas, 31 fech
 A Fase 0 ainda não está fechada: falta ler e comparar semanticamente todos os patches, mapear commits exclusivos/ancestry/sucessoras, comparar as 33 branches órfãs com main e entre si, e ampliar a matriz para cada requisito independente. A Fase 1 ainda não está fechada: main/test/runtime não estão mapeados para todos os requisitos.
 
 Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #225 repete o guardrail CEFR da #223; #226 repete módulos de ObservationDebt/self-correction e parte dos gates; #224 contém delta não-lossy que precisa ser preservado. Não mesclar nem fechar antes da consolidação e checks no SHA final.
+
+
+## 11.17 — Resultado de validação da linha única de recuperação (23/12/2026)
+
+### PR #223 — SHA exato
+
+- PR: #223 — OPEN / DRAFT / mergeable; 30 commits, 26 arquivos, +2.867/-18 em relação à main.
+- Head validado: `4d449527dcde60c202b3da8b90977a30956fb12c`.
+- GitHub Actions: **4/4 SUCCESS** no mesmo SHA:
+  - Student Dashboard Contract — run [51248744699](https://github.com/alexmelloenglish-gif/prime-hub-portal/actions/runs/51248744699). TypeScript, Teacher Intelligence/non-lossy extraction, Student Dashboard v1.0, canonical strict, G2, G6, shared Machine, Learning Narrative/guardrails e Next build passaram.
+  - Golden Runtime Witness — run [51248744701](https://github.com/alexmelloenglish-gif/prime-hub-portal/actions/runs/51248744701). PostgreSQL descartável, migrações isoladas, Golden witness, redaction e retry-state witness passaram.
+  - Coordination Runtime Witness — run [51248744835](https://github.com/alexmelloenglish-gif/prime-hub-portal/actions/runs/51248744835). Isolated schema, receiver HTTPS efêmero e witness de coordination/wake/ACK passaram.
+  - Dependency Audit Report — run [51248744713](https://github.com/alexmelloenglish-gif/prime-hub-portal/actions/runs/51248744713). Detector corrigido; a execução de auditoria e upload do report passaram.
+- O detector de dependências agora compara apenas seções de dependências do package.json e o package-lock. Alterar scripts/package commands não é classificado como versão/árvore de dependências; alterações reais de dependências e lockfile continuam sujeitas ao gate high/critical.
+- O audit não foi desativado: o log completo da instalação ainda mostra baseline de 38 findings (15 high, 2 critical, 20 moderate, 1 low). A correção da classificação não corrige esses advisories. Remediação real de dependências continua aberta como lane separada.
+
+### Vercel / Preview
+
+- O status Vercel do SHA exato `4d449527dcde60c202b3da8b90977a30956fb12c` é **FAILURE — rate limited**, erro `api-deployments-free-per-day` (mais de 100 deployments no período diário).
+- O bot Vercel registrou outro deployment READY para um SHA anterior da branch (`c7a189...`), não para `4d449...`. Não reutilizar esse READY como prova do head atual.
+- Preview do SHA atual: **NOT VERIFIED**. O connector de Vercel retornou 403 por falta de autorização ao escopo da team; a solicitação de autorização não encontrou o team. Nenhum deployment alternativo foi criado.
+
+### Decisão de integração
+
+- #223 é a única linha de integração para os deltas de #30/#42/#46/#52.
+- #224, #225 e #226 preservam as correções em branches focadas; seus deltas já foram portados para #223. Não mesclar em paralelo. Após review/integração formal de #223, fechar as três como SUPERSEDED com referência explícita a #223.
+- #223 permanece Draft: os quatro workflows GitHub passaram, mas o Preview exato não está verificado e falta revisão humana. Não fazer merge em lote nem liberar Production com base em CI sintético.
+- A PR #221 permanece documentação/inventário; não substitui a linha de código #223. Ela contém a matriz de 17 blocos e 15 critérios Golden-Witness da #42, os 62 itens autorais não merged e a separação de 15 PRs Dependabot.
+
+### Snapshot quantitativo
+
+- PRs: 148 total; 133 autorais (71 merged, 31 abertas, 31 fechadas sem merge) e 15 Dependabot abertas.
+- PRs não merged: 62 autorais + 15 Dependabot = 77.
+- Branches: 180 total; 164 não-main/não-Dependabot, 15 Dependabot; 33 sem PR autoral correspondente.
