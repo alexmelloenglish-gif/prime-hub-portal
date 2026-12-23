@@ -541,3 +541,7 @@ A #107 não deve ser mergeada em paralelo com #196. Preservar os scripts npm de 
 
 ### 2026-12-23 — nota histórica adicional: PR #168
 #168 e #177 têm blobs idênticos nos três arquivos; não mergear nenhum dos dois. #195 reaplica Lot H sobre base mais recente, adiciona overrides adicionais e permanece Draft com Preview rate-limited e 8 moderate em produção. A #195 será auditada na sua posição da checklist. Próxima PR: #169.
+
+
+### 2026-12-23 — nota histórica adicional: PRs #169–#178
+#169/#170 não devem ser mergeadas; #170 tinha classificação false-current corrigida na #178. #169 altera o audit gate para delta e não deve ser adotado sem decisão de política. #171 é snapshot documental stale; #175 é diagrama único candidato após rebase; #176 freeze duplicado pela #222; #177 duplicata da #168; #178 tem provenance/admin labeling útil, mas é stale, mantém fallback raw-body e adiciona ponto de retorno concorrente. Main ainda contém Firebase Admin runtime/writer. Para integração futura, combinar #197 runtime isolation, #178 mixed/admin status, #222 freeze e #192 sourceFileId fail-closed. Próxima PR: #192.
