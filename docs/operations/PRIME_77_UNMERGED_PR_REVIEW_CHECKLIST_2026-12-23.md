@@ -61,7 +61,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #193 | closed_unmerged | Reconcile canonical manual witness with durable one-shot authorization | CLOSED_NO_MERGE_REBASE_REQUIRED | one-shot G6 witness passou em Postgres descartável; branch 352 behind; migration sem CHECK; fluxo HTTP não testado |
 | #194 | closed_unmerged | docs: record Neon Production reconciliation — 2026-12-21 | CLOSED_SUPERSEDED_CONTENT_IN_MAIN | arquivo integralmente incorporado à main com provenance addendum; sem delta exclusivo |
 | #195 | open_draft | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | única candidata Lot H; 0 high/critical prod, 8 moderate; 230 commits behind e Preview rate-limited; rebase + Preview + review antes do merge |
-| #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
+| #196 | open_draft | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | candidata a merge após rebase/review; inventário limitado e self-test seguros; retenção permanece proposta não aprovada |
 | #197 | open | refactor: remove Firebase Admin from dashboard runtime | PENDING | revisão profunda pendente |
 | #198 | open | docs(ops): refresh canonical Machine-proof return point | PENDING | revisão profunda pendente |
 | #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | revisão profunda pendente |
@@ -551,3 +551,10 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Diff de 2 arquivos. `npm ci` e os quatro workflows exact-head passaram. Artifact de auditoria de produção (ID `17416261376`, digest `sha256:6f47119fd3ddecf0a7981727009984e8b16e9f8dacfe82f4544132986f132931`) confirma 8 moderate, 0 high, 0 critical; a árvore completa reportou 19 moderate incluindo dev.
 - Corrige drift package.json/package-lock do Prisma CLI ao declarar `prisma@5.22.0` em devDependencies; atualiza OIDC para 4.0.8 e PostCSS 8.5.23; aplica overrides Lot H. A API `getVercelOidcToken` permanece suportada em @vercel/oidc 4.x.
 - Vercel Preview não produzido por limite `api-deployments-free-per-day`; não é falha de build, mas Preview não validado. Não mergear este head: rebase/recomposição na main atual, lockfile reconciliado, npm ci + quatro workflows + Preview + review. Manter #195 como única candidata Lot H; não substituir por #168/#177 nem usar Firebase Admin 14.7.0 sem resolver Node 24.12.
+
+
+### Fechamento da auditoria individual — PR #196
+- GitHub permanece open/draft; head `387b874030bf9a9a2c419f8e104270b862aaf76f`, 8 commits ahead / 230 behind; comentário publicado (ID 7982466966).
+- Diff de 4 arquivos. Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel Preview READY no head. O workflow atual da main foi preservado e o PR só adiciona o privacy self-test.
+- Scanner bounded: git ls-files, path categories e apenas dois padrões de conteúdo (email-like e Google Docs URLs); output apenas counts/categories, sem valores ou paths. Exclui DB, storage remoto, áudio/imagens/PDFs, untracked, Git history e conteúdo externo; não é PII/DLP abrangente.
+- Política de retenção mantém 12/24 meses, 90 dias áudio e 180 dias eventos como PROPOSTA NÃO APROVADA; nenhuma exclusão, anonimização, TTL, migration ou job. Destino: rebase + review + três gates/Preview no mesmo SHA; não operacionalizar prazos.
