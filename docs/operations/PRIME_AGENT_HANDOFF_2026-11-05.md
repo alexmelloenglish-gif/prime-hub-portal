@@ -452,3 +452,22 @@ Após qualquer mudança material no projeto:
 5. nunca pedir ao proprietário que sincronize agentes ou escolha qual documento está atualizado.
 
 Não atualizar este handoff como se fosse um segundo ponto único. Não permitir que ele concorra com o ponto único.
+
+
+---
+
+## 2026-12-23 — RETOMADA OBRIGATÓRIA: INVENTÁRIO INTEGRAL DAS OMISSÕES
+
+Este handoff permanece histórico e subordinado ao ponto único de retomada. A diretriz do proprietário é explícita: **não avançar para novas descobertas ou funcionalidades enquanto o trabalho histórico já identificado não estiver integralmente inventariado, reconciliado e resolvido.** A PR #42 é somente uma das fontes.
+
+- Ponto único atualizado na mesma linha documental: `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+- Registro único atualizado: `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.
+- Inventário consolidado: `docs/operations/PRIME_REPOSITORY_RECONCILIATION_2026-12-22.md`.
+- Reconciliação de requisitos #42: `docs/operations/PRIME_PR42_REQUIREMENT_RECONCILIATION_2026-12-23.md`.
+- Contagem viva lida no GitHub em 23/12: 146 PRs = 131 autorais (71 merged, 29 abertas, 31 fechadas sem merge) + 15 Dependabot. São 75 PRs não mergeadas, mas não 75 entregas independentes. As 33 branches órfãs do inventário anterior ainda precisam de atualização/read-back.
+- PR #223: recuperação seletiva de #42/#46/#30/#52, head `4ce0c0a3c737ad344e212253fb3721750dc04401`, Draft, sem merge. ObservationDebt persistente/shared runner continua pendente.
+- PR #224: extensão de #30 e assertions de teste, head `b8db933bf9f869b9da58e788573973521485ca40`, Draft, sem merge. Sobrepõe arquivos da #223; consolidar antes de merge.
+- Próximo passo obrigatório: fechar a Fase 0 (inventário de todas as PRs, branches, commits, documentos e requisitos históricos) e a Fase 1 (matriz requisito→main→teste→runtime). Não iniciar features novas.
+- Estimativa preliminar de recuperação integral: 13–29 dias úteis, sujeita à revisão após Fase 0/1; não é promessa de data.
+- Segurança: main/Production/Neon/dados de alunos/freeze não foram alterados nesta sessão. Nenhum merge, migration, retry, ingestão, publicação ou execução real foi autorizado.
+
