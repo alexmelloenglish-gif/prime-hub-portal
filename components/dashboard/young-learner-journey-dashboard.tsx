@@ -257,6 +257,15 @@ type Props = { student: StudentDashboardData; familyMode?: boolean }\n\nexport f
             </div>
           </article>
         </section>
+        {familyMode ? (
+          <section className="rounded-[30px] border border-slate-200 bg-white p-6">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#e60023]">FOR THE FAMILY</p>
+            <h2 className="mt-2 text-2xl font-black">Como ler esta jornada</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-700">
+              Esta leitura conecta experiências e evidências registradas, sem transformar cada aula em uma nota ou presumir uma evolução linear. A interpretação pedagógica e as decisões de aprendizagem continuam sob responsabilidade do professor.
+            </p>
+          </section>
+        ) : null}
       </div>
     </main>
   )
