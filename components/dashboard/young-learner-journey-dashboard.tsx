@@ -15,7 +15,9 @@ import type { StudentDashboardData } from '@/lib/student-data'
 
 const progressIcons = [MessageCircle, RefreshCw, Brain, CheckCircle2, Sparkles, Microscope]
 
-type Props = { student: StudentDashboardData; familyMode?: boolean }\n\nexport function YoungLearnerJourneyDashboard({ student, familyMode = false }: Props) {
+type Props = { student: StudentDashboardData; familyMode?: boolean }
+
+export function YoungLearnerJourneyDashboard({ student, familyMode = false }: Props) {
   const projection = student.canonicalProjection
   const firstName = student.studentName.trim().split(/\s+/)[0] || student.studentName
   const attended = student.attendanceOverview.filter((lesson) => lesson.status === 'present')
