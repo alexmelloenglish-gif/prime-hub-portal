@@ -264,3 +264,12 @@ Estado da PR #42 continua IN_PROGRESS_DEEP_REVIEW. Não aumentar a contagem de d
 
 ### 9.7 Presentation firewall: status-signal regression to verify
 A leitura atual de main confirmou que components/dashboard/student-dashboard-primitives.tsx ainda possui EvidenceStatus, mas a função retorna null para todos os status exceto not-available. CurrentStateCard usa borda slate neutra; portanto, não há sinal visual explícito de teacher-validated/portfolio-confirmed no cartão de estado atual. A PR #42 removeu os rótulos técnicos Teacher confirmed/Teacher note do componente, o que é correto como firewall de linguagem interna, mas o estado atual parece ter removido junto o sinal visual de confirmação. O requisito de produto é preservar o sinal de estado confirmado pelo professor em azul, sem expor nomenclatura de governança. Classificação: lacuna de apresentação a corrigir/validar na integração #42/#217/#227; não inventar cópia nem promover status. Nenhuma alteração de UI foi feita nesta rodada.
+
+
+## 10. Decisão final de destino da PR #42 — 2026-12-23
+
+**Destino final: NÃO MERGEAR A BRANCH HISTÓRICA COMO PACOTE; PRESERVAR E INCORPORAR SELETIVAMENTE.** A PR está closed/unmerged no GitHub, mas essa condição não veio de uma ordem do proprietário para descartar trabalho. O branch inteiro está obsoleto contra a main atual; por isso, seu merge integral reintroduziria UI/data antigas e conflitaria com as correções já publicadas. Os seis documentos históricos permanecem arquivados; os contratos e resultados estão mapeados; o componente compartilhado foi neutralizado na main; os dados de Eduarda/Louise foram reconciliados sem sobrescrita.
+
+Follow-ups que continuam abertos no produto: (1) restaurar um sinal visual azul para teacher-validated/portfolio-confirmed sem expor labels internos; (2) completar os testes executáveis dos 15 critérios Golden Witness; (3) materializar/provar lifecycle persistido de Awareness; (4) validar segunda configuração Family Journey com contrato compatível com JourneyPresentationConfig; (5) fechar a verificação de equivalência de trackers/objetivos por lessonId para Eduarda/Louise. Nenhum desses pontos autoriza alterar learner data sem revisão e aprovação próprias.
+
+A #42 recebe decisão técnica final na fila das 77 PRs. Isso não fecha os follow-ups do produto nem certifica runtime/Production. Nenhum merge da branch histórica, learner write, migration ou deploy foi executado.
