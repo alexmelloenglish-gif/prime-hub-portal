@@ -101,6 +101,9 @@ export function reconcileObservationDebt(
     if (input.resolution !== 'TESTED_UNRESOLVED') {
       throw new Error('AMBIGUOUS opportunity must resolve as TESTED_UNRESOLVED.')
     }
+    if (input.successorDebt) {
+      throw new Error('An AMBIGUOUS opportunity remains open; do not create a successor until the original question is resolved or superseded.')
+    }
 
     return {
       debtId: debt.debtId,
@@ -124,6 +127,15 @@ export function reconcileObservationDebt(
 
   if (evidenceRefs.length === 0 && !input.sourceQualityFailure?.trim()) {
     throw new Error('An OCCURRED opportunity requires evidenceRefs or an explicit sourceQualityFailure.')
+  }
+
+  if (evidenceRefs.length === 0 && input.sourceQualityFailure?.trim()) {
+    if (input.resolution !== 'TESTED_UNRESOLVED') {
+      throw new Error('A source-quality failure without evidence must remain TESTED_UNRESOLVED.')
+    }
+    if (input.successorDebt) {
+      throw new Error('A source-quality failure without evidence cannot close the debt or create a successor.')
+    }
   }
 
   if (input.successorDebt) {
