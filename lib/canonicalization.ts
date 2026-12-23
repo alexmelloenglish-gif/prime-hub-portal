@@ -36,7 +36,8 @@ export class CanonicalizationError extends Error {
       | 'AUTHORITY_NOT_APPROVED'
       | 'AUTHORITY_MISMATCH'
       | 'IDEMPOTENCY_CONFLICT'
-      | 'CONCURRENCY_CONFLICT',
+      | 'CONCURRENCY_CONFLICT'
+      | 'CEFR_TRANSITION_REQUIRES_FORMAL_ASSESSMENT',
     message: string,
   ) {
     super(message)
@@ -378,6 +379,47 @@ async function assertTeacherDecision(
   }
 }
 
+function canonicalLevelFromPayload(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null
+  const learnerStateChange = (payload as Record<string, unknown>).learnerStateChange
+  if (!learnerStateChange || typeof learnerStateChange !== 'object' || Array.isArray(learnerStateChange)) return null
+  const level = (learnerStateChange as Record<string, unknown>).level
+  return typeof level === 'string' && level.trim() ? level.trim() : null
+}
+
+function assertFormalAssessmentCefrTransition(
+  input: CanonicalizationCommand,
+  previousPayload: Prisma.JsonValue | null,
+) {
+  const previousLevel = canonicalLevelFromPayload(previousPayload)
+  const nextLevel = canonicalLevelFromPayload(input.pedagogicalPayload)
+  if (!previousLevel || !nextLevel || previousLevel.toLowerCase() === nextLevel.toLowerCase()) return
+
+  const learnerStateChange = input.pedagogicalPayload.learnerStateChange
+  const authority = learnerStateChange?.cefrTransitionAuthority
+  const assessmentReference = authority?.assessmentReference?.trim()
+  const hasFormalAssessmentSource = Boolean(
+    assessmentReference &&
+    authority?.source === 'formal_assessment' &&
+    input.sourceReferences.some((source) =>
+      source.sourceType.trim().toLowerCase() === 'formal_assessment' &&
+      source.sourceRef.trim() === assessmentReference,
+    ),
+  )
+
+  if (
+    !hasFormalAssessmentSource ||
+    authority?.pedagogicallyAuthorized !== true ||
+    authority?.explicitProfileUpdate !== true ||
+    input.decisionType === 'bounded'
+  ) {
+    throw new CanonicalizationError(
+      'CEFR_TRANSITION_REQUIRES_FORMAL_ASSESSMENT',
+      'A canonical CEFR level transition requires a source-bound formal assessment, explicit profile update, and an approved teacher decision.',
+    )
+  }
+}
+
 function assertIdempotentPayloadMatches(
   input: CanonicalizationCommand,
   existing: {
@@ -478,6 +520,15 @@ async function executeCanonicalizationTransaction(
       }
 
       await assertTeacherDecision(tx, input)
+
+      if (canonicalLevelFromPayload(input.pedagogicalPayload)) {
+        const previousLongitudinal = await tx.canonicalLearningRecord.findFirst({
+          where: { studentId: input.studentId, scopeType: 'longitudinal' },
+          orderBy: { canonicalizedAt: 'desc' },
+          select: { pedagogicalPayload: true },
+        })
+        assertFormalAssessmentCefrTransition(input, previousLongitudinal?.pedagogicalPayload ?? null)
+      }
 
       const latest = await tx.canonicalLearningRecord.findFirst({
         where: {
