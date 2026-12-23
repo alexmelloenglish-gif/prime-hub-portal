@@ -43,7 +43,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_93 |
 | #96 | closed | Ops: persist infrastructure access recovery path | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_CONTENT_PORTED_BY_101_AND_UPDATED |
 | #100 | open | Add privacy retention foundation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE_IN_196 |
-| #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | revisão profunda pendente |
+| #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_105 |
 | #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | revisão profunda pendente |
 | #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | revisão profunda pendente |
 | #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **30/77 com destino registrado; 47/77 aguardam auditoria profunda.** (29 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **31/77 com destino registrado; 46/77 aguardam auditoria profunda.** (30 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96 e #100 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100 e #104 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96 e #100 fo
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#104**.
+- Próxima PR da fila: **#107**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -312,3 +312,17 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96 e #100 fo
 - Workflows #100: Student Dashboard Contract SUCCESS e Coordination Runtime Witness SUCCESS; Golden Runtime Witness FAILURE pelo arquivo de redaction ausente. Isso não é falha do scanner de privacidade; é uma falha de witness/harness na branch antiga.
 - **Destino:** não mergear #100 como está. Manter a análise e os critérios exclusivos para incorporação seletiva na lane única #196; aguardar revisão final da #107/#196 antes de decidir merge/fechamento. Não aprovar prazos de retenção nem executar exclusões.
 - Próxima PR da fila: **#104**.
+
+## Fechamento da auditoria profunda — PR #104 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #104 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #105 | A #104 foi fechada como superseded pela #105, rebaseada na main atual e merged no commit `c7b63aad7f16b506d5856791dd2a83ce840ece46`. Escopo exclusivo: política explícita para Transcript órfão sem PipelineRun, primeiro attempt sobre o mesmo Transcript preservando identidade/hash, retry de FAILED, skip de COMPLETED/PROCESSING, fixture sintética do Golden Runtime Witness, redaction self-test e retry-state witness em Postgres descartável. O SHA da #104 falhou em dois gates: Student Dashboard Contract por regex incorreta na assertion do branch órfão; Golden Runtime Witness porque o retry-state witness usava top-level await com saída CJS. Reviews também identificaram risco de normalizedRunIdentity derivada do Drive export novo enquanto o conteúdo processado vinha do Transcript antigo, e assertion obsoleta em pipeline-attempts-self-test. A #105 corrigiu todos esses pontos, removeu next/font/google para evitar build dependente de rede e foi merged. |
+ 
+### Prova integrada da #105
+- #105: **MERGED**, commit `c7b63aad7f16b506d5856791dd2a83ce840ece46`; compare confirma que é ancestral da main atual.
+- No SHA final #105, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; comentário de execução registra 5/5 required checks, Preview READY, TypeScript/self-tests locais PASS.
+- Witness descartável verificou: legacy FAILED → attempt 2; retry concorrente shared FAILED com claim único; COMPLETED skip; PROCESSING sem duplicação; Transcript órfão → attempt 1 no mesmo Transcript, sem duplicar fonte, preservando conteúdo/hash e sem usar hash de Drive mais recente. Provider foi mockado e retornou HTTP 503; `productionTouched=false`, `externalProviderContacted=false`.
+- Read-back na main atual confirmou helper `resolveExistingDriveTranscriptDisposition`, redaction self-test, retry-state witness, pipeline-attempts self-test corrigido e stacks de fontes locais/sistêmicas sem `next/font/google`.
+- Nenhuma Production DB, Drive real, learner real, migration, retry de aluno ou automação foi acionada nesta auditoria.
+- Próxima PR da fila: **#107**.
