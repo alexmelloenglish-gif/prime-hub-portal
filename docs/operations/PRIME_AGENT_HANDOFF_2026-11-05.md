@@ -617,3 +617,27 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - Após as atualizações documentais, a própria PR #221 avançou para head eb82fff779f15084f1695d18980154f026487e88. Compare contra main acc5799ad9676ca42fd0fd92477e9b3be1258a94: diverged, **200 commits ahead / 175 behind**, merge base 5a2626109c615cb6e5679024e587552345e2662a. Não mergear esta branch como está; manter o registro de auditoria e exigir port/rebase documental controlado.
 - Contagem viva permanece 152 totais: 71 merged + 81 não mergeadas (66 autorais + 15 Dependabot), 34 abertas e 47 fechadas sem merge.
 - Nenhum merge, deployment, Production/Neon write, migration, learner-data mutation, retry, ingestion, Teacher Authority action ou unfreeze ocorreu. Fase 0 e Fase 1 continuam abertas.
+
+
+## 2026-12-23 — fechamento da rodada de auditoria individual das 77 PRs
+
+### Contagem viva e cobertura
+- Snapshot GitHub read-back: **152 PRs totais = 71 merged + 81 não mergeadas**. As 81 não mergeadas são 66 autorais + 15 Dependabot; estado vivo: **23 abertas (todas autorais) + 58 fechadas sem merge (43 autorais + 15 Dependabot)**.
+- A checklist nominal original contém **77 PRs únicas**, com **77/77 disposições finais registradas e zero PENDING**. Distribuição de estado na checklist: 31 closed, 27 closed_unmerged, 14 open e 5 open_draft. O índice CSV contém 81 linhas porque acrescenta quatro follow-ups #227–#230; esses quatro não alteram o escopo histórico das 77.
+- O CSV PRIME_UNMERGED_PR_INDEX_2026-12-23.csv foi sincronizado com estado, estado de auditoria e disposição das 77 linhas da checklist. Read-back confirmou as atualizações.
+
+### Decisões materiais desta rodada
+- #59/#60/#61: absorvidas pela #65 merged. Neon Production read-only confirma migrations do shared runner e Coordination Bus aplicadas; 24 PipelineRuns, zero shared_machine, zero normalizedRunIdentity. Existe um evento VALIDATION_REQUESTED ACKNOWLEDGED, mas isso não prova wake externo/Pipedream ou execução real da Machine.
+- #193/#194 e #197–#205; #207–#215; #217–#220; #224–#226: disposições individuais registradas em comentários e na checklist. As PRs fechadas foram encerradas sem merge próprio ou como superseded/duplicadas; os deltas úteis e requisitos de rework foram preservados no registro. #201 foi bloqueada por drift pedagógico real no Family Edition de Gustavo; #200/#202/#203/#204 foram fechadas para consolidação de actions, sem merge individual.
+- #195: manter aberta como única candidata Lot H. Artifact audit produção: 8 moderate, zero high/critical; branch 230 behind, Preview rate-limited, exige rebase/lockfile, Preview e review.
+- #196: manter aberta como candidata de privacidade; scanner bounded, não DLP abrangente; retenção permanece PROPOSTA NÃO APROVADA, sem TTL/deletion/anonymization.
+- #222: manter aberta como candidata de segurança para aplicar PIPELINE_AUTOMATION_FROZEN=true às rotas manuais; falta teste de rota provando 503/redirect e zero side effects, rebase, Preview e review.
+- #223: manter aberta como única candidata de recuperação #30/#42/#46/#52; blockers registrados: data/attendance Cláudio não confirmadas no Neon, replay não executado, mismatch CEFR textual Gustavo, ausência de G2 runtime witness, scope teacher→learner, ObservationDebt blank refs/partial sem successor e ausência de fixture runtime non-lossy.
+- #224/#225/#226: fechadas sem merge próprio; Prompt2 AI Draft, guard G2 e ObservationDebt foram adjudicados contra #223. #225 reduz gates; #226 tem helpers idênticos e testes incompletos.
+- #221: manter OPEN/DRAFT apenas como workspace documental, não integrar como monólito. Head atual 2f68c9612cf99bbf1c0194336fb2a75a543a3cec, 227 ahead/177 behind, mergeable=false; precisa de port/rebase em PR documental limpa após corrigir registros stale.
+
+### Sucessora #230 e limites
+- #230, sucessora limpa da #197, tem 3/3 workflows exact-head SUCCESS; Preview não verificado (Vercel 403). O código ainda precisa filtrar PortfolioProjection por Class Report publicado, marcar proveniência item a item, representar mixed e tratar falha parcial de query. Não aprovar até corrigir.
+- Nenhuma PR foi merged por esta rodada. Nenhum deploy Production, Neon write, migration, retry, ingestão, Teacher Authority, learner-data mutation, source replay, OAuth action ou unfreeze foi executado. PIPELINE_AUTOMATION_FROZEN=true permanece.
+
+**Interpretação:** 77/77 significa que cada PR tem decisão e destino documentados; não significa que todas as entregas estejam implementadas ou que os candidatos abertos tenham autorização de merge. Os cinco open_draft acima permanecem condicionados aos critérios explicitados.
