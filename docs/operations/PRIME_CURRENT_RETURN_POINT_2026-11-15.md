@@ -1481,3 +1481,14 @@ A #107 não deve ser mergeada separadamente: seus scripts npm são exclusivos ú
 
 ### Decisão individual adicional — PR #168
 A #168 é duplicata exata da #177 (mesmos blobs em package.json, lockfile e registro Lot H) e não deve ser mergeada. A #195 reaplica a remediação sobre base de 21/12, com versões mais recentes e quatro workflows SUCCESS, mas segue Draft, Preview rate-limited e 8 moderate em produção; será auditada individualmente depois. Não alterar dependências nesta etapa. Próxima PR: #169.
+
+
+## 2026-12-23 — CHECKPOINT DE RETOMADA: PR #169 AUDITADA / #197 É A LANE FOCADA
+
+- Main read-back: 03fdf290c9d4086ca6d336c0452d816e961c0f35.
+- Ponto único → Audit Register → índice → Closure Ledger → Issue #112/ADRs → especializado foram lidos; handoff de 05/11 foi consultado apenas como histórico. Comentários governantes #5939113394 e #5939285950 permanecem inalterados.
+- Auditoria #169 concluída: não mergear branch antiga (37 ahead / 251 behind); #197 é sucessora funcional mais estreita para remover Firebase do dashboard runtime, mas exige reconciliação (17 ahead / 128 behind) e novo exact-head CI/Preview. Main ainda importa Firebase Admin em lib/student-data.ts; scripts de manutenção históricos devem ser preservados até decisão separada.
+- Vercel Production: deployment dpl_4A6YrkSkL6BZtu4RDwPdhRp7uLWz READY, commit f8d4a75f1d8bb37cd4521623e686c6658cb14b49, aliases www.primedigitalhub.com.br e primedigitalhub.com.br. Main já estava em 03fdf290c9d4086ca6d336c0452d816e961c0f35; Production está atrás da main. Não confundir READY com Machine E2E.
+- Neon management confirmou branch br-cold-cloud-anwml3lu READY e database neondb; query SQL falhou com 401. Nenhuma query ou escrita foi realizada.
+- Issue #112 permanece OPEN; Gates A/B/C não demonstrados como fechados. PIPELINE_AUTOMATION_FROZEN=true permanece. Nenhuma execução Gustavo/Louise, candidate assembly, ValidationTask artificial, Teacher Authority, migration, Pipedream, OAuth ou release.
+- Próxima ação executável única: reconciliar lane #197 com main atual, preservando scripts históricos de manutenção; não retomar #222/#223–#227 em paralelo nesta sessão.
