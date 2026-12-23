@@ -49,7 +49,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATE_PRESERVE_UNIQUE_WITNESSES |
 | #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CORE_CANDIDATE_REQUIRES_FIXES |
 | #111 | open | test(engine): implement Issue 58 regression and closure suite | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATE_CONSOLIDATE_WITH_110 |
-| #168 | open | fix(security): complete Lot H dependency remediation | PENDING | revisão profunda pendente |
+| #168 | open | fix(security): complete Lot H dependency remediation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_DUPLICATE_OF_177_SUPERSEDED_BY_195 |
 | #169 | open | refactor: remove Firebase Admin dashboard runtime | PENDING | revisão profunda pendente |
 | #170 | open | fix: distinguish current Neon data from historical snapshots | PENDING | revisão profunda pendente |
 | #171 | open | Docs: reconcile Issue #58 current state and witness authority | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **36/77 com destino registrado; 41/77 aguardam auditoria profunda.** (35 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **37/77 com destino registrado; 40/77 aguardam auditoria profunda.** (36 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110 e #111 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111 e #168 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#168**.
+- Próxima PR da fila: **#169**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -357,3 +357,16 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Item 8 de Issue #58 permanece BLOCKED/NOT STARTED enquanto não houver autorização vigente e explícita, ambiente de teste separado e execução humana controlada. A documentação antiga não substitui isso.
 - Nenhuma migration, retry, OAuth refresh, healthcheck externo, learner/Teacher Authority write, deploy, merge ou alteração no freeze foi executada nesta auditoria.
 - Próxima PR da fila: **#168**.
+
+## Fechamento da auditoria profunda — PR #168 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #168 | NÃO MERGEAR — DUPLICATA EXATA DA #177; SUPERSEDED PELA #195 | PR aberta, branch `lot-h/dependency-remediation`, head exato `52a792169310db28b4616a1d881e86cec5b080a2`, 7 commits, 3 arquivos, 7 ahead / 247 behind main. O corpo da PR tem HEAD desatualizado, mas a metadata do run confirma que o workflow #42769864240 executou no SHA `52a792...`. Quatro workflows no head passaram: Dependency Audit Report, Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract. A remediação aplica pisos Firebase/gRPC/XML/form-data/protobuf, OIDC 4.0.8, PostCSS 8.5.23, nanoid/source-map-js e Prisma CLI 5.22.0. A auditoria registrada informa 0 critical, 0 high e 8 moderate em produção; o restante moderado permanece documentado, não eliminado. |
+ 
+### Duplicação e sucessora
+- #177 tem os mesmos três arquivos e os mesmos blob SHAs de #168: `package.json`, `package-lock.json` e `docs/audits/LOT-H-EXECUTION-2026-11-10.md`. Não há diferença funcional entre as duas branches.
+- #195 declara explicitamente que reaplica Lot H sobre main atual sem mergear #168/#177; atualiza ainda `fast-xml-builder` para 1.3.2, `protobufjs` para 7.6.6 e adiciona overrides de `cross-spawn`, `websocket-driver` e `fast-xml-parser`. #195 está em Draft, tem quatro workflows SUCCESS, reporta 8 moderate/0 high/0 critical em produção e Preview rate-limited. É a lane atual a revisar; não significa que #195 esteja pronta para merge.
+- #168/#177 usam base antiga `fa2e028...`; não aplicar seus lockfiles sobre a main atual. #195 usa base mais recente (21/12), embora ainda esteja 124 commits atrás da main consultada em 23/12.
+- **Destino:** não mergear #168 nem #177. Preservar a intenção da remediação exclusivamente pela #195, sujeita à auditoria própria, revisão de advisories moderados e validação de Preview. Nenhum pacote/lockfile foi alterado nesta auditoria.
+- Próxima PR da fila: **#169**.
