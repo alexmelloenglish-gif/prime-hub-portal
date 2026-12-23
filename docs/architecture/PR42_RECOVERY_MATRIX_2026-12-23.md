@@ -159,7 +159,7 @@ O resumo apresentado pelo proprietário é um resumo de handoff da entrega, não
 
 Manter os resultados já registrados: neutralidade da jornada, contrato do dashboard e `git diff --check` PASS; projeção canônica bloqueada por dependências ausentes; witness redaction bloqueado pela ausência de `artifacts/golden-runtime-witness.json`; TypeScript integral inconclusivo. Não declarar runtime/Production nem suíte completa.
 
-Não houve migration, Production write, reprocessamento de aluno ou alteração do freeze. A recuperação #42 está concluída; não reabrir nem repetir a recuperação dos seis arquivos. A continuidade é a reconciliação #217/#227, sem merge/fechamento automático.
+Não houve migration, Production write, reprocessamento de aluno ou alteração do freeze. A recuperação dos seis documentos e a neutralização do componente compartilhado foram publicadas; a auditoria semântica integral da #42 permanece aberta. Não repetir cópias idênticas, mas continuar a comparação dos 23 commits/12 caminhos e incorporar requisitos, resultados e testes ainda exclusivos. A continuidade inclui #217/#223/#227, sem merge/fechamento automático.
 
 
 ## 8. Correção de status e escopo de preservação — 2026-12-23
