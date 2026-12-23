@@ -602,3 +602,6 @@ Dependabot bump actions/upload-artifact v4→v7 em três workflows; quatro workf
 
 ### 2026-12-23 — auditoria PR #201
 Checkout v4→v7: cinco workflows passaram; Student Family Portfolio Supervision falhou no Generated Portfolio Drift gate. Checkout, geração e self-test passaram; o drift é no conteúdo gerado do Family Edition de Gustavo. Não alterar conteúdo de learner automaticamente para fazer Dependabot passar; reconciliar separadamente, depois rebase/rerun. Preview READY reportado. Nenhum dado foi alterado. Próxima PR: #202.
+
+### 2026-12-23 — auditoria PR #202
+Download-artifact 8.0.2 em dependency-audit-auto; quatro workflows exact-head SUCCESS e Preview READY reportado. O uso padrão de ZIP é compatível, digest mismatch agora falha fechado; runner ubuntu-latest suporta Node24. Não integrar isoladamente porque #200 e #201 também mudam esse workflow. Consolidar checkout v7 + upload v7 + download v8 em uma só atualização; resolver Family Portfolio drift de #201 antes dos gates finais. Nenhuma alteração de workflow foi feita nesta auditoria. Próxima PR: #203.
