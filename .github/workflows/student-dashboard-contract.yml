@@ -40,6 +40,9 @@ jobs:
       - name: TypeScript gate
         run: npx tsc --noEmit
 
+      - name: Teacher Intelligence and pipeline contract gate
+        run: npm run teacher-intelligence:self-test
+
       - name: Student Dashboard v1.0 contract gate
         run: npm run student-dashboard:self-test
 
