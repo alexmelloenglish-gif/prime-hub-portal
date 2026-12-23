@@ -29,9 +29,9 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #52 | closed | Cláudio vNext: clean recovery on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE |
 | #53 | closed | Hotfix: keep Ítalo Next Step in mission workspace | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #55 | closed | Cláudio: standalone Learning Journey Plan B | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
-| #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | revisão profunda pendente |
-| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | revisão profunda pendente |
-| #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | revisão profunda pendente |
+| #59 | closed | P0: shared Learning Machine runner + durable run history | REVIEWED_FINAL_DISPOSITION | absorvida pela #65; migration Production aplicada, mas 0 shared_machine runs e 0 normalizedRunIdentity |
+| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | REVIEWED_FINAL_DISPOSITION | absorvida pela #65; bridge presente na main; não reabrir nem reaplicar branch histórica |
+| #61 | closed | Infra: Agent Coordination Bus Phase 1 | REVIEWED_FINAL_DISPOSITION | absorvida pela #65; migrations Production aplicadas; 1 ACK persistido, sem prova de wake externo/Pipedream |
 | #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_65 |
 | #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
@@ -617,3 +617,11 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 ### Registro de encerramento operacional — PR #204
 - GitHub read-back: closed, merged=false, head aeee62b91cf800af3a410e1da67f7edbfb790ae2; comentário publicado (ID 7982575404).
 - O script usa require('node:fs'/'node:crypto') e context/github/core injetados; não usa require('@actions/github') nem getOctokit, portanto compatível com v9. Quatro workflows SUCCESS, Preview READY. Fechada sem merge separado para consolidar com #200/#202/#203; preservar SHA v9.0.0 e revalidar no head consolidado. #201 permanece bloqueada pelo drift Family Edition.
+
+
+### Revalidação individual — PRs #59, #60 e #61 (23/12/2026)
+- #65 foi read-back como CLOSED/MERGED em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`; a PR declara preservar os três deltas. As três PRs originais permanecem CLOSED/UNMERGED e não devem ser reaplicadas.
+- #59: main contém `shared-runner.ts`, `run-history.ts`, `shared-run-contract.ts`; Neon Production read-only confirma migration `20260925013000_add_shared_learning_machine_runner_state` aplicada em 30/09. `pipeline_runs` tem 24 rows, 0 `executionMode='shared_machine'`, 0 `normalizedRunIdentity` não nulos. Schema aplicado não é prova de Machine run.
+- #60: `lib/canonical-dashboard-bridge.ts` existe na main; mantém a regra de exigir Portfolio + Learning Intelligence VERIFIED para o mesmo canonicalRecordId. A presença do bridge não prova que cada aluno tenha projeção publicada.
+- #61: main contém `lib/agent-coordination/store.ts` e endpoints de events/ACK. Neon Production read-only confirma migrations Phase 1 e Phase 2 aplicadas em 30/09. Existe 1 evento `VALIDATION_REQUESTED` com ACKNOWLEDGED, dispatchAttempts=1, claimedBy=null, sem erro final. Isso prova registro/ACK persistido, não Pipedream delivery, wake externo ou Machine run.
+- Comentários finais publicados nas três PRs. Nenhuma escrita, migration, trigger, dispatch, retry ou alteração de freeze foi executada nesta auditoria.
