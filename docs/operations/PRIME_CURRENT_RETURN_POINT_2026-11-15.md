@@ -1332,3 +1332,51 @@ A lacuna funcional identificada na recuperação da PR #42 foi corrigida a parti
 - Push: não realizado.
 - Production/deployment: não alterado nem reivindicado.
 - Próximo passo: provar a portabilidade da Family Journey com uma segunda configuração em renderização real e, separadamente, continuar a suíte determinística dos critérios Golden Witness. Não reabrir a recuperação da PR #42 nem tratar artefatos do Drive como substitutos dos documentos históricos preservados.
+
+
+---
+
+## 2026-12-23 — CORREÇÃO CANÔNICA DO HANDOFF PR #42: PUBLICADO EM MAIN
+
+**Esta seção corrige a fotografia anterior deste arquivo que dizia “Commit local” e “Push: não realizado”.** A entrega foi posteriormente publicada em `origin/main`; não interpretar o estado anterior como atual.
+
+### Fonte, local correto e hierarquia documental
+
+- **Único ponto de retorno operacional:** este arquivo, `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. É atualizado diretamente na `main` após mudanças materiais.
+- **Handoff histórico:** `docs/operations/PRIME_AGENT_HANDOFF_2026-11-05.md`. Preserva a transição e suas evidências; não é um segundo ponto de retorno e não deve receber cópia integral do estado corrente.
+- **Matriz especializada da entrega:** `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. Contém a análise de requisitos, proveniência e lacunas técnicas da PR #42.
+- **Reconciliação com Drive:** `docs/architecture/PR42_DRIVE_RECONCILIATION_2026-12-23.md`. É uma investigação separada sobre artefatos relacionados no Drive; não substitui nem altera os seis documentos históricos recuperados do Git.
+- **Proveniência histórica:** `docs/architecture/provenance/pr-42-2026-09-20/`. É o arquivo dos seis documentos recuperados diretamente do commit histórico da PR #42; não é handoff operacional.
+
+O resumo de handoff fornecido pelo proprietário em 23/12 é uma síntese correta para esta entrega, mas **não deve ser criado como outro arquivo de retorno**. Seu conteúdo operacional está registrado aqui; os detalhes permanecem nos documentos especializados acima.
+
+### Publicação verificada no GitHub
+
+O HEAD da `main` consultado é `50f1ced65ac428538315efeb2de1a1ed2a59fa6b` — `docs: record journey dashboard handoff`. A comparação de `main` com esse commit retornou `identical`.
+
+Os quatro commits da entrega estão presentes:
+- `445047380d2b71adf5b0750e592da8625c5ce0f3` — recuperação da proveniência arquitetural;
+- `83533be22576df431ee7a2c0f1c00ad8388243e3` — reconciliação documental com o Drive;
+- `5dee9e0ad585e676aff2cf01df2027dcfead3483` — neutralização da projeção compartilhada da jornada;
+- `50f1ced65ac428538315efeb2de1a1ed2a59fa6b` — registro do handoff e ponto de retorno.
+
+A tag anotada `v1.0.0` existe e aponta diretamente para o commit `50f1ced65ac428538315efeb2de1a1ed2a59fa6b`. A tag está sem assinatura (`verification: unsigned)); registrar a existência e o alvo não equivale a afirmar assinatura verificada.
+
+### Proveniência recuperada
+
+O diretório `docs/architecture/provenance/pr-42-2026-09-20/` foi lido no GitHub. Ele contém os seis documentos de proveniência: três na raiz e três em `machine-results/`. Os seis foram preservados no caminho estável. A busca no Drive é uma frente distinta e não deve ser repetida para substituir esses documentos.
+
+### Estado funcional e validações reportadas
+
+- O componente compartilhado `YoungLearnerJourneyDashboard` foi neutralizado; `JourneyPresentationConfig` separa a apresentação genérica da configuração específica de Gustavo.
+- A configuração específica de Gustavo permanece na rota pública `app/journey/gustavo-5-lessons-7q4m9/page.tsx`; o dashboard privado utiliza a projeção/dados do próprio aluno.
+- PASS reportado: `young-learner-journey-presentation-self-test.mjs`, `student-dashboard-contract-self-test.mjs` e `git diff --check`.
+- Não executado por ausência de dependências: `canonical-dashboard-projection-self-test.mjs`.
+- Não executado por ausência de artefato: `golden-runtime-witness-redaction-self-test.mjs`, pois `artifacts/golden-runtime-witness.json` não estava presente.
+- TypeScript integral permanece inconclusivo no checkout descrito. Não declarar suíte integral, runtime ou Production certificados.
+
+### Limites e próxima ação
+
+Nenhuma migration, escrita em Production, reprocessamento de aluno ou descongelamento de `PIPELINE_AUTOMATION_FROZEN=true` foi realizado. Não há declaração de deploy nesta entrega.
+
+A recuperação arquitetural/funcional da #42 está concluída e publicada. Não reabrir a #42 e não repetir a recuperação dos seis arquivos no Drive. A próxima frente é a reconciliação das PRs #217 e #227 contra a `main` publicada, conforme a matriz especializada e a evidência atual de cada head; nenhuma decisão de merge/fechamento está autorizada por esta atualização.
