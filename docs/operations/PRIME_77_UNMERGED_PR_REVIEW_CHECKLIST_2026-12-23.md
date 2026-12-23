@@ -72,7 +72,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
 | #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
-| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
+| #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
 | #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
 | #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
 | #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | revisão profunda pendente |
@@ -446,3 +446,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Nenhuma alteração foi feita na PR #208, na main, em Production, banco, migrations, secrets ou automação durante esta auditoria.
 
 **Próxima PR ainda pendente na sequência nominal:** #209.
+
+
+### Registro de encerramento operacional — PR #208
+- GitHub confirmou `state=closed`, `merged=false`, head `ae22da13bc0bbf7d7cb40b200225155c2965497e`, encerrada em 2026-12-23.
+- Comentário de auditoria publicado na conversa da PR (comment ID `7982171294`) com decisão e evidências. A atualização do Firebase Admin permanece elegível para nova PR corrigida; esta implementação específica está rejeitada.
+- Próxima PR nominal: #209. Não contar #208 como apenas parcialmente examinada: revisão e disposição concluídas.
