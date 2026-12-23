@@ -71,7 +71,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
-| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | revisão profunda pendente |
+| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
 | #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | revisão profunda pendente |
 | #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
 | #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
@@ -400,3 +400,26 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A #192 resolve o fallback raw-body identificado nas #178 e #222 para o endpoint manual; não remove por si só o bloqueio global de execução nem autoriza manual witness.
 - Nenhum endpoint foi invocado; nenhuma ingestão, retry, Production write ou unfreeze ocorreu nesta auditoria.
 - Próxima PR da fila: **#193**.
+
+
+## Fechamento da auditoria profunda — PR #207 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #207 | NÃO MERGEAR COMO ESTÁ — REBASE + CORREÇÃO DO CONTRATO PRISMA/LOCKFILE + EXACT-HEAD CI | PR aberta, não draft, head `4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`, base registrada em `e160611fe6b453c5386793589d47990fbaf3d28a`; comparação com a main consultada nesta auditoria: 1 commit ahead / 193 behind (merge base `e7bd0732d7ea3110f28933f2a3b9963e0228eb5f)). Delta de dois arquivos: `package.json` eleva `lucide-react` de `^0.344.0` para `^1.94.0`; `package-lock.json` altera o pacote, mas também remove do lockfile o pacote CLI `prisma@5.22.0` e seus pacotes de engine, embora scripts do projeto invoquem `prisma generate` e workflows executem `npx prisma db push`. No lockfile da main consultada, a raiz ainda declara `prisma: ^5.8.0`, embora o `package.json` não declare essa dependência: há drift preexistente entre manifest e lockfile que precisa ser corrigido deliberadamente, não apagado silenciosamente. | 
+
+### Evidência exact-head
+- Student Dashboard Contract — FAILURE; a etapa TypeScript falhou com erros em cascata de tipos Prisma ausentes (`Prisma.InputJsonValue`, `Prisma.JsonValue`, `Prisma.DbNull`, `PrismaClientKnownRequestError`) e parâmetros implicitamente `any`; os gates posteriores foram skipped.
+- Golden Runtime Witness — FAILURE antes dos witnesses: `npx prisma db push` não encontrou o CLI bloqueado no lock e baixou `prisma@8.0.0-rc.46`; essa versão rejeita `prisma db push` (`CLI.V7_COMMAND`).
+- Coordination Runtime Witness — mesma falha: download implícito de Prisma 8.0.0-rc.46 e comando `db push` indisponível.
+- Dependency Audit Report — FAILURE no gate de enforcement por achados high/critical; o artifact foi gerado, mas seus detalhes não foram inspecionados nesta revisão. Não atribuir esses advisories especificamente ao Lucide sem comparar o relatório/base.
+- Vercel — deployment associado reportado como ERROR; Preview não validado.
+- Reviews/threads: nenhuma review submetida e nenhum thread inline retornado. Comentário do Dependabot registra labels `dependencies` e `security` ausentes no repositório; é ruído administrativo, não causa técnica do build.
+
+### Decisão e próximo passo
+- O bump Lucide pode ser avaliado isoladamente, mas a PR atual não é mergeável: o lockfile remove ferramenta de build/teste necessária e os quatro workflows exact-head falham.
+- Reconciliar em branch atualizada: declarar explicitamente uma versão estável e compatível do Prisma CLI alinhada a `@prisma/client` e aos comandos existentes; regenerar lockfile a partir dos manifests consistentes; não substituir comandos por Prisma 8 RC nem migrar para novos comandos Prisma sem revisão arquitetural.
+- Rebasear sobre a main atual e repetir Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness, Dependency Audit e Preview no mesmo SHA. Separar o resultado de segurança do impacto específico do Lucide.
+- Nenhuma alteração foi feita na PR #207, na main, em Production, banco, migrations, secrets ou automação durante esta auditoria.
+
+**Próxima PR ainda pendente na sequência nominal:** #208. A auditoria global das 77 continua aberta; esta decisão é triagem da #207, não autorização de merge.
