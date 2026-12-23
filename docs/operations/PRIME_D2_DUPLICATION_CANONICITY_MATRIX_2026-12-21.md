@@ -167,3 +167,17 @@ A família documental da recuperação #42 foi conferida na `main`. Os documento
 **Correção operacional:** a nota anterior no ponto único e no handoff dizia “commit local / push não realizado”. O estado atual foi verificado na `main`: HEAD `50f1ced65ac428538315efeb2de1a1ed2a59fa6b`; tag anotada `v1.0.0` aponta para esse SHA, sem assinatura. O texto antigo deve ser lido apenas como fotografia anterior à publicação.
 
 D2 permanece IN PROGRESS globalmente. Esta classificação resolve a função e a precedência da família PR #42, mas não declara a auditoria de todos os documentos concluída. Não mover, apagar ou renomear nenhum dos arquivos.
+
+
+---
+
+## 13. D2 — sobreposição concreta encontrada na PR #221 (2026-12-23)
+
+A PR #221 (OPEN / DRAFT / UNMERGED; base antiga `5a262...`, branch divergente da `main` atual) contém duplicação comprovada e sobreposição analítica:
+
+1. **Seis duplicatas exatas de proveniência:** os arquivos históricos adicionados em caminhos antigos na branch possuem os mesmos blob SHAs/conteúdo que os seis arquivos já presentes em `docs/architecture/provenance/pr-42-2026-09-20/` na `main`. Não são novas versões; não reincorporar.
+2. **Dois documentos de análise PR #42:** `PR42_RECOVERY_MATRIX_2026-12-23.md` e `PRIME_PR42_REQUIREMENT_RECONCILIATION_2026-12-23.md` repetem os mesmos 17 blocos, 15 critérios Golden Witness, lacunas de #30/#46 e ações. A matriz da branch contém seções extras sobre #227 e detalhes por arquivo; a análise separada repete grande parte da matriz. Consolidar por delta exclusivo numa única matriz especializada.
+3. **Ponto de retorno/handoff na branch:** alterações da #221 nesses arquivos não são a autoridade atual. A versão canônica está em `main`; o handoff é histórico, não um segundo ponto de retorno.
+4. **Baselines obsoletos:** os documentos da branch ainda declaram `main@5a262...` e, em alguns trechos, dizem que a recuperação de seis arquivos ainda está apenas na branch. Isso já é falso após publicação em `main`.
+
+A PR #221 não deve ser mergeada em lote. A análise exclusiva pode ser aproveitada depois de atualização de baseline, comparação com os documentos atuais e read-back. Não apagar/mover/renomear os duplicados sem autorização.
