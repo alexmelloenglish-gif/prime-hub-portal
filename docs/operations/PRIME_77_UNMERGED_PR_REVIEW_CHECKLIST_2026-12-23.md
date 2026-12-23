@@ -69,7 +69,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #201 | open | chore(deps): bump actions/checkout from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_RESOLVED |
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_201_AFTER_REBASE |
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_AND_CONSOLIDATION |
-| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
+| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_203_AFTER_REBASE |
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
 | #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | revisão profunda pendente |
 | #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **56/77 com decisão técnica final registrada; 21/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 56 `REVIEWED_FINAL_DISPOSITION` e 21 sem decisão final.
+- **57/77 com decisão técnica final registrada; 20/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 57 `REVIEWED_FINAL_DISPOSITION` e 20 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -547,3 +547,12 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 | #203 | NÃO MERGEAR ATÉ RESOLVER DRIFT — CONSOLIDAR COM #200–#202 | Dependabot, head `308d3bbab198a646625ef5152df00420dcd4c99b`, 1 commit/6 arquivos, compare 1 ahead/181 behind. Atualiza setup-node v4→v7 em seis workflows; v7 é ESM/Node24 e o input continua instalando Node22 para os scripts do projeto. Cinco workflows exact-head SUCCESS: Agent Coordination Bus (`51153387675`), Coordination (`51153387931`), Dependency Audit (`51153387689`), Student Dashboard (`51153387710`) e Golden (`51153387690`); Vercel Preview READY reportado. Student Family Portfolio Supervision FAILURE (`51153387824`): checkout, setup-node, install, geração e self-test passaram; o `Generated portfolio drift gate` falhou no mesmo arquivo Family Edition de Gustavo já visto em #201. Portanto, a falha não é incompatibilidade de setup-node v7. |
 
 **Consolidação necessária:** #200 (upload-artifact), #202 (download-artifact), #201 (checkout) e #203 (setup-node) alteram workflows sobrepostos. Não mergear separadamente; preparar um único lote de actions com os quatro upgrades, pin de SHA completo e rebase atual. Resolver a divergência do Family Edition por revisão pedagógica própria antes de exigir os seis workflows verdes. Nenhum workflow ou conteúdo de learner foi alterado nesta revisão. Próxima PR: #204.
+
+
+## Fechamento da auditoria profunda — PR #204 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #204 | CANDIDATA APÓS REBASE — CONSOLIDAR COM #200–#203 | Dependabot, head `aeee62b91cf800af3a410e1da67f7edbfb790ae2`, 1 commit/1 arquivo, compare 1 ahead/185 behind. Atualiza `actions/github-script` 7.1.0→9.0.0 no `dependency-audit-auto.yml`, pin SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3`. Quatro workflows exact-head SUCCESS (Student Dashboard `51153397215`, Dependency Audit `51153397000`, Coordination `51153396996`, Golden `51153397059`); Vercel Preview READY reportado. Revisão do script atual confirma uso de `require('node:fs')`/`require('node:crypto')` e APIs injetadas `github`/`context`; não usa `require('@actions/github')`, nem redeclara `getOctokit`, portanto a breaking change v9 descrita não atinge o script atual. Runner ubuntu-latest suporta Node24. |
+
+**Consolidação:** #200–#204 atualizam actions em workflows sobrepostos; #201/#203 continuam bloqueados pelo Family Edition drift. Não integrar isoladamente. Consolidar upload/download/checkout/setup-node/github-script num único lote, com pins SHA completos e seis workflows verdes após resolver o drift e rebase. Nenhum workflow foi alterado nesta revisão. Próxima PR: #205.
