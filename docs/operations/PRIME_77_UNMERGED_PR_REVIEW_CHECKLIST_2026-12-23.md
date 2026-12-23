@@ -32,7 +32,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #59 | closed | P0: shared Learning Machine runner + durable run history | PENDING | revisão profunda pendente |
 | #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | PENDING | revisão profunda pendente |
 | #61 | closed | Infra: Agent Coordination Bus Phase 1 | PENDING | revisão profunda pendente |
-| #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | PENDING | revisão profunda pendente |
+| #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_65 |
 | #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | PENDING | revisão profunda pendente |
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
 | #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **19/77 com destino registrado; 58/77 aguardam auditoria profunda.** (18 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **20/77 com destino registrado; 57/77 aguardam auditoria profunda.** (19 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60 e #61 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61 e #64 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -194,3 +194,16 @@ As PRs #59, #60 e #61 foram auditadas individualmente e receberam decisão final
 - #64, #66, #67 e #68 continuam exigindo auditoria individual como PRs da lista; a evidência de que conteúdo foi incorporado pela #65 não substitui a análise de cada PR.
 - Nenhum merge adicional, deploy, migration, Production write, retry, ingestão ou alteração de dados foi executado nesta auditoria.
 
+
+## Fechamento da auditoria profunda — PR #64 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #64 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | A PR individual foi fechada sem merge; head `d29f87480d43168311deab635c93acfcb0137118`, empilhada sobre a Phase 1 da #61. Implementa Phase 2 do Coordination Bus: claim atômico de eventos PENDING, lease de 30–3600 s (default 300 s), dispatcher, wake adapter por papel via HTTPS, proteção por segredo, observabilidade de tentativas/erros e liberação do lease para fallback/retry. O workflow Agent Coordination Bus no SHA exato terminou SUCCESS (run `36190599095`); Prisma generate/validate, self-tests Phase 1 e Phase 2 e TypeScript passaram; Preview READY para o mesmo SHA. A validação delimitou corretamente que isso ainda não era prova de agente externo real. Comentário posterior registra witness isolado completo pela #68: evento persistido/deduplicado, claim/lease único, wake HTTPS, verificação de segredo, validação do ponteiro GitHub, ACK read-back e retry após wake HTTP 503; Production não tocada. A #65 integrou explicitamente #61/#64 e foi merged; os módulos de dispatcher/claim e migration Phase 2 estão na main atual. Não mergear #64 separadamente nem executar sua migration/ativar wake em Production. |
+
+**Prova e limites específicos da #64**
+- Compare main...head: divergência histórica (27 commits ahead / 481 behind), incluindo os caminhos da Phase 2 e arquivos herdados da Phase 1; não usar esse delta bruto como inventário exclusivo da PR.
+- A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
+- A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
+- Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
+- Próxima PR da fila: **#66**.
