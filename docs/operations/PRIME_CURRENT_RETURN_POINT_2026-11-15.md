@@ -1705,3 +1705,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - Neon read-only confirmou transcript Cláudio de 93.426 chars e identity/sourceFileId; pipeline run 403. Não confirmou `effectiveAt`, data pedagógica ou attendance; sem AttendanceRecord 17/08. O candidate diz replay included, mas safeNextStep diz replay pendente. Rebaixar data/presença e corrigir nome/estado de replay.
 - G2 guard compara CEFR strings literalmente: canonical A1 vs package `A1 — progressing toward A2` com no_change dispara formal assessment requirement; G2 runtime não testa essa regra. Helper/teste diverge do enforcement. Reviewer role não prova assignment scope. ObservationDebt fecha TESTED_PARTIAL sem successor e aceita evidenceRefs vazia; helper não é persistência. Non-lossy prompt precisa fixture runtime.
 - Dependency Audit ainda reporta 2 critical/15 high; scripts-only detector não é remediação. Corrigir, rebase, repetir 4 workflows + Preview + review. Nenhuma replay/canonicalization/CEFR/Production write.
+
+
+## 2026-12-23 — encerramento da PR #224
+- PR #224 fechada sem merge próprio; read-back confirmou closed/merged=false, head 7630199a4f73dfd3c225df75f25997b6aaf1d539. Comentário publicado.
+- Diff real é Prompt1/2 + contratos, não novo teacher-review gate. Prompt2 AI Draft mantém `draft`/`non_authoritative`/`not_proven`; quatro workflows e Preview passam, mas self-test não cobre nova regra. Portar seletivamente para #223 e testar draft não exposto ao learner antes de published. Sobreposição direta, branch draft e 175 behind.
