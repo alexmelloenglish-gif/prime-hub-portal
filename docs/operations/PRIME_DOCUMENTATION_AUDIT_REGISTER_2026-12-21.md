@@ -538,7 +538,7 @@ Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #
 **Evidência:**
 - Matriz específica: `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`.
 - Seis documentos históricos preservados em `docs/architecture/provenance/pr-42-2026-09-20/` na branch #223, head `1aa37e682c89df677125242aa4bbc49f16cfad61`. Blobs de origem/destino conferidos; README registra que a pasta ainda não está na main.
-- PR #227, head `b19f665e42c4623104314cc885310fbf8e26183d`: layout data-driven, rota familiar fail-closed via resolver de acesso canônico, teste estrutural e replay puro da reconciliação de projeção.
+- PR #227, head `189c35c98be1423d2dd0cd8f5eef836411246c22`: layout data-driven, rota familiar fail-closed via resolver de acesso canônico, teste estrutural e replay puro da reconciliação de projeção.
 - O pacote `package.json` foi restaurado exatamente ao conteúdo da main; o novo teste está conectado diretamente ao workflow Student Dashboard Contract.
 
 **Limites / não encerrado:**
