@@ -1567,3 +1567,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - Neon Production consultado somente leitura: migration `20260912031500_add_intelligence_authority_firewall` aplicada e checksum exato `3ef0165f...`; contagens das quatro tabelas 1/0/0/0; único candidate continua candidate/review-required. Self-test de checksum/modelos @@ignore passou; quatro workflows funcionais SUCCESS e Preview DEPLOYED.
 - Não integrar este head: draft e 175 commits behind; Dependency Audit exact-head FAILURE com 2 critical/15 high (38 totais). Preservar a fonte SQL exata e modelos ignored para nova PR após rebase e gate de segurança verde; nenhuma escrita Production.
 - Próxima PR nominal: #220.
+
+
+## 2026-12-23 — encerramento da PR #220
+- PR #220 fechada sem merge; read-back confirmou closed/merged=false, head c07fb887393ab12aaa6cdaa9e6a5fd8d8247b8ec; comentário publicado.
+- CAS/transação e hash são boa direção; três workflows e Preview passaram, mas o teste novo é estrutural e o G2 runtime proof não executa o serviço de decisão. Faltam testes reais de concorrência, replay, payload alterado, evento persistido e escopo de teacher por aluno. Draft e 175 commits behind.
+- Reapresentar após rebase e testes de integração em banco descartável; nenhuma ValidationTask ou decisão docente foi alterada.
