@@ -509,3 +509,7 @@ A #73 foi encerrada sem merge e não deve ser reaberta: seu ajuste visual do bot
 
 ### 2026-12-23 — nota histórica adicional: PRs #75 e #77
 #75 e #77 foram fechadas sem merge individual e absorvidas pela #79 merged. O estado atual contém a limpeza de falhas técnicas preservando Audit, navegação de learner submissions para Review, cockpit alias e ajustes de legibilidade/contraste. Não reabrir branches antigas. O ponto único e a checklist canônica registram a decisão; próxima PR: #88.
+
+
+### 2026-12-23 — nota histórica adicional: PR #88
+A #88 foi superseded pela #91 merged. A distinção Machine-linked versus historical/backfill sem PipelineRun/transcript lineage está na main atual, com self-test e workflows exatos passando. Não reabrir a branch antiga. Próxima PR da fila: #92; estado operacional e contagem ficam no ponto único/checklist.
