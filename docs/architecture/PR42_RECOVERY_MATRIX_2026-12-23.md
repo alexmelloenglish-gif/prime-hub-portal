@@ -37,7 +37,7 @@ A `main` possui um contrato posterior, [`UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-V
 | 8 | Confirmação, publicação e comunicação separadas | Contrato atual e Family Journey/Awareness Contract | Presente na main | A separação está explicitamente registrada. A implementação de eventos de awareness não foi provada. |
 | 9 | Promoção longitudinal | Product Thesis, Learning Narrative Machine e contrato atual | Presente na main | As regras contra mastery por contagem e contra regressão inferida estão documentadas. |
 | 10 | Portfolio como arquivo + memória cumulativa | Portfolio v1.2 e contrato atual | Presente na main | A definição foi preservada e reafirmada no contrato de 21/12. |
-| 11 | Projeções por audiência | Class Report, Portfolio, Dashboard e Family Journey contracts | Parcial | As três audiências estão definidas. O componente compartilhado ainda contém conteúdo específico de Gustavo, segundo o ponto de retorno. |
+| 11 | Projeções por audiência | Class Report, Portfolio, Dashboard e Family Journey contracts | Parcial | As três audiências estão definidas. O componente compartilhado agora separa layout de `JourneyPresentationConfig`; a portabilidade de uma segunda configuração em runtime ainda requer prova de renderização. |
 | 12 | Awareness Layer | Family Journey/Awareness Contract e Product Thesis, seção 18 | Parcial | O ciclo AVAILABLE→DELIVERED→VIEWED→ACKNOWLEDGED está especificado. A store/eventos de view e acknowledgement não foram comprovados. |
 | 13 | Diário e próxima aula | Contrato atual, Learning Narrative Machine e handoff histórico | Parcial | Tipos OBSERVED/HYPOTHESIS/PLANNED estão preservados no contrato. A promoção de atividade planejada para histórico requer teste. |
 | 14 | Golden Witness de Gustavo | Comparação histórica arquivada e referências na main | Histórico preservado | A comparação semântica de cinco aulas está preservada. Ela não certifica portabilidade independente nem runtime atual. |
@@ -74,7 +74,7 @@ A comparação histórica registra que o replay cego não executou os critérios
 | `app/dashboard/page.tsx` | `app/dashboard/page.tsx` | Parcial | Código atual existe, mas não foi tratado como merge da branch histórica; comparar comportamento antes de qualquer alteração. |
 | `components/dashboard/progress-state-badge.tsx` | Mesmo caminho | Parcial | Componente atual existe; equivalência semântica com a versão histórica não foi afirmada. |
 | `components/dashboard/student-dashboard-primitives.tsx` | Mesmo caminho | Parcial | Primitivas atuais existem; requer teste de neutralidade de learner. |
-| `components/dashboard/young-learner-journey-dashboard.tsx` | Mesmo caminho | Parcial | O ponto de retorno registra conteúdo e rota hardcoded de Gustavo; falta separar dados/projeção do layout. |
+| `components/dashboard/young-learner-journey-dashboard.tsx` | Mesmo caminho | Parcial | Hardcodes de Gustavo/Carol/Guilherme foram removidos do componente. `JourneyPresentationConfig` recebe rota, evidências e copy; o fallback usa a projeção canônica e permanece neutro. |
 | `data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` | Mesmo caminho | Presente na main | O perfil de sete aulas já existe. Reutilizar; não reprocessar do zero. |
 | `data/students/louise-d-silva-nogueira.firestore.json` | Mesmo caminho | Presente na main | Preservar o estado aprovado e separar do stress test de novas fontes. |
 | `docs/architecture/GUSTAVO-GOLDEN-WITNESS-COMPARISON-2026-09-20.md` | `docs/architecture/provenance/pr-42-2026-09-20/` | Histórico preservado | Copiado com o SHA da branch e seu próprio nível de prova. |
@@ -104,7 +104,7 @@ A main incorporou a maior parte da semântica do contrato histórico em document
 As lacunas de implementação delimitadas nesta leitura são:
 
 1. uma suíte executável para os 15 critérios do Golden Witness;
-2. a separação entre layout compartilhado e dados/projeção específicos de Gustavo;
+2. a prova de portabilidade da Family Journey a partir de uma segunda configuração em renderização real;
 3. a prova de portabilidade da Family Journey a partir de entrada canônica sem a prosa de referência;
 4. o lifecycle persistido de view/acknowledgement de awareness;
 5. a matriz completa de candidate→review→teacher decision→canonicalization→projection;
@@ -120,5 +120,8 @@ Executado nesta recuperação:
 - classificação inicial contra a `main` atual;
 - preservação do freeze `PIPELINE_AUTOMATION_FROZEN=true`;
 - nenhuma migration, escrita em Production, ingestão ou reprocessamento de aluno.
+- parametrização do `YoungLearnerJourneyDashboard`, com configuração específica de Gustavo mantida apenas na rota pública;
+- novo `scripts/young-learner-journey-presentation-self-test.mjs`, comprovando ausência de identidade, rota e evidências de Gustavo no componente compartilhado;
+- self-tests de projeção e contrato executados com sucesso; o witness redaction ficou bloqueado pela ausência pré-existente de `artifacts/golden-runtime-witness.json` no checkout.
 
-Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixtures/testes determinísticos sobre os contratos e modelos que já existem, começando pela idempotência e pela separação da projeção de Gustavo. Essa próxima etapa deve atualizar o registro único e o Closure Ledger com commit, teste e read-back.
+Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixtures/testes determinísticos sobre os contratos e modelos que já existem, começando pela idempotência e pela prova de renderização com uma segunda configuração. Essa próxima etapa deve atualizar o registro único e o Closure Ledger com commit, teste e read-back.

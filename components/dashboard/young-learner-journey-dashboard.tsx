@@ -16,9 +16,28 @@ import {
 } from 'lucide-react'
 import type { StudentDashboardData } from '@/lib/student-data'
 
+export type JourneyEvidence = {
+  label: string
+  statement: string
+  detail: string
+}
+
+export type JourneyPresentationConfig = {
+  journeyHref?: string
+  familyViewerLabel?: string
+  learnerName?: string
+  realEvidence?: JourneyEvidence[]
+  selfReflectionTitle?: string
+  familyCopy?: {
+    heading: string
+    body: string
+  }
+}
+
 type Props = {
   student: StudentDashboardData
   publicMode?: boolean
+  presentation?: JourneyPresentationConfig
 }
 
 const progressIcons = [MessageCircle, RefreshCw, Brain, CheckCircle2, Sparkles, Microscope]
@@ -31,11 +50,24 @@ function statusLabel(status: string) {
   return 'IN PROGRESS'
 }
 
-export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Props) {
+export function YoungLearnerJourneyDashboard({ student, publicMode = false, presentation }: Props) {
   const projection = student.canonicalProjection
   const firstName = student.studentName.split(' ')[0]
   const attended = student.attendanceOverview.filter((lesson) => lesson.status === 'present')
-  const journeyHref = '/journey/gustavo-5-lessons-7q4m9/check-in'
+  const learnerName = presentation?.learnerName ?? firstName
+  const journeyHref = presentation?.journeyHref
+  const evidence = presentation?.realEvidence ?? [
+    {
+      label: 'What changed',
+      statement: projection.whatChanged?.title ?? 'Sua jornada continua em movimento.',
+      detail: projection.whatChanged?.evidence ?? projection.whatChanged?.summary ?? 'Ainda não há uma evidência adicional registrada.',
+    },
+    ...student.progressTracker.slice(0, 2).map((item) => ({
+      label: item.title,
+      statement: item.status,
+      detail: item.insight,
+    })),
+  ]
 
   return (
     <main className="min-h-screen bg-[#f7fbff] text-[#0b2c5c]">
@@ -56,7 +88,7 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
 
           {publicMode ? (
             <div className="mb-5 inline-flex rounded-full bg-[#0b2c5c] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
-              Family Journey View • Carol & Guilherme
+              {presentation?.familyViewerLabel ?? 'Family Journey View'}
             </div>
           ) : null}
 
@@ -74,14 +106,16 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
                 o que você tentou, o que voltou, o que precisou de ajuda e o que você já começou a perceber sozinho.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href={journeyHref}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#e60023] px-5 py-3 text-sm font-black text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  FAZER MEU CHECK-IN
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {journeyHref ? (
+                  <Link
+                    href={journeyHref}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-[#e60023] px-5 py-3 text-sm font-black text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    FAZER MEU CHECK-IN
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-[#0b2c5c] shadow-sm">
                   <CalendarDays className="h-4 w-4 text-[#0057b8]" />
                   {student.attendanceRate}
@@ -224,21 +258,13 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
               </div>
             </div>
             <div className="mt-5 grid gap-3">
-              <div className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">You noticed & repaired</p>
-                <p className="mt-2 text-lg font-black text-[#0b2c5c]">“I don’t...” → “No, I didn’t.”</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Você percebeu que a pergunta estava no passado e tentou de novo.</p>
-              </div>
-              <div className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">You reused language</p>
-                <p className="mt-2 text-lg font-black text-[#0b2c5c]">went • drank • did • didn’t</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Palavras e estruturas voltaram em novas situações, não apenas no exercício em que apareceram.</p>
-              </div>
-              <div className="rounded-2xl bg-white p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">English became a tool</p>
-                <p className="mt-2 text-lg font-black text-[#0b2c5c]">“The large intestine absorbs water.”</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">Você usou inglês para chegar até um conhecimento de Science — não só para “estudar inglês”.</p>
-              </div>
+              {evidence.map((item) => (
+                <div key={`${item.label}-${item.statement}`} className="rounded-2xl bg-white p-4 shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{item.label}</p>
+                  <p className="mt-2 text-lg font-black text-[#0b2c5c]">{item.statement}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p>
+                </div>
+              ))}
             </div>
           </article>
 
@@ -273,7 +299,7 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
                 <Star className="h-7 w-7 fill-yellow-400 text-yellow-500" />
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-[#e60023]">NOW IT’S YOUR TURN</p>
               </div>
-              <h2 className="mt-3 text-3xl font-black">Gustavo, o que VOCÊ acha da sua jornada?</h2>
+              <h2 className="mt-3 text-3xl font-black">{presentation?.selfReflectionTitle ?? `${learnerName}, o que VOCÊ acha da sua jornada?`}</h2>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">
                 A máquina e o professor têm evidências. Mas existe uma parte que só você pode contar:
                 como você acha que se sairia se tentasse essas coisas novamente hoje?
@@ -282,13 +308,15 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
                 Não é prova. Sua percepção também é uma parte importante da aprendizagem.
               </p>
             </div>
-            <Link
-              href={journeyHref}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0b2c5c] px-6 py-4 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
-            >
-              MY ENGLISH JOURNEY
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            {journeyHref ? (
+              <Link
+                href={journeyHref}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0b2c5c] px-6 py-4 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
+              >
+                MY ENGLISH JOURNEY
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : null}
           </div>
         </section>
 
@@ -328,11 +356,9 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false }: Pr
         {publicMode ? (
           <section className="rounded-[30px] border border-slate-200 bg-white p-6">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#e60023]">FOR THE FAMILY</p>
-            <h2 className="mt-2 text-2xl font-black">Carol & Guilherme: o que esta leitura significa?</h2>
+            <h2 className="mt-2 text-2xl font-black">{presentation?.familyCopy?.heading ?? 'O que esta leitura significa?'}</h2>
             <p className="mt-3 text-sm leading-7 text-slate-700">
-              Este painel não transforma cada aula em uma nota nem força uma narrativa de avanço linear.
-              Ele reúne episódios reais, tentativas, apoios, retornos, autocorreções e conexões para tornar a jornada mais visível.
-              O objetivo é que Gustavo desenvolva inglês e, ao mesmo tempo, fique cada vez melhor em observar como ele próprio aprende.
+              {presentation?.familyCopy?.body ?? 'Este painel reúne episódios reais, tentativas, apoios, retornos e conexões para tornar a jornada mais visível, sem transformar cada aula em uma nota ou forçar uma narrativa de avanço linear.'}
             </p>
           </section>
         ) : null}
