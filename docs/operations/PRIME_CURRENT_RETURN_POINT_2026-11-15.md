@@ -1669,3 +1669,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 - Após as atualizações documentais, a própria PR #221 avançou para head eb82fff779f15084f1695d18980154f026487e88. Compare contra main acc5799ad9676ca42fd0fd92477e9b3be1258a94: diverged, **200 commits ahead / 175 behind**, merge base 5a2626109c615cb6e5679024e587552345e2662a. Não mergear esta branch como está; manter o registro de auditoria e exigir port/rebase documental controlado.
 - Contagem viva permanece 152 totais: 71 merged + 81 não mergeadas (66 autorais + 15 Dependabot), 34 abertas e 47 fechadas sem merge.
 - Nenhum merge, deployment, Production/Neon write, migration, learner-data mutation, retry, ingestion, Teacher Authority action ou unfreeze ocorreu. Fase 0 e Fase 1 continuam abertas.
+
+
+## 2026-12-23 — encerramento da PR #202
+- PR #202 fechada sem merge próprio; read-back confirmou closed/merged=false, head 9b24701ca7a992445b5fc8e7ed8d10f3fa30a4bb. Comentário publicado.
+- download-artifact v8.0.2 por SHA completo compatível com caller name/path; quatro workflows SUCCESS e Preview READY. Preservar no lote consolidado #200/#203/#204; rebase, pin SHA completo e revalidar no mesmo SHA.
