@@ -1437,7 +1437,7 @@ Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #
 
 ### Estado verificado nesta atualização
 
-- PR #221 permanece OPEN / DRAFT; esta branch é `docs/prime-repository-reconciliation-2026-12-22`, head atualizado após esta sincronização: `102615bbf57872eb640d5cfb0f13a452fc23fcd6`, base registrada `main@5a2626109c615cb6e5679024e587552345e2662a`.
+- PR #221 permanece OPEN / DRAFT; esta branch é `docs/prime-repository-reconciliation-2026-12-22`, com base registrada `main@5a2626109c615cb6e5679024e587552345e2662a`. Os documentos foram atualizados e tiveram read-back no ref desta branch.
 - Inventário: 77 PRs não mergeadas (62 autorais + 15 Dependabot), conforme snapshot de 23/12 registrado acima.
 - Auditoria técnica profunda concluída com destino individual para 15 PRs: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - PR #42 está encerrada por orientação expressa do proprietário e não deve ser reaberta. Isso é uma disposição administrativa, não uma nova certificação técnica. A #42 conta entre as 77; assim, 16/77 têm destino registrado (15 auditorias profundas + #42 por orientação) e **61/77 aguardam auditoria profunda**.
