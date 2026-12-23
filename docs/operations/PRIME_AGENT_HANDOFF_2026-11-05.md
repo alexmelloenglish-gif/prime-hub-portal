@@ -524,3 +524,12 @@ Snapshot corrigido: 148 PRs totais; 133 autorais (71 merged, 31 abertas, 31 fech
 A Fase 0 ainda não está fechada: falta ler e comparar semanticamente todos os patches, mapear commits exclusivos/ancestry/sucessoras, comparar as 33 branches órfãs com main e entre si, e ampliar a matriz para cada requisito independente. A Fase 1 ainda não está fechada: main/test/runtime não estão mapeados para todos os requisitos.
 
 Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #225 repete o guardrail CEFR da #223; #226 repete módulos de ObservationDebt/self-correction e parte dos gates; #224 contém delta não-lossy que precisa ser preservado. Não mesclar nem fechar antes da consolidação e checks no SHA final.
+
+
+## 2026-12-23 — handoff específico PR #42
+
+- Ler `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md` antes de retomar a PR #42.
+- Os seis documentos históricos estão arquivados somente na branch #223, head `1aa37e682c89df677125242aa4bbc49f16cfad61`; ainda não estão na main.
+- PR #227, head `b19f665e42c4623104314cc885310fbf8e26183d`, inicia a separação do layout e protege a rota familiar por relação de acesso canônica. CI desse head ainda precisa ser confirmado.
+- Idempotência adicionada até aqui é somente de reconciliação pura da projeção; não é prova de ingestão/retry/persistência.
+- Não mesclar #223/#227, não implantar, não escrever em Production/Neon, não reprocessar alunos e não alterar `PIPELINE_AUTOMATION_FROZEN=true` sem nova autorização e provas exigidas.
