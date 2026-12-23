@@ -52,5 +52,8 @@ jobs:
       - name: Shared Learning Machine gate
         run: npm run shared-learning-machine:self-test
 
+      - name: Learning Narrative and pedagogical guardrails gate
+        run: npm run learning-narrative:self-test
+
       - name: Next build gate
         run: npx prisma generate && npx next build
