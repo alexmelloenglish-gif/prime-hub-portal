@@ -584,3 +584,6 @@ A #194 era documental (um arquivo, quatro commits, 300 commits atrás da main). 
 
 ### 2026-12-23 — auditoria PR #195
 A remediação Lot H é necessária, mas o head atual está 185 commits atrás da main; não mergear sem rebase. Quatro workflows exact-head SUCCESS e npm ci PASS. O artifact de audit foi baixado e lido: 8 moderate, 0 high, 0 critical no production-only audit; 19 moderate apareceram no log do install tree completo. Os oito pacotes afetados concentram-se em firebase-admin/Google Cloud/gaxios. Preview Vercel rate-limited. Main ainda não recebeu as versões/overrides; #197 ainda mantém firebase-admin no script legado. Rebasear e rerodar. Nenhuma dependência foi alterada na main. Próxima PR: #196.
+
+### 2026-12-23 — auditoria PR #196
+O inventário limitado e o self-test passam em 3 workflows exact-head, mas a branch está 189 commits atrás. O head e a main não contêm os scripts npm privacy:inventory e privacy:inventory:self-test que existem em #100/#107; o workflow chama node diretamente e não os substitui como interface operacional. Preservar também o critério de aceite e escopo mais completo de #100. A política de retenção continua proposta, sem aprovação nem execução. Rebasear, restaurar scripts npm e revalidar. Próxima PR: #197.
