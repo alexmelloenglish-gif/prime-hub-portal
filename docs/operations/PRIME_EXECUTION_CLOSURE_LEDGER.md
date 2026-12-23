@@ -703,7 +703,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 
 
 ### Correção de estado — PR #42 — 2026-12-23
-A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietário. Revisão integral continua obrigatória; não contar como decisão final. Preservar e reconciliar os 23 commits/12 caminhos, os seis documentos arquivados, a comparação Golden Witness e os resultados de Gustavo, Eduarda e Louise. Não fazer merge da branch histórica inteira; incorporar seletivamente os elementos válidos após comparação com main e sucessoras. Contagem da checklist: 41 decisões finais / 77; 36 pendentes, incluindo #42.
+A #42 está closed/unmerged no GitHub. Sua disposição técnica final é **não mergear a branch histórica em bloco; preservar proveniência e incorporar seletivamente**. A análise da PR #42 não permanece pendente como decisão de merge; os follow-ups do produto permanecem abertos e estão discriminados na `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`. Esta correção substitui a anotação anterior que contava a #42 entre decisões pendentes. Preservar os 23 commits/12 caminhos, os seis documentos históricos, a comparação Golden Witness e os registros de Gustavo, Eduarda e Louise sem sobrescrever learner data.
 
 
 - PR #42 — rodada de reconciliação semântica: 23 commits/12 caminhos inventariados; código antigo do componente não deve ser cherry-picked porque main já contém JourneyPresentationConfig e configuração específica na rota pública; #217/#227 precisam ser reconciliadas com esse contrato. Eduarda: 7 attendances/7 reports mantidos, mas trackers concept-vs-language, try-first e dashboardExperience históricos exigem mapeamento. Louise: B1/B2 e quatro lesson IDs mantidos; fonte documentada em lessonRecords e gaps em legacySourceGaps; trackers/objetivos exigem mapeamento. Sem alteração de dados. #42 tem REVIEWED_FINAL_DISPOSITION; follow-ups do produto permanecem abertos.
@@ -721,3 +721,14 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #193: não mergear como está; preservar one-shot source-bound e consolidar com #222. Quatro workflows exact-head SUCCESS, Golden Runtime Witness em Postgres descartável; Preview READY sem vínculo explícito ao SHA atual. Bloqueios: sem revogação/audit trail, sem binding authorized_by=requestedBy, migration sem CHECK constraints e token consumido antes do fetch Drive. Nada provisionado/executado. Próxima PR: #194.
 
 - PR #194: relatório Neon de 21/12 preservado integralmente na main (`docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`, commit `7e1e849...`). Não mergear branch documental 300 commits atrás. Snapshot read-only, não estado atual; 4 hashes históricos, contraction legacy e nullability drift seguem abertos. Sem Production write/DDL/migration. Próxima PR: #195.
+
+
+### 2026-12-23 — Execução inicial do Plano de Cobertura de Runtime da PR #42
+
+- Baseline usado: `main` em `e6c1aef3a69f7dda588c5abd61910faf207f211d`; branch isolada `fix/pr42-runtime-coverage-phase1-2026-12-23`, sem merge.
+- A matriz especializada foi atualizada com status individual dos dez RTs, dos quinze cenários contratuais, evidências existentes e lacunas de implementação. Teste estático, self-test de domínio e witness em PostgreSQL descartável não são tratados como equivalentes a runtime completo.
+- Foi implementado guard fail-closed para os dois witnesses PostgreSQL. O ambiente precisa ser `NODE_ENV=test` e ambas as URLs (quando definidas) precisam apontar exatamente para `prime_runtime_witness` em `localhost:5432`, com fixture dedicada. A verificação acontece antes de migration ou Prisma.
+- O self-test de neutralidade da Journey foi conectado ao comando `student-dashboard:self-test`; não se afirma portabilidade Family Journey com duas configurações.
+- **Aguardando CI no SHA exato do branch.** A quota Vercel previamente documentada continua sendo limitação de Preview e não autoriza inferir Production.
+- RT-02/03/04/05/06/08/09/10, a portabilidade Family Journey e o replay cego reexecutado continuam abertos conforme a matriz. RT-03 (versionamento imutável do Class Report) e RT-09/10 (awareness/comunicação persistidas) exigem decisão de schema/serviço própria e revisão antes de qualquer migration.
+- Nenhuma migration, Production write, alteração de learner, ingestão/retry real, publicação, comunicação externa, deploy ou alteração de `PIPELINE_AUTOMATION_FROZEN=true` foi executada.
