@@ -7,7 +7,7 @@
 - Autorais abertas: 31
 - Autorais fechadas sem merge: 31
 - PRs não mergeadas no total: 77
-- Branches remotas: 180
+- Branches remotas: 181
 - Branches sem PR head correspondente: 33
 
 ## Interpretação
