@@ -1432,7 +1432,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
-- **51/77 com decisão técnica final registrada; 26/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
+- **52/77 com decisão técnica final registrada; 25/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1531,3 +1531,6 @@ Não mergear o head atual (8 ahead/189 behind). O inventário limitado e o self-
 
 ### PR #198 — decisão técnica final
 Não mergear: checkpoint documental baseado em main@e14517, 162 commits atrás e redundante com o ponto único/audit register já atualizados na main. Três workflows exact-head SUCCESS e Preview READY reportado, mas a afirmação central de que o manual route aceita transcript sem sourceFileId está obsoleta: main exige sourceFileId e não contém parseTranscriptPayload. Não criar ponto concorrente nem substituir o atual por snapshot antigo. Contagem: 51/77 decisões finais, 26 pendentes. Próxima PR: #199.
+
+### PR #199 — decisão técnica final
+Não mergear o apêndice no handoff histórico de 21/09. A informação útil foi confirmada na main: webhook e cron chamam reconcileDriveTranscripts quando o freeze está false; no estado atual o webhook apenas reconhece/ignora durante freeze e cron responde 503. Isso é code-path, não prova de execução Production. A afirmação da PR de que o manual route aceita transcript fallback está obsoleta: main exige sourceFileId e não contém parseTranscriptPayload. Três workflows SUCCESS e Preview READY reportado não tornam o apêndice atual. O fato foi incorporado neste ponto único; a handoff histórica permanece histórica. Contagem: 52/77 decisões finais, 25 pendentes. Próxima PR: #200.
