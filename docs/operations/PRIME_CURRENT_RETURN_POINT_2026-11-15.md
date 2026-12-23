@@ -1573,3 +1573,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #220 fechada sem merge; read-back confirmou closed/merged=false, head c07fb887393ab12aaa6cdaa9e6a5fd8d8247b8ec; comentário publicado.
 - CAS/transação e hash são boa direção; três workflows e Preview passaram, mas o teste novo é estrutural e o G2 runtime proof não executa o serviço de decisão. Faltam testes reais de concorrência, replay, payload alterado, evento persistido e escopo de teacher por aluno. Draft e 175 commits behind.
 - Reapresentar após rebase e testes de integração em banco descartável; nenhuma ValidationTask ou decisão docente foi alterada.
+
+
+## 2026-12-23 — encerramento da PR #193
+- PR #193 fechada sem merge; read-back confirmou closed/merged=false, head 72974f525d5cccc9a5fbd30d53ef37c78d9b3388. Comentário de decisão publicado.
+- O witness one-shot em Postgres descartável passou (concorrência, replay, source exato/incorreto, expiração, janela >15 min, nenhum token bruto); quatro workflows SUCCESS, Preview DEPLOYED. Neon Production read-only confirmou tabela ausente.
+- Não integrar head: 352 commits behind/draft; migration sem CHECKs e documentação incorreta sobre DB rejeitar inserts; falta teste HTTP end-to-end. Preservar serviço/witness para PR nova rebaseada e alinhada a #206/#222. Nenhum token, migration, source, dado de aluno ou alteração de freeze.
