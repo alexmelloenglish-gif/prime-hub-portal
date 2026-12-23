@@ -3,21 +3,11 @@ import {
   canAuthorizeCefrTransition,
   validateCefrTransitionAuthority,
 } from '../lib/narrative/cefr-authority.ts'
-import {
-  reconcileObservationDebt,
-  reconcileObservationDebtsForLesson,
-} from '../lib/narrative/observation-debt.ts'
-import {
-  buildSelfCorrectionStageAssessment,
-  summarizeSelfCorrectionTrajectory,
-} from '../lib/narrative/self-correction.ts'
-import { proposeLearningStage } from '../lib/narrative/pedagogical-semantics.ts'
 
-// CEFR: ordinary lesson evidence can never authorize a level transition.
 assert.equal(
   canAuthorizeCefrTransition({
     source: 'lesson_accumulation',
-    assessmentReference: 'five-lessons',
+    assessmentReference: 'lesson-sequence',
     pedagogicallyAuthorized: true,
     explicitProfileUpdate: true,
   }),
@@ -30,7 +20,6 @@ assert.ok(
     explicitProfileUpdate: false,
   }).some((error) => error.includes('formal assessment')),
 )
-
 assert.equal(
   canAuthorizeCefrTransition({
     source: 'formal_assessment',
@@ -41,8 +30,130 @@ assert.equal(
   true,
 )
 
-// Self-correction: different learner-initiated repair forms can contribute longitudinally.
-const selfCorrectionEvents = [
+import {
+  reconcileObservationDebt,
+  reconcileObservationDebtsForLesson,
+} from '../lib/narrative/observation-debt.ts'
+import { summarizeSelfCorrectionTrajectory } from '../lib/narrative/self-correction.ts'
+
+const debt = {
+  debtId: 'OD-PAST-01',
+  originLessonId: 'L1',
+  claimToCheck: 'Can familiar past language be retrieved in a comparable context?',
+  domain: 'past_time',
+  requiredOpportunity: 'Comparable open past-time elicitation',
+  supportAllowed: 'Record unaided, clue and model separately.',
+  evidenceNeeded: 'First attempt and any support path.',
+  status: 'OPEN',
+}
+
+const notOccurred = reconcileObservationDebt({
+  debt,
+  currentLessonId: 'L2',
+  opportunityAssessment: 'NOT_OCCURRED',
+  resolution: 'NOT_TESTED',
+  resultBoundary: 'The lesson did not create a comparable Past opportunity.',
+})
+assert.equal(notOccurred.statusAfterLesson, 'OPEN')
+assert.equal(notOccurred.resolution, 'NOT_TESTED')
+assert.deepEqual(notOccurred.evidenceRefs, [])
+
+const ambiguous = reconcileObservationDebt({
+  debt,
+  currentLessonId: 'L3',
+  opportunityAssessment: 'AMBIGUOUS',
+  resolution: 'TESTED_UNRESOLVED',
+  evidenceRefs: ['E-L3-AMBIGUOUS'],
+  resultBoundary: 'The source was not clear enough to establish the required opportunity.',
+})
+assert.equal(ambiguous.statusAfterLesson, 'OPEN')
+assert.equal(ambiguous.resolution, 'TESTED_UNRESOLVED')
+
+const successor = {
+  debtId: 'OD-PAST-02',
+  parentDebtId: debt.debtId,
+  originLessonId: 'L4',
+  claimToCheck: 'Can Past retrieval transfer to a new context with reduced cues?',
+  domain: 'past_time',
+  requiredOpportunity: 'New-context reduced-support Past elicitation',
+  supportAllowed: 'Record exact cue level.',
+  evidenceNeeded: 'First attempt and support path.',
+  status: 'OPEN',
+}
+const partial = reconcileObservationDebt({
+  debt,
+  currentLessonId: 'L4',
+  opportunityAssessment: 'OCCURRED',
+  resolution: 'TESTED_PARTIAL',
+  evidenceRefs: ['E-L4-01', 'E-L4-02'],
+  resultBoundary: 'Some retrieval occurred, but the evidence does not establish independent control.',
+  successorDebt: successor,
+})
+assert.equal(partial.statusAfterLesson, 'CLOSED')
+assert.equal(partial.successorDebtId, successor.debtId)
+assert.deepEqual(partial.evidenceRefs, ['E-L4-01', 'E-L4-02'])
+
+assert.throws(
+  () => reconcileObservationDebt({
+    debt,
+    currentLessonId: 'L4',
+    opportunityAssessment: 'OCCURRED',
+    resolution: 'TESTED_PARTIAL',
+    resultBoundary: 'No source evidence supplied.',
+  }),
+  /requires evidenceRefs or an explicit sourceQualityFailure/,
+)
+assert.throws(
+  () => reconcileObservationDebt({
+    debt,
+    currentLessonId: 'L4',
+    opportunityAssessment: 'OCCURRED',
+    resolution: 'TESTED_CONFIRMED',
+    sourceQualityFailure: 'The only source was corrupted and cannot substantiate the result.',
+    resultBoundary: 'No usable source evidence.',
+  }),
+  /must remain TESTED_UNRESOLVED/,
+)
+assert.throws(
+  () => reconcileObservationDebt({
+    debt,
+    currentLessonId: 'L3',
+    opportunityAssessment: 'AMBIGUOUS',
+    resolution: 'TESTED_UNRESOLVED',
+    evidenceRefs: ['E-L3-AMBIGUOUS'],
+    resultBoundary: 'Opportunity remains ambiguous.',
+    successorDebt: { ...debt, debtId: 'OD-PAST-03', parentDebtId: debt.debtId },
+  }),
+  /AMBIGUOUS opportunity remains open/,
+)
+
+assert.throws(
+  () => reconcileObservationDebt({
+    debt,
+    currentLessonId: 'L2',
+    opportunityAssessment: 'NOT_OCCURRED',
+    resolution: 'TESTED_PARTIAL',
+    resultBoundary: 'Invalid promotion without opportunity.',
+  }),
+  /NOT_OCCURRED opportunity must resolve as NOT_TESTED/,
+)
+
+assert.throws(
+  () => reconcileObservationDebtsForLesson({
+    debtsAtLessonStart: [debt],
+    reconciliationInputs: [],
+  }),
+  /exactly one reconciliation record/,
+)
+assert.throws(
+  () => reconcileObservationDebtsForLesson({
+    debtsAtLessonStart: [debt, debt],
+    reconciliationInputs: [],
+  }),
+  /Duplicate debtId at lesson start/,
+)
+
+const selfCorrection = summarizeSelfCorrectionTrajectory([
   {
     evidenceId: 'E-L1-RESPONSE',
     lessonId: 'L1',
@@ -50,6 +161,7 @@ const selfCorrectionEvents = [
     learnerInitiated: true,
     pedagogicallyRelevant: true,
     condition: 'open communication',
+    supportContext: 'no model supplied',
   },
   {
     evidenceId: 'E-L2-LEXICAL',
@@ -58,6 +170,7 @@ const selfCorrectionEvents = [
     learnerInitiated: true,
     pedagogicallyRelevant: true,
     condition: 'open communication',
+    supportContext: 'learner requested a word',
   },
   {
     evidenceId: 'E-L2-TEACHER',
@@ -66,107 +179,17 @@ const selfCorrectionEvents = [
     learnerInitiated: false,
     pedagogicallyRelevant: true,
     condition: 'teacher modeled',
+    supportContext: 'teacher supplied the model',
   },
-]
+])
+assert.equal(selfCorrection.credibleManifestations, 2)
+assert.equal(selfCorrection.lessonCount, 2)
+assert.deepEqual(new Set(selfCorrection.manifestationTypes), new Set(['response_correction', 'lexical_correction']))
+assert.deepEqual(new Set(selfCorrection.supportContexts), new Set(['no model supplied', 'learner requested a word']))
+assert.deepEqual(selfCorrection.excludedEvidenceIds, ['E-L2-TEACHER'])
+assert.deepEqual(selfCorrection.events.map((event) => event.supportContext), ['no model supplied', 'learner requested a word'])
+assert.deepEqual(selfCorrection.events.map((event) => event.lessonId), ['L1', 'L2'])
+assert.equal('stage' in selfCorrection, false)
+assert.equal('authorityStatus' in selfCorrection, false)
 
-const summary = summarizeSelfCorrectionTrajectory(selfCorrectionEvents)
-assert.equal(summary.credibleManifestations, 2)
-assert.equal(summary.lessonCount, 2)
-assert.deepEqual(
-  new Set(summary.manifestationTypes),
-  new Set(['response_correction', 'lexical_correction']),
-)
-assert.deepEqual(summary.excludedEvidenceIds, ['E-L2-TEACHER'])
-
-assert.equal(
-  proposeLearningStage(buildSelfCorrectionStageAssessment(selfCorrectionEvents)).stage,
-  'emerging',
-  'Two credible learner-initiated repairs across lessons may support an emerging candidate; they need not occur in one lesson or share one surface form.',
-)
-
-// Observation Debt: L4 Science question is tested in L5 and the old debt closes.
-const scienceDebt = {
-  debtId: 'OD-SCI-01',
-  originLessonId: 'L4',
-  claimToCheck: 'What Science content returns after a delay before reteaching?',
-  domain: 'science_through_english',
-  requiredOpportunity: 'Delayed no-model Science recall',
-  supportAllowed: 'record independent / clue / model',
-  evidenceNeeded: 'first attempt plus support path',
-  status: 'OPEN',
-}
-
-const scienceSuccessor = {
-  debtId: 'OD-SCI-02',
-  parentDebtId: 'OD-SCI-01',
-  originLessonId: 'L5',
-  claimToCheck: 'Can the same Science content be reconstructed again with fewer cues?',
-  domain: 'science_through_english',
-  requiredOpportunity: 'Reduced-support delayed recall',
-  supportAllowed: 'fewer cues than L5',
-  evidenceNeeded: 'first attempt plus cue count',
-  status: 'OPEN',
-}
-
-const scienceReconciliation = reconcileObservationDebt({
-  debt: scienceDebt,
-  currentLessonId: 'L5',
-  opportunityAssessment: 'OCCURRED',
-  evidenceRefs: ['E-SCI-L5-01', 'E-SCI-L5-02'],
-  resolution: 'TESTED_PARTIAL',
-  resultBoundary: 'Partial reconstruction after delay; support still required.',
-  successorDebt: scienceSuccessor,
-})
-
-assert.equal(scienceReconciliation.statusAfterLesson, 'CLOSED')
-assert.equal(scienceReconciliation.successorDebtId, 'OD-SCI-02')
-
-const pastDebt = {
-  debtId: 'OD-PAST-01',
-  originLessonId: 'L3',
-  claimToCheck: 'Can familiar past language be retrieved in a comparable context?',
-  domain: 'past_time',
-  requiredOpportunity: 'Comparable past-time elicitation',
-  status: 'OPEN',
-}
-
-const reconciled = reconcileObservationDebtsForLesson({
-  debtsAtLessonStart: [pastDebt],
-  reconciliationInputs: [
-    {
-      debt: pastDebt,
-      currentLessonId: 'L4',
-      opportunityAssessment: 'NOT_OCCURRED',
-      resolution: 'NOT_TESTED',
-      resultBoundary: 'The lesson focused on Science and did not create a comparable Past opportunity.',
-    },
-  ],
-})
-
-assert.equal(reconciled[0].statusAfterLesson, 'OPEN')
-assert.equal(reconciled[0].resolution, 'NOT_TESTED')
-
-assert.throws(
-  () =>
-    reconcileObservationDebt({
-      debt: scienceDebt,
-      currentLessonId: 'L5',
-      opportunityAssessment: 'OCCURRED',
-      resolution: 'NOT_TESTED',
-      resultBoundary: 'Invalid stale carry-forward.',
-    }),
-  /cannot resolve as NOT_TESTED/,
-)
-
-assert.throws(
-  () =>
-    reconcileObservationDebtsForLesson({
-      debtsAtLessonStart: [scienceDebt],
-      reconciliationInputs: [],
-    }),
-  /exactly one reconciliation record/,
-)
-
-console.log(
-  'Pedagogical guardrails self-test passed: CEFR requires formal assessment authority, self-correction accumulates across repair forms/lessons, and ObservationDebt cannot silently remain stale after a real opportunity.',
-)
+console.log('Pedagogical guardrails self-test: PASS (ObservationDebt opportunity integrity + event-only learner self-correction)')
