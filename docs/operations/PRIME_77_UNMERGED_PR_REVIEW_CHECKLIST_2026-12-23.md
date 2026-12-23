@@ -87,7 +87,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
 | #222 | open_draft | fix(safety): enforce operational freeze on ordinary manual run and retry routes | REVIEWED_FINAL_DISPOSITION | finding real; 3 workflows passam; keep open como candidata após teste de rota 503/zero side effect, rebase, Preview e review |
 | #223 | open_draft | restore: recover PRIME pedagogical and Portfolio vNext work | REVIEWED_FINAL_DISPOSITION | candidata única para #30/#42/#46/#52; 4 workflows passam; bloqueios source/attendance, CEFR mismatch, ObservationDebt e sem Preview |
-| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | revisão profunda pendente |
+| #224 | closed_unmerged | fix(pipeline): preserve non-lossy pedagogical extraction | CLOSED_CONSOLIDATE_223 | Prompt2 AI Draft useful but self-test does not cover it; overlap contracts/prompts with #223 |
 | #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
 | #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
 
