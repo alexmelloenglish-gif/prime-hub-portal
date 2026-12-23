@@ -1537,3 +1537,8 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - PR #214 fechada sem merge; read-back confirmou closed/merged=false, head 77a7dfc22ddffee9dd34a99e1a46bdf8a0ba7fd9. Comentário publicado.
 - ReactDOM 19 e tipos DOM19 não podem entrar com React 18 e @types/react 18: peer ranges incompatíveis; lockfile remove Prisma CLI; quatro gates exact-head falham e Vercel não passou. Nova tentativa exige atualização coordenada dos quatro pacotes React e compatibilidade Next/NextAuth, além de Prisma CLI explícito.
 - Próxima PR nominal: #215.
+
+
+## 2026-12-23 — encerramento da PR #215
+- PR #215 fechada sem merge; read-back confirmou closed/merged=false, head 0802035e99c452d7b44f624373f08089d860a0be; comentário publicado.
+- tailwind-merge 3.7.3 é para Tailwind 4; repositório mantém Tailwind 3.4.17, cujo README do pacote indica permanecer em tailwind-merge 2.6.0. Lockfile também remove Prisma CLI; quatro gates exact-head e Vercel falham. Próxima PR nominal: #216.
