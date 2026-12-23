@@ -32,8 +32,8 @@ A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais nã
 ## 3. PRs abertas — 26 registros autorais (+ 15 Dependabot)
 | #218 | Autorização de rotas + witness G6 conta-aluno | OPEN/DRAFT | 11/0 | Inclui witness Postgres descartável; 5 checks do head atual queued |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
-| #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; checks ainda em andamento |
-| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 30/0 | Documento de reconciliação + archive dos addenda #171 + D0-D3; 3 arquivos, sem código |
+| #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 9/0 | Port seletivo da #110; G2 self-test integrado ao CI; 4/4 checks PASS |
+| #221 | Inventário integral de PRs/branches e decisão de destino | OPEN/DRAFT | 33/0 | Documento de reconciliação + archive dos addenda #171 + D0-D3; 3 arquivos, sem código |
 | #217 | Projeção compartilhada Family/Young Learner neutra por aluno | OPEN/DRAFT | 7/0 | Remove CTA learner-only da rota family; 4/4 checks aprovados |
 
 
@@ -51,7 +51,7 @@ A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais nã
 | #177 | Remediação Lot H | OPEN | 3/177 | Concorrente/predecessora de #195; não mesclar lockfile antigo |
 | #176 | Freeze operacional e proveniência Dashboard | OPEN | 12/177 | Sobrepõe #178/#193/#197 |
 | #171 | Reconciliação documental Issue #58 | OPEN | 24/177 | Claims precisam ser confrontados com #112 e prova atual |
-| #175 | Diagrama da cadeia pedagógica | OPEN | 1/177 | Mermaid conceitualmente útil; HTML aponta para asset local absoluto (/home/ubuntu), corrigir caminho e atualizar status antes de portar |
+| #175 | Diagrama da cadeia pedagógica | OPEN | 2/177 | Mermaid conceitualmente útil; HTML logo path corrigido para /brand/...; checks reexecutando no head atual; PNG binário precisa validação visual |
 | #170 | Isolamento de snapshots históricos | OPEN | 3/178 | Sobrepõe #169/#178/#197 |
 | #169 | Remoção Firebase Admin runtime | OPEN | 37/178 | Linha antiga/ampla; #197 é candidato mais estreito |
 | #168 | Remediação Lot H | OPEN | 7/178 | Linha antiga; sobreposta por #177/#195 |
@@ -208,12 +208,12 @@ A leitura da API do GitHub foi repetida após o merge da PR #206 e após a abert
 | Branches sem PR correspondente | 33 |
 | Branches sem PR correspondente, excluindo a branch deste inventário | 33 |
 
-A contagem anterior de 52 autorais não merged estava correta para o instante anterior à criação das #217 e #218. O universo atual é 54. Não há 69 tarefas: 15 são atualizações automáticas de dependências e há sobreposições/sucessões entre PRs autorais.
+A contagem anterior de 52 autorais não merged estava correta para o instante anterior à criação das #217 e #218. O universo atual é 57 PRs autorais não merged (26 abertas + 31 fechadas sem merge). Não há 69 tarefas: 15 são atualizações automáticas de dependências e há sobreposições/sucessões entre PRs autorais.
 
 ### 11.1 Novas PRs de correção
 
 - **#217:** 7 commits ahead, 0 behind, 3 arquivos. Head `9b67b5ee...`; o último commit corrigiu a regressão do self-test para exigir que o CTA learner-only não apareça na página family. Os quatro checks (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. GitHub informa mergeable=true. Recomendação: candidata forte a merge após revisão humana final do fallback para outros alunos. Não declarar portabilidade de Family Journey completa.
-- **#218:** 8 commits ahead, 0 behind, 6 arquivos. Head `62af1106...`; `Vercel Preview Comments` concluiu, mas os três checks restantes estão IN_PROGRESS no head exato. GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; por isso a rota dele foi removida desta PR. Recomendação: manter em Draft até os checks terminarem e validar o vínculo sessão→User.id e os cenários negativos. CI verde não substitui a conferência dos registros.
+- **#218:** 11 commits ahead, 0 behind, 6 arquivos. Head `da089274...`; Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness passaram; `Read-only production dependency audit` falhou (2 critical, 12 high no relatório observado). GitHub informa mergeable=true. Consulta SQL read-only ao Neon Production confirmou duas relações ativas para Gustavo, uma `LEARNER_SELF` e uma `AUTHORIZED_ACCESS`, com a referência de autorização esperada. Não foi encontrada relação para Cláudio; a rota dele foi incluída com bloqueio fail-closed para `/pending-access`, sem provisionar vínculo. Recomendação: manter Draft até resolver o audit e revisar os cenários de acesso/negação.
 
 ### 11.2 PRs Dependabot — 15 candidatas separadas
 
@@ -265,19 +265,19 @@ Uma PR só recebe recomendação `MERGE` quando: (1) o requisito continua válid
 **Detalhe do artefato de audit de #219:** os dois pacotes classificados como critical são `cross-spawn` e `websocket-driver`. Os 12 pacotes high são `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/cli-config`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js` e `zod`. O relatório marca correção disponível para todos; `@vercel/oidc` requer 6.0.7 (major) e `next` 16.5.3 (major) para resolver parte das cadeias. Portanto, a falha é dívida real do baseline de dependências, não falha da migration/schema #219.
 
 - **#219:** 5 commits ahead, 0 behind, 5 arquivos. Head `89a6cf29...`; GitHub informa mergeable=true; Student Dashboard Contract, Agent Coordination Bus, Coordination Runtime Witness e Golden Runtime Witness passaram; `Read-only production dependency audit` falhou com 38 vulnerabilidades (15 high, 2 critical, 20 moderate, 1 low). Recupera a migration histórica cujo checksum já está no ledger Production e representa quatro tabelas como modelos Prisma `@@ignore`, preservando a linha candidata existente sem expor delegates de aplicação. A falha não é causada pela migration; indica dívida de dependências no baseline. #195 é a candidata de correção que reduz o audit para 8 moderadas/0 high no head observado, mas precisa rebase. Recomendação: não mesclar #219 antes de resolver o audit ou de uma decisão explícita de exceção; não executar migration em Production.
-- **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; os quatro checks observados (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. O read-only dependency audit não foi emitido para esse head, portanto não há evidência de audit verde. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata de segurança; manter Draft até revisão do diff e confirmar se o audit é exigido para esta mudança.
+- **#220:** 9 commits ahead, 0 behind, 4 arquivos. Head `63271c7c...`; GitHub informa mergeable=true; os quatro checks observados (Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) passaram. O read-only dependency audit não foi emitido para esse head. Porta a decisão atômica da #110 para o fluxo atual. Recomendação: candidata forte a merge após revisão técnica do serviço e confirmação da política de audit.
 
 Checks lidos diretamente nos heads atuais:
 
 | PR | Mergeable GitHub | Checks observados | Decisão técnica preliminar |
 |---:|---|---|---|
 | #217 | true | 4/4 checks PASS | Candidata forte a merge após revisão humana do fallback e do Preview |
-| #218 | true | G6 + Golden Runtime + Coordination + Dashboard Contract PASS; Read-only production audit FAIL (2 critical, 12 high) | Manter Draft; resolver dívida de dependências antes do merge |
-| #219 | true | 5 checks passaram; Read-only production dependency audit falhou | Manter Draft; investigar falha de audit antes do merge |
+| #218 | true | Dashboard Contract + Golden Runtime + Coordination PASS; Read-only production audit FAIL (2 critical, 12 high) | Manter Draft; resolver dívida de dependências antes do merge |
+| #219 | true | Dashboard Contract + Agent Coordination + 2 witnesses PASS; read-only audit FAIL (38 findings: 15 high, 2 critical, 20 moderate, 1 low) | Manter Draft; falha é dívida de dependências do baseline, não da migration; aguardar correção/audit limpo |
 | #195 | true | Read-only production dependency audit, coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso; issue-upsert skipped | Melhor candidata Lot H; rebase e reexecutar checks |
 | #196 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Candidata para inventário limitado/proposta; não ativa retenção |
 | #197 | true | Student Dashboard Contract, coordination witness e golden runtime witness concluídos com sucesso | Candidata mais focada para retirar tentativa Firestore do runtime do dashboard |
-| #193 | false | Preview, coordination, Agent Coordination Bus, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Não mesclar; divergência + migration + autorização one-shot exigem revisão |
+| #193 | false | Preview, coordination, Agent Coordination Bus, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Não mesclar branch inteira; migration + token one-shot sem fluxo de emissão no código + conflito exigem revisão e port seletivo |
 | #194 | true | coordination witness, Student Dashboard Contract e golden runtime witness concluídos com sucesso | Documento read-only; revisar atualidade/redação e integrar como registro datado |
 | #108 | false | Production dependency audit, concurrent Postgres claim, provider health/fallback e retry legacy eligibility concluídos com sucesso | Não mesclar; 82 ahead/188 behind, validações não equivalem ao fechamento operacional integral |
 
@@ -450,6 +450,10 @@ Consequências para a decisão das PRs:
 **#46 — pedagogical guardrails:** além dos módulos ausentes, a busca na main não encontrou `formal_assessment` em código. A política CEFR está documentada, mas o handoff ainda marca regressão CEFR como pendente. Portanto, a regra formal-assessment-only ainda não tem gate de código demonstrado. O helper da #46 deve ser adaptado e ligado ao ponto atual de autoridade/canonicalization; não basta copiar uma função isolada.
 
 ### 11.12 Checks dos demais PRs abertos — leitura de 22/12/2026
+
+- **#175:** o caminho absoluto do logo no HTML foi corrigido para `/brand/prime-digital-hub-full-transparent.png`, que corresponde ao asset público usado pela aplicação. A PR continua 2 commits ahead / 177 behind; após a correção, três checks de contrato/witness estavam em execução. O PNG está versionado como binário, mas ainda precisa de inspeção visual real; não declarar a arte validada só pelo nome do arquivo. O Mermaid e o HTML são úteis como representação conceitual, mas não substituem os contratos/ADRs atuais. Recomendação: integrar apenas depois dos checks, inspeção do PNG e revisão de consistência terminológica.
+- **#193:** leitura direta do código encontrou uma lacuna adicional: o helper consome um token one-shot vinculado a `sourceFileId`, mas não há no diff uma rota/ação de emissão/revogação do token nem prova de como a autorização é criada por um ator autorizado. A action server comum fica bloqueada pelo freeze, enquanto o endpoint API exige token. A migration cria a tabela e o consumo é atômico, mas isso não fecha o ciclo de governança. Recomendação: não mesclar; especificar/implementar o ciclo de emissão, validade, revogação, auditoria e prova de que o token foi autorizado por identidade persistida antes de qualquer migration.
+- **#220:** a revisão do head exato confirmou 4/4 checks PASS; o serviço verifica role persistida, hash do payload, transição condicional de pending/null e replay idempotente. A recomendação preliminar muda de “aguardar CI” para “candidata a merge após revisão humana do diff e política de audit”. Não houve gravação em Production.
 
 | PR | Ahead/behind main | Mergeable | Checks observados | Decisão |
 |---:|---:|---|---|---|
