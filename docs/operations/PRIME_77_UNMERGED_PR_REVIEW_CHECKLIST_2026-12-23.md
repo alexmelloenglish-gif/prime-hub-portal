@@ -69,7 +69,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #201 | closed_unmerged | chore(deps): bump actions/checkout from 4 to 7 | CLOSED_NO_MERGE_PORTFOLIO_DRIFT | cinco workflows passaram; sexto falhou no drift Family Edition Gustavo; separar conteúdo do bump |
 | #202 | closed_unmerged | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | CLOSED_CONSOLIDATE_200_204 | download v8.0.2 compatível; quatro workflows e Preview passam; workflow sobreposto |
 | #203 | closed_unmerged | chore(deps): bump actions/setup-node from 4 to 7 | CLOSED_CONSOLIDATE_200_204_PORTFOLIO_DRIFT | Node22 mantido; cinco workflows passam; Family Portfolio drift falha; workflow sobreposto |
-| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
+| #204 | closed_unmerged | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | CLOSED_CONSOLIDATE_200_204 | script usa apenas require de módulos nativos; quatro workflows/Preview passam; workflow sobreposto |
 | #205 | closed_unmerged | chore(deps): bump the npm-patch-and-minor group with 3 updates | CLOSED_NO_MERGE | updates razoáveis, mas branch antiga remove Prisma CLI fora do escopo; exact-head CI/Vercel falham |
 | #207 | closed_unmerged | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
 | #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
@@ -612,3 +612,8 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 ### Registro de encerramento operacional — PR #203
 - GitHub read-back: closed, merged=false, head 308d3bbab198a646625ef5152df00420dcd4c99b; comentário publicado (ID 7982562924).
 - setup-node v7 usa runtime interno Node24, mas mantém `node-version:22` para o projeto; cinco workflows SUCCESS. Student Family Portfolio Supervision falhou no mesmo Generated Portfolio Drift da #201; Preview READY. Fechada sem merge separado para consolidar com #200/#202/#204; preservar o bump e resolver Family Edition de Gustavo independentemente.
+
+
+### Registro de encerramento operacional — PR #204
+- GitHub read-back: closed, merged=false, head aeee62b91cf800af3a410e1da67f7edbfb790ae2; comentário publicado (ID 7982575404).
+- O script usa require('node:fs'/'node:crypto') e context/github/core injetados; não usa require('@actions/github') nem getOctokit, portanto compatível com v9. Quatro workflows SUCCESS, Preview READY. Fechada sem merge separado para consolidar com #200/#202/#203; preservar SHA v9.0.0 e revalidar no head consolidado. #201 permanece bloqueada pelo drift Family Edition.
