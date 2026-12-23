@@ -497,3 +497,7 @@ A PR #66 foi classificada como witness absorvido pela #65, sem merge separado. O
 
 ### 2026-12-23 — nota histórica adicional: PR #67
 A #67 foi classificada como witness absorvido pela #65, sem merge separado. Os dois runs do workflow no head exato passaram; o witness de coordenação foi executado em Postgres descartável e HTTPS local. A prova não ativa integração externa nem Production. O ponto único e a checklist canônica registram a decisão e a próxima PR (#68).
+
+
+### 2026-12-23 — nota histórica adicional: PR #68
+A #68 é duplicata exata da #67 (mesma branch, head, dois arquivos e workflows); a própria discussão da #68 confirma que foi encerrada como evidência superseded. Não constitui segundo witness e não deve ser reaberta. Consultar o ponto único e a checklist para o estado corrente; próxima PR: #73.
