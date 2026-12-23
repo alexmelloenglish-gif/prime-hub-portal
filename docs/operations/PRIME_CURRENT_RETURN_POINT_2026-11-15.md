@@ -1432,7 +1432,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
-- **45/77 com decisão técnica final registrada; 32/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
+- **46/77 com decisão técnica final registrada; 31/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1513,3 +1513,6 @@ O inventário dos 23 commits e 12 caminhos foi recuperado. A main já contém o 
 
 ### Decisão final da PR #42
 Destino: não mergear a branch histórica inteira; preservar e incorporar seletivamente. Os seis documentos históricos estão arquivados; os 17 blocos contratuais e 15 critérios estão mapeados; a neutralização do componente está na main; os dados de Eduarda/Louise foram comparados sem sobrescrita. Permanecem follow-ups explícitos para o sinal visual azul de confirmação docente, testes Golden Witness, Awareness persistida e portabilidade Family Journey. #42 foi tecnicamente revisada; isso não declara o produto completo. Contagem: 45/77 decisões finais, 32 pendentes.
+
+### PR #193 — decisão técnica final
+Não mergear como está. Preservar a autorização one-shot (hash SHA-256, source-bound, consumo atômico e expiry) e consolidar com o freeze das rotas ordinárias da #222. Bloqueios: ausência de revogação/audit trail, authorized_by não comparado com requestedBy, migration sem CHECK constraints apesar da documentação afirmar que o banco rejeita valores inválidos; consumo antes do fetch que queima o token em falha. Quatro workflows exact-head SUCCESS; Golden Runtime Witness em Postgres descartável; Vercel bot reportou READY sem vínculo explícito ao SHA atual. Nada provisionado/executado. Contagem: 46/77 decisões finais, 31 pendentes. Próxima PR: #194.
