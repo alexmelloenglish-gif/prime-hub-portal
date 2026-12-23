@@ -77,7 +77,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #210 | closed_unmerged | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | CLOSED_NO_MERGE | Prisma CLI removido; TS7 fora do peer range do parser; exact-head CI falha |
 | #211 | closed_unmerged | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | CLOSED_NO_MERGE | Prisma 7 sem CLI correspondente/config migration; exact-head gates falham |
 | #212 | closed_unmerged | chore(deps): bump next from 15.5.29 to 16.5.3 | CLOSED_NO_MERGE | Next 16 major sem migração coordenada; Prisma CLI removido; exact-head CI/Vercel falham |
-| #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | revisão profunda pendente |
+| #213 | closed_unmerged | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | CLOSED_NO_MERGE | Node 26 types vs runtime Node 22; Prisma CLI removido; exact-head gates falham |
 | #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | revisão profunda pendente |
 | #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | revisão profunda pendente |
 | #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | revisão profunda pendente |
@@ -481,3 +481,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 ### Registro de encerramento operacional — PR #207
 - GitHub read-back: closed, merged=false, head 4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f; comentário publicado (ID 7982245043).
 - Decisão: rejeitar esta implementação por remoção do Prisma CLI do lockfile e falhas nos quatro gates exact-head, além de Vercel ERROR. O bump Lucide pode ser reapresentado isoladamente após manifest/lockfile coerentes e validação. Drift de Prisma CLI na main é preexistente e deve ser corrigido explicitamente.
+
+
+### Registro de encerramento operacional — PR #213
+- GitHub read-back: closed, merged=false, head 294ef4fb6b5d1ac64706f79c55281c0646495280; comentário publicado (ID 7982257101).
+- Razão: projeto declara Node 22.x; PR eleva @types/node à major 26 sem upgrade de runtime, arriscando tipos para APIs indisponíveis no runtime. Lockfile também remove Prisma CLI; Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falham; Vercel FAILURE; sem review aprovada; 1 ahead/194 behind.
+- Próxima PR nominal: #214.
