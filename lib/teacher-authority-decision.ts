@@ -103,7 +103,7 @@ export async function recordTeacherAuthorityDecision(input: {
         // Prevent a concurrent pending-task refresh from changing the payload
         // or its provenance after the hash was checked above.
         suggestedValue: { equals: suggestedValue },
-        evidence: { equals: task.evidence },
+        evidence: { equals: task.evidence as Prisma.InputJsonValue },
       },
       data: {
         status: input.decision,
