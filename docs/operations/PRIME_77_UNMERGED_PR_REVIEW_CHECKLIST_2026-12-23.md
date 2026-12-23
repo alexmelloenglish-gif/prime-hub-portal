@@ -71,7 +71,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | PENDING | revisão profunda pendente |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | PENDING | revisão profunda pendente |
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | PENDING | revisão profunda pendente |
-| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
+| #207 | closed_unmerged | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
 | #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
 | #209 | closed_unmerged | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | CLOSED_NO_MERGE | Prisma CLI removido; exact-head CI falha; API getVercelOidcToken requer teste específico em nova PR |
 | #210 | closed_unmerged | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | CLOSED_NO_MERGE | Prisma CLI removido; TS7 fora do peer range do parser; exact-head CI falha |
@@ -476,3 +476,8 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 02445a168a0f65621bb3d88c1105f274cb18127a; comentário publicado (ID 7982236508).
 - Razão: atualização Next 15→16 sem migração coordenada de React 18/eslint-config-next 15/código e config; lockfile remove Prisma CLI ainda necessário pelos scripts; quatro workflows exact-head e Vercel reportam FAILURE; branch 1 ahead/194 behind, sem review aprovada. Release body inclui correções de segurança High no Next 16.5.2, então a atualização deve ser refeita com validação, não abandonada.
 - Próxima PR nominal: #213.
+
+
+### Registro de encerramento operacional — PR #207
+- GitHub read-back: closed, merged=false, head 4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f; comentário publicado (ID 7982245043).
+- Decisão: rejeitar esta implementação por remoção do Prisma CLI do lockfile e falhas nos quatro gates exact-head, além de Vercel ERROR. O bump Lucide pode ser reapresentado isoladamente após manifest/lockfile coerentes e validação. Drift de Prisma CLI na main é preexistente e deve ser corrigido explicitamente.
