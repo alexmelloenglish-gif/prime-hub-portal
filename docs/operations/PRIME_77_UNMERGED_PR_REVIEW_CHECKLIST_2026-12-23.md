@@ -64,7 +64,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #196 | open_draft | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | candidata a merge após rebase/review; inventário limitado e self-test seguros; retenção permanece proposta não aprovada |
 | #197 | closed_unmerged | refactor: remove Firebase Admin from dashboard runtime | CLOSED_SUPERSEDED_BY_230 | branch original stale; sucessora limpa #230; falta provenance mixed e gate published Class Report |
 | #198 | closed_unmerged | docs(ops): refresh canonical Machine-proof return point | CLOSED_SUPERSEDED | checkpoint 21/12 substituído pela main; alegação de transcript fallback já falsa |
-| #199 | open | docs(ops): correct Machine and automatic-entry evidence | PENDING | revisão profunda pendente |
+| #199 | closed_unmerged | docs(ops): correct Machine and automatic-entry evidence | CLOSED_SUPERSEDED_OBSOLETE | apêndice em handoff histórico contém fallback/estado #192 falsos; ponto atual é autoridade |
 | #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | PENDING | revisão profunda pendente |
 | #201 | open | chore(deps): bump actions/checkout from 4 to 7 | PENDING | revisão profunda pendente |
 | #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | PENDING | revisão profunda pendente |
@@ -570,3 +570,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 ### Registro de encerramento operacional — PR #198
 - GitHub read-back: closed, merged=false, head 032d208f596c68eeadabeb2f27971e8e9fa2780f; comentário publicado (ID 7982501400).
 - Os dois documentos da PR foram substituídos por versões posteriores na main. A afirmação de que a rota manual aceitava transcript fallback sem sourceFileId está obsoleta: o arquivo atual da main exige sourceFileId e não contém parseTranscriptPayload(body). Três workflows e Preview histórico passaram, mas não tornam o checkpoint atual. Fechada como superseded; não copiar nem reintroduzir snapshot.
+
+
+### Registro de encerramento operacional — PR #199
+- GitHub read-back: closed, merged=false, head 3f07b7a88af9c0b3ae1ad2ffe1f5375a51c03c99; comentário publicado (ID 7982514552).
+- Apêndice 21/12 contém afirmações obsoletas: main exige sourceFileId (sem parseTranscriptPayload fallback); PR #192 está CLOSED/UNMERGED, não OPEN. A afirmação sobre webhook/cron chamar reconcile quando freeze false permanece code-path, não prova de execução; freeze true continua. Não anexar snapshot ao handoff histórico; manter fato validado no ponto único atual.
+- Três workflows e Preview histórico passaram; branch 1 ahead/195 behind, sem review. Fechada como superseded.
