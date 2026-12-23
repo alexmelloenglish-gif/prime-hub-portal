@@ -44,7 +44,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #96 | closed | Ops: persist infrastructure access recovery path | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_CONTENT_PORTED_BY_101_AND_UPDATED |
 | #100 | open | Add privacy retention foundation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE_IN_196 |
 | #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_105 |
-| #107 | open | Privacy: disclose bounded inventory scope on current main | PENDING | revisão profunda pendente |
+| #107 | open | Privacy: disclose bounded inventory scope on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_PRESERVE_NPM_SCRIPTS_IN_196 |
 | #108 | open | PRIME Engine — retry, authority, isolation and CI closure (operational acceptance pending) | PENDING | revisão profunda pendente |
 | #109 | open | test(engine): implement Issue 58 closure witnesses and ledgers | PENDING | revisão profunda pendente |
 | #110 | open | feat(ops): execute PRIME Learning Engine closure checklist | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **31/77 com destino registrado; 46/77 aguardam auditoria profunda.** (30 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **32/77 com destino registrado; 45/77 aguardam auditoria profunda.** (31 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100 e #104 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104 e #107 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100 e #
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#107**.
+- Próxima PR da fila: **#108**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -326,3 +326,15 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100 e #
 - Read-back na main atual confirmou helper `resolveExistingDriveTranscriptDisposition`, redaction self-test, retry-state witness, pipeline-attempts self-test corrigido e stacks de fontes locais/sistêmicas sem `next/font/google`.
 - Nenhuma Production DB, Drive real, learner real, migration, retry de aluno ou automação foi acionada nesta auditoria.
 - Próxima PR da fila: **#107**.
+
+## Fechamento da auditoria profunda — PR #107 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #107 | NÃO MERGEAR SEPARADAMENTE — PRESERVAR SCRIPTS NPM NA LANE #196 | PR aberta, head `bff5899567f49669ffaf23992ce0838961446f7f`, 4 arquivos/156 adições. Recompõe a política de retenção e o inventário limitado sobre main atual, corrige a declaração do escopo, mantém scanner/self-test e acrescenta os scripts npm `privacy:inventory` e `privacy:inventory:self-test`. Os três workflows exatos terminaram SUCCESS. O Student Dashboard Contract, porém, não executou o self-test de privacidade: seus passos foram TypeScript, Dashboard contract, Canonical strict, G6 authority e Next build. A main atual ainda não contém os quatro arquivos nem os scripts. A PR #196 repete a política e os mesmos scripts de inventário/self-test, acrescenta o gate de CI, mas não inclui os comandos npm no `package.json`. Não mergear #107 em paralelo com #196; preservar seus dois scripts npm na consolidação única da #196. |
+
+### Conteúdo e limites
+- O scanner lê somente `git ls-files`, classifica padrões conhecidos de caminho e procura apenas strings semelhantes a e-mail e URLs Google Docs; saída limitada a contagens/categorias, sem valores ou paths. Não é PII/DLP abrangente.
+- A política de retenção continua proposta; prazos 12/24/90/180 dias/meses não aprovados para operação. Não implementar exclusão, anonimização, TTL ou alteração de dados com base nela.
+- #107 removeu a seção longa e os critérios de aceite explícitos presentes em #100; preservar esses critérios na consolidação final. A #196 é a única lane adequada para o gate CI, mas precisa recuperar os scripts npm e os detalhes de escopo/aceitação antes de qualquer merge.
+- **Destino:** manter #107 sem merge separado; transportar scripts npm para #196. Não fechar/mergear #107 automaticamente antes da consolidação final da #196. Próxima PR: **#108**.
