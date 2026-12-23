@@ -1432,7 +1432,7 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
 - 44 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104, #107, #108, #109, #110, #111, #168, #169, #170, #171, #175, #176, #177, #178 e #192.
 - #42: closed/unmerged no GitHub, mas não dispensada pelo proprietário. Revisão profunda ainda pendente; preservar e incorporar seletivamente o trabalho válido.
-- **57/77 com decisão técnica final registrada; 20/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
+- **58/77 com decisão técnica final registrada; 19/77 aguardam revisão profunda.** Contagem por 77 IDs únicos da checklist: 45 decisões finais e 32 pendências.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
 - Próxima PR para auditoria individual: **#169**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
@@ -1549,3 +1549,6 @@ Não mergear até resolver o Family Portfolio drift e consolidar com #200–#202
 
 ### PR #204 — decisão técnica final
 Candidata após rebase e consolidação com #200–#203. Atualiza github-script 7.1→9.0 com SHA pin; quatro workflows SUCCESS, Preview READY reportado. O script atual usa require de node:fs/crypto e APIs injetadas github/context; não usa require('@actions/github') nem declara getOctokit, portanto não aciona a breaking change identificada. Node24 do action é suportado por ubuntu-latest. Consolidar com os demais bumps e resolver Family Portfolio drift antes do gate final. Contagem: 57/77 decisões finais, 20 pendentes. Próxima PR: #205.
+
+### PR #205 — decisão técnica final
+Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile remove o Prisma CLI local: os runtime witnesses baixaram prisma@8.0.0-rc.46 e falharam em `prisma db push`; #195 deve fornecer CLI 5.22.0. Student Dashboard TypeScript também falhou com múltiplos TS7006/TS2339. Artifact audit exato: 25 vulneráveis (2 critical, 10 high, 12 moderate, 1 low); Vercel ERROR. Recriar lockfile junto com #195, manter PostCSS 8.5.35 e rerodar tudo até high/critical zero. Contagem: 58/77 decisões finais, 19 pendentes. Próxima PR: #206.
