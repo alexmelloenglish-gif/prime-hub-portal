@@ -1,6 +1,6 @@
 # PRIME — inventário forense de PRs e branches fora da main
 
-Data da leitura: 22/12/2026  
+Data da leitura inicial: 22/12/2026; atualização: 23/12/2026  
 Repositório: alexmelloenglish-gif/prime-hub-portal  
 Baseline GitHub: main = 5a2626109c615cb6e5679024e587552345e2662a  
 Branch do inventário: docs/prime-repository-reconciliation-2026-12-22
@@ -17,19 +17,19 @@ Estados finais por requisito: PRESENT_ON_MAIN, PARTIAL_ON_MAIN, ABSENT_FROM_MAIN
 
 | Objeto | Quantidade |
 |---|---:|
-| PRs do proprietário | 128 |
+| PRs do proprietário | 129 |
 | PRs do proprietário merged | 71 |
-| PRs do proprietário abertas | 26 |
+| PRs do proprietário abertas | 27 |
 | PRs do proprietário fechadas sem merge | 31 |
 | PRs Dependabot abertas/não merged | 15 |
-| Branches no repositório | 170 |
-| Branches não-main e não-Dependabot | 154 |
+| Branches no repositório | 176 |
+| Branches não-main e não-Dependabot | 160 |
 | Branches sem PR autoral correspondente | 33 |
 | Branches Dependabot | 15 |
 
-A conta das PRs autorais fecha: 71 + 26 + 31 = 128. Os 57 registros autorais não merged (26 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
+A conta das PRs autorais fecha: 71 + 27 + 31 = 129. Os 58 registros autorais não merged (27 abertas + 31 fechadas sem merge) não são 52 tarefas independentes. Há sucessoras, duplicatas, branches antigas e reaplicações parciais. Também não existe base para afirmar que faltam 100 merges.
 
-## 3. PRs abertas — 26 registros autorais (+ 15 Dependabot)
+## 3. PRs abertas — 27 registros autorais (+ 15 Dependabot)
 | #218 | Autorização de rotas por relação persistida | OPEN/DRAFT | 12/0 | Inclui bloqueio de Cláudio sem vínculo e assertions estruturais por rota; checks exatos reexecutando |
 | #219 | Reconciliação de migration/schema de autoridade legada aplicada em Production | OPEN/DRAFT | 5/0 | Recupera migration exata e representa quatro tabelas com @@ignore; checks ainda queued; não executa migration |
 | #220 | Decisão Teacher Authority atômica e vinculada ao payload | OPEN/DRAFT | 11/0 | Port seletivo da #110; CAS agora compara payload + evidence; checks exatos reexecutando |
@@ -505,3 +505,27 @@ Esses resultados confirmam que checks verdes e `mergeable=true` não bastam para
 - https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/58
 
 Status: inventário quantitativo e primeira classificação concluídos; reconciliação semântica e decisões de incorporação continuam abertas. Nenhum código de produto, dado de aluno, schema ou Production foi alterado.
+
+
+## 11.15 — Recuperação da PR #42 e status atualizado (23/12/2026)
+
+Seis arquivos originais da PR #42 que retornavam NOT_FOUND na main foram recuperados, sem reescrita, no branch #221. Os blobs de origem, commits de recuperação e matriz dos 17 blocos/15 critérios estão em PRIME_PR42_REQUIREMENT_RECONCILIATION_2026-12-23.md. O contrato atual da main (seções 0–18) preserva grande parte da arquitetura, mas a matriz distingue contrato, implementação, teste sintético e runtime. Não declara a arquitetura plenamente implementada.
+
+A recuperação não altera main, Production ou dados de alunos. As alterações antigas de UI e snapshots individuais da #42 não foram transplantados. A PR #42 permanece como proveniência; a matriz individualiza lacunas de implementação, incluindo #30 e #46.
+
+### Estado dos heads atuais
+
+| PR | Head | Último estado de checks lido | Decisão |
+|---:|---|---|---|
+| #217 | 1dfd8c93d6569fe01ff788602e76aa480ab1be60 | Dashboard, Golden e Coordination em execução | aguardar este head e revisar portabilidade |
+| #218 | 4ecb8a50da430441381c81abd5250b27c8f49397 | 3 workflows SUCCESS; Dependency Audit FAILURE | manter Draft; faltam testes dinâmicos de acesso e corrigir audit |
+| #219 | 89a6cf29eda1d3fa34521641f6ba871dc93f2ad5 | Dashboard/Bus/Golden/Coordination SUCCESS; Dependency Audit FAILURE | manter Draft; restauração read-only, sem migration |
+| #220 | c07fb887393ab12aaa6cdaa9e6a5fd8d8247b8ec | Coordination SUCCESS; Dashboard e Golden em execução | aguardar exact-head CI e revisar serviço transacional |
+| #221 | e2c782ab3b623bc4f7dbb2e30812681d875de8fa | novos checks iniciados após recuperação | manter Draft; continuar reconciliação semântica |
+| #222 | b23794dbfa2b70600fab22cea01004470150663e | Dashboard, Golden e Coordination SUCCESS | correção importante do freeze; ainda requer review |
+
+#193 continua separada: não há ciclo completo demonstrado de emissão, expiração, revogação e consumo autorizado do token. #222 não autoriza a exceção one-shot.
+
+### Contagem corrigida
+
+A API do GitHub retorna 144 PRs: 129 autorais (71 merged, 27 abertas, 31 fechadas sem merge) e 15 Dependabot abertas/não merged. Portanto, são 58 PRs autorais não mergeadas e 73 PRs não mergeadas incluindo Dependabot. Esses registros não correspondem a entregas independentes.
