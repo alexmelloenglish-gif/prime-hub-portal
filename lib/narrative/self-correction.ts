@@ -26,6 +26,13 @@ export type SelfCorrectionTrajectorySummary = {
   conditions: string[]
   supportContexts: string[]
   evidenceIds: string[]
+  events: Array<{
+    evidenceId: string
+    lessonId: string
+    type: SelfCorrectionManifestationType
+    condition: string
+    supportContext: string | null
+  }>
   excludedEvidenceIds: string[]
 }
 
@@ -62,6 +69,13 @@ export function summarizeSelfCorrectionTrajectory(
     conditions: [...new Set(included.map((item) => item.condition))],
     supportContexts: [...new Set(included.map((item) => item.supportContext?.trim()).filter((item): item is string => Boolean(item)))],
     evidenceIds: included.map((item) => item.evidenceId),
+    events: included.map((item) => ({
+      evidenceId: item.evidenceId,
+      lessonId: item.lessonId,
+      type: item.type,
+      condition: item.condition,
+      supportContext: item.supportContext?.trim() || null,
+    })),
     excludedEvidenceIds: excluded,
   }
 }
