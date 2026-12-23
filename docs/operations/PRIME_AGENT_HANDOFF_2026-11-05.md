@@ -513,3 +513,7 @@ A #73 foi encerrada sem merge e não deve ser reaberta: seu ajuste visual do bot
 
 ### 2026-12-23 — nota histórica adicional: PR #88
 A #88 foi superseded pela #91 merged. A distinção Machine-linked versus historical/backfill sem PipelineRun/transcript lineage está na main atual, com self-test e workflows exatos passando. Não reabrir a branch antiga. Próxima PR da fila: #92; estado operacional e contagem ficam no ponto único/checklist.
+
+
+### 2026-12-23 — nota histórica adicional: PR #92
+A #92 foi superseded pela #93 merged. Drive webhook e cron foram conectados ao worker de reconciliação comum, mas o guard `PIPELINE_AUTOMATION_FROZEN=true` permanece ativo e bloqueia esses triggers. Não configurar nem ativar cron/webhook com base na prova de CI. Próxima PR da fila: #96; estado atual no ponto único/checklist.
