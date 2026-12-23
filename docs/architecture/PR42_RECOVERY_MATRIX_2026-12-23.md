@@ -73,12 +73,12 @@ A comparação histórica registra que o replay cego não executou os critérios
 
 | Arquivo histórico | Destino na main | Estado | Decisão |
 | --- | --- | --- | --- |
-| `app/dashboard/page.tsx` | `app/dashboard/page.tsx` | Parcial | Código atual existe, mas não foi tratado como merge da branch histórica; comparar comportamento antes de qualquer alteração. |
-| `components/dashboard/progress-state-badge.tsx` | Mesmo caminho | Parcial | Componente atual existe; equivalência semântica com a versão histórica não foi afirmada. |
-| `components/dashboard/student-dashboard-primitives.tsx` | Mesmo caminho | Parcial | Primitivas atuais existem; requer teste de neutralidade de learner. |
-| `components/dashboard/young-learner-journey-dashboard.tsx` | Mesmo caminho | Parcial | O ponto de retorno registra conteúdo e rota hardcoded de Gustavo; falta separar dados/projeção do layout. |
-| `data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` | Mesmo caminho | Presente na main | O perfil de sete aulas já existe. Reutilizar; não reprocessar do zero. |
-| `data/students/louise-d-silva-nogueira.firestore.json` | Mesmo caminho | Presente na main | Preservar o estado aprovado e separar do stress test de novas fontes. |
+| `app/dashboard/page.tsx` | `app/dashboard/page.tsx` | Divergente; não restaurar em bloco | A versão atual acrescenta filtro de attendance pendente, reconciliação de recentes e firewall `learnerFacingText`; a histórica removia o campo `Boundary` de `noticed` e expunha `Next verification`. Manter as proteções atuais; avaliar separadamente se a perda de `Next verification` é regressão semântica. |
+| `components/dashboard/progress-state-badge.tsx` | Mesmo caminho | Divergente; decisão de UX pendente | A histórica traduz estados técnicos (`Strong`→`Available now`, etc.); a main voltou a exibir o estado normalizado. A mudança histórica não é equivalente à policy atual e deve ser reavaliada com linguagem por audiência, não copiada sem teste. |
+| `components/dashboard/student-dashboard-primitives.tsx` | Mesmo caminho | Divergente; main contém proteção adicional | A main acrescenta `EvidenceStatus` para `not-available`, `learnerFacingText` e `learnerFacingNextAction`; a histórica removeu o componente de estado de evidência. Preservar o firewall e a distinção de evidência; não restaurar a remoção histórica. |
+| `components/dashboard/young-learner-journey-dashboard.tsx` | Mesmo caminho | Regressão confirmada na main; correção proposta em #227 | A main contém rótulo familiar específico “Carol & Guilherme”, nome Gustavo fixo na reflexão e rota check-in fixa. A versão histórica já generalizava o nome na reflexão, contava aulas dinamicamente e condicionava a rota ao `studentId`, mas ainda continha dados específicos de Gustavo. #227 remove hardcoding do layout e adiciona modo familiar; CI atual ainda pendente. |
+| `data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` | Mesmo caminho | Dados equivalentes em histórico de aulas; divergência de projeção | Os sete `lessonId`, sete attendance entries e sete Class Reports são os mesmos nas duas versões. A main contém boundary de identidade/responsável e substitui dois itens do progress tracker; a histórica traz copy em português e estados `Growing`. Não sobrescrever a main: preservar os sete registros e a boundary atual; avaliar copy separadamente. |
+| `data/students/louise-d-silva-nogueira.firestore.json` | Mesmo caminho | Divergente; main posterior é referência atual | Ambas têm quatro `lessonId` (02 Mar, 22 Apr, 01 Jun, 20 Jul) e B1→B2. A main usa IDs/relatórios atualizados, hash da fonte do Portfolio aprovado, gaps históricos explícitos (16 Mar/10 Aug) e policy de evidência; a versão histórica usa outra síntese de origem e nomenclatura. Não substituir nem promover B2. Preservar a main e a separação entre evidência ativa e lacunas legadas. |
 | `docs/architecture/GUSTAVO-GOLDEN-WITNESS-COMPARISON-2026-09-20.md` | `docs/architecture/provenance/pr-42-2026-09-20/` na branch #223 | Arquivado na PR #223; não está na main | Blob preservado sem alteração; prova continua histórica. |
 | `docs/architecture/HANDOFF-2026-09-20-AWARENESS-GOLDEN-WITNESS.md` | `docs/architecture/provenance/pr-42-2026-09-20/` na branch #223 | Arquivado na PR #223; não está na main | Blob preservado sem alteração; não é ponto de retomada atual. |
 | `docs/architecture/UNIFIED-LESSON-PORTFOLIO-CONTRACT-vNEXT.md` | `docs/architecture/provenance/pr-42-2026-09-20/` na branch #223 | Arquivado na PR #223; não está na main | O contrato de 20/09 fica claramente histórico; o contrato de 21/12 na main continua sendo a referência semântica atual. |
@@ -177,3 +177,42 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 4. Construir prova cega de portabilidade da Family Journey a partir de entrada canônica, sem a prosa Golden Witness como input.
 5. Tratar awareness persistido e candidate→review→teacher decision→canonicalization→projection como trilhas separadas.
 6. Manter schema/Neon T1/T2 bloqueados e o freeze inalterado.
+
+
+## 8. Reconciliação detalhada dos seis caminhos de UI/runtime e dados — 23/12/2026
+
+### Método e baseline
+
+- Comparei cada caminho no commit histórico exato `520e22d836ffe719a413c0a4213efbf6f0f8bff2` com o mesmo caminho na `main` em `5a2626109c615cb6e5679024e587552345e2662a`.
+- Os seis caminhos têm blobs SHA diferentes. Portanto, “o caminho existe na main” não equivale a “o trabalho histórico está integrado”.
+- A PR #42 tinha 23 commits e 12 caminhos. O diff completo da PR contra sua base de setembro confirma seis arquivos de código/dados modificados e seis documentos novos.
+- Nenhum dos seis arquivos históricos de código/dados foi copiado para a main nem restaurado em bloco. A correção proposta na #227 é uma alteração seletiva, separada e ainda não aprovada.
+
+### Resultado por caminho
+
+1. **`app/dashboard/page.tsx` — preservar a main, revisar uma possível perda semântica.** A main acrescentou `learnerFacingText`, reconciliação mais cuidadosa de attendance recente e exibição de registros pendentes. A versão histórica removeu `Boundary` da frase `noticed` e preservava `Next verification`; a main aplica o firewall de linguagem, mas deixa de devolver `next` em `reportLearningNotes`. A lacuna a testar é se `Next verification` ainda chega ao local correto sem misturar boundary técnico na narrativa do aluno. Não reverter a página inteira.
+
+2. **`components/dashboard/progress-state-badge.tsx` — decisão de linguagem ainda aberta.** A PR #42 substituía os estados normalizados por rótulos de audiência: `Available now`, `Growing`, `Next step`, `To explore`. A main voltou a apresentar `Strong`, `Improving`, `Needs Focus`, `Not Assessed`. Não é uma diferença de runtime neutra: envolve linguagem visível ao learner. Requer teste por audiência e alinhamento com o contrato de linguagem atual.
+
+3. **`components/dashboard/student-dashboard-primitives.tsx` — preservar proteções posteriores.** A main reintroduziu/expandiu `EvidenceStatus` para sinalizar indisponibilidade e aplica `learnerFacingText` e `learnerFacingNextAction`. A versão histórica removia os estados de evidência da UI. A decisão atual é manter a separação de estado/evidência e não restaurar a remoção; verificar que rótulos internos não vazem para a projeção learner/family.
+
+4. **`components/dashboard/young-learner-journey-dashboard.tsx` — problema concreto de generalização.** Na main, o componente contém o nome Gustavo na reflexão, a referência nominal “Carol & Guilherme” e a rota check-in de Gustavo. A versão histórica tinha melhoras parciais (nome dinâmico, contagem dinâmica, rota condicionada por `studentId`), mas ainda mantinha a rota e dados de Gustavo. A #227 é a correção seletiva: dados vêm do learner recebido, o layout compartilhado não contém nomes de familiares nem a rota específica, e a rota familiar usa o resolver de acesso. A correção não deve ser considerada concluída até CI e revisão da autorização.
+
+5. **`data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` — preservar dados e identidade atuais.** As duas versões contêm os mesmos sete IDs de aula, sete presenças e sete Class Reports. A PR histórica ajustou copy em português e status de alguns itens para `Growing`; a main atual acrescenta `learnerEmail`, `studentEmailOwnership`, `accountContactEmail`, `responsibleAdult` e `identityBoundary`, além de dois itens específicos de desempenho independente no tracker. Não há justificativa para substituir o arquivo atual. Qualquer alteração de copy deve manter os sete registros e a separação entre aprendiz e conta do responsável.
+
+6. **`data/students/louise-d-silva-nogueira.firestore.json` — preservar a versão teacher-approved atual.** As duas versões mantêm os quatro IDs canônicos de aula (02/03, 22/04, 01/06 e 20/07) e a referência B1 com alvo B2. A main atual tem hash e autoridade da fonte de Portfolio aprovada, IDs de relatórios atualizados, quatro itens de progresso, feedback atualizado e campos explícitos de legacy gaps/policy. A versão histórica usa uma síntese de origem diferente, outra nomenclatura e outra composição de prioridades. A main registra que 16/03 e 10/08 permanecem lacunas de fonte e não fortalecem o estado vNext. Não sobrescrever, não reprocessar e não promover B2.
+
+### Estado de execução da correção #227
+
+- PR #227: `fix/pr42-learner-journey-data-driven-2026-12-23`, aberta, Draft, sem merge.
+- Head observado nesta reconciliação: `189c35c98be1423d2dd0cd8f5eef836411246c22`.
+- No instante da leitura, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness estavam `in_progress`; nenhum resultado final é reivindicado.
+- A mudança cobre a generalização do componente e o gate de autorização familiar. Não cobre os critérios Golden Witness restantes, persistência de Awareness, nem prova end-to-end de ingestão/idempotência.
+
+### Decisão
+
+- **Não restaurar** os seis arquivos históricos como snapshot.
+- **Preservar** a main nos caminhos de dashboard, primitives, identidade e dados dos alunos, salvo correções seletivas justificadas por teste.
+- **Corrigir** a generalização da Young Learner Journey por #227, condicionada a CI e revisão.
+- **Revalidar** o transporte de `Next verification` e a linguagem de badges por audiência como itens explícitos, sem misturar com a mudança de dados.
+- A PR #42 permanece fonte histórica de requisitos e decisões, não uma release pendente para merge integral.
