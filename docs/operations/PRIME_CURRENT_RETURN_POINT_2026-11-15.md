@@ -1654,3 +1654,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #200
 - PR #200 fechada sem merge próprio; read-back confirmou closed/merged=false, head 25f8a71712ca8c09ecc7792b45398f39bd1614b8. Comentário publicado.
 - Upload-artifact v7 compatível com uso atual (archive default ZIP; glob múltiplo no Golden); quatro workflows SUCCESS e Preview READY. Consolidar com #201–#204 em um lote, pinando todos os actions por SHA completo e reexecutando os gates no mesmo SHA.
+
+
+## 2026-12-23 — encerramento da PR #201
+- PR #201 fechada sem merge; read-back confirmou closed/merged=false, head 5b94fe6c0b61b721990a87bf0b347472f5ca2a63; comentário publicado.
+- Cinco workflows SUCCESS e Preview READY; o sexto falhou no Generated Portfolio Drift gate. O generator alterou material pedagógico do Family Edition de Gustavo; requer revisão de evidência/owner, não pode ser absorvido automaticamente num bump de checkout. Preservar checkout v7 no lote #200/#202/#203/#204 e resolver portfólio separadamente.
