@@ -393,7 +393,9 @@ function assertFormalAssessmentCefrTransition(
 ) {
   const previousLevel = canonicalLevelFromPayload(previousPayload)
   const nextLevel = canonicalLevelFromPayload(input.pedagogicalPayload)
-  if (!previousLevel || !nextLevel || previousLevel.toLowerCase() === nextLevel.toLowerCase()) return
+  // A first canonical CEFR assignment also needs an authorized formal assessment;
+  // missing prior state is not permission to choose a level from lesson evidence.
+  if (!nextLevel || (previousLevel && previousLevel.toLowerCase() === nextLevel.toLowerCase())) return
 
   const learnerStateChange = input.pedagogicalPayload.learnerStateChange
   const authority = learnerStateChange?.cefrTransitionAuthority
@@ -415,7 +417,7 @@ function assertFormalAssessmentCefrTransition(
   ) {
     throw new CanonicalizationError(
       'CEFR_TRANSITION_REQUIRES_FORMAL_ASSESSMENT',
-      'A canonical CEFR level transition requires a source-bound formal assessment, explicit profile update, and an approved teacher decision.',
+      'A canonical CEFR level assignment or transition requires a source-bound formal assessment, explicit profile update, and an approved teacher decision.',
     )
   }
 }
