@@ -37,8 +37,8 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #68 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_67_NO_SEPARATE_MERGE |
 | #73 | closed | Restore Portal do aluno button position | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SUPERSEDED_BY_CURRENT_HEADER |
-| #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | PENDING | revisão profunda pendente |
-| #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | PENDING | revisão profunda pendente |
+| #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_79 |
+| #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_79 |
 | #88 | closed | Teacher Intelligence: expose Machine lineage truth | PENDING | revisão profunda pendente |
 | #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | PENDING | revisão profunda pendente |
 | #96 | closed | Ops: persist infrastructure access recovery path | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **24/77 com destino registrado; 53/77 aguardam auditoria profunda.** (23 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **26/77 com destino registrado; 51/77 aguardam auditoria profunda.** (25 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68 e #73 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75 e #77 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68 e #73 foram auditadas individualmente e
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#75**.
+- Próxima PR da fila: **#88**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -251,3 +251,17 @@ As PRs #59, #60, #61, #64, #66, #67, #68 e #73 foram auditadas individualmente e
 - Os três workflows SUCCESS não são testes específicos do botão; não os usar como validação funcional desse ajuste de UI.
 - A evidência de Preview READY é histórica e não substitui revisão visual da implementação atual.
 - Nenhuma mudança de código foi feita; próxima PR da fila: **#75**.
+
+## Fechamento da auditoria profunda — PRs #75 e #77 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #75 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #79 | A #75 foi fechada como superseded pela #77. Seu escopo reduzia ruído técnico na Lesson Intelligence: falhas sem evidência/ReviewTask/Report/propostas deixariam a lista pedagógica e continuariam preservadas em Audit; o detalhe de aula simplificaria o resumo e manteria provenance atrás de Technical trace/audit. O SHA final teve Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness SUCCESS, e Preview READY registrado. Entretanto, #77 foi recriada sobre main para preservar trabalho de learner submissions e depois #79 foi merged; #79 inclui a mesma limpeza de falhas técnicas, detalhe de aula e self-test. A main atual contém os marcadores de implementação e testes. Não reabrir #75 nem aplicar sua branch antiga. |
+| #77 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #79 | A #77 foi fechada como superseded pela #79. Seu escopo incluía o núcleo da limpeza da #75, encaminhamento de eventos `learner_action_submission`/`learner_self_perception` para Review em vez de link de PipelineRun inexistente, alias `/cockpit`, navegação do cabeçalho e contraste do aviso de autopercepção. O SHA exato teve Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness SUCCESS. A #79 foi merged no commit `880d4869e1f339e8ee7267a06015646dfc59a538`; a comparação confirma que esse merge é ancestral da main atual. Main read-back confirma filtro `technicalOnlyFailure`, preservação das falhas em Audit, rota de Review com âncora `submission-{id}`, cockpit redirect, Technical trace/audit, Test artifact badge e self-test atualizado. Não mergear #77 nem #75 em separado; a implementação integrada da #79 é a referência atual. |
+
+### Prova integrada comum — PR #79
+- #79 está **MERGED** (merge commit `880d4869e1f339e8ee7267a06015646dfc59a538`); Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness no head exato terminaram SUCCESS.
+- A #79 foi recriada sobre main depois da #78 e incluiu explicitamente correções e conteúdo das #75/#77; o body a identifica como sucessora direta da #77 e a #77 identifica a #79 como sucessora.
+- O read-back dos arquivos atuais confirmou as rotas, filtros, disclosure técnico, identificação de artefatos sintéticos e assertions do self-test.
+- Não houve exclusão de dados, mutação de estado de aluno/canônico, alteração de Teacher Authority ou descongelamento de automação.
+- Próxima PR da fila: **#88**.
