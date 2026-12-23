@@ -15,7 +15,7 @@ import type { StudentDashboardData } from '@/lib/student-data'
 
 const progressIcons = [MessageCircle, RefreshCw, Brain, CheckCircle2, Sparkles, Microscope]
 
-export function YoungLearnerJourneyDashboard({ student }: { student: StudentDashboardData }) {
+type Props = { student: StudentDashboardData; familyMode?: boolean }\n\nexport function YoungLearnerJourneyDashboard({ student, familyMode = false }: Props) {
   const projection = student.canonicalProjection
   const firstName = student.studentName.trim().split(/\s+/)[0] || student.studentName
   const attended = student.attendanceOverview.filter((lesson) => lesson.status === 'present')
@@ -39,13 +39,15 @@ export function YoungLearnerJourneyDashboard({ student }: { student: StudentDash
 
           <div className="grid items-center gap-7 lg:grid-cols-[1.25fr_.75fr]">
             <div>
-              <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#e60023]">My English Journey</p>
+              <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#e60023]">{familyMode ? 'Family Journey' : 'My English Journey'}</p>
               <h1 className="mt-3 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl md:text-6xl">
-                Hi, {firstName}! 👋
-                <span className="mt-2 block text-[#0057b8]">Olha a sua jornada com o inglês.</span>
+                {familyMode ? `A jornada de ${student.studentName}` : `Hi, ${firstName}! 👋`}
+                <span className="mt-2 block text-[#0057b8]">{familyMode ? 'O caminho de aprendizagem até aqui.' : 'Olha a sua jornada com o inglês.'}</span>
               </h1>
               <p className="mt-5 max-w-3xl text-base font-medium leading-7 text-slate-700 sm:text-lg">
-                Aqui você encontra experiências reais das aulas, o que está sendo desenvolvido e os próximos passos registrados pelo professor.
+                {familyMode
+                  ? 'Esta visão reúne experiências registradas nas aulas, direção de aprendizagem e próximos passos confirmados pelo professor.'
+                  : 'Aqui você encontra experiências reais das aulas, o que está sendo desenvolvido e os próximos passos registrados pelo professor.'}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-[#0b2c5c] shadow-sm">
