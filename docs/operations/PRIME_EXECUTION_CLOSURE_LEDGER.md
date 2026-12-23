@@ -741,3 +741,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #203: não mergear até resolver Family Portfolio drift; cinco workflows SUCCESS, um FAILURE no mesmo drift gate de #201. Setup-node v7 passa; Node22 do projeto permanece. Consolidar com #200–#202 em lote único. Próxima PR: #204.
 
 - PR #204: candidata após rebase/consolidação com #200–#203. github-script v9 compatível com o script atual (node:fs/crypto e github/context injetados; sem require('@actions/github')); quatro workflows SUCCESS. Family Portfolio drift bloqueia o lote. Próxima PR: #205.
+
+- PR #205: não mergear. Quatro workflows FAILURE, Vercel ERROR; audit artifact: 2 critical/10 high/12 moderate/1 low. Prisma CLI ausente leva npx a baixar Prisma 8 RC e quebra `db push`; TS também falha com muitos TS7006/TS2339. Preservar bumps úteis e consolidar com #195/Prisma CLI 5.22.0. Próxima PR: #206.
