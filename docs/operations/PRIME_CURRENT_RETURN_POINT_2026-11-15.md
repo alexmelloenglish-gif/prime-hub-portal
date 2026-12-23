@@ -1684,3 +1684,10 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #204
 - PR #204 fechada sem merge próprio; read-back confirmou closed/merged=false, head aeee62b91cf800af3a410e1da67f7edbfb790ae2. Comentário publicado.
 - github-script v9 compatível com script atual (require só para node:fs/node:crypto; github/context/core injetados; sem require('@actions/github')/getOctokit); quatro workflows SUCCESS e Preview READY. Preservar no lote #200/#202/#203 com pin SHA completo; #201 é bloqueio de conteúdo separado.
+
+
+## 2026-12-23 — revalidação final das PRs #59, #60 e #61
+- #59/#60/#61 foram absorvidas pela #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`; PRs originais permanecem closed/unmerged. Comentários de disposição publicados.
+- Neon Production read-only: migration do shared-runner aplicada em 30/09; `pipeline_runs` 24 total, 0 `shared_machine`, 0 normalizedRunIdentity. Portanto schema presente/aplicado, sem prova de Machine run em Production.
+- Bridge canônica presente na main. Coordination Phase 1/2 migrations aplicadas; 1 evento `VALIDATION_REQUESTED` ACKNOWLEDGED, dispatchAttempts=1, claimedBy=null. Isso prova persistência/ACK, não Pipedream delivery/wake externo.
+- Nenhuma escrita, migration, source trigger, dispatch, retry, Production mutation ou alteração do freeze ocorreu.
