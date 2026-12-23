@@ -659,3 +659,12 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
+
+- Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
+- 18/77 PRs com decisão técnica individual registrada; #42 segue encerrada por orientação do proprietário e não conta como auditoria técnica. 58 PRs ainda aguardam auditoria profunda.
+- #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
+- Próxima PR na fila: #64. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
+- Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
