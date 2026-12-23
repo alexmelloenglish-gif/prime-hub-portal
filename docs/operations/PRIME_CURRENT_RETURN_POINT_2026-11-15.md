@@ -1386,7 +1386,7 @@ A recuperação arquitetural/funcional da #42 está concluída e publicada. Não
 
 ## 2026-12-23 — CONTROLE DE DUPLICIDADE NA PR #221 E NA FAMÍLIA PR #42
 
-A inspeção da PR #221 confirmou que ela é uma branch de reconciliação ampla, não uma fonte já integrada: OPEN / DRAFT / UNMERGED, base registrada `5a2626109c615cb6e5679024e587552345e2662a`, head `eef5b9c0c4aa630b2498e4cee7f607dd55bf9a73` após a limpeza de duas notas não canônicas feitas nesta sessão. O compare contra a `main` atual retorna divergência; a leitura anterior registrou 104 commits ahead / 8 behind antes dos últimos commits de limpeza na branch. Não fazer merge em bloco.
+A inspeção da PR #221 confirmou que ela é uma branch de reconciliação ampla, não uma fonte já integrada: OPEN / DRAFT / UNMERGED, base registrada `5a2626109c615cb6e5679024e587552345e2662a`, head atual `eef5b9c0c4aa630b2498e4cee7f607dd55bf9a73`. O compare do head atual contra a `main` atual retorna divergência: 104 commits ahead / 8 behind. Não fazer merge em bloco.
 
 ### Duplicatas exatas encontradas na branch #221
 
