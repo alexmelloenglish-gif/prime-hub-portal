@@ -166,7 +166,7 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 
 - O primeiro head de #227 falhou no TypeScript porque o componente não preservava a prop usada pela rota familiar. A prop foi restaurada como `familyMode`.
 - O primeiro head também acionou o gate de dependências ao alterar apenas scripts no `package.json`; o `package.json` foi restaurado byte a byte ao conteúdo de main e o self-test foi conectado diretamente ao workflow de Student Dashboard.
-- Esses primeiros resultados permanecem falhas históricas, não passes. O head atualizado precisa concluir TypeScript, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness antes de qualquer decisão de merge.
+- Esses primeiros resultados permanecem falhas históricas, não passes. No head `189c35c98be1423d2dd0cd8f5eef836411246c22`, TypeScript, Student Dashboard Contract (incluindo o teste específico da jornada), canonical strict, G6, Shared Learning Machine, Next build, Golden Runtime Witness e Coordination Runtime Witness passaram. O status Vercel do mesmo SHA falhou por rate limit de deploy; Preview exato permanece NÃO VERIFICADO. CI verde não substitui Preview nem autoriza merge.
 - Nenhum merge, deploy, Production write, migration, ingestão, retry ou alteração de `PIPELINE_AUTOMATION_FROZEN=true` ocorreu.
 
 ### Próxima sequência
