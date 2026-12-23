@@ -23,7 +23,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #37 | closed | Phase 7: G6 runtime proof instrumentation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #39 | closed | Governance: establish PRIME system control layer and master auditor | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED |
 | #40 | closed | docs: constitutional learning journey and contextual narrative contracts | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE |
-| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | CLOSED_BY_USER_DIRECTION | User directed to treat PR #42 recovery as done; do not reopen. |
+| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | IN_PROGRESS_DEEP_REVIEW | GitHub PR closed/unmerged on 25/09/2026; NOT closed at user's request. Full architectural/code/data reconciliation and selective incorporation remain mandatory. |
 | #46 | closed | feat: enforce CEFR, self-correction and ObservationDebt guardrails | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #49 | closed | vNext: inventory and reprocess Cláudio primary sources | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #52 | closed | Cláudio vNext: clean recovery on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE |
@@ -98,9 +98,9 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 - #20: 7 arquivos de auditoria/evidência e teste examinados; comparação main...head confirma delta documental/teste. Conteúdo preserva limites de prova dos pilotos; mapear documentos atuais antes de decidir.
 - #30: contratos e prompts de extração não-lossy examinados; comparação main...head confirma 2 arquivos no delta. Reconciliar com #223/#224.
 - #35: contratos de acesso de responsáveis/aluno, manifests e provisionamento examinados; comparação main...head confirma 9 arquivos no delta. Não executar script de provisionamento; comparar com G6 atual.
-- #42: encerrada por orientação expressa do usuário; não reabrir esta pendência.
+- #42: revisão profunda obrigatória; status GitHub closed/unmerged não equivale a trabalho descartado. Não mergear branch histórica em bloco; auditar e incorporar seletivamente os contratos, evidências, código e resultados que ainda não estejam cobertos.
 
-**Limite do progresso:** as seis primeiras PRs acima tiveram diff e delta contra main examinados, mas ainda não têm certificação completa de testes/runtime nem decisão final. #42 está encerrada por orientação, não por nova auditoria técnica. As demais permanecem pendentes.
+**Limite do progresso:** a PR #42 não recebeu decisão final; inventário inicial de 23 commits/12 arquivos concluído, análise semântica e reconciliação ainda em andamento. O fechamento da PR no GitHub em 25/09/2026 não foi uma instrução do usuário para descartar seu trabalho.
 
 - #36: diff de 8 arquivos examinados. Introduz consumidor G6 de dashboard ligado a relação de conta-aluno e projeção canônica; teste estrutural e gate de build adicionados. Comparação main...head mostra 10 commits à frente e 584 atrás, incluindo 8 caminhos no delta. Necessário validar compatibilidade com G6/authorization atual e testes no SHA.
 - #37: diff de 3 arquivos próprios examinado; acrescenta endpoint de preflight G6 somente Preview e self-test de leitura sem mutações. Comparação main...head herda #36 e mostra 13 commits à frente/584 atrás. É extensão de #36, não deve ser avaliada como entrega independente nem executada em Production.
@@ -120,7 +120,7 @@ O usuário informou que recuperou arquivos da PR #42 e criou localmente o commit
 
 Validações relatadas pelo usuário: aprovados `young-learner-journey-presentation-self-test.mjs`, `student-dashboard-contract-self-test.mjs` e `git diff --check`. Não concluídos: `canonical-dashboard-projection-self-test.mjs` (TypeScript ausente), `golden-runtime-witness-redaction-self-test.mjs` (artifact ausente) e `tsc --noEmit` (dependências ausentes e erros de ambiente). Esta é evidência reportada pelo usuário, ainda não verificada no GitHub porque o commit não foi enviado.
 
-Impacto na triagem: #42 permanece encerrada por orientação do usuário; o relato reduz a força da justificativa para integrar isoladamente a rota hardcoded da #55 e reforça a direção learner-neutral da #217. Não altera o status de auditoria dessas PRs nem comprova runtime/Production. A revisão de #55/#217 deve comparar esta implementação local assim que o diff estiver disponível; não presumir que o commit local esteja em main.
+Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é um insumo da recuperação da #42 e reforça a direção learner-neutral da #217. Não comprova sozinho runtime/Production. Comparar a implementação publicada na main com a branch histórica e com #217/#227, sem presumir equivalência total.
 
 
 ## Fechamento da auditoria profunda — primeiras 15 PRs (2026-12-23)
@@ -153,7 +153,7 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 ### Correção de precisão
 - #1, #18, #19, #30, #36, #46 e #55 declaram explicitamente supersession/DO NOT MERGE em seus próprios corpos ou estado de sucessão.
 - #39 está coberta em main; #35 e #53 foram absorvidas parcialmente; #20 e #40 exigem preservação seletiva, não merge integral; #49/#52 têm destino consolidado na #223.
-- #42 não faz parte destas 15: continua encerrada por orientação expressa do usuário. O commit local `5dee9e0` informado pelo usuário ainda não foi enviado nem verificado remotamente.
+- #42 não faz parte das 15 primeiras decisões finais; permanece como revisão obrigatória separada. O fechamento GitHub da #42 foi em 25/09/2026, sem merge. O usuário NÃO pediu seu descarte; exige auditoria e incorporação seletiva do trabalho. Os commits `5dee9e0` e `50f1ced` citados na recuperação foram posteriormente publicados na main e precisam ser considerados como estado atual.
 - Nenhuma destas análises autoriza merge, deploy, alteração de banco ou provisionamento.
 
 
@@ -166,8 +166,8 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 ### Contagem corrigida
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
-- #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **45/77 com destino registrado; 32/77 aguardam auditoria profunda.** (44 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- #42: IN_PROGRESS_DEEP_REVIEW; GitHub closed/unmerged, mas não dispensada pelo proprietário. Não contar como decisão técnica final até concluir a reconciliação de todos os 23 commits e 12 arquivos.
+- **41/77 com decisão técnica final registrada; 36/77 aguardam revisão profunda.** #42 está incluída nas 36 pendentes. Contagem recalculada a partir das 77 linhas únicas da checklist: 41 `REVIEWED_FINAL_DISPOSITION` e 36 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -400,3 +400,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - A #192 resolve o fallback raw-body identificado nas #178 e #222 para o endpoint manual; não remove por si só o bloqueio global de execução nem autoriza manual witness.
 - Nenhum endpoint foi invocado; nenhuma ingestão, retry, Production write ou unfreeze ocorreu nesta auditoria.
 - Próxima PR da fila: **#193**.
+
+
+## Correção de governança — PR #42 (2026-12-23)
+A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogada. O usuário não determinou descartar nem deixar de analisar a #42. A PR está `closed/unmerged` no GitHub desde 25/09/2026, e seu próprio corpo histórico diz para não fazer merge integral da branch obsoleta; isso NÃO elimina o dever de recuperar e incorporar seletivamente o trabalho válido. A #42 permanece na fila de 77 e não recebe decisão final até a reconciliação semântica de todos os 23 commits e 12 caminhos, comparação com main e PRs sucessoras (#217, #223, #227 e demais relacionadas), incluindo o conteúdo histórico de Gustavo, Eduarda e Louise. Nenhum trabalho do usuário deve ser descartado por causa do estado fechado da PR.
