@@ -664,7 +664,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 ### 2026-12-23 — progresso da auditoria das PRs (não é fechamento de produto)
 
 - Checklist canônica publicada em `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`.
-- 48/77 PRs com decisão técnica final registrada; 29/77 aguardam revisão profunda. A #42 tem decisão técnica final e follow-ups abertos. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
+- 49/77 PRs com decisão técnica final registrada; 28/77 aguardam revisão profunda. A #42 tem decisão técnica final e follow-ups abertos. A atribuição anterior de encerramento da #42 por orientação do proprietário estava incorreta e fica revogada.
 - #59/#60/#61: sem merge individual; absorvidas pela PR #65, merged em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. Main contém os módulos/migrations; prova pré-Production integrada foi registrada. Nenhuma migration Production ou ativação de automação decorre disso.
 - Próxima PR na fila: #193. Nenhum gate de encerramento do produto é declarado concluído por esta triagem.
 - Sem merge adicional, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
@@ -723,3 +723,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #194: relatório Neon de 21/12 preservado integralmente na main (`docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`, commit `7e1e849...`). Não mergear branch documental 300 commits atrás. Snapshot read-only, não estado atual; 4 hashes históricos, contraction legacy e nullability drift seguem abertos. Sem Production write/DDL/migration. Próxima PR: #195.
 
 - PR #195: preservar Lot H como candidata, mas não mergear head 185 commits behind. Quatro workflows exact-head SUCCESS, npm ci PASS. Artifact audit conferido: 8 moderate/0 high/0 critical production-only; 19 moderate no install tree completo. Preview rate-limited. Rebase e revalidação obrigatórios; main ainda sem OIDC/PostCSS/overrides. Próxima PR: #196.
+
+- PR #196: não mergear head 189 commits behind. Três workflows exact-head SUCCESS; inventário limitado e self-test presentes. Faltam os scripts npm privacy:inventory e privacy:inventory:self-test de #100/#107 e deve ser preservado o critério de aceite mais completo de #100. Retention policy é proposta, sem execução. Rebase/restore/revalidate. Próxima PR: #197.
