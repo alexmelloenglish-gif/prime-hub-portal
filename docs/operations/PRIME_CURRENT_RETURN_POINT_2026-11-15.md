@@ -1430,12 +1430,12 @@ A #221 também modifica cópias do ponto único e do handoff histórico. Essas a
 
 ### Progresso confirmado nesta rodada
 - Snapshot: 77 PRs não mergeadas no índice de 23/12 (62 autorais + 15 Dependabot).
-- 30 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100 e #104.
+- 31 PRs com auditoria técnica profunda e decisão individual registrada: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53, #55, #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #104 e #107.
 - #42 permanece encerrada por orientação expressa; não reabrir nem contabilizar como auditoria técnica.
-- **31/77 com destino registrado; 46/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
+- **32/77 com destino registrado; 45/77 ainda aguardam auditoria profunda.** A contagem inclui a decisão de não reabrir #42, mas não a apresenta como auditoria técnica.
 - #59, #60 e #61 foram fechadas individualmente sem merge próprio e tiveram seus conteúdos integrados pela PR #65, que está MERGED no commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`. A main atual contém os módulos e migrations correspondentes.
 - A PR #65 registrou prova integrada pré-Production no SHA `1f704ab97ac858fbad54a01126f12293e6f39358`: Student Dashboard Contract, Agent Coordination Bus, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel deployment SUCCESS; rehearsal de migrations em Postgres descartável SUCCESS. Isso não significa migration nem ativação em Production.
-- Próxima PR para auditoria individual: **#107**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
+- Próxima PR para auditoria individual: **#108**. Depois seguir a ordem da checklist, sem saltos, incluindo PRs fechadas e Dependabot.
 
 ### Limites
 Nenhuma PR adicional foi mergeada ou fechada nesta rodada. Nenhum deploy, migration, Production write, Pipedream/wake activation, retry, ingestão, provisionamento ou alteração de dados foi executado. `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não declarar concluídas as 77 auditorias até cada linha receber evidência e decisão própria.
@@ -1472,3 +1472,6 @@ A #100 não deve ser mergeada como está; seus critérios exclusivos de escopo/a
 
 ### Decisão individual adicional — PR #104
 A #104 foi superseded e absorvida pela #105 merged (`c7b63aad7f16b506d5856791dd2a83ce840ece46`). A #105 corrigiu a regex de self-test, a identidade derivada do Transcript persistido, a assertion obsoleta e o formato de execução do retry witness; adicionou fallback de fontes locais e passou os workflows/witnesses exatos. Main read-back confirma os módulos e testes. Nenhuma Production ou learner real foi tocado. Próxima PR: #107.
+
+### Decisão individual adicional — PR #107
+A #107 não deve ser mergeada separadamente: seus scripts npm são exclusivos úteis a preservar na #196. Os workflows exatos passaram, mas o Student Dashboard Contract da #107 não incluiu o privacy self-test. #196 adiciona esse gate, mas precisa receber os scripts npm e o conteúdo detalhado de escopo/aceitação da #100 antes do merge. Política ainda proposta, sem execução de retenção. Próxima PR: #108.
