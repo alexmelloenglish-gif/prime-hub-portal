@@ -672,7 +672,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Archive is on PR #223 branch only; not on main. No merge.
 
 **Implementation candidate**
-- PR #227 branch `fix/pr42-learner-journey-data-driven-2026-12-23`, head `b19f665e42c4623104314cc885310fbf8e26183d`.
+- PR #227 branch `fix/pr42-learner-journey-data-driven-2026-12-23`, head `189c35c98be1423d2dd0cd8f5eef836411246c22`.
 - Removes Gustavo-specific learner/family names, examples, check-in route and fixed progress percentage from the reusable component; reads displayed information from the supplied learner projection.
 - Family route resolves the authenticated account through `getStudentDashboardState`, fails closed when access is absent, and checks the intended canonical `studentId`.
 - Adds a regression self-test and extends the pure projection reconciliation test for deterministic replay, non-mutation and stable lesson identity deduplication.
@@ -681,7 +681,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 **Exact validation history**
 - Earlier #227 head `a7b480afa7d856cb31170a2dc6edbe37d12e131a`: Golden Runtime Witness PASS; Coordination Runtime Witness PASS; TypeScript FAIL because the existing family route passed `publicMode` not accepted by the refactored component; Dependency Audit FAIL because the temporary scripts-only `package.json` change triggered the baseline vulnerability gate (15 high, 2 critical, 20 moderate, 1 low). These are not passes for the current head.
 - The missing mode was restored as `familyMode`; route authorization was added; `package.json` reverted; the regression self-test moved to a direct workflow step.
-- New head `b19f665e42c4623104314cc885310fbf8e26183d`: fresh GitHub Actions run still pending at this ledger update. No test result is claimed for this head.
+- New head `189c35c98be1423d2dd0cd8f5eef836411246c22`: fresh GitHub Actions run still pending at this ledger update. No test result is claimed for this head.
 - Vercel deployment rate-limit status on the first head is not a successful Preview or Production deployment.
 
 **Closure criteria still open**
