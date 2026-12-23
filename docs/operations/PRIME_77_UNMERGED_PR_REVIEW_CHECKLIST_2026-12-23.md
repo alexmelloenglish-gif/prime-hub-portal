@@ -78,7 +78,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #211 | closed_unmerged | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | CLOSED_NO_MERGE | Prisma 7 sem CLI correspondente/config migration; exact-head gates falham |
 | #212 | closed_unmerged | chore(deps): bump next from 15.5.29 to 16.5.3 | CLOSED_NO_MERGE | Next 16 major sem migração coordenada; Prisma CLI removido; exact-head CI/Vercel falham |
 | #213 | closed_unmerged | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | CLOSED_NO_MERGE | Node 26 types vs runtime Node 22; Prisma CLI removido; exact-head gates falham |
-| #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | revisão profunda pendente |
+| #214 | closed_unmerged | chore(deps): bump react-dom and @types/react-dom | CLOSED_NO_MERGE | React 18 mantido vs ReactDOM19 peer React19; tipos 18 vs tipos DOM19; Prisma CLI removido; CI falha |
 | #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | revisão profunda pendente |
 | #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | revisão profunda pendente |
 | #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | revisão profunda pendente |
@@ -487,3 +487,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 294ef4fb6b5d1ac64706f79c55281c0646495280; comentário publicado (ID 7982257101).
 - Razão: projeto declara Node 22.x; PR eleva @types/node à major 26 sem upgrade de runtime, arriscando tipos para APIs indisponíveis no runtime. Lockfile também remove Prisma CLI; Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falham; Vercel FAILURE; sem review aprovada; 1 ahead/194 behind.
 - Próxima PR nominal: #214.
+
+
+### Registro de encerramento operacional — PR #214
+- GitHub read-back: closed, merged=false, head 77a7dfc22ddffee9dd34a99e1a46bdf8a0ba7fd9; comentário publicado (ID 7982269268).
+- Razão: ReactDOM 19.3.1 exige React ^19.3.1, mas manifest mantém React 18.3.1; @types/react-dom 19.3.0 exige @types/react ^19.3.0, mas manifest mantém tipos React 18. Lockfile também remove Prisma CLI; os quatro gates exact-head falham e Vercel não passou. Sem review aprovada; branch 1 ahead/194 behind.
+- Próxima PR nominal: #215.
