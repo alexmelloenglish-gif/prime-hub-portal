@@ -1644,3 +1644,8 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 
 ### Limites e próxima ordem de execução
 Nenhum merge, deploy, Production/Neon write, migration, alteração de learner data, retry, ingestão, Teacher Authority ou mudança de PIPELINE_AUTOMATION_FROZEN=true. Próxima ordem: receber/verificar CI exact-head #229 e #230; revalidar #230 diff de status de dados; preparar rebase documental de #221 para main sem copiar arquivos obsoletos; continuar os patches individuais restantes e as branches sem PR correspondente. Fase 0 e Fase 1 permanecem ABERTAS.
+
+
+## 2026-12-23 — encerramento da PR #199
+- PR #199 fechada sem merge; read-back confirmou closed/merged=false, head 3f07b7a88af9c0b3ae1ad2ffe1f5375a51c03c99. Comentário publicado.
+- Apêndice de handoff histórico foi rejeitado por afirmar fallback de transcript inexistente na main e estado incorreto da #192. O code path webhook/cron quando freeze false é verdadeiro, mas não prova execução Production; freeze permanece true. Não copiar o apêndice; ponto único atual permanece autoridade.
