@@ -769,3 +769,11 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - #230: sucessora limpa da #197; head 3105b341688821e014526b21be19afeb7708aa43, 15 ahead/0 behind na base de entrada, 3/3 workflows SUCCESS; Vercel Preview rate-limited. Remove Firebase Admin/Firestore do dashboard runtime e preserva script de manutenção/dependência. Draft, sem merge.
 - Correção PR #42: os seis documentos históricos estão na main e os blobs conferem com a origem. A UI funcional não está integralmente recuperada: main ainda contém 58% fixo e autoavaliação visível à família. #223 contém código e artefatos que não estão na main; Cláudio permanece candidate-only e fonte bruta de 02/03 e 13/07 segue ausente.
 - Limites: nenhuma alteração de código, merge, deploy, migration, Production/Neon write, learner-data write, retry, ingestão ou alteração do freeze nesta atualização. PIPELINE_AUTOMATION_FROZEN=true permanece.
+
+
+### Correção de contagem e estados — read-back GitHub is:pr — 2026-12-23
+- Filtro de Pull Requests (excluindo Issues) confirma 26 OPEN e 55 CLOSED/UNMERGED = 81 PRs não mergeadas.
+- Os 81 números de PR da lista nominal coincidem exatamente com o conjunto retornado pelo GitHub; nenhum ID ausente ou extra.
+- Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
+- A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
+- A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.

@@ -408,7 +408,7 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 
 ### Snapshot atual verificado
 - main no início desta análise: acc5799ad9676ca42fd0fd92477e9b3be1258a94.
-- Consulta GitHub: 81 PRs não mergeadas, 34 abertas e 47 fechadas sem merge.
+- Consulta GitHub: 81 PRs não mergeadas, 26 abertas e 55 fechadas sem merge.
 - 13 decisões finais novas desde a checklist de 80: #207–#215 e #217–#220, todas fechadas sem merge. O total passa a 71/81 decisões finais e 10 pendentes (#221–#230).
 - A #230 foi aberta sobre o HEAD acc5799..., portanto não estava no inventário anterior de 80. Head final lido 3105b341688821e014526b21be19afeb7708aa43; 15 ahead / 0 behind no snapshot de entrada; Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness 3/3 SUCCESS. Vercel Preview não validado por api-deployments-free-per-day. Draft, sem merge.
 
@@ -459,3 +459,11 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - A cobertura 77/77 de manifestos é cobertura de caminhos, não leitura semântica de 77 patches. As 33 branches órfãs ainda não foram comparadas contra main/entre si.
 - Prioridade: #222 (freeze) → #230 (dashboard data availability) → consolidar #223–#226 → integrar #218/#227 → #229 → portar #221/#228 seletivamente.
 - Nenhuma alteração em Production/Neon, migration, learner data, retry, ingestão, deploy ou freeze foi executada. PIPELINE_AUTOMATION_FROZEN=true permanece.
+
+
+### Correção de contagem e estados — read-back GitHub is:pr — 2026-12-23
+- Filtro de Pull Requests (excluindo Issues) confirma 26 OPEN e 55 CLOSED/UNMERGED = 81 PRs não mergeadas.
+- Os 81 números de PR da lista nominal coincidem exatamente com o conjunto retornado pelo GitHub; nenhum ID ausente ou extra.
+- Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
+- A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
+- A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.

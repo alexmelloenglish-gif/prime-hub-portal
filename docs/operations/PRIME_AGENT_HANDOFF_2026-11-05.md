@@ -630,10 +630,18 @@ Nenhuma alteração de código, merge adicional, deploy, migration, Production/N
 
 Este handoff continua sendo histórico. Para o estado operacional, prevalecem o ponto único e a checklist em main.
 
-- Inventário vivo lido no GitHub: 81 PRs não mergeadas, 34 abertas e 47 fechadas sem merge.
+- Inventário vivo lido no GitHub: 81 PRs não mergeadas, 26 abertas e 55 fechadas sem merge.
 - Treze decisões finais novas: #207–#215 e #217–#220, todas fechadas sem merge. Dez PRs continuam abertas: #221–#230. A #230 foi criada depois do snapshot de 80.
 - A recuperação da PR #42 é parcial: seis documentos históricos originais estão preservados em provenance e têm blobs idênticos à origem; a implementação da jornada não está integralmente recuperada. A main ainda tem 58% fixo e o prompt NOW IT’S YOUR TURN; #217/#218 foram fechadas sem merge e #227 ainda precisa de autorização persistida.
 - #223 preserva a linha de recuperação pedagógica, código não-lossy/CEFR/ObservationDebt e artefatos Cláudio que ainda não estão na main; branch stale e com findings de dependências. Não fazer merge em bloco.
 - #230 remove Firebase Admin/Firestore do dashboard runtime em branch baseada na main de entrada e passou 3/3 workflows no head atual; Preview rate-limited e PR ainda Draft.
 - A cobertura 77/77 de manifestos não significa auditoria semântica de todos os patches. As 33 branches sem PR correspondente ainda exigem comparação. Não declarar a recuperação total.
 - Nenhum merge, deploy, Production/Neon write, migration, learner-data write ou unfreeze foi executado. PIPELINE_AUTOMATION_FROZEN=true permanece.
+
+
+### Correção de contagem e estados — read-back GitHub is:pr — 2026-12-23
+- Filtro de Pull Requests (excluindo Issues) confirma 26 OPEN e 55 CLOSED/UNMERGED = 81 PRs não mergeadas.
+- Os 81 números de PR da lista nominal coincidem exatamente com o conjunto retornado pelo GitHub; nenhum ID ausente ou extra.
+- Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
+- A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
+- A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.

@@ -1569,7 +1569,7 @@ Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile re
 
 ### Inventário GitHub e fila atual
 - Snapshot de entrada: main em acc5799ad9676ca42fd0fd92477e9b3be1258a94, antes desta atualização documental.
-- GitHub retorna 81 PRs não mergeadas (66 autorais + 15 Dependabot): 34 abertas e 47 fechadas sem merge.
+- GitHub retorna 81 PRs não mergeadas (66 autorais + 15 Dependabot): 26 abertas e 55 fechadas sem merge.
 - Das 22 pendências da checklist anterior, 13 já têm decisão final documentada e foram fechadas sem merge (#207–#215 e #217–#220). A PR #230 foi aberta depois; portanto restam 10 PRs abertas a resolver: #221–#230.
 - Progresso documental: 71/81 decisões finais; 10/81 pendentes. Fechamento sem merge não significa perda de conteúdo; os deltas úteis permanecem mapeados para rework seletivo.
 
@@ -1589,3 +1589,11 @@ Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile re
 - #229 está 13 ahead / 45 behind e não tem Actions no SHA atual; Codex review sem findings e self-test local não equivalem a runtime proof.
 - As 33 branches sem PR correspondente ainda não foram comparadas semanticamente contra main/entre si. A cobertura 77/77 de manifestos é apenas inventário de caminhos, não auditoria semântica de 77 patches. As 18 frentes históricas continuam em reconciliação.
 - Nenhuma alteração de código, merge, deploy, migration, Production/Neon write, learner-data write, retry, ingestão ou mudança do freeze foi feita nesta análise. PIPELINE_AUTOMATION_FROZEN=true permanece.
+
+
+### Correção de contagem e estados — read-back GitHub is:pr — 2026-12-23
+- Filtro de Pull Requests (excluindo Issues) confirma 26 OPEN e 55 CLOSED/UNMERGED = 81 PRs não mergeadas.
+- Os 81 números de PR da lista nominal coincidem exatamente com o conjunto retornado pelo GitHub; nenhum ID ausente ou extra.
+- Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
+- A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
+- A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.

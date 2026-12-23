@@ -58,19 +58,19 @@ Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependa
 | #177 | open | security: apply Lot H dependency remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_168_SUPERSEDED_BY_195 |
 | #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
-| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CONSOLIDATE_WITH_222_AUTH_LIFECYCLE_GAPS |
-| #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE_REPORT_IN_MAIN_NO_BRANCH_MERGE |
+| #193 | closed | Reconcile canonical manual witness with durable one-shot authorization | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CONSOLIDATE_WITH_222_AUTH_LIFECYCLE_GAPS |
+| #194 | closed | docs: record Neon Production reconciliation — 2026-12-21 | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE_REPORT_IN_MAIN_NO_BRANCH_MERGE |
 | #195 | open | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_RESTORE_NPM_SCRIPTS_AND_SCOPE |
-| #197 | open | refactor: remove Firebase Admin from dashboard runtime | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
-| #198 | open | docs(ops): refresh canonical Machine-proof return point | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DUPLICATE_DOC_CHECKPOINT |
-| #199 | open | docs(ops): correct Machine and automatic-entry evidence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_HANDOFF_APPEND_SELECTIVE_FACT |
-| #200 | open | chore(deps): bump actions/upload-artifact from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_AFTER_REBASE_AND_EXACT_CI |
-| #201 | open | chore(deps): bump actions/checkout from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_RESOLVED |
-| #202 | open | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_201_AFTER_REBASE |
-| #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_AND_CONSOLIDATION |
-| #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_203_AFTER_REBASE |
-| #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_PRISMA_CLI_AND_SECURITY_AUDIT_BLOCKERS |
+| #197 | closed | refactor: remove Firebase Admin from dashboard runtime | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
+| #198 | closed | docs(ops): refresh canonical Machine-proof return point | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DUPLICATE_DOC_CHECKPOINT |
+| #199 | closed | docs(ops): correct Machine and automatic-entry evidence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_HANDOFF_APPEND_SELECTIVE_FACT |
+| #200 | closed | chore(deps): bump actions/upload-artifact from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_AFTER_REBASE_AND_EXACT_CI |
+| #201 | closed | chore(deps): bump actions/checkout from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_RESOLVED |
+| #202 | closed | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_201_AFTER_REBASE |
+| #203 | closed | chore(deps): bump actions/setup-node from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_AND_CONSOLIDATION |
+| #204 | closed | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_203_AFTER_REBASE |
+| #205 | closed | chore(deps): bump the npm-patch-and-minor group with 3 updates | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_PRISMA_CLI_AND_SECURITY_AUDIT_BLOCKERS |
 | #207 | closed | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; preservar upgrade Lucide e refazer após declarar Prisma CLI 5.22.0 e lockfile coerente; gates exact-head falharam. |
 | #208 | closed | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; lockfile remove Prisma CLI; firebase-admin 14 resolve @firebase/util com Node >=24.12, incompatível com runtime Node 22; reavaliar necessidade com #230. |
 | #209 | closed | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; lockfile remove Prisma CLI; validar getVercelOidcToken em PR nova; Node 22 é compatível com OIDC 6. |
