@@ -1679,3 +1679,8 @@ Nenhum merge, deploy, Production/Neon write, migration, alteração de learner d
 ## 2026-12-23 — encerramento da PR #203
 - PR #203 fechada sem merge próprio; read-back confirmou closed/merged=false, head 308d3bbab198a646625ef5152df00420dcd4c99b. Comentário publicado.
 - setup-node v7 mantém Node22 para o projeto; cinco workflows SUCCESS, mas Family Portfolio drift falha no conteúdo de Gustavo; Preview READY. Preservar no lote consolidado #200/#202/#204, resolver o portfólio separadamente e revalidar todos os workflows.
+
+
+## 2026-12-23 — encerramento da PR #204
+- PR #204 fechada sem merge próprio; read-back confirmou closed/merged=false, head aeee62b91cf800af3a410e1da67f7edbfb790ae2. Comentário publicado.
+- github-script v9 compatível com script atual (require só para node:fs/node:crypto; github/context/core injetados; sem require('@actions/github')/getOctokit); quatro workflows SUCCESS e Preview READY. Preservar no lote #200/#202/#203 com pin SHA completo; #201 é bloqueio de conteúdo separado.
