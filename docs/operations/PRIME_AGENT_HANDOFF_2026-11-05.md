@@ -530,6 +530,6 @@ Sobre #223–#226: #223 tem sobreposição de conteúdo com #224, #225 e #226; #
 
 - Ler `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md` antes de retomar a PR #42.
 - Os seis documentos históricos estão arquivados somente na branch #223, head `1aa37e682c89df677125242aa4bbc49f16cfad61`; ainda não estão na main.
-- PR #227, head `189c35c98be1423d2dd0cd8f5eef836411246c22`, inicia a separação do layout e protege a rota familiar por relação de acesso canônica. CI desse head ainda precisa ser confirmado.
+- PR #227, head `189c35c98be1423d2dd0cd8f5eef836411246c22`, inicia a separação do layout e protege a rota familiar por relação de acesso canônica. CI do head `189c35c98be1423d2dd0cd8f5eef836411246c22` confirmado: três checks GitHub PASS (Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness). Vercel continua FAILURE por rate limit; Preview não verificado.
 - Idempotência adicionada até aqui é somente de reconciliação pura da projeção; não é prova de ingestão/retry/persistência.
 - Não mesclar #223/#227, não implantar, não escrever em Production/Neon, não reprocessar alunos e não alterar `PIPELINE_AUTOMATION_FROZEN=true` sem nova autorização e provas exigidas.
