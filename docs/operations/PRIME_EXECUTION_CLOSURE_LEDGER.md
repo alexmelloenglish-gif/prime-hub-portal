@@ -727,3 +727,5 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - PR #196: não mergear head 189 commits behind. Três workflows exact-head SUCCESS; inventário limitado e self-test presentes. Faltam os scripts npm privacy:inventory e privacy:inventory:self-test de #100/#107 e deve ser preservado o critério de aceite mais completo de #100. Retention policy é proposta, sem execução. Rebase/restore/revalidate. Próxima PR: #197.
 
 - PR #197: não mergear head 193 commits behind; rebase/revalidate. Três workflows exact-head SUCCESS, Preview rate-limited. Remove Firestore dashboard runtime; preserve historical snapshots, static 410 diagnostic and upsert-student-firestore maintenance script plus firebase-admin dependency while it exists. No data writes. Próxima PR: #198.
+
+- PR #198: não mergear checkpoint documental stale/redundante (2 ahead/162 behind). Afirmação sobre transcript fallback está falsa na main atual: sourceFileId obrigatório, sem parseTranscriptPayload. Três workflows SUCCESS e Preview READY reportado não validam conteúdo obsoleto. Próxima PR: #199.
