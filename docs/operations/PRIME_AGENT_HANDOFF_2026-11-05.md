@@ -596,3 +596,6 @@ O inventário limitado e o self-test passam em 3 workflows exact-head, mas a bra
 
 ### 2026-12-23 — auditoria PR #199
 Não mergear apêndice na handoff histórica de 21/09. O fato válido foi verificado na main: webhook e cron chamam reconcileDriveTranscripts quando o freeze está false; enquanto `PIPELINE_AUTOMATION_FROZEN=true`, webhook reconhece/ignora e cron responde 503. Isso não prova execução automática real. O manual route atual exige sourceFileId e não contém parseTranscriptPayload, então a afirmação contrária no checkpoint é obsoleta. O fato foi registrado no ponto único; a handoff antiga continua histórica. Próxima PR: #200.
+
+### 2026-12-23 — auditoria PR #200
+Dependabot bump actions/upload-artifact v4→v7 em três workflows; quatro workflows exact-head SUCCESS e Preview READY reportado. Jobs usam ubuntu-latest e mantêm archive default, compatível com os paths atuais. Candidata a merge após rebase/sync e rerun exact-head. Recomenda-se pin SHA completo nos dois usos `@v7` para consistência; não é blocker funcional comprovado. Nenhum merge foi executado. Próxima PR: #201.
