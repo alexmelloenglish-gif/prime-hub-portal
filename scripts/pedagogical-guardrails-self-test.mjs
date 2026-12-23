@@ -131,6 +131,7 @@ const selfCorrection = summarizeSelfCorrectionTrajectory([
 assert.equal(selfCorrection.credibleManifestations, 2)
 assert.equal(selfCorrection.lessonCount, 2)
 assert.deepEqual(new Set(selfCorrection.manifestationTypes), new Set(['response_correction', 'lexical_correction']))
+assert.deepEqual(new Set(selfCorrection.supportContexts), new Set(['no model supplied', 'learner requested a word']))
 assert.deepEqual(selfCorrection.excludedEvidenceIds, ['E-L2-TEACHER'])
 assert.equal('stage' in selfCorrection, false)
 assert.equal('authorityStatus' in selfCorrection, false)
