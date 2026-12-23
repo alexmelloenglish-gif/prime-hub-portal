@@ -153,6 +153,34 @@ assert.equal(bridgedGustavo.grammarOverview.focusPoints.includes('Did you rode? 
 assert.equal(bridgedGustavo.teacherFeedback.some((item) => item.id === 'canonical-feedback-golden-gustavo-canonical-record'), true)
 assert.equal(JSON.stringify(gustavoSource), gustavoBefore, 'Canonical read bridge must not mutate the repository source')
 
+// Exact replay is stable and read-only for the projection reconciliation boundary.
+const attendanceInput = structuredClone(student)
+const attendanceBeforeReplay = JSON.stringify(attendanceInput)
+const attendanceFirstPass = reconcileAttendanceForProjection(attendanceInput)
+const attendanceSecondPass = reconcileAttendanceForProjection(structuredClone(attendanceInput))
+assert.deepEqual(attendanceSecondPass, attendanceFirstPass, 'Repeated attendance reconciliation must be deterministic and idempotent')
+assert.equal(JSON.stringify(attendanceInput), attendanceBeforeReplay, 'Attendance reconciliation must not mutate its source')
+
+const reportInput = structuredClone(student.classReports)
+const reportsBeforeReplay = JSON.stringify(reportInput)
+const reportsFirstPass = reconcileClassReportsForProjection(reportInput)
+const reportsSecondPass = reconcileClassReportsForProjection(structuredClone(reportInput))
+assert.deepEqual(reportsSecondPass, reportsFirstPass, 'Repeated Class Report reconciliation must be deterministic and idempotent')
+assert.equal(JSON.stringify(reportInput), reportsBeforeReplay, 'Class Report reconciliation must not mutate its source')
+
+// Stable lesson identity wins over differing presentation/report identifiers.
+const sameLessonAttendance = [
+  { id: 'attendance-view-a', lessonId: 'stable-lesson-42', date: '2026-09-15', status: 'present', title: 'Lesson A', summary: 'Source A' },
+  { id: 'pipeline-attempt-view-b', lessonId: 'stable-lesson-42', date: '2026-09-15', status: 'present', title: 'Lesson A', summary: 'Source B' },
+]
+assert.equal(reconcileAttendanceForProjection({ ...student, attendanceOverview: sameLessonAttendance }).length, 1)
+
+const sameLessonReports = [
+  { ...student.classReports[0], id: 'report-version-a', lessonId: 'stable-lesson-42' },
+  { ...student.classReports[0], id: 'report-version-b', lessonId: 'stable-lesson-42' },
+]
+assert.equal(reconcileClassReportsForProjection(sameLessonReports).length, 1)
+
 // Run the same mechanism for every authorized repository profile.
 let profiles = 0
 for (const filename of fs.readdirSync(path.join(root, 'data/students')).filter(name => name.endsWith('.firestore.json'))) {
@@ -164,3 +192,29 @@ for (const filename of fs.readdirSync(path.join(root, 'data/students')).filter(n
   profiles++
 }
 console.log(`Canonical document -> dashboard projection: PASS (${profiles} student profiles; identity, action metadata, deduplication, temporal boundaries and Rafael display curation)`)
+
+
+// PR42: reconciliation replay idempotency and source immutability.
+const pr42AttendanceSnapshot = JSON.stringify(student.attendanceOverview)
+const pr42AttendanceFirst = reconcileAttendanceForProjection(student)
+const pr42AttendanceSecond = reconcileAttendanceForProjection({ ...student, attendanceOverview: structuredClone(student.attendanceOverview) })
+assert.deepEqual(pr42AttendanceSecond, pr42AttendanceFirst, 'Attendance reconciliation must be deterministic across repeated runs')
+assert.equal(JSON.stringify(student.attendanceOverview), pr42AttendanceSnapshot, 'Attendance reconciliation must not mutate source data')
+
+const pr42ReportsSnapshot = JSON.stringify(student.classReports)
+const pr42ReportsFirst = reconcileClassReportsForProjection(student.classReports)
+const pr42ReportsSecond = reconcileClassReportsForProjection(structuredClone(student.classReports))
+assert.deepEqual(pr42ReportsSecond, pr42ReportsFirst, 'Class Report reconciliation must be deterministic across repeated runs')
+assert.equal(JSON.stringify(student.classReports), pr42ReportsSnapshot, 'Class Report reconciliation must not mutate source data')
+
+const pr42AttendanceDuplicates = [
+  { ...student.attendanceOverview[0], id: 'attendance-view-a', lessonId: 'pr42-stable-lesson' },
+  { ...student.attendanceOverview[0], id: 'pipeline-view-b', lessonId: 'pr42-stable-lesson' },
+]
+assert.equal(reconcileAttendanceForProjection({ ...student, attendanceOverview: pr42AttendanceDuplicates }).length, 1, 'Stable canonical lesson identity must deduplicate distinct view IDs')
+
+const pr42ReportDuplicates = [
+  { ...student.classReports[0], id: 'report-view-a', lessonId: 'pr42-stable-lesson' },
+  { ...student.classReports[0], id: 'report-view-b', lessonId: 'pr42-stable-lesson' },
+]
+assert.equal(reconcileClassReportsForProjection(pr42ReportDuplicates).length, 1, 'Stable canonical lesson identity must deduplicate distinct report IDs')
