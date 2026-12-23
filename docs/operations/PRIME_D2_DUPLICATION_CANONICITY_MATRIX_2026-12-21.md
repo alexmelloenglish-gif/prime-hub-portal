@@ -147,3 +147,23 @@ D2 remains **IN PROGRESS**. No document was moved, deleted or renamed; no studen
 Resolved in this audit pass: (1) version/adoption boundaries for Class Report, Portfolio/Template and Dashboard presentation; (2) system governance vs pedagogical constitution naming collision; (3) recovery/runbook scope separation; (4) product narrative vs discovery thesis; (5) pipeline/trigger/validation/GL-003/Gemini E2E role separation and common freeze boundary; (6) dashboard contract-layer crosswalk; (7) current-state/audit/closure/proof record responsibilities.
 
 Still open: complete the full role/authority matrix for every one of the 100 general documents; inspect remaining audit/reconnection/implementation document families for substantive duplication; obtain owner decision for any proposed canonicalization or wording/metadata changes. **D2 remains IN PROGRESS.**
+
+
+---
+
+## 12. D2 — classificação documental específica da entrega PR #42 (2026-12-23)
+
+A família documental da recuperação #42 foi conferida na `main`. Os documentos têm assuntos relacionados, mas funções diferentes; **não são duplicatas intercambiáveis**:
+
+| Documento/local | Papel | Decisão de canonicidade |
+|---|---|---|
+| `operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` | Estado corrente e próxima ação | Único ponto de retorno operacional |
+| `operations/PRIME_AGENT_HANDOFF_2026-11-05.md` | Histórico de transição | Preservar; não duplicar o ponto único |
+| `architecture/PR42_RECOVERY_MATRIX_2026-12-23.md` | Análise de requisitos, recuperação e lacunas | Registro técnico especializado |
+| `architecture/PR42_DRIVE_RECONCILIATION_2026-12-23.md` | Investigação 1:1 dos artefatos do Drive | Registro de investigação externa; não substitui Git |
+| `architecture/provenance/pr-42-2026-09-20/` | Seis documentos recuperados do commit histórico | Arquivo de proveniência; não é handoff |
+| Resumo de handoff fornecido em 23/12 | Síntese da entrega e do próximo passo | Conteúdo absorvido pelo ponto único; não criar novo arquivo concorrente |
+
+**Correção operacional:** a nota anterior no ponto único e no handoff dizia “commit local / push não realizado”. O estado atual foi verificado na `main`: HEAD `50f1ced65ac428538315efeb2de1a1ed2a59fa6b`; tag anotada `v1.0.0` aponta para esse SHA, sem assinatura. O texto antigo deve ser lido apenas como fotografia anterior à publicação.
+
+D2 permanece IN PROGRESS globalmente. Esta classificação resolve a função e a precedência da família PR #42, mas não declara a auditoria de todos os documentos concluída. Não mover, apagar ou renomear nenhum dos arquivos.
