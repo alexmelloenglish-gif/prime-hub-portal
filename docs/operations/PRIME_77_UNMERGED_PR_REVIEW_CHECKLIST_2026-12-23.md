@@ -89,7 +89,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #223 | open_draft | restore: recover PRIME pedagogical and Portfolio vNext work | REVIEWED_FINAL_DISPOSITION | candidata única para #30/#42/#46/#52; 4 workflows passam; bloqueios source/attendance, CEFR mismatch, ObservationDebt e sem Preview |
 | #224 | closed_unmerged | fix(pipeline): preserve non-lossy pedagogical extraction | CLOSED_CONSOLIDATE_223 | Prompt2 AI Draft useful but self-test does not cover it; overlap contracts/prompts with #223 |
 | #225 | closed_unmerged | fix(authority): require formal assessment for CEFR transitions | CLOSED_DUPLICATE_OF_223 | canonicalization/contract/self-test blobs idênticos; workflow remove gates #223; CEFR literal mismatch e sem runtime witness |
-| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
+| #226 | closed_unmerged | fix(narrative): enforce ObservationDebt evidence reconciliation | CLOSED_DUPLICATE_OF_223 | helpers idênticos à #223; Dependency Audit falha; evidenceRefs blank e partial sem successor não bloqueados |
 
 ## Progresso verificável desta rodada
 - #1: diff de 3 arquivos e comparação main...head examinados. Ainda falta validar comportamento/testes atuais; não decidir integração.
@@ -654,3 +654,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 340a8953742b3b996d7a679bce7dea8242f46c6e; comentário publicado (ID 7982755515).
 - Os três arquivos de contrato/canonicalization/G2 self-test são idênticos aos da #223. O workflow #225 remove três gates da #223 (Teacher Intelligence, G2 canonical contract, Learning Narrative) e os substitui por um único G2 gate; cobertura menor. Fechada como duplicada.
 - O código comum tem bug: string CEFR `A1` vs `A1 — progressing toward A2` dispara transição apesar de `levelAssessment=no_change`; não há G2 runtime witness. Corrigir somente na #223 com normalização, fonte formal persistida e testes de Postgres descartável.
+
+
+### Registro de encerramento operacional — PR #226
+- GitHub read-back: closed, merged=false, head 17de07fe5c1e24ddc9261813a26f532c68be7635; comentário publicado (ID 7982776534).
+- `observation-debt.ts` e `self-correction.ts` são blobs idênticos à #223; #223 tem mais gates e mantém os testes CEFR. #226: Dependency Audit FAILURE, Preview rate-limited, draft 10 ahead/177 behind.
+- Helpers são puros/não persistidos. Corrigir em #223: evidenceRefs com strings vazias passam; TESTED_PARTIAL fecha sem successor; self-correction não prova existência do evidenceId. Fechada como duplicada; não reaplicar.
