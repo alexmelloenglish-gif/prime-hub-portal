@@ -690,3 +690,15 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Remaining Golden Witness acceptance criteria and independent blind Family Journey portability.
 - Persisted Awareness lifecycle and teacher-authority chain.
 - No Production, Neon, migration, ingestion, retry, learner mutation, deployment or automation unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` remains.
+
+
+## 2026-12-23 — PR #227 exact-head CI result
+
+- Exact SHA: `189c35c98be1423d2dd0cd8f5eef836411246c22`.
+- **Student Dashboard Contract: PASS.** TypeScript, Student Dashboard v1.0 self-test, Young Learner Journey regression guard, canonical strict, G6 authority, shared Learning Machine and Next build all passed.
+- **Golden Runtime Witness: PASS.** Disposable PostgreSQL baseline/migrations, Golden witness, redaction and retry-state witness completed.
+- **Coordination Runtime Witness: PASS.** Isolated coordination schema, ephemeral HTTPS receiver and active coordination/wake/ACK witness completed.
+- No production dependency audit ran on this head because `package.json` was restored byte-for-byte to main and no dependency manifest/lockfile delta remained.
+- **Vercel: FAILURE — deployment rate limited.** The exact head has no verified Preview deployment. Do not describe the UI as visually/runtime-preview validated.
+- PR #227 remains OPEN / DRAFT / UNMERGED. No Production deployment, Production/Neon write, migration, learner mutation, ingestion, retry or freeze change.
+- Remaining closure work: independent Family Journey portability, all outstanding Golden Witness criteria, persisted Awareness lifecycle, and end-to-end source/lesson/version idempotency beyond pure projection reconciliation.
