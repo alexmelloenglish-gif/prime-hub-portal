@@ -40,7 +40,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #75 | closed | [SUPERSEDED] Clean Teacher Intelligence lesson trace | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_79 |
 | #77 | closed | [SUPERSEDED] Clean legacy failed processing from Teacher Intelligence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_79 |
 | #88 | closed | Teacher Intelligence: expose Machine lineage truth | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_91 |
-| #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | PENDING | revisão profunda pendente |
+| #92 | closed | Machine: wire Drive event and cron to canonical reconciliation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_93 |
 | #96 | closed | Ops: persist infrastructure access recovery path | PENDING | revisão profunda pendente |
 | #100 | open | Add privacy retention foundation | PENDING | revisão profunda pendente |
 | #104 | closed | Machine: fix orphan transcript retry and redact synthetic witness | PENDING | revisão profunda pendente |
@@ -167,13 +167,13 @@ Impacto na triagem: #42 permanece encerrada por orientação do usuário; o rela
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
-- **27/77 com destino registrado; 50/77 aguardam auditoria profunda.** (26 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
+- **28/77 com destino registrado; 49/77 aguardam auditoria profunda.** (27 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
 
 ### Próximo bloco
-As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77 e #88 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
+As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88 e #92 foram auditadas individualmente e receberam decisão final em 23/12/2026. Continuar pela próxima PR ainda não auditada na lista nominal; examinar diff, main, ancestry/sucessoras, sobreposições, workflows/testes no SHA exato, comentários/reviews e destino. As Dependabot também exigem avaliação individual de compatibilidade e risco. O grafo #223–#227 e as 33 branches sem PR correspondente devem ser reconciliados sem duplicar trabalho ou descartar deltas exclusivos.
 
 **Sem autorização operacional:** esta atualização não faz merge, deploy, migration, Production write, ingestão, retry, provisionamento ou alteração de dados. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
 
@@ -206,7 +206,7 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77 e #88 foram auditadas in
 - A integração pela #65 é confirmada por merge commit `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`, ancestral da main atual.
 - A #68 é testemunho de runtime isolado para o mecanismo Phase 2; não é autorização de Production, nem comprova Pipedream ou destino externo real.
 - Nenhuma migration, configuração de segredo, ativação de wake ou alteração em Production foi feita nesta auditoria.
-- Próxima PR da fila: **#92**.
+- Próxima PR da fila: **#96**.
 
 ## Fechamento da auditoria profunda — PR #66 (2026-12-23)
 
@@ -276,3 +276,14 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77 e #88 foram auditadas in
 - Os três workflows no SHA exato da #91 terminaram SUCCESS.
 - Nenhuma alteração de learner state, banco, Teacher Authority ou automação foi feita por esta mudança.
 - Próxima PR da fila: **#92**.
+
+## Fechamento da auditoria profunda — PR #92 (2026-12-23)
+
+| PR | Decisão final | Fundamentação e evidência |
+|---:|---|---|
+| #92 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #93 | A #92 foi fechada como composição obsoleta; seu próprio body declara supersession pela #93, recomposta em um commit sobre main após a #91. Escopo: conectar Drive Pub/Sub event e cron à mesma função `reconcileDriveTranscripts()`, mantendo freeze antes da chamada, e adicionar assertions ao shared-machine behavioral self-test. O SHA exato #92 teve Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract SUCCESS; Preview READY foi registrado. A #93 está MERGED no commit `5aa12d28a2783c76483918cc10a7b569a1380b92`; compare confirma ancestralidade na main atual. Read-back confirma as duas rotas chamam o worker e verificam `PIPELINE_AUTOMATION_FROZEN`; `lib/pipeline-freeze.ts` mantém literalmente `PIPELINE_AUTOMATION_FROZEN = true`. Portanto o código de reconciliação está ligado, mas os triggers continuam bloqueados enquanto o freeze estiver ativo. Não reabrir #92 nem ativar cron/webhook/ingestão. |
+
+- #93 declara que não altera Teacher Authority, DB, provider ou learner state; os três workflows exatos terminaram SUCCESS.
+- O teste estrutural garante que as rotas invocariam o mesmo worker se descongeladas, mas não prova Drive Pub/Sub/cron real nem processamento runtime. O freeze atual impede esse caminho.
+- Nenhuma mudança de código, configuração de webhook, cron, Production ou freeze foi feita nesta auditoria.
+- Próxima PR da fila: **#96**.
