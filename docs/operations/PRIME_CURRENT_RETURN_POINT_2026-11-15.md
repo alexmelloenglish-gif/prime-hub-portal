@@ -1380,3 +1380,43 @@ O diretório `docs/architecture/provenance/pr-42-2026-09-20/` foi lido no GitHub
 Nenhuma migration, escrita em Production, reprocessamento de aluno ou descongelamento de `PIPELINE_AUTOMATION_FROZEN=true` foi realizado. Não há declaração de deploy nesta entrega.
 
 A recuperação arquitetural/funcional da #42 está concluída e publicada. Não reabrir a #42 e não repetir a recuperação dos seis arquivos no Drive. A próxima frente é a reconciliação das PRs #217 e #227 contra a `main` publicada, conforme a matriz especializada e a evidência atual de cada head; nenhuma decisão de merge/fechamento está autorizada por esta atualização.
+
+
+---
+
+## 2026-12-23 — CONTROLE DE DUPLICIDADE NA PR #221 E NA FAMÍLIA PR #42
+
+A inspeção da PR #221 confirmou que ela é uma branch de reconciliação ampla, não uma fonte já integrada: OPEN / DRAFT / UNMERGED, base registrada `5a2626109c615cb6e5679024e587552345e2662a`, head `eef5b9c0c4aa630b2498e4cee7f607dd55bf9a73` após a limpeza de duas notas não canônicas feitas nesta sessão. O compare contra a `main` atual retorna divergência; a leitura anterior registrou 104 commits ahead / 8 behind antes dos últimos commits de limpeza na branch. Não fazer merge em bloco.
+
+### Duplicatas exatas encontradas na branch #221
+
+Seis arquivos adicionados na raiz de `docs/architecture/` e em `docs/architecture/machine-results/` têm **o mesmo blob SHA e conteúdo byte a byte** dos seis arquivos já preservados na `main` em `docs/architecture/provenance/pr-42-2026-09-20/`:
+
+- `GUSTAVO-GOLDEN-WITNESS-COMPARISON-2026-09-20.md`;
+- `HANDOFF-2026-09-20-AWARENESS-GOLDEN-WITNESS.md`;
+- `UNIFIED-LESSON-PORTFOLIO-CONTRACT-vNEXT.md`;
+- `machine-results/EDUARDA-EXISTING-SEVEN-LESSON-VALIDATION-2026-09-21.md`;
+- `machine-results/GUSTAVO-LATENT-LEARNING-THREAD-RECOVERY-2026-09-21.md`;
+- `machine-results/LOUISE-NEW-MACHINE-SOURCE-REPLAY-2026-09-21.md`.
+
+**Conclusão:** os seis caminhos adicionais da branch #221 são duplicatas exatas de proveniência já publicada na `main`; não devem ser incorporados novamente nos caminhos antigos. O caminho `provenance/pr-42-2026-09-20/` permanece o local estável.
+
+### Documentos analíticos sobrepostos na #221
+
+A branch contém dois artefatos com sobreposição substancial:
+- `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md` — matriz de recuperação com 17 blocos, 15 critérios Golden Witness, 12 arquivos e atualização da #227;
+- `docs/operations/PRIME_PR42_REQUIREMENT_RECONCILIATION_2026-12-23.md` — repete a matriz de 17 blocos, os 15 critérios, lacunas de #30/#46 e a sequência de reparo.
+
+O arquivo da matriz na branch tem conteúdo diferente e mais extenso que a matriz especializada já existente na `main`; o documento de requirement reconciliation repete grande parte de sua análise. Tratar como **sobreposição documental a consolidar**, não como dois novos registros canônicos. Antes de aproveitar qualquer delta, comparar seção por seção com a matriz da `main` e preservar apenas evidência ou análise exclusiva e atual. Corrigir todas as referências de baseline antigo `main@5a262...` e afirmações de que os seis arquivos ainda não estão na `main`.
+
+### Documentos de retorno e handoff na branch
+
+A #221 também modifica cópias do ponto único e do handoff histórico. Essas alterações não substituem os arquivos canônicos atualizados diretamente na `main`. O ponto único vigente é o arquivo em `main`; o handoff de 05/11 permanece histórico. As duas notas incorretas adicionadas nesta sessão à cópia da branch foram removidas e verificadas. Não usar a cópia da branch como fonte operacional.
+
+### Decisão de integração
+
+- Não mergear a PR #221 como um pacote.
+- Preservar a checklist de PRs e os artefatos de reconciliação que possam conter análise exclusiva, mas submetê-los a comparação semântica e atualização contra a `main` atual.
+- Não reintroduzir os seis arquivos de proveniência nos caminhos antigos.
+- Consolidar a análise #42 em um único registro especializado na `main`; o ponto único apenas resume o estado e aponta para ele.
+- Não apagar, mover ou renomear arquivos sem inventário completo e autorização explícita.
