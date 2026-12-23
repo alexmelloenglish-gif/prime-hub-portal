@@ -5,7 +5,8 @@
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`  
-**HEAD da `main` lido imediatamente antes desta sincronização documental (23/12/2026):** `6e3529ecc556c73b82e11091cd3f9fce675645e6` — `docs: record PR 205 disposition` (HEAD do repositório; não é SHA de Production).  
+**HEAD da `main` lido antes da sincronização documental anterior (23/12/2026):** `6e3529ecc556c73b82e11091cd3f9fce675645e6` — `docs: record PR 205 disposition` (histórico; não é SHA de Production).  
+**HEAD da `main` lido nesta análise consolidada (23/12/2026):** `acc5799ad9676ca42fd0fd92477e9b3be1258a94` — commit documental anterior à presente atualização; não é SHA de Production.  
 **Produção:** [www.primedigitalhub.com.br](https://www.primedigitalhub.com.br)
 
 ## Como usar este documento — porta única de entrada
@@ -74,32 +75,28 @@ Esses são smoke tests sem sessão. Eles não provam login Google, isolamento en
 
 ## Próxima ação recomendada
 
-Executar **um único witness controlado**, com fonte real autorizada e identidade aprovada, usando o protocolo GL-003. Antes disso:
+A prioridade imediata é concluir a reconciliação dos 10 PRs ainda abertos (#221–#230) e corrigir as lacunas de recuperação antes de qualquer witness real. A ordem de segurança/valor é:
 
-1. obter autorização para a conta de teste e para o learner escolhido;
-2. confirmar o provider e o modelo disponíveis;
-3. confirmar o deployment e o commit que serão testemunhados;
-4. preparar o registro de IDs de fonte, transcript, run, artefatos, decisão docente e read-back;
-5. executar sem descongelar a automação global;
-6. registrar o primeiro ponto de falha, se houver;
-7. somente com trace completo decidir separadamente sobre a ativação automática e sua idempotência.
+1. #222 — freeze operacional: rebasear sobre a main atual e revalidar o bloqueio das rotas manuais de run/retry. O freeze global continua ligado; esta PR não autoriza execução.
+2. #230 — disponibilidade do dashboard: a linha limpa remove Firebase Admin/Firestore do runtime do dashboard e distingue current/historical/unavailable. O head atual passou 3/3 workflows; Preview segue rate-limited. Integrar somente após review e sincronização documental.
+3. #223–#226 — recuperação pedagógica: consolidar extração não-lossy (#30), CEFR/G2, ObservationDebt e self-correction (#46), corpus/proveniência (#49/#52), preservando os deltas exclusivos sem merge paralelo.
+4. #227 com a lógica de #218: combinar componente data-driven/familyMode com relação persistida AccountLearnerRelation e projeção atual por studentId. Nem o resolver isolado com perfil estático nem o resolvedor por email isolado satisfazem o contrato completo.
+5. #229 — segurança de runtime witness: rebasear, executar Actions no SHA exato e ampliar a cobertura; o primeiro guard de banco não fecha os 15 critérios Golden Witness.
+6. #221/#228 — documentação: portar seletivamente o inventário de 18 frentes, 33 branches órfãs e audit #169; não mesclar branches documentais divergentes como pacote.
 
-Se não houver acessos ou autorização, o próximo passo correto é **recuperar o acesso**, não criar um novo pipeline.
+Não executar GL-003, replay de aluno, retry manual, migration, alteração de Teacher Authority, escrita Production/Neon ou deploy por inferência. PIPELINE_AUTOMATION_FROZEN=true permanece. A próxima entrega só conta como recuperada quando o código estiver na main atual, os testes passarem no SHA final e a evidência/runtime correspondente estiver read-back.
 
 ## PRs abertos relevantes
 
-- [#171 — reconciliação do estado atual](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/171)
-- [#113 — ADR de automação × Learning Machine](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/113)
-- [#108 — fechamento operacional da PRIME Engine](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/108)
-- [#109 — witnesses e ledger de fechamento](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/109)
-- [#110 — checklist de fechamento](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/110)
-- [#100 — fundação de privacidade e retenção](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/100)
-- [#107 — delimitação do inventário de privacidade](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/107)
-- [#168 — lote adicional de remediação de dependências](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/168)
-- [#169 — isolamento do runtime histórico Firebase](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/169)
-- [#170 — isolamento de snapshots históricos](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/170)
-
-PR aberto não é implementação concluída. Antes de escolher uma frente, verificar se ela ainda é necessária contra o `main` atual.
+- #221 — inventário integral de PRs/branches; documentação ampla, branch divergente; usar como fonte de reconciliação seletiva.
+- #222 — freeze nas rotas manuais; correção de segurança prioritária; head antigo, rebase obrigatório.
+- #223 — recuperação pedagógica e Portfolio vNext; linha única candidata para #30/#42/#46/#52.
+- #224–#226 — extração não-lossy, CEFR/G2 e ObservationDebt; sobreposição com #223, preservar deltas sem merges paralelos.
+- #227 — jornada young learner data-driven; precisa de integração com a relação persistida de #218.
+- #228 — audit documental da #169; port seletivo, branch antiga.
+- #229 — primeira fatia de segurança do runtime witness; CI exact-head ainda necessário.
+- #230 — isolamento Firebase do dashboard sobre main atual; 3/3 workflows SUCCESS, Preview rate-limited, Draft.
+- Dependências relacionadas, mas fora da fila de 10: #195 (Lot H) e #197 (linha antiga sucedida funcionalmente pela #230).
 
 ## Regras de continuidade
 
@@ -1566,3 +1563,29 @@ Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile re
 - A sequência da investigação permanece: revisar cada PR individualmente, comparar diff/ancestry/main/sucessoras, examinar checks no SHA exato e registrar destino fundamentado. Não declarar conclusão até todas as 80 decisões estarem documentadas.
 - **Limites preservados:** `PIPELINE_AUTOMATION_FROZEN=true`; nenhuma alteração de código, merge, deploy, migration, Production/Neon write, ingestão, retry, provisionamento ou alteração de dados de aluno foi executada.
 - Registros sincronizados neste commit: ponto único, checklist das PRs, Closure Ledger e handoff histórico. O Audit Register D0–D3 permanece em sua trilha própria e não foi alterado por esta atualização.
+
+
+## 2026-12-23 — análise consolidada da fila e correção do estado de recuperação
+
+### Inventário GitHub e fila atual
+- Snapshot de entrada: main em acc5799ad9676ca42fd0fd92477e9b3be1258a94, antes desta atualização documental.
+- GitHub retorna 81 PRs não mergeadas (66 autorais + 15 Dependabot): 34 abertas e 47 fechadas sem merge.
+- Das 22 pendências da checklist anterior, 13 já têm decisão final documentada e foram fechadas sem merge (#207–#215 e #217–#220). A PR #230 foi aberta depois; portanto restam 10 PRs abertas a resolver: #221–#230.
+- Progresso documental: 71/81 decisões finais; 10/81 pendentes. Fechamento sem merge não significa perda de conteúdo; os deltas úteis permanecem mapeados para rework seletivo.
+
+### O que foi recuperado da PR #42 — sem exagerar a conclusão
+- Os seis documentos históricos originais estão na main em docs/architecture/provenance/pr-42-2026-09-20/. A comparação por blob SHA com a branch #223 confirmou conteúdo idêntico para os seis arquivos. Não é necessário copiá-los novamente dos caminhos antigos da #221.
+- A recuperação funcional NÃO está completa. O componente atual da main (components/dashboard/young-learner-journey-dashboard.tsx, blob 387481e47632439c4af9b815c514b501d29f39ff) ainda contém a barra fixa w-[58%] e a seção NOW IT’S YOUR TURN. A rota familiar atual (app/journey/gustavo-5-lessons-7q4m9/page.tsx, blob 130e4d0199a495adcf3f5d09f88c53cb2b78d721) carrega perfil/configuração estáticos e exige apenas sessão autenticada. A afirmação anterior de que a jornada compartilhada estava integralmente neutralizada na main estava incorreta.
+- #217 foi fechada sem merge: remove 58% e CTA, mas ainda deixa o prompt de autoavaliação visível na família. #218 foi fechada sem merge: contém resolveJourneyAccess baseado em relação persistida, mas usa perfil estático e não tem testes dinâmicos de rota/sessão. #227 traz componente data-driven/familyMode, mas usa getStudentDashboardState(session.user), que resolve perfil por email/Firestore/repository e não comprova a relação persistida. A solução correta combina os deltas e retorna projeção autorizada por studentId, ocultando conteúdo learner-only em familyMode.
+- #223 contém código de recuperação ainda ausente da main (CEFR formal-assessment, ObservationDebt, self-correction e partes do pipeline não-lossy), além de artefatos de corpus Cláudio. A branch tem 43 commits ahead / 175 behind; quatro workflows passaram no head, mas o audit registra 38 findings (15 high, 2 critical, 20 moderate, 1 low) e o Preview não foi validado. Não mergear o head antigo em bloco.
+- Os artefatos Cláudio na #223 representam recuperação parcial: fonte bruta de 17/08 recuperada/reprocessada como candidate; conteúdo bruto de 02/03 não recuperado e conteúdo bruto de 13/07 não recuperado. A projeção segue PENDING_TEACHER_AUTHORITY; não promover nem alterar estado canônico.
+- Eduarda e Louise não tiveram JSON sobrescrito. Preservar sete attendances/seven reports de Eduarda, o B1/B2 e os quatro lesson IDs de Louise; a equivalência de trackers/objetivos por lessonId ainda precisa de prova. Os 15 critérios Golden Witness não estão todos cobertos; #229 é apenas a primeira fatia de segurança.
+
+### Prioridade e limites
+- #222: rebase e revalidar o freeze das rotas manuais antes de qualquer execução.
+- #230: 3/3 workflows SUCCESS no head 3105b341688821e014526b21be19afeb7708aa43; Vercel Preview rate-limited. A PR remove Firebase Admin/Firestore do dashboard runtime e preserva o script de manutenção e a dependência; ainda precisa de integração com relação persistida nas rotas familiares.
+- #221 e #228 são documentais e devem ser portadas seletivamente. #221 está 175 ahead / 175 behind e contém duplicatas dos documentos de proveniência já na main.
+- #224–#226 devem ser consolidadas com #223: #225 tem três arquivos G2 com blobs idênticos; #226 compartilha dois módulos de domínio, mas seu self-test não contém as três assertions CEFR adicionais da #223; #224 compartilha o Teacher Intelligence self-test, mas seus prompts diferem.
+- #229 está 13 ahead / 45 behind e não tem Actions no SHA atual; Codex review sem findings e self-test local não equivalem a runtime proof.
+- As 33 branches sem PR correspondente ainda não foram comparadas semanticamente contra main/entre si. A cobertura 77/77 de manifestos é apenas inventário de caminhos, não auditoria semântica de 77 patches. As 18 frentes históricas continuam em reconciliação.
+- Nenhuma alteração de código, merge, deploy, migration, Production/Neon write, learner-data write, retry, ingestão ou mudança do freeze foi feita nesta análise. PIPELINE_AUTOMATION_FROZEN=true permanece.

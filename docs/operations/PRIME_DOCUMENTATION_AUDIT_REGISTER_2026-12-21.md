@@ -402,3 +402,60 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - **Only external validation blocker:** Vercel preview deployment is rate-limited. GitHub Actions green does not mean a preview or Production deployment exists.
 - #195/#196/#197 remain OPEN / DRAFT / UNMERGED. No PR was merged or closed. The feature branches were synchronized with main at the previously recorded baseline; later main commits are documentation-only and should be synchronized before merge.
 - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production deployment, Neon write, schema change, migration, ingestion, retry, Teacher Authority action, learner-data mutation/deletion, Firebase project/secret change, or automation unfreeze occurred.
+
+
+## 2026-12-23 — análise consolidada das 22 pendências, atualização para 81 PRs
+
+### Snapshot atual verificado
+- main no início desta análise: acc5799ad9676ca42fd0fd92477e9b3be1258a94.
+- Consulta GitHub: 81 PRs não mergeadas, 34 abertas e 47 fechadas sem merge.
+- 13 decisões finais novas desde a checklist de 80: #207–#215 e #217–#220, todas fechadas sem merge. O total passa a 71/81 decisões finais e 10 pendentes (#221–#230).
+- A #230 foi aberta sobre o HEAD acc5799..., portanto não estava no inventário anterior de 80. Head final lido 3105b341688821e014526b21be19afeb7708aa43; 15 ahead / 0 behind no snapshot de entrada; Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness 3/3 SUCCESS. Vercel Preview não validado por api-deployments-free-per-day. Draft, sem merge.
+
+### Disposições finais das 13 PRs recém-revisadas
+- Dependências #207–#215 (9 PRs): nenhuma deve ser integrada no head avaliado. O defeito comum é o lockfile remover Prisma CLI 5.22.0 enquanto build/scripts continuam chamando prisma generate, prisma db push, prisma migrate e prisma studio; os witnesses tentam baixar Prisma 8 RC e falham. Há bloqueios adicionais: #208 @firebase/util exige Node >=24.12 contra runtime Node 22; #210 TypeScript 7.1 fora do peer range do parser; #211 Prisma 7 sem migração de CLI/config/schema; #212 Next 16 sem alinhamento React/ESLint; #213 types Node 26 contra runtime Node 22; #214 ReactDOM 19 com React 18; #215 tailwind-merge 3 com Tailwind 3. #207 não prova incompatibilidade Lucide/React: o problema demonstrado é o lockfile/Prisma. Reabrir upgrades apenas em PRs novas e coordenadas.
+- Jornada/acesso/schema/autoridade #217–#220 (4 PRs): fechadas sem merge, preservando deltas. #217 remove 58%/CTA mas mantém autoavaliação visível à família. #218 contém resolver de relação persistida e G6 witness, mas precisa de E2E autenticado e tem dependency audit com 38 findings; a rota usa perfil estático. #219 restaura migration com checksum de Production e quatro modelos @@ignore; não executar migration/DDL em Production. #220 usa CAS/hash/transação, mas o self-test é estrutural; faltam testes DB concorrentes, escopo professor→aluno, replay e event read-back.
+
+### As 10 PRs que permanecem abertas — agrupamento por frente
+| Frente | PRs | Situação consolidada |
+|---|---|---|
+| Inventário e governança | #221 | 22 arquivos; 175 ahead / 175 behind; contém 18 frentes e 33 branches órfãs; inclui duplicatas dos seis documentos #42 já preservados na main. Port seletivo, não merge em bloco. |
+| Freeze operacional | #222 | 6 ahead / 175 behind; três workflows SUCCESS; correção necessária porque as rotas manuais comuns ainda não aplicam o freeze da main. Rebase/revalidação prioritários. |
+| Recuperação pedagógica/Portfolio | #223–#226 | #223 é linha consolidada candidata; #224 prompt/contrato não-lossy, #225 G2 e #226 ObservationDebt/self-correction se sobrepõem. Consolidar uma vez e rerodar gates no SHA atual. |
+| Jornada familiar/young learner | #227 | 15 ahead / 175 behind; três workflows SUCCESS; componente data-driven, mas getStudentDashboardState por email não prova relação persistida. Integrar com o resolver de #218 e com projeção atual por studentId. |
+| Audit histórico Firebase | #228 | 6 ahead / 102 behind; três documentos; portar apenas fatos únicos sobre #169/#197. |
+| Segurança do runtime witness | #229 | 13 ahead / 45 behind; sem Actions no head atual; Codex code review sem findings, mas sem CI/Preview; primeira fatia de guard de DB, não cobertura integral Golden. |
+| Isolamento Firebase dashboard | #230 | 15 ahead / 0 behind no snapshot de entrada; 3/3 workflows SUCCESS; Preview rate-limited; remove Firebase Admin/Firestore do dashboard runtime e preserva script de manutenção/dependência. Requer review e integração com autoridade persistida. |
+
+### Reconciliação das 18 frentes históricas identificadas
+1. Portfolio vNext, Awareness e memória longitudinal (#42).
+2. Guardrails pedagógicos: CEFR formal, self-correction e ObservationDebt (#46).
+3. Extração pedagógica não-lossy e preservação de conteúdo source-grounded (#30).
+4. Corpus e proveniência Cláudio (#49/#52): 17/08 recuperado como candidate; 02/03 raw não recuperado; 13/07 raw não recuperado; authority pending.
+5. Candidate/Review/Publication Firewall (#18/#19): migration histórica em Production e quatro tabelas; reconciliar schema sem reviver stack obsoleta.
+6. G6, identidade e autorização conta→aluno (#35–#37 e sucessoras).
+7. Governança e constituição da jornada (#39/#40).
+8. Auditoria de evidência piloto (#20).
+9. Learning Machine, shared runner, retry e coordenação (#59, #61/#64/#67/#68, #87/#89/#91/#93, #104/#105, #108–#111, #206).
+10. Issue #58, gates A/B/C e encerramento operacional (#108–#111).
+11. Autorização one-shot do witness manual (#193), cujo lifecycle completo segue incompleto.
+12. Neon/Prisma/migrations (#194/#219), com hashes/schema a reconciliar read-only.
+13. Privacidade/retenção (#100/#107/#196), política ainda proposta.
+14. Firebase/snapshots/freeze/disponibilidade (#169/#170/#176/#178/#197/#230).
+15. Segurança/dependências (#168/#177/#195 e 15 Dependabot).
+16. Produto, dashboard, jornadas, transcript draft, family editions e missão (#1, #53–#57, #60/#62/#63/#74–#86, #95–#97, #175).
+17. Governança documental/anti-retrabalho: D0–D3, T1–T3, Issue #112, ledger e ponto único.
+18. 33 branches sem PR autoral correspondente; nomes/SHAs inventariados, comparação semântica ainda pendente.
+
+### Correção da recuperação da PR #42
+- Seis documentos originais estão presentes na main sob docs/architecture/provenance/pr-42-2026-09-20/; comparação por blob SHA com a branch #223 confirmou conteúdo idêntico. Não duplicar os arquivos nos caminhos antigos da #221.
+- A alegação anterior de que o componente compartilhado estava neutralizado é incorreta: a main ainda contém w-[58%] e a seção NOW IT’S YOUR TURN; a rota familiar carrega perfil/configuração estáticos e exige apenas sessão.
+- #217 foi fechada sem merge; #218 foi fechada sem merge com resolver de relação persistida mas perfil estático; #227 é data-driven mas usa resolvedor por email. A integração correta combina familyMode sem prompt learner-only, relação persistida e projeção atual autorizada por studentId.
+- #223 contém módulos e guardrails que ainda não estão na main. O head passou 4/4 workflows, mas o relatório de dependências contém 38 findings (15 high, 2 critical, 20 moderate, 1 low); Preview exato não foi verificado.
+- Os 15 critérios Golden Witness continuam parcialmente cobertos; #229 é só a primeira fatia. Awareness persistida e runtime end-to-end não estão provados.
+
+### Limites e próxima sequência
+- Esta é uma análise consolidada de escopo, branches, blobs e checks disponíveis; não declara F0/F1 concluídas para todas as 81 PRs.
+- A cobertura 77/77 de manifestos é cobertura de caminhos, não leitura semântica de 77 patches. As 33 branches órfãs ainda não foram comparadas contra main/entre si.
+- Prioridade: #222 (freeze) → #230 (dashboard data availability) → consolidar #223–#226 → integrar #218/#227 → #229 → portar #221/#228 seletivamente.
+- Nenhuma alteração em Production/Neon, migration, learner data, retry, ingestão, deploy ou freeze foi executada. PIPELINE_AUTOMATION_FROZEN=true permanece.

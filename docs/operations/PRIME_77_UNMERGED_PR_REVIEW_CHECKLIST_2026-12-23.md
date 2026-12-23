@@ -1,6 +1,6 @@
-# PRIME — Checklist individual das 80 PRs não mergeadas
+# PRIME — Checklist individual das 81 PRs não mergeadas
 
-Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependabot). Refresh do inventário vivo em 23/12/2026: as PRs autorais #227, #228 e #229 foram abertas após o snapshot-base, elevando o total para 80 PRs não mergeadas (65 autorais + 15 Dependabot). O caminho do arquivo mantém o identificador histórico do snapshot de 77; o conteúdo e as contagens desta versão refletem 80. Cada PR tem registro próprio. “Analisada” só será marcada após exame de diff, estado atual da main, sobreposições/sucessoras, testes e evidências disponíveis. A comparação main...head é uma fotografia de divergência e não prova isoladamente trabalho exclusivo.
+Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependabot). O refresh posterior incorporou #227–#229 (80 PRs) e, em seguida, a #230, elevando o inventário vivo a 81 PRs não mergeadas (66 autorais + 15 Dependabot). Consulta GitHub de 23/12/2026: 34 abertas e 47 fechadas sem merge. O caminho mantém o identificador histórico do snapshot de 77; conteúdo e contagens refletem 81. Fechada sem merge não significa conteúdo descartado: deltas úteis permanecem rastreáveis. “Analisada” só é final após diff, main, sucessoras, testes e evidências.
 
 ## Critérios por PR
 - [ ] Objetivo e histórico examinados
@@ -71,28 +71,29 @@ Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependa
 | #203 | open | chore(deps): bump actions/setup-node from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_AND_CONSOLIDATION |
 | #204 | open | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_203_AFTER_REBASE |
 | #205 | open | chore(deps): bump the npm-patch-and-minor group with 3 updates | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_PRISMA_CLI_AND_SECURITY_AUDIT_BLOCKERS |
-| #207 | open | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | PENDING | revisão profunda pendente |
-| #208 | open | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | PENDING | revisão profunda pendente |
-| #209 | open | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | PENDING | revisão profunda pendente |
-| #210 | open | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | PENDING | revisão profunda pendente |
-| #211 | open | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | PENDING | revisão profunda pendente |
-| #212 | open | chore(deps): bump next from 15.5.29 to 16.5.3 | PENDING | revisão profunda pendente |
-| #213 | open | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | PENDING | revisão profunda pendente |
-| #214 | open | chore(deps): bump react-dom and @types/react-dom | PENDING | revisão profunda pendente |
-| #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | revisão profunda pendente |
-| #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | revisão profunda pendente |
-| #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | revisão profunda pendente |
-| #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | revisão profunda pendente |
-| #220 | open | fix(authority): make canonical teacher decisions atomic and payload-bound | PENDING | revisão profunda pendente |
-| #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | revisão profunda pendente |
-| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | revisão profunda pendente |
-| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | revisão profunda pendente |
-| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | revisão profunda pendente |
-| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | revisão profunda pendente |
-| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | revisão profunda pendente |
-| #227 | open | PR #42 recovery: make young learner journey data-driven | PENDING | revisão profunda pendente |
-| #228 | open | docs: record PR #169 audit and focused successor | PENDING | revisão profunda pendente |
-| #229 | open | test: execute first PR #42 runtime coverage safety slice | PENDING | revisão profunda pendente |
+| #207 | closed | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; preservar upgrade Lucide e refazer após declarar Prisma CLI 5.22.0 e lockfile coerente; gates exact-head falharam. |
+| #208 | closed | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; lockfile remove Prisma CLI; firebase-admin 14 resolve @firebase/util com Node >=24.12, incompatível com runtime Node 22; reavaliar necessidade com #230. |
+| #209 | closed | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; lockfile remove Prisma CLI; validar getVercelOidcToken em PR nova; Node 22 é compatível com OIDC 6. |
+| #210 | closed | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; TypeScript 7.1 conflita com peer range de @typescript-eslint/parser 8.76 (<6.1) e lockfile remove Prisma CLI. |
+| #211 | closed | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; Prisma 7 exige migração coordenada de CLI/config/schema; CLI ausente, datasource ainda usa url/directUrl e não há prisma.config.ts. |
+| #212 | closed | chore(deps): bump next from 15.5.29 to 16.5.3 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; Next 16 sem migração coordenada de React 18/ESLint Next 15; Prisma CLI removido do lockfile. |
+| #213 | closed | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; tipos Node 26 não correspondem ao runtime declarado Node 22; lockfile remove Prisma CLI. |
+| #214 | closed | chore(deps): bump react-dom and @types/react-dom | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; ReactDOM/types 19 não pareiam com React/@types React 18; lockfile remove Prisma CLI. |
+| #215 | closed | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; tailwind-merge 3.x requer Tailwind 4, enquanto o projeto usa Tailwind 3; manter 2.6.x. |
+| #217 | closed | fix(journey): remove learner-specific content from shared projection | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATELY; o head remove 58% fixo/CTA, mas mantém NOW IT’S YOUR TURN visível à família; preservar delta e integrar com UI data-driven + autorização persistida. |
+| #218 | closed | fix(auth): enforce persisted learner relations on journey routes | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_THIS_HEAD; preservar resolveJourneyAccess/G6 witness; faltam testes dinâmicos de rota/sessão, dependency audit tem 38 findings e a rota ainda lê perfil estático. |
+| #219 | closed | fix(db): reconcile legacy authority schema already present in Production | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_THIS_HEAD; preservar migration de checksum confirmado e quatro modelos @@ignore; rebase/revalidar após dependency remediation; nenhuma escrita Production. |
+| #220 | closed | fix(authority): make canonical teacher decisions atomic and payload-bound | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_THIS_HEAD; preservar CAS/hash/transação; faltam testes DB concorrentes, escopo professor→aluno e read-back de PipelineEvent. |
+| #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | PENDING_SELECTIVE_RECONCILIATION; 175 ahead / 175 behind, 22 arquivos; inclui 18 frentes, 33 branches órfãs e duplicatas de proveniência; portar seletivamente, não mergear pacote. |
+| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | PENDING_REBASE_AND_SAFETY_REVIEW; 6 ahead / 175 behind; três workflows SUCCESS; rotas manuais da main ainda não aplicam freeze; rebase/revalidar. |
+| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | PENDING_CORE_RECOVERY_CONSOLIDATION; 43 ahead / 175 behind; quatro workflows SUCCESS, mas audit tem 38 findings (15 high, 2 critical); seis documentos já estão na main; código/Cláudio ainda não. |
+| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | PENDING_DELTA_ADJUDICATION; 4 ahead / 175 behind; compartilha Teacher Intelligence self-test com #223; campos de contrato equivalentes, prompts diferem; preservar rótulo AI Draft e regra non-lossy. |
+| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | PENDING_SUBSET_CONFIRMATION; 6 ahead / 175 behind; três arquivos G2 têm blobs idênticos a #223; não fazer merge separado. |
+| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | PENDING_SUBSET_CONFIRMATION; 10 ahead / 175 behind; dois módulos de domínio idênticos a #223; self-test #223 contém três assertions CEFR adicionais. |
+| #227 | open | PR #42 recovery: make young learner journey data-driven | PENDING | PENDING_AUTHORIZATION_INTEGRATION; 15 ahead / 175 behind; três workflows SUCCESS; UI data-driven, mas rota resolve por email e não prova relação persistida; combinar com lógica de #218. |
+| #228 | open | docs: record PR #169 audit and focused successor | PENDING | PENDING_DOCUMENTATION_PORT; 6 ahead / 102 behind; três documentos sobre audit #169; portar fatos únicos, não a branch inteira. |
+| #229 | open | test: execute first PR #42 runtime coverage safety slice | PENDING | PENDING_RUNTIME_WITNESS_VALIDATION; 13 ahead / 45 behind; sem Actions no head exato; Codex review sem findings; DB guard self-test local; primeira fatia, não os 15 critérios. |
+| #230 | open | refactor: reconcile Firebase dashboard isolation onto current main | PENDING | 15 ahead / 0 behind no snapshot main@acc5799; 3/3 workflows SUCCESS no head 3105b34; Preview rate-limited; remove Firebase Admin do dashboard runtime, preserva script de manutenção/dependência; ainda exige integração com relação persistida. |
 
 ## Progresso verificável desta rodada
 - #1: diff de 3 arquivos e comparação main...head examinados. Ainda falta validar comportamento/testes atuais; não decidir integração.
@@ -170,7 +171,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - Snapshot-base: 77 PRs (62 autorais + 15 Dependabot). Inventário vivo verificado nesta atualização: **80 PRs não mergeadas** (65 autorais + 15 Dependabot), sendo 49 abertas (34 autorais + 15 Dependabot) e 31 fechadas sem merge (todas autorais).
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **58/80 com decisão técnica final registrada; 22/80 aguardam revisão profunda.** Contagem recalculada a partir das 80 linhas únicas da lista nominal: 58 `REVIEWED_FINAL_DISPOSITION` e 22 sem decisão final. As três novas PRs #227–#229 entram como `PENDING`, sem decisão presumida.
+- **71/81 com decisão técnica final registrada; 10/81 aguardam revisão.** Treze PRs da fila anterior receberam disposição final no GitHub: #207–#215 e #217–#220, todas fechadas sem merge. Permanecem abertas #221–#230; a #230 foi adicionada após o snapshot de 80.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -575,10 +576,22 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 **Destino:** preservar os três bumps como úteis, mas reconstruir o lockfile junto com #195 (OIDC/security overrides e Prisma CLI 5.22.0), manter PostCSS 8.5.35, rerodar npm ci, TypeScript, runtime witnesses e audit até high/critical zero. Não integrar este lockfile atual. Nenhum banco, migration, Production ou learner foi alterado. Próxima PR: #207. A #206 já está CLOSED/MERGED no commit `047bccae41c6c46ff9380873f42e143e7cc4a942` e não integra o inventário não mergeado.
 
 
-## Atualização do inventário vivo — 2026-12-23
+## Atualização do inventário vivo — 2026-12-23, após revisão consolidada
 
-- A checklist-base de 77 PRs foi ampliada com #227, #228 e #229; o total atual é 80 PRs não mergeadas (65 autorais + 15 Dependabot).
-- #206 está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`; não é a próxima PR nem pertence ao conjunto não mergeado.
-- #227 (`189c35c98be1423d2dd0cd8f5eef836411246c22`), #228 (`8d2bcfe3a650c01face470411776d7bbb1efffed`) e #229 (`6f7ba2c6f553c3a9ceba991a964b34db8af981c3`) permanecem OPEN e PENDING para auditoria individual. Nenhuma decisão de merge foi inferida.
-- Progresso atual: 58/80 decisões finais; 22/80 pendentes. Próxima PR ainda não auditada na ordem da checklist: #207 (`4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`).
-- Esta atualização corrige o snapshot de contagem; não declara concluída a auditoria semântica dos patches, das branches órfãs ou da matriz requisito→main→teste→runtime.
+- 81 PRs não mergeadas: 66 autorais + 15 Dependabot; GitHub retorna 34 abertas e 47 fechadas sem merge.
+- 71/81 decisões finais; 10/81 pendentes. A fila pendente atual é #221–#230.
+- Treze decisões finais recentes: #207–#215 e #217–#220. Todas foram encerradas sem merge. O encerramento rejeita os heads avaliados, não elimina a necessidade futura de versões corrigidas ou de portar deltas úteis.
+- #207–#215: a falha comum do lockfile remove o Prisma CLI 5.22.0 enquanto scripts/workflows continuam chamando Prisma. Há incompatibilidades adicionais por PR: Node engine do Firebase Admin 14, peer range do TypeScript 7, migração Prisma 7 incompleta, Next 16 sem alinhamento de React/ESLint, tipos Node 26 em runtime Node 22, ReactDOM 19 com React 18 e tailwind-merge 3 com Tailwind 3. Não reabrir esses heads; qualquer upgrade futuro deve ser uma PR nova com manifest/lockfile e toolchain coerentes.
+- #217–#220: decisões finais sem merge; preservar, respectivamente, o delta de apresentação familiar, o resolver de relação persistida/G6 witness, a migration/schema legado com checksum confirmado e o serviço de decisão docente CAS/hash. Cada delta exige reimplementação/integração e validação no main atual.
+- #221–#230 continuam abertas:
+  - #221 inventário documental, 175 ahead / 175 behind e 22 arquivos; não mergear como pacote. Contém 18 frentes de trabalho, 33 branches sem PR correspondente e manifestos 77/77, mas não auditoria semântica integral.
+  - #222 freeze nas rotas manuais; 6 ahead / 175 behind, três workflows SUCCESS; rebase e revalidação antes de qualquer integração.
+  - #223 linha principal de recuperação #30/#42/#46/#52; 43 ahead / 175 behind; quatro workflows SUCCESS no head, mas relatório de dependências contém 38 findings (15 high, 2 critical, 20 moderate, 1 low) e Preview não verificado.
+  - #224–#226 sobrepõem #223; consolidar campos/prompt/assertions e gates, sem merges paralelos.
+  - #227 UI de jornada data-driven; 15 ahead / 175 behind e três workflows SUCCESS; a rota usa getStudentDashboardState por email, não prova relação persistida AccountLearnerRelation.
+  - #228 documentação do audit #169; 6 ahead / 102 behind; portar fatos úteis, não a branch inteira.
+  - #229 primeira fatia de runtime-witness DB guard; 13 ahead / 45 behind, sem Actions no head exato; Codex review sem findings não substitui CI/runtime.
+  - #230 sucessora limpa da #197, baseada em main@acc5799; 15 ahead / 0 behind nesse snapshot; 3/3 workflows SUCCESS no head 3105b341688821e014526b21be19afeb7708aa43; Preview rate-limited. Remove Firebase Admin/Firestore do dashboard runtime e preserva o script de manutenção e a dependência necessária a ele.
+- #206 permanece CLOSED/MERGED em 047bccae41c6c46ff9380873f42e143e7cc4a942; não pertence ao conjunto não mergeado.
+- Nenhuma das 13 PRs fechadas foi mergeada. Nenhum merge/deploy/Production/Neon write, migration, learner-data write, ingestão, retry ou alteração do freeze foi executado nesta atualização.
+- O estado 71/81 não fecha a auditoria dos 18 workstreams nem das 33 branches órfãs; F0/F1 e a matriz requisito→main→teste→runtime permanecem abertas.

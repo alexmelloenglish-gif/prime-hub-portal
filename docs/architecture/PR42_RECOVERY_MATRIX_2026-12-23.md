@@ -273,3 +273,38 @@ A leitura atual de main confirmou que components/dashboard/student-dashboard-pri
 Follow-ups que continuam abertos no produto: (1) restaurar um sinal visual azul para teacher-validated/portfolio-confirmed sem expor labels internos; (2) completar os testes executáveis dos 15 critérios Golden Witness; (3) materializar/provar lifecycle persistido de Awareness; (4) validar segunda configuração Family Journey com contrato compatível com JourneyPresentationConfig; (5) fechar a verificação de equivalência de trackers/objetivos por lessonId para Eduarda/Louise. Nenhum desses pontos autoriza alterar learner data sem revisão e aprovação próprias.
 
 A #42 recebe decisão técnica final na fila das 77 PRs. Isso não fecha os follow-ups do produto nem certifica runtime/Production. Nenhum merge da branch histórica, learner write, migration ou deploy foi executado.
+
+
+
+## 11. Correção de estado após read-back direto da main — 2026-12-23
+
+Esta seção substitui afirmações anteriores desta matriz que diziam que a jornada compartilhada estava integralmente neutralizada na main. O read-back do código atual contradiz essa conclusão.
+
+### 11.1 Proveniência documental — recuperada
+- Os seis documentos históricos originais estão presentes na main em docs/architecture/provenance/pr-42-2026-09-20/.
+- A comparação por blob SHA entre main e o head atual da PR #223 confirmou igualdade byte a byte para os seis documentos originais. Os arquivos não precisam ser recopiados dos caminhos antigos adicionados pela #221.
+- A branch #221 contém cópias em caminhos antigos; não mesclar esses duplicados. O diretório provenance permanece o caminho estável.
+
+### 11.2 Jornada/UI — recuperação funcional incompleta
+- O componente atual da main, components/dashboard/young-learner-journey-dashboard.tsx (blob 387481e47632439c4af9b815c514b501d29f39ff), ainda contém uma barra de progresso fixa w-[58%] e a seção NOW IT’S YOUR TURN.
+- A rota app/journey/gustavo-5-lessons-7q4m9/page.tsx (blob 130e4d0199a495adcf3f5d09f88c53cb2b78d721) carrega perfil/configuração estáticos e verifica sessão; não chama o resolver de relação persistida.
+- Portanto, a afirmação da seção 10 de que a neutralização do componente já estava na main é excessiva/incorreta. A configuração de apresentação removeu parte da identidade hardcoded do componente compartilhado, mas não removeu a porcentagem fixa nem separou o conteúdo de autoavaliação da visão familiar.
+
+### 11.3 O que as sucessoras realmente resolvem
+- #217 está fechada sem merge. Seu head remove a barra 58% e o CTA, mas mantém o prompt NOW IT’S YOUR TURN renderizado também na visão familiar. Não é recuperação completa.
+- #218 está fechada sem merge. Traz resolveJourneyAccess com relação persistida AccountLearnerRelation/G6, mas a rota ainda usa perfil estático e falta prova dinâmica autenticada de sessão/rota.
+- #227 está aberta. O componente é data-driven e recebe familyMode, mas a rota usa getStudentDashboardState(session.user), que resolve perfil por email/repository/Firestore e não demonstra a relação persistida. O self-test estrutural não substitui prova de autorização.
+- A integração necessária é única: familyMode sem prompt learner-only; relação persistida autorizada; projeção atual recuperada pelo studentId da relação; ausência de fallback silencioso para perfil histórico como se fosse estado atual. #230 remove Firestore do dashboard runtime e distingue current/historical/unavailable, mas não substitui a relação persistida de #218.
+
+### 11.4 Recuperação de código e corpus — branch #223, ainda não main
+- A branch #223 contém módulos que não estão na main: CEFR formal-assessment, ObservationDebt, self-correction e parte da extração pedagógica não-lossy. Também contém arquivos de corpus/proveniência Cláudio.
+- O head #223 está 43 commits ahead / 175 behind; quatro workflows SUCCESS no SHA exato, mas o artifact de auditoria reporta 38 findings (15 high, 2 critical, 20 moderate, 1 low) e Vercel Preview não foi validado. Não fazer merge integral.
+- #224–#226 são sobreposições da mesma linha. #225 compartilha três arquivos G2 por blob SHA com #223; #226 compartilha dois módulos de domínio e tem self-test menor, sem três assertions CEFR existentes em #223; #224 compartilha o Teacher Intelligence self-test, mas o contrato/prompt precisa de reconciliação semântica. Consolidar uma vez.
+- Cláudio: a fonte bruta de 17/08 foi recuperada e reprocessada como candidate; 02/03 raw não recuperado; 13/07 raw não recuperado. O candidate permanece PENDING_TEACHER_AUTHORITY. Nenhuma mutação canônica foi autorizada ou feita.
+- Eduarda e Louise: os JSONs atuais não foram sobrescritos. Preservar sete attendances/seven reports de Eduarda, B1/B2 e quatro lesson IDs de Louise; a equivalência de trackers/objetivos deve continuar por lessonId, sem promover CEFR ou reescrever learner data.
+
+### 11.5 Cobertura e decisão
+- Os 15 critérios Golden Witness permanecem parcialmente cobertos. #229 é a primeira fatia de proteção do banco de runtime witness, ainda sem Actions no SHA atual; não fecha a matriz.
+- Awareness persisted lifecycle e execução end-to-end atual continuam sem prova. Histórico/documentos preservados não equivalem a runtime recuperado.
+- Conclusão corrigida: **documentação histórica #42 recuperada na main; implementação funcional, parte dos contratos/código pedagógico e corpus Cláudio apenas parcialmente recuperados ou ainda em branches abertas.** Não declarar a recuperação total nem fazer merge da #42 histórica em bloco.
+- Nenhum JSON de aluno, Production/Neon, migration, Teacher Authority, deployment ou freeze foi alterado nesta revisão.

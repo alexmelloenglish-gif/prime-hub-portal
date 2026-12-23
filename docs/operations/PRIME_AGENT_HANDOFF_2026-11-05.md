@@ -623,3 +623,17 @@ A atualização de 23/12 confirmou o HEAD da `main` em `6e3529ecc556c73b82e11091
 A PR #206 já foi merged no commit `047bccae41c6c46ff9380873f42e143e7cc4a942`; a próxima revisão pendente é #207. Para o estado corrente, contagem, fila e próxima ação, prevalecem exclusivamente `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` e a checklist `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md`. Este handoff continua sendo registro histórico, não uma fonte operacional concorrente.
 
 Nenhuma alteração de código, merge adicional, deploy, migration, Production/Neon write, ingestão, retry, provisionamento ou alteração de learner data ocorreu nesta atualização. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
+
+
+
+## 2026-12-23 — nota histórica de continuidade após auditoria consolidada
+
+Este handoff continua sendo histórico. Para o estado operacional, prevalecem o ponto único e a checklist em main.
+
+- Inventário vivo lido no GitHub: 81 PRs não mergeadas, 34 abertas e 47 fechadas sem merge.
+- Treze decisões finais novas: #207–#215 e #217–#220, todas fechadas sem merge. Dez PRs continuam abertas: #221–#230. A #230 foi criada depois do snapshot de 80.
+- A recuperação da PR #42 é parcial: seis documentos históricos originais estão preservados em provenance e têm blobs idênticos à origem; a implementação da jornada não está integralmente recuperada. A main ainda tem 58% fixo e o prompt NOW IT’S YOUR TURN; #217/#218 foram fechadas sem merge e #227 ainda precisa de autorização persistida.
+- #223 preserva a linha de recuperação pedagógica, código não-lossy/CEFR/ObservationDebt e artefatos Cláudio que ainda não estão na main; branch stale e com findings de dependências. Não fazer merge em bloco.
+- #230 remove Firebase Admin/Firestore do dashboard runtime em branch baseada na main de entrada e passou 3/3 workflows no head atual; Preview rate-limited e PR ainda Draft.
+- A cobertura 77/77 de manifestos não significa auditoria semântica de todos os patches. As 33 branches sem PR correspondente ainda exigem comparação. Não declarar a recuperação total.
+- Nenhum merge, deploy, Production/Neon write, migration, learner-data write ou unfreeze foi executado. PIPELINE_AUTOMATION_FROZEN=true permanece.

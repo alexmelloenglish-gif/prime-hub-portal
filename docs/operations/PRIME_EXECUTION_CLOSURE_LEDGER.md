@@ -752,3 +752,20 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - 58/80 decisões técnicas finais; 22/80 pendentes. A #205 permanece NÃO MERGEAR no head atual; preservar os bumps úteis e reconstruir o lockfile com #195/Prisma CLI 5.22.0 antes de nova validação.
 - #206 está CLOSED/MERGED em `047bccae41c6c46ff9380873f42e143e7cc4a942`; próxima PR não auditada: #207 (head `4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`).
 - A atualização é documental. Nenhum merge, deploy, Production/Neon write, migration, ingestão, retry, provisionamento, alteração de dados de aluno ou mudança de freeze ocorreu. `PIPELINE_AUTOMATION_FROZEN=true` permanece.
+
+### 2026-12-23 — disposição consolidada da fila 22→10 e correção de recuperação
+
+- GitHub read-back no início da atualização: 81 PRs não mergeadas (34 abertas, 47 fechadas sem merge).
+- Treze PRs receberam disposição final desde a checklist anterior: #207–#215 e #217–#220. Todas estão fechadas sem merge; nenhum desses fechamentos integrou código à main.
+- Restam 10 PRs abertas para resolução: #221–#230. A #230 é nova, criada sobre main@acc5799, e não estava na lista de 80.
+- Dependabot #207–#215: não integrar heads atuais. A falha comum do lockfile remove Prisma CLI 5.22.0; manter toolchain/manifest explícitos e emitir upgrades coordenados em PRs novas.
+- #217–#220: preservar deltas úteis, mas não integrar heads atuais. A UI familiar, o resolver de relação persistida, a migration/schema e a autoridade docente precisam ser reimplementados/reconciliados sobre a main atual com testes dinâmicos.
+- #221: port seletivo do inventário de 18 frentes e 33 branches órfãs; 175 ahead/175 behind, duplicatas de proveniência; não mergear pacote.
+- #222: prioridade de segurança; freeze de rotas manuais ainda não aplicado na main. Rebase e revalidar; não executar nem descongelar.
+- #223–#226: consolidar em uma única linha de recuperação. #225 compartilha três arquivos G2 por blob com #223; #226 compartilha dois módulos de domínio, mas o self-test #223 tem três assertions CEFR extras; #224 compartilha teste Teacher Intelligence, com variação de prompt.
+- #227: combinar familyMode/data-driven com relação persistida de #218 e projeção atual por studentId; o resolvedor atual por email não basta.
+- #228: portar fatos únicos do audit #169, sem merge documental em bloco.
+- #229: primeira fatia de DB guard, ainda sem Actions no SHA atual; não é cobertura completa dos 15 critérios.
+- #230: sucessora limpa da #197; head 3105b341688821e014526b21be19afeb7708aa43, 15 ahead/0 behind na base de entrada, 3/3 workflows SUCCESS; Vercel Preview rate-limited. Remove Firebase Admin/Firestore do dashboard runtime e preserva script de manutenção/dependência. Draft, sem merge.
+- Correção PR #42: os seis documentos históricos estão na main e os blobs conferem com a origem. A UI funcional não está integralmente recuperada: main ainda contém 58% fixo e autoavaliação visível à família. #223 contém código e artefatos que não estão na main; Cláudio permanece candidate-only e fonte bruta de 02/03 e 13/07 segue ausente.
+- Limites: nenhuma alteração de código, merge, deploy, migration, Production/Neon write, learner-data write, retry, ingestão ou alteração do freeze nesta atualização. PIPELINE_AUTOMATION_FROZEN=true permanece.
