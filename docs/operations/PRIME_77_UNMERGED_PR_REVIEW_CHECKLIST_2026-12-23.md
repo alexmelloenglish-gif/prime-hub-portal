@@ -412,3 +412,5 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 - Eduarda: 7 attendances e 7 reports permanecem; os conceitos concept-vs-language, try-first e dashboardExperience da branch não aparecem como registros separados na main. Não descartar sem mapear equivalência.
 - Louise: B1/B2 e quatro lesson IDs permanecem; sourceDocumentIds/sourceHashes estão nos lessonRecords atuais e os gaps antigos aparecem em legacySourceGaps. Ainda mapear progress trackers e objetivos exclusivos.
 - Nenhum JSON foi alterado. A #42 continua pendente; contagem permanece 41 decisões finais / 77 e 36 pendências.
+
+- Refinamento da #42: Eduarda experienceMode substitui dashboardExperience; concept-vs-language e try-first estão semanticamente presentes em objetivo/foco/Geography/nextAction/independent-task-performance. Louise tem correspondências prováveis de trackers; historicalMemory foi remodelado como legacySourceGaps. Falta validar conteúdo e evidência por lessonId; nenhum dado foi alterado.
