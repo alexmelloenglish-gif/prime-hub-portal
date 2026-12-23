@@ -4,10 +4,12 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
+import { assertRuntimeWitnessEnvironment } from './runtime-witness-database-guard.mjs'
 import { buildSharedLearningMachineExecutionOptions } from '../lib/learning-machine/shared-run-contract.ts'
 import { resolveExistingDriveTranscriptDisposition } from '../lib/pipeline/retry-eligibility.ts'
 
 async function main() {
+  assertRuntimeWitnessEnvironment(process.env)
   process.env.GOOGLE_AI_STUDIO_API_KEY = 'retry-state-witness-synthetic-key'
   process.env.PRIME_PIPELINE_MODEL = 'retry-state-witness-deterministic'
   process.env.PRIME_MODEL_PROVIDER_ORDER = 'gemini'
