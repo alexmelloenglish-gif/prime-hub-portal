@@ -558,3 +558,8 @@ Uma atualização anterior atribuiu incorretamente ao proprietário a decisão d
 
 ### 2026-12-23 — complemento de auditoria PR #42
 A reconciliação inicial confirmou que a main tem a versão neutralizada do componente compartilhado via JourneyPresentationConfig; a rota familiar de Gustavo fornece a configuração, enquanto o dashboard privado usa projeção própria. Não cherry-pickar o componente antigo da #42. #217/#227 precisam ser comparadas contra esse contrato já publicado. Os JSONs de Eduarda e Louise diferem materialmente das versões históricas: preservar os trackers exclusivos de Eduarda (concept-vs-language, try-first) até mapear sua equivalência; Louise mantém os quatro lesson IDs, B1/B2, sourceDocumentIds/sourceHashes nos lessonRecords atuais e gaps legados explícitos, mas trackers/objetivos ainda requerem mapeamento. Nenhum dado foi alterado. A #42 permanece sob auditoria; este handoff continua histórico.
+
+### Complemento histórico #42
+
+- Refinamento #42: Eduarda dashboardExperience foi substituído por experienceMode; concept-vs-language está no objetivo/foco/Geography; try-first está no nextAction e independent-task-performance. Louise: trackers fluency/professional-english/precision/lexical-retrieval têm correspondências prováveis em meaningful-fluency/professional-communication/precision/lexical-retrieval; structured-opinion foi movido para prioridade. historicalMemory foi convertido em legacySourceGaps. Ainda falta validar conteúdo/evidência por lessonId; nenhum JSON deve ser sobrescrito.
+A matriz especializada registra as correspondências prováveis e as validações ainda pendentes; não tratar renomeação de campo como prova de equivalência total.
