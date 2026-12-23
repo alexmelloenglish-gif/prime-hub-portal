@@ -1590,3 +1590,9 @@ Leitura do self-test `scripts/pedagogical-guardrails-self-test.mjs` confirmou qu
 - Destino: manter aberta/draft como única candidata de remediação Lot H; não mergear head atual. Head `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`, 5 ahead/230 behind, sem review. Comentário publicado.
 - Diff só package manifests/lock. `npm ci` e quatro workflows exact-head SUCCESS. Artifact `17416261376` confirma audit de produção com 8 moderate, 0 high, 0 critical; npm ci reportou 19 moderate na árvore completa. Declara Prisma CLI 5.22.0 explicitamente, OIDC 4.0.8 e PostCSS 8.5.23, com overrides Lot H.
 - Vercel Preview bloqueado por rate limit da conta (>100 deployments/day), não por erro de build; Preview permanece não validado. Rebase/regen lockfile sobre main atual, repetir quatro workflows, obter Preview e review antes de merge. Não promover 0 vulnerability: permanecem 8 moderate.
+
+
+## 2026-12-23 — auditoria individual da PR #196
+- Destino: manter aberta/draft como candidata a merge após rebase e review; não operacionalizar a política. Head `387b874030bf9a9a2c419f8e104270b862aaf76f`, 8 ahead/230 behind. Comentário publicado.
+- Inventário limitado a git ls-files, padrões de e-mail/Google Docs e output só agregado; explicitamente não é DLP abrangente. Três workflows SUCCESS e Vercel Preview READY. Workflow da main preservado com um step novo.
+- Retenção 12/24 meses, 90 dias áudio, 180 dias eventos é PROPOSTA NÃO APROVADA; nenhum TTL, deletion, anonymization, migration, job ou write. Rebase/review e gates no mesmo SHA antes do merge.
