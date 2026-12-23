@@ -58,7 +58,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #177 | open | security: apply Lot H dependency remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_168_SUPERSEDED_BY_195 |
 | #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
-| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | PENDING | revisão profunda pendente |
+| #193 | open | Reconcile canonical manual witness with durable one-shot authorization | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CONSOLIDATE_WITH_222_AUTH_LIFECYCLE_GAPS |
 | #194 | open | docs: record Neon Production reconciliation — 2026-12-21 | PENDING | revisão profunda pendente |
 | #195 | open | fix(security): apply Lot H remediation to current main | PENDING | revisão profunda pendente |
 | #196 | open | feat(privacy): add bounded data inventory and retention proposal | PENDING | revisão profunda pendente |
@@ -167,7 +167,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 - 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
 - #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **45/77 com decisão técnica final registrada; 32/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 45 `REVIEWED_FINAL_DISPOSITION` e 32 sem decisão final.
+- **46/77 com decisão técnica final registrada; 31/77 aguardam revisão profunda.** Contagem recalculada a partir das 77 linhas únicas da checklist: 46 `REVIEWED_FINAL_DISPOSITION` e 31 sem decisão final.
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -431,3 +431,23 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 
 ## Decisão final da PR #42 — 2026-12-23
 **NÃO MERGEAR A BRANCH HISTÓRICA COMO PACOTE. PRESERVAR E INCORPORAR SELETIVAMENTE.** Os 23 commits/12 caminhos foram inventariados e comparados com a main e sucessoras. Os seis documentos estão preservados no diretório de proveniência; a semântica dos 17 blocos e 15 critérios está mapeada na matriz; a neutralização do componente compartilhado já está na main via JourneyPresentationConfig; os dois perfis de learner não serão sobrescritos e seus conteúdos foram mapeados para estruturas atuais. Os pontos ainda sem prova ficam como follow-ups explícitos: sinal visual azul de confirmação docente; testes executáveis faltantes do Golden Witness; lifecycle persistido de Awareness; prova de segunda configuração Family Journey; validação final da equivalência de trackers/objetivos por lessonId. O estado closed/unmerged do GitHub não foi decisão do usuário. Não houve alteração de dados, merge da branch histórica ou deploy. A #42 passa a contar como PR tecnicamente revisada com destino final, sem significar encerramento das lacunas do produto.
+
+
+## Fechamento da auditoria profunda — PR #193 (2026-12-23)
+
+| PR | Decisão final | Fundamentação |
+|---:|---|---|
+| #193 | NÃO MERGEAR COMO ESTÁ — PRESERVAR O ONE-SHOT E CONSOLIDAR COM O FREEZE DA #222 APÓS CORREÇÕES | Head `72974f525d5cccc9a5fbd30d53ef37c78d9b3388`, 25 commits/11 arquivos, 25 ahead/298 behind main. Quatro workflows exact-head SUCCESS: Golden Runtime Witness, Agent Coordination Bus, Coordination Runtime Witness e Student Dashboard Contract. O Golden Runtime Witness executou em Postgres descartável e passou os cenários de token concorrente, replay, source errado, expiry e janela excessiva; não é witness Production. Comentário Vercel mostra Preview READY, mas não vincula explicitamente esse deployment ao SHA atual; não contar como exact-head Preview confirmado. |
+
+### O que deve ser preservado
+- Token de alta entropia armazenado apenas como SHA-256; consumo atômico por UPDATE condicional; vínculo ao sourceFileId; expiração máxima de 15 minutos verificada no consumo; token consumido antes da aquisição Drive; endpoint exige sessão admin e rejeita cross-origin; não aceita transcript montado pelo caller.
+- A main atual ainda permite as rotas comuns de manual run/retry e ação do inbox apesar de PIPELINE_AUTOMATION_FROZEN=true. #193/#222 fecham esse bypass; o manual one-shot deve permanecer separado e só passar com autorização específica.
+
+### Bloqueios antes de merge
+1. A tabela não tem lifecycle de revogação: faltam revoked_at, revoked_by, motivo e evento de auditoria durável de emissão/revogação/consumo. O requisito de lifecycle completo não está satisfeito.
+2. O consumo verifica apenas authorized_by <> '' e NÃO compara authorized_by com requestedBy. A identidade que aprovou a autorização não fica vinculada à identidade admin que a consome.
+3. A migration não tem CHECK constraints para authorized_by não vazio, authorized_at não futuro ou janela <=15 min. A documentação diz que o banco rejeita esses dados; na realidade, a query de consumo os rejeita. Corrigir a afirmação/documentação e decidir se os invariantes também devem ser constraints.
+4. O token é consumido antes da leitura Drive; qualquer falha de aquisição queima a autorização e exige nova emissão. É seguro contra replay, mas deve ser explícito no procedimento de operação.
+5. A #193 contém os mesmos freeze changes de #222 nos quatro caminhos de manual/retry/UI. Não manter duas cópias concorrentes: consolidar em uma só lane, preservando o endpoint one-shot como exceção explicitamente autorizada e mantendo as rotas ordinárias bloqueadas.
+
+**Destino:** manter #193 sem merge isolado; transportar a autorização one-shot para consolidação com #222 após implementar revogação/audit trail e binding de identidade. Migration continua não aplicada; nenhum token/linha foi provisionado; nenhum source foi executado; nenhuma Teacher Authority foi criada; nenhum merge/deploy/Production write ocorreu. Próxima PR: #194.
