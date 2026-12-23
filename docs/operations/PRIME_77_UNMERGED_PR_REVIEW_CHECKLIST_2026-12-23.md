@@ -79,7 +79,7 @@ Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 P
 | #212 | closed_unmerged | chore(deps): bump next from 15.5.29 to 16.5.3 | CLOSED_NO_MERGE | Next 16 major sem migração coordenada; Prisma CLI removido; exact-head CI/Vercel falham |
 | #213 | closed_unmerged | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | CLOSED_NO_MERGE | Node 26 types vs runtime Node 22; Prisma CLI removido; exact-head gates falham |
 | #214 | closed_unmerged | chore(deps): bump react-dom and @types/react-dom | CLOSED_NO_MERGE | React 18 mantido vs ReactDOM19 peer React19; tipos 18 vs tipos DOM19; Prisma CLI removido; CI falha |
-| #215 | open | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | PENDING | revisão profunda pendente |
+| #215 | closed_unmerged | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | CLOSED_NO_MERGE | tailwind-merge 3 requer Tailwind4; projeto permanece Tailwind3; Prisma CLI removido; CI falha |
 | #217 | open | fix(journey): remove learner-specific content from shared projection | PENDING | revisão profunda pendente |
 | #218 | open | fix(auth): enforce persisted learner relations on journey routes | PENDING | revisão profunda pendente |
 | #219 | open | fix(db): reconcile legacy authority schema already present in Production | PENDING | revisão profunda pendente |
@@ -493,3 +493,9 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - GitHub read-back: closed, merged=false, head 77a7dfc22ddffee9dd34a99e1a46bdf8a0ba7fd9; comentário publicado (ID 7982269268).
 - Razão: ReactDOM 19.3.1 exige React ^19.3.1, mas manifest mantém React 18.3.1; @types/react-dom 19.3.0 exige @types/react ^19.3.0, mas manifest mantém tipos React 18. Lockfile também remove Prisma CLI; os quatro gates exact-head falham e Vercel não passou. Sem review aprovada; branch 1 ahead/194 behind.
 - Próxima PR nominal: #215.
+
+
+### Registro de encerramento operacional — PR #215
+- GitHub read-back: closed, merged=false, head 0802035e99c452d7b44f624373f08089d860a0be; comentário publicado (ID 7982281686).
+- Razão: tailwind-merge 3.7.3 suporta Tailwind CSS 4.0–4.3; projeto permanece em Tailwind CSS 3.4.17, para o qual o mantenedor indica tailwind-merge 2.6.0. Lockfile remove Prisma CLI; quatro gates exact-head falham e Vercel não passou. Sem review aprovada; branch 1 ahead/194 behind.
+- Próxima PR nominal: #216.
