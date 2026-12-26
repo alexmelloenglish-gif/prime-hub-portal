@@ -845,3 +845,18 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 
 #### Gate operacional
 Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deployment/alias/runtime e Neon private read permanecem NOT VERIFIED. Não houve trigger, migration, Production write, learner-data write, OAuth reauthorization, deployment, merge ou unfreeze nesta atualização.
+
+
+### 2026-12-26 — REC-01 implementada localmente / PR #234 aguardando validação
+
+- **Lane/requisito:** REC-01 — correção exclusiva da contagem de Class Reports publicados, originada na PR #176. Os guards de freeze da #176 permanecem tratados pela PR #222 merged; não foram reintroduzidos.
+- **Origem:** PR #176; delta de contagem publicado em `lib/admin-dashboard.ts`. A distinção preservada é `publishedReportCount` live-only versus `student.canonicalReportCount` histórico/snapshot.
+- **Base live:** `main` em `f2c27914483a24a5f797162be5b602b3832a48a1`, commit `docs(ops): clarify final REC-82 main readback reference`.
+- **Destino:** branch `recovery/rec-01-published-count-f2c2791`; commit `69c672b5de0c135ec1323ccf588899cd3a2d9d99`; PR [#234](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/234), base `main`, estado OPEN / DRAFT / UNMERGED.
+- **Implementação:** removido o `Math.max(student.canonicalReportCount ?? 0, publishedReportCount)`; `publishedReportCount` agora vem somente de `ClassReportProjection` com `documentStatus: 'published'`; falha de banco retorna `publishedReportCount: undefined`.
+- **Evidência local:** `scripts/admin-dashboard-published-count-self-test.mjs` criado; `npm run admin-dashboard:published-count:self-test` PASS; `git diff --check` PASS; `package.json` válido.
+- **Evidência ainda pendente:** TypeScript, build, workflows remotos completos, revisão humana e read-back do dashboard/admin. TypeScript/build locais não foram executados porque `node_modules` não estava instalado. Checks da PR #234 foram consultados inicialmente como QUEUED/PENDING (coordination-runtime-witness, read-only production dependency audit, golden-runtime-witness e Student Dashboard Contract); Vercel Preview Comments SUCCESS. Reconsultar antes de qualquer avanço.
+- **Estado:** `IMPLEMENTED / CI_PENDING`; não `CLOSED`, não `MERGED`, não `CI_VERIFIED`, não `PREVIEW_VERIFIED` e não `RUNTIME_VERIFIED`.
+- **Blockers:** checks/revisão/read-back pendentes; não fazer merge automático nem iniciar REC-02 até a validação suficiente da REC-01 ou registro explícito do bloqueio.
+- **Próxima ação:** sincronizar o ponto único e a checklist (este registro), depois reler os checks exatos da #234. Manter `PIPELINE_AUTOMATION_FROZEN=true`; nenhuma rota, fonte real, banco, Neon, Production, trigger, ingestão, retry, migration ou unfreeze foi executado.
+- **Handoff:** `PRIME_AGENT_HANDOFF_2026-11-05.md` foi preservado como documento histórico, conforme a autoridade documental do ponto único; o estado corrente deve ser recuperado deste Ledger, do checklist e do ponto único, sem criar um segundo registro concorrente.

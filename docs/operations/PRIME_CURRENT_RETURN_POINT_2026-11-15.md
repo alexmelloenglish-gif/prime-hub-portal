@@ -1695,3 +1695,35 @@ Read-back dos `check-runs` vinculados aos HEADs atuais consultados:
 4. Não criar PR nova enquanto a fase de reconciliação das 82 PRs estiver em curso, salvo aprovação explícita posterior.
 
 **Main imediatamente antes deste último commit documental do ponto único:** `91352c165f5ede50a1c1bd643922e94163f3a943`. O SHA final da `main` é confirmado pelo read-back GitHub posterior a este commit. A comparação do intervalo desde o baseline `dd6f477...` mostrou somente seis arquivos de documentação alterados; nenhum código de aplicação, PR merge, deploy ou Production proof foi incluído.
+
+
+---
+
+## 2026-12-26 — REC-01 executada / PR #234 em validação
+
+Este checkpoint posterior ao REC-82 registra a execução real da primeira lane. Ele não reescreve os snapshots históricos nem altera a interpretação dos registros anteriores.
+
+### Read-back live
+- `main` live: `f2c27914483a24a5f797162be5b602b3832a48a1` (`docs(ops): clarify final REC-82 main readback reference`). O baseline histórico `dd6f477...` permanece somente nas seções datadas que o registraram.
+- REC-00: baseline de freeze confirmado anteriormente em modo read-only; `PIPELINE_AUTOMATION_FROZEN=true` permanece. Nenhuma rota, fonte real, banco, Neon, Production ou trigger foi invocado.
+- REC-01: origem #176; guards da #222 não foram reaplicados.
+
+### Execução e destino
+- Branch: `recovery/rec-01-published-count-f2c2791`.
+- Commit: `69c672b5de0c135ec1323ccf588899cd3a2d9d99`.
+- PR: [#234](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/234), OPEN / DRAFT / UNMERGED, base `main`.
+- Código: `lib/admin-dashboard.ts` calcula o valor publicado somente a partir de `ClassReportProjection` com `documentStatus: 'published'`; o snapshot `canonicalReportCount` não pode inflar o resultado; erro de banco retorna `publishedReportCount: undefined`.
+- Teste: `scripts/admin-dashboard-published-count-self-test.mjs`; self-test focado e `npm run admin-dashboard:published-count:self-test` PASS; `git diff --check` PASS.
+
+### Limites de prova e decisão
+- TypeScript e build locais: PENDENTES por ausência de `node_modules`.
+- Checks remotos da #234: inicialmente QUEUED/PENDING para coordination-runtime-witness, read-only production dependency audit, golden-runtime-witness e Student Dashboard Contract; Vercel Preview Comments SUCCESS. Reconsulta exata ainda obrigatória.
+- Revisão humana e read-back do dashboard/admin: PENDENTES.
+- **Estado oficial:** `REC-01 = IMPLEMENTED / CI_PENDING`; não `CLOSED`, não `MERGED`, não `CI_VERIFIED` e não `RUNTIME_VERIFIED`.
+
+### Registro operacional único
+- Closure Ledger atualizado com a origem, base, destino, evidências, blockers e próxima ação.
+- Checklist canônica atualizada para REC-00 read-back executado e REC-01 `IMPLEMENTED / CI_PENDING`.
+- `PRIME_AGENT_HANDOFF_2026-11-05.md` permanece preservado como handoff histórico e não é alterado, para não criar uma segunda autoridade corrente; esta decisão está registrada aqui e no Ledger.
+
+**Próxima ação única:** reler os checks exatos da PR #234; somente após validação suficiente, registrar a decisão de avançar ou o bloqueio explícito antes de REC-02. Não fazer merge automático.

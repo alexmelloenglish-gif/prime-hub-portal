@@ -1,10 +1,12 @@
 # PRIME — checklist mestre de execução e preservação das PRs não mergeadas
 
 **Criado:** 2026-12-26  
-**Status:** ACTIVE / execução controlada ainda não iniciada, exceto baseline read-only identificado neste documento  
+**Status:** ACTIVE / REC-00 read-back concluído; REC-01 IMPLEMENTED / CI_PENDING; demais lanes aguardando ordem
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`  
 **Branch operacional:** `main`  
-**SHA da main confirmado no GitHub nesta rodada:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`  
+**SHA da main confirmado no GitHub no baseline histórico:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`
+
+**SHA live consultado para REC-01:** `f2c27914483a24a5f797162be5b602b3832a48a1` (main; commit `docs(ops): clarify final REC-82 main readback reference`)
 **Fonte de estado:** GitHub Pull Requests API, duas páginas de `state=all`, reconciliadas com `merged_at` e a referência `main`; corte em 26/12/2026.  
 **Autoridade documental única:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
 
@@ -211,19 +213,21 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 
 ### REC-01 — Correção exclusiva da contagem de Class Reports (#176)
 
-**Estado:** `MAPPED / PORT_REQUIRED`.  
-**Dependência:** REC-00.  
+**Estado:** `IMPLEMENTED / CI_PENDING`.
+**Dependência:** REC-00 satisfeita em modo read-only; checks completos e revisão ainda pendentes.
 **Origem:** #176; os guards de freeze foram absorvidos separadamente pela merged #222.
+
+**Execução atual:** branch `recovery/rec-01-published-count-f2c2791`; base `main` em `f2c27914483a24a5f797162be5b602b3832a48a1`; commit `69c672b5de0c135ec1323ccf588899cd3a2d9d99`; PR [#234](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/234), OPEN / DRAFT / UNMERGED. O delta foi aplicado sem reintroduzir os guards da #222.
 
 **Conteúdo que não pode se perder:** a distinção entre contagem de Class Reports publicados e quantidade histórica de reports no snapshot do aluno. No main atual, `lib/admin-dashboard.ts` ainda contém `Math.max(student.canonicalReportCount ?? 0, publishedReportCount)` e, em fallback, atribui `student.canonicalReportCount ?? 0` a `publishedReportCount`. Isso pode apresentar contagem snapshot/histórica como se fosse contagem publicada.
 
 **Execução:**
 - [ ] Especificar a semântica: published count deriva somente de Class Reports que satisfaçam o estado published exigido; canonical snapshot count não pode elevar o published count.
-- [ ] Escrever self-test que cubra: published count menor que snapshot count; zero published; erro de banco; null/undefined; múltiplos reports não publicados; published real.
-- [ ] Corrigir somente a função/contrato da contagem, sem reaplicar os guards da #222.
-- [ ] Executar self-test, TypeScript, build e os workflows afetados no SHA final.
-- [ ] Ler o resultado do dashboard/admin e comprovar que zero published não vira count histórico.
-- [ ] Registrar o delta #176 como parcialmente absorvido pela #222 e o count como recuperado apenas quando commit+teste+read-back confirmarem.
+- [x] Escrever self-test que cubra: published count menor que snapshot count; zero published; erro de banco; null/undefined; múltiplos reports não publicados; published real.
+- [x] Corrigir somente a função/contrato da contagem, sem reaplicar os guards da #222.
+- [x] Executar self-test focado no SHA final; [ ] TypeScript/build/workflows afetados — pendentes porque `node_modules` não estava instalado localmente e os checks remotos ainda estavam em andamento/aguardando read-back.
+- [ ] Ler o resultado do dashboard/admin e comprovar que zero published não vira count histórico; pendente de read-back após checks/revisão.
+- [x] Registrar o delta #176 como parcialmente absorvido pela #222 e o count como recuperado no commit+teste local; [ ] read-back do dashboard e checks completos ainda necessários antes de `CLOSED`.
 
 **Não fazer:** merge da #176 antiga como pacote; não reintroduzir guards ou rotas históricas; não alterar contagens armazenadas de aluno.
 
