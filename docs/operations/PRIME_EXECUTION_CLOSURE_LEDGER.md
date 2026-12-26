@@ -827,3 +827,21 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - Do not merge, deploy, execute source ingestion/retry, alter Teacher Authority, write Production/Neon, run migrations or disable the freeze by inference.
 - Use `PRESERVED_NOT_INTEGRATED` when content is safe and mapped but not implemented; it is not equivalent to `CLOSED`.
 - On each material change, record exact PR/head, destination commit/path/blob, checks at exact SHA, runtime/read-back as applicable, blocker and next action; update this Ledger and the single return point.
+
+
+### 2026-12-26 — REC-82 evidências de checks e proteção da main
+
+#### Checks exatos relidos
+- #231 HEAD `117c8359d5e32c86c0b5e199dd523231cef68e1e`: Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract e Vercel Preview Comments — 4/4 SUCCESS. Sem review humano; relação persistida/autorizações dinâmicas e segunda configuração de apresentação continuam sem prova.
+- #232 HEAD `e3448c065cb9cf5387826f8b7ef915b7688bb49c`: Coordination Runtime Witness, Student Dashboard Contract, Golden Runtime Witness e Vercel Preview Comments — 4/4 SUCCESS. Sem review humano ou teste focado para a condição de arquivamento após ingest 2xx; não é prova de source-to-Machine Production.
+- #233 HEAD `c544adb4535b300b882e38c718fd5112bb0c42cc`: Student Dashboard Contract, Coordination Runtime Witness, Golden Runtime Witness e Vercel Preview Comments — 4/4 SUCCESS. Sem review humano; mudança documental, sem runtime change.
+- Todas as três PRs permanecem OPEN/DRAFT/UNMERGED. Os checks pertencem aos SHAs exatamente listados; se qualquer head mudar, repetir a validação.
+
+#### REC-00B — proteção main
+- Issue #112 registra rulesets list vazia e GET branch protection HTTP 403 para a integração. Estado da proteção efetiva da main: **NOT VERIFIED**; não inferir nem “protegida” nem “desprotegida”.
+- Ação do proprietário pendente: habilitar PR-only, pelo menos uma aprovação, dismiss stale approvals, conversation resolution, bloquear force-push e branch deletion, incluindo administradores, sem bypass não autorizado.
+- Depois, reler rulesets e branch protection com acesso autorizado e testar rejeição de direct update. Não configurar required-check names antes de verificar os contextos reais.
+- Esse item é um bloqueio externo e não foi executado nesta atualização.
+
+#### Gate operacional
+Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deployment/alias/runtime e Neon private read permanecem NOT VERIFIED. Não houve trigger, migration, Production write, learner-data write, OAuth reauthorization, deployment, merge ou unfreeze nesta atualização.
