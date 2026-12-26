@@ -1694,4 +1694,4 @@ Read-back dos `check-runs` vinculados aos HEADs atuais consultados:
 3. Prosseguir REC-02–REC-11 na ordem do checklist mestre, registrando destino e prova por delta.
 4. Não criar PR nova enquanto a fase de reconciliação das 82 PRs estiver em curso, salvo aprovação explícita posterior.
 
-**Main após commits documentais desta entrega:** `91352c165f5ede50a1c1bd643922e94163f3a943`. Este SHA contém somente atualizações documentais do controle REC-82; ele não representa alteração de código de aplicação, merge de PR, deploy ou Production proof.
+**Main imediatamente antes deste último commit documental do ponto único:** `91352c165f5ede50a1c1bd643922e94163f3a943`. O SHA final da `main` é confirmado pelo read-back GitHub posterior a este commit. A comparação do intervalo desde o baseline `dd6f477...` mostrou somente seis arquivos de documentação alterados; nenhum código de aplicação, PR merge, deploy ou Production proof foi incluído.
