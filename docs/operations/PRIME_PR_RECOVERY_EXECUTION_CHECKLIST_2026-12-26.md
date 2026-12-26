@@ -660,3 +660,33 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Reconciliar a evidência de proteção da main: 403 significa falta de permissão de leitura, não branch desprotegida; rulesets do repositório retornam lista vazia.
 - [x] Identificar drift real do manifest: CLI Prisma existe no lockfile mas não em package.json; client e CLI resolvidos em 5.22.0.
 - [ ] Validar npm ci / prisma generate / TypeScript / build / audit no SHA final após declaração explícita da CLI.
+
+
+## REC-02 — resultado da validação e próximo passo (26/12/2026)
+
+### PR #236 — resultado no SHA `8b5ae3c57f3da7e76086037ea55dbca6587886e1`
+- `npm ci`: SUCCESS; 591 pacotes adicionados; 592 auditados.
+- `prisma` e `@prisma/client` declarados/resolvidos no lockfile em 5.22.0; a declaração explícita da CLI eliminou o drift do manifest.
+- `coordination-runtime-witness`: SUCCESS.
+- `golden-runtime-witness`: SUCCESS.
+- `Vercel Preview Comments`: SUCCESS.
+- `Student Dashboard Contract`: ainda em execução na última consulta; TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority e Shared Learning Machine gates SUCCESS; Next build em execução. Não classificar job inteiro como sucesso.
+- `Read-only production dependency audit`: FAILURE intencional de gate, não falha técnica de npm. `npm audit --omit=dev` reporta 28 vulnerabilidades de produção: 2 critical, 12 high, 13 moderate, 1 low. `npm ci` auditando dependências totais reportou 38 (1 low, 20 moderate, 15 high, 2 critical), métrica diferente; não misturar os dois escopos.
+- Relatório JSON guardado como artifact `npm-audit-report-51999391943-1` (ID `17931669638`).
+
+### Principais famílias / decisões preliminares
+- Critical: `cross-spawn` (<=7.1.0) e `websocket-driver` (<=0.8.2); correções compatíveis disponíveis via overrides de versões patched.
+- High: `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js`, `zod` e transitivos associados. Auditoria identifica fix major para `@vercel/oidc` 6.0.8 / `firebase-admin` 14.7.0 / Next 16.5.3 em alguns caminhos; não aplicar majors automaticamente.
+- PR #195 contém um conjunto de overrides úteis e `@vercel/oidc` 4.0.8, mas permanece OPEN/DRAFT e sua base é anterior. É fonte de recuperação, não autorização para importar o lockfile completo.
+- PR #205 remove a CLI Prisma do lockfile raiz e altera Sharp/PostCSS/Autoprefixer; não importar lockfile sem reconciliar com package.json.
+- PR #207 atualiza Lucide 0.344.0 para 1.94.0; isolado e sem evidência de compatibilidade funcional suficiente. Manter DO NOT INTEGRATE por ora; reavaliar só com testes de API/ícones.
+- PR #209 atualiza `@vercel/oidc` para 6.0.5, ainda dentro do intervalo vulnerável conforme audit atual (fix indicado 6.0.8); não integra como está.
+- PRs #208, #210–#215 continuam fora da integração em lote; upgrades major exigem análise individual.
+
+### Próxima ação REC-02
+1. Ler artifact/advisories e comparar overrides da #195 com versões fixas atuais.
+2. Criar correção estreita apenas para transitivos com fix compatível e sem major, com lockfile regenerado e teste.
+3. Tratar separadamente `@vercel/oidc` e `firebase-admin` se a correção exigir major; mapear consumidores/API antes de decidir.
+4. Fechar validação #236 (incluindo Next build) e reexecutar os gates no SHA final após sincronização documental.
+
+**Estado:** REC-02 IN PROGRESS; PR #236 OPEN/DRAFT, não merged. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
