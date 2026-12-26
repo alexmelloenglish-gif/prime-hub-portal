@@ -1,7 +1,7 @@
 # PRIME Digital Hub — ponto único de retomada
 
 **Documento-base:** 15 de novembro de 2026  
-**Última atualização operacional:** 23 de dezembro de 2026
+**Última atualização operacional:** 26 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`  
@@ -11,7 +11,7 @@
 
 ## Como usar este documento — porta única de entrada
 
-**Todo agente começa por este arquivo e por nenhum outro.** Não comece pelo handoff, por issue, PR, backlog, relatório Neon ou conversa anterior. Depois de ler este ponto único, siga esta sequência: (1) [registro único de auditoria e fila anti-retrabalho](./PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md), para identificar o item ativo e não repetir trabalho; (2) [índice documental](./PRIME_DOCUMENTATION_INDEX.md), para localizar a fonte especializada correta; (3) [Closure Ledger](./PRIME_EXECUTION_CLOSURE_LEDGER.md), para critérios de prova e encerramento; (4) Issue #112 e ADRs aplicáveis, quando a tarefa afetar aceitação ou arquitetura; (5) documento especializado indicado pela fila. O [handoff de 05/11](./PRIME_AGENT_HANDOFF_2026-11-05.md) é exclusivamente histórico e só deve ser consultado quando a fila ou este ponto único indicar necessidade de contexto histórico — nunca é leitura obrigatória de entrada nem fonte de estado concorrente. **Não refaça trabalho comprovado; não promova para concluído o que está aberto ou não verificado.**
+**Todo agente carrega primeiro o AGENTS.md da raiz e começa operacionalmente por este arquivo.** Não comece pelo handoff, por issue, PR, backlog, relatório Neon ou conversa anterior. Depois de ler este ponto único, siga esta sequência obrigatória: (1) [Política obrigatória de execução, preservação e coordenação de agentes](./PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md); (2) [registro único de auditoria e fila anti-retrabalho](./PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md), para identificar o item ativo e não repetir trabalho; (3) [índice documental](./PRIME_DOCUMENTATION_INDEX.md), para localizar a fonte especializada correta; (4) [Closure Ledger](./PRIME_EXECUTION_CLOSURE_LEDGER.md), para critérios de prova e encerramento; (5) Issue #112 e ADRs aplicáveis, quando a tarefa afetar aceitação ou arquitetura; (6) documento especializado indicado pela fila. O [handoff de 05/11](./PRIME_AGENT_HANDOFF_2026-11-05.md) é exclusivamente histórico e só deve ser consultado quando a fila ou este ponto único indicar necessidade de contexto histórico — nunca é leitura obrigatória de entrada nem fonte de estado concorrente. **Não refaça trabalho comprovado; não promova para concluído o que está aberto ou não verificado.**
 
 ## Estado executivo em uma frase
 
@@ -1815,3 +1815,16 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Conteúdo incorporado:** `lib/admin-dashboard.ts` usa somente `publishedReportCount` derivado de `ClassReportProjection` com `documentStatus: 'published'`; `canonicalReportCount` histórico não eleva a contagem publicada; falha de banco retorna `undefined`. Self-test focado PASS.
 - **Limites preservados:** nenhuma dependência foi atualizada; vulnerabilidades reais do audit permanecem destinadas à REC-02; nenhum banco, Neon, Production, fonte real, trigger, migration, ingestão, retry, learner-data write ou unfreeze foi executado.
 - **Próxima ação ordenada:** REC-02, conforme checklist mestre, iniciando pela reconciliação de Prisma/toolchain/lockfile; não declarar qualquer outra lane concluída por causa deste merge.
+
+
+---
+
+## 2026-12-26 — override live: REC-01 merged e política obrigatória de agentes em publicação isolada
+
+- **HEAD da main na abertura desta frente:** bb809a2650f2f39f364058b2fc8cbb751d6eb2f1, commit documental docs(ops): close REC-01 after PR234 merge. Este SHA é baseline de repositório, não prova de Production.
+- **REC-01:** CLOSED após PR #234 merged em b56c61511163edd35b2bea9a41b84a13050575e3; preservar os limites já registrados no fechamento. REC-02–REC-11 não são concluídas por consequência.
+- **Lacuna de governança identificada:** a main não tinha AGENTS.md, CONTRIBUTING.md nem instruções-ponte para ferramentas. A checklist continha princípios de não perda, mas faltava uma política normativa acessível automaticamente na entrada de cada agente.
+- **Ação em andamento:** branch isolada docs/agent-execution-preservation-policy-2026-12-26, criada a partir do HEAD bb809a. Pacote proposto: política canônica, AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, regra Cursor, CONTRIBUTING.md, referência no README, atualização deste ponto, Closure Ledger, checklist e índice.
+- **Estado desta política:** implementada na branch de trabalho; ainda não efetiva para agentes que operam somente a main até a PR ser revisada e merged. Os arquivos-ponte devem continuar curtos e apontar para uma única política, sem cópias divergentes.
+- **Próxima ação:** concluir commit e read-back, abrir PR para main, validar checks aplicáveis e submeter a política à decisão humana de merge. Não editar a main diretamente.
+- **Regra permanente após adoção:** todo agente deve ler AGENTS.md, o ponto único, esta política, Audit Register, índice, Closure Ledger e checklist da lane antes de agir; toda mudança material deve atualizar ponto único e registros aplicáveis e terminar com commit/blob SHA/read-back.
