@@ -1,7 +1,23 @@
 # PRIME Digital Hub — ponto único de retomada
 
+## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
+
+- **Main:** `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`; permanece sem alterações por esta REC-02.
+- **REC-01:** fechada quanto ao delta da PR #234, merged pelo commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
+- **REC-02:** correções de dependências implementadas e todos os gates passaram no SHA de código `00b928e33e1e92b5f0921477e2409b9c7f16adba`, incluindo audit de produção com zero vulnerabilidades e Next build.
+- **Branch candidata atual:** `recovery/rec-02-prisma-manifest-2026-12-26`; HEAD validado `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`. Todos os checks nesse HEAD estão SUCCESS; os commits de sincronização deste registro são somente documentação, sem alteração de código, manifest ou lockfile. Estado operacional: `CI_VERIFIED / HUMAN_REVIEW_PENDING`.
+- **PR #236:** OPEN / DRAFT / UNMERGED, base main; checks do HEAD `0a3a979` SUCCESS; não houve autorização de merge.
+- **REC-03:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`. PRs #200–#204 são candidatas históricas fechadas sem merge. Os SHAs de release foram conferidos; #200/#202/#204 tiveram checks verdes; #201/#203 passam nos demais gates, mas falham no `Generated portfolio drift gate` por divergência em um único arquivo Family Edition de Gustavo. Nenhum arquivo pedagógico foi sobrescrito.
+- **Próxima ação:** revisão humana da PR #236 e decisão pedagógica sobre a Family Edition gerada antes de formar o lote único de Actions. Não fazer merge nem overwrite sem decisão explícita.
+- **Node/Vercel:** `package.json` declara Node `22.x`; runtime efetivo da Vercel permanece **UNVERIFIED**. A referência antiga a Node `20.x` não foi confirmada nesta reconciliação e não deve ser tratada como fato.
+- **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; a leitura administrativa retornou 403, o que não prova ausência de proteção.
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, deploy ou merge foi executado.
+
+Este snapshot prevalece sobre estados históricos mais abaixo neste documento. Após o read-back final dos checks no HEAD documental, atualizar este bloco e o Ledger se houver mudança material.
+
+
 **Documento-base:** 15 de novembro de 2026  
-**Última atualização operacional:** 23 de dezembro de 2026
+**Última atualização operacional:** 26 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`  
@@ -27,14 +43,14 @@ O PRIME tem uma base de produto publicada, protegida e com melhorias recentes de
 - O build deixou de depender de download remoto de Google Fonts e passou a usar stacks de fontes offline.
 - A recuperação de infraestrutura foi documentada sem registrar secrets.
 
-## Produção atual
+## Snapshot de produção observado em 15/11/2026 (não revalidado nesta reconciliação)
 
 - **Deployment mais recente observado:** `dpl_CxijiWjnj5R8RhCV7L3eNLgN6YeL`.
 - **Commit servido:** `fa2e0282af9d358a8580f5316e619023977de772`.
 - **Estado:** `READY` / Production.
 - **Domínios:** `www.primedigitalhub.com.br` e `primedigitalhub.com.br`.
 - **Projeto Vercel:** `prj_97TXOV8QcAMgFZUbbZ0MaSNjvSXX`.
-- **Observação operacional:** o projeto Vercel informa Node `20.x`, enquanto `package.json` declara `node: 22.x`. Tratar como divergência de ambiente a verificar, não como motivo para alterar imediatamente.
+- **Observação operacional:** `package.json` declara Node `22.x`; o runtime efetivo da Vercel permanece UNVERIFIED. A antiga referência a Node `20.x` não foi revalidada e não deve ser usada como fato.
 
 ### Leituras públicas executadas em 15/11
 
@@ -1786,7 +1802,7 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
   - `Vercel Preview Comments`: SUCCESS.
   - Status combinado `Vercel`: PENDING.
   - Nenhum desses estados IN_PROGRESS/PENDING é tratado como aprovação.
-- **Decisão operacional:** REC-01 permanece `IMPLEMENTED / CI_PENDING`; não `CI_VERIFIED`, não `CLOSED`, não `MERGED`. Não iniciar REC-02 até a leitura dos resultados no HEAD final e a verificação de fechamento da REC-01.
+- **Decisão operacional:** [SUPERSEDED BY 2026-12-26 RECONCILIATION] Este status é histórico e não representa o estado corrente. A PR #234 foi merged; REC-01 está CLOSED. REC-02 pode prosseguir conforme checklist.
 - **Efeito desta sincronização:** este registro será publicado como um novo commit documental na mesma branch da PR #234. Consequentemente, o novo HEAD gerado por esta atualização exigirá novo read-back dos checks; os estados acima pertencem exclusivamente ao HEAD `94c411e` e não serão copiados como se fossem resultados do novo SHA.
 - **Segurança/escopo:** nenhuma dependência, lockfile, dado de aluno, banco, migration, rota de pipeline, freeze, ingestão, retry ou ambiente Production foi alterado ou acionado nesta atualização documental.
 
@@ -1815,3 +1831,88 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Conteúdo incorporado:** `lib/admin-dashboard.ts` usa somente `publishedReportCount` derivado de `ClassReportProjection` com `documentStatus: 'published'`; `canonicalReportCount` histórico não eleva a contagem publicada; falha de banco retorna `undefined`. Self-test focado PASS.
 - **Limites preservados:** nenhuma dependência foi atualizada; vulnerabilidades reais do audit permanecem destinadas à REC-02; nenhum banco, Neon, Production, fonte real, trigger, migration, ingestão, retry, learner-data write ou unfreeze foi executado.
 - **Próxima ação ordenada:** REC-02, conforme checklist mestre, iniciando pela reconciliação de Prisma/toolchain/lockfile; não declarar qualquer outra lane concluída por causa deste merge.
+
+
+## 2026-12-26 — RECONCILIAÇÃO OBRIGATÓRIA DE ESTADO E INÍCIO REC-02
+
+- **HEAD de referência consultado:** `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1` (main).
+- **PR #234:** API GitHub confirma `state=closed`, `merged=true`; merge commit `b56c61511163edd35b2bea9a41b84a13050575e3`. REC-01 está CLOSED. Todos os trechos anteriores que a descrevem como OPEN/DRAFT/CI_PENDING são snapshots históricos superados, não estado atual.
+- **PR #235:** continua OPEN e não merged; a política universal para agentes está na branch/PR, não incorporada à main. Não confundir validação dos checks com merge.
+- **Proteção da main:** leitura de `/branches/main/protection` devolveu HTTP 403 (permissão administrativa indisponível para esta integração); endpoint de rulesets do repositório retornou lista vazia. Portanto, não há evidência suficiente para afirmar que a proteção clássica está desabilitada. Estado de proteção fica **UNVERIFIED / OWNER CHECK REQUIRED**, e não “false”. Não bloquear leituras/alterações isoladas em branch por uma afirmação não comprovada; não alterar configurações administrativas sem autorização/capacidade.
+- **REC-02 — correção confirmada de manifest:** `package.json` declara `@prisma/client: ^5.8.0`, mas não declara a CLI `prisma`; o `package-lock.json` já registra `prisma: ^5.8.0` no bloco raiz e resolve CLI, Client e Engines em `5.22.0`. O schema usa `prisma-client-js`; o script build executa `prisma generate`. Correção mínima: declarar `prisma: ^5.8.0` explicitamente em `dependencies`, mantendo o lockfile existente e o par resolvido 5.22.0. Não há upgrade major nem migration.
+- **Node:** `package.json` declara `22.x`; a divergência histórica com runtime Vercel 20.x continua sem read-back atual de Vercel e deve permanecer UNVERIFIED, não tratada como fato vigente.
+- **Audit:** workflow de push na main consultado para o SHA acima: `Student Dashboard Contract=success`, `Dependency Audit Report=success`. O sucesso do workflow não significa zero vulnerabilidades; o relatório/artifact precisa ser lido por advisory e fix range.
+- **Alterações desta retomada:** branch isolada `recovery/rec-02-prisma-manifest-2026-12-26`; sem alteração em Production, Neon, dados de aluno, migrations, triggers, ingestão, retry ou `PIPELINE_AUTOMATION_FROZEN`.
+- **Próxima ação:** validar o manifest corrigido por `npm ci`, `prisma generate`, TypeScript/build, runtime witnesses e Dependency Audit no SHA final; depois avaliar PRs #195/#205/#207/#209 individualmente. Não integrar upgrades major #208/#210–#215 por lote.
+
+
+## REC-02 — snapshot intermediário de validação (26/12/2026) [SUPERSEDED BY FINAL VALIDATION BELOW]
+
+### PR #236 — resultado no SHA `8b5ae3c57f3da7e76086037ea55dbca6587886e1`
+- `npm ci`: SUCCESS; 591 pacotes adicionados; 592 auditados.
+- `prisma` e `@prisma/client` declarados/resolvidos no lockfile em 5.22.0; a declaração explícita da CLI eliminou o drift do manifest.
+- `coordination-runtime-witness`: SUCCESS.
+- `golden-runtime-witness`: SUCCESS.
+- `Vercel Preview Comments`: SUCCESS.
+- `Student Dashboard Contract`: ainda em execução na última consulta; TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority e Shared Learning Machine gates SUCCESS; Next build em execução. Não classificar job inteiro como sucesso.
+- `Read-only production dependency audit`: FAILURE intencional de gate, não falha técnica de npm. `npm audit --omit=dev` reporta 28 vulnerabilidades de produção: 2 critical, 12 high, 13 moderate, 1 low. `npm ci` auditando dependências totais reportou 38 (1 low, 20 moderate, 15 high, 2 critical), métrica diferente; não misturar os dois escopos.
+- Relatório JSON guardado como artifact `npm-audit-report-51999391943-1` (ID `17931669638`).
+
+### Principais famílias / decisões preliminares
+- Critical: `cross-spawn` (<=7.1.0) e `websocket-driver` (<=0.8.2); correções compatíveis disponíveis via overrides de versões patched.
+- High: `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js`, `zod` e transitivos associados. Auditoria identifica fix major para `@vercel/oidc` 6.0.8 / `firebase-admin` 14.7.0 / Next 16.5.3 em alguns caminhos; não aplicar majors automaticamente.
+- [SUPERSEDED] PR #195 foi posteriormente recuperada como fonte: overrides Lot H, OIDC 4.0.8 e PostCSS 8.5.23 foram reaplicados e validados na PR #236; o head antigo não foi mergeado.
+- PR #205 remove a CLI Prisma do lockfile raiz e altera Sharp/PostCSS/Autoprefixer; não importar lockfile sem reconciliar com package.json.
+- PR #207 atualiza Lucide 0.344.0 para 1.94.0; isolado e sem evidência de compatibilidade funcional suficiente. Manter DO NOT INTEGRATE por ora; reavaliar só com testes de API/ícones.
+- PR #209 atualiza `@vercel/oidc` para 6.0.5, ainda dentro do intervalo vulnerável conforme audit atual (fix indicado 6.0.8); não integra como está.
+- [SUPERSEDED] PR #208 foi recuperada como fonte e validada na PR #236; #210–#215 continuam sem integração em lote e exigem análise individual.
+
+### Próxima ação REC-02
+1. Ler artifact/advisories e comparar overrides da #195 com versões fixas atuais.
+2. Criar correção estreita apenas para transitivos com fix compatível e sem major, com lockfile regenerado e teste.
+3. Tratar separadamente `@vercel/oidc` e `firebase-admin` se a correção exigir major; mapear consumidores/API antes de decidir.
+4. Fechar validação #236 (incluindo Next build) e reexecutar os gates no SHA final após sincronização documental.
+
+**Estado no snapshot:** REC-02 IN PROGRESS; superseded pela validação final registrada abaixo. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+
+
+## REC-02 — validação final, recuperação e ponto de retorno (26/12/2026)
+
+### Estado corrente
+- **SHA exato validado:** `00b928e33e1e92b5f0921477e2409b9c7f16adba`.
+- **Base:** `main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`.
+- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), OPEN / DRAFT / UNMERGED; mergeable=true. Nenhum merge foi executado.
+- **REC-02:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`. A execução técnica está validada; a integração na main depende de revisão/decisão humana.
+
+### Recuperação de PRs históricas
+- **PR #195 — RECOVERED_AS_SOURCE:** os overrides Lot H, `@vercel/oidc` 4.0.8 e PostCSS 8.5.23 foram reaplicados sobre a base atual, com lockfile reconciliado. O head antigo da #195 não foi mergeado.
+- **PR #208 — RECOVERED_AS_SOURCE:** a atualização `firebase-admin` 14.7.0 e sua cadeia Google Cloud foram recuperadas no candidato #236. A antiga classificação de incompatibilidade Node 22 estava errada: o pacote e os principais pacotes Firestore/Storage da árvore declaram Node `>=22`; o runtime declarado do projeto é `22.x`. O head antigo da #208 não foi mergeado.
+- O código atual usa os entry points modulares `firebase-admin/app` e `firebase-admin/firestore`; `lib/firebase-admin.ts` mantém o Firestore congelado e lança em runtime. O script legado `scripts/upsert-student-firestore.mjs` permanece no repositório, mas não foi executado nem autorizado por esta lane.
+- PR #207 (Lucide major), #209 (OIDC 6.0.5), #210–#215 não foram importadas em lote. Suas decisões permanecem individuais; não se presume compatibilidade só por serem bumps Dependabot.
+
+### Alterações confirmadas no candidato
+- Prisma CLI `5.22.0` declarada em `devDependencies`, alinhada a `@prisma/client` e ao lockfile; `prisma generate` executado com sucesso.
+- Recuperados os 13 overrides Lot H da #195, mantendo as versões patched; `@vercel/oidc` 4.0.8 e PostCSS 8.5.23.
+- `firebase-admin` 14.7.0, Firestore 9.4.1, Storage 8.4.0 e Google GAX 6.18.1.
+- Últimos achados moderados eliminados: `semver` 7.8.6 para a faixa major 7; entrada órfã `uuid` 9.0.1 removida do lockfile; `uuid` 11.1.1 exigida por NextAuth preservada.
+- Read-back do manifest/lockfile confirmou as dependências raiz correspondentes e ausência de divergências.
+
+### Auditoria de produção
+- Artifact oficial: `npm-audit-report-52001038283-1`, ID `17932582562`; workflow run `52001038283`.
+- Resultado de `npm audit --omit=dev`: **0 vulnerabilidades** — 0 critical, 0 high, 0 moderate, 0 low.
+- Evolução comprovada: 28 (baseline) → 8 (Lot H) → 2 (Firebase Admin 14.7) → 0 (semver/uuid).
+- A auditoria foi executada no mesmo SHA exato acima; não se transferiu resultado de branches ou heads históricos.
+
+### Gates no SHA exato — todos concluídos
+- `npm ci`: SUCCESS.
+- `Read-only production dependency audit`: SUCCESS; zero vulnerabilidades.
+- `Student Dashboard Contract`: SUCCESS — TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority, Shared Learning Machine e Next build SUCCESS.
+- `coordination-runtime-witness`: SUCCESS — Prisma Client gerado, witness executado e persistido.
+- `golden-runtime-witness`: SUCCESS — baseline e migrations executados apenas em Postgres descartável; migration-state, Golden witness, redaction e retry-state gates SUCCESS.
+- `Vercel Preview Comments`: SUCCESS.
+- `Upsert high/critical dependency issues`: SKIPPED porque o relatório não contém high/critical; isso é o resultado esperado, não falha.
+
+### Limites preservados
+- Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+- As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
+- **Próximo passo:** revisão humana da PR #236. Não marcar REC-02 como merged/closed antes da integração efetiva na main e read-back do merge commit.

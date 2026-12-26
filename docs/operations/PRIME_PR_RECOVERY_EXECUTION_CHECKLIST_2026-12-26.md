@@ -233,45 +233,69 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 
 ### REC-02 — Baseline Prisma, manifest e lockfile (dependências #195, #205, #207–#215)
 
-**Estado:** `BLOCKED / TOOLCHAIN_RECONCILIATION_REQUIRED`.  
-**Origem principal:** #195 e bumps úteis #205/#207/#209; comparar as demais PRs do lote Dependabot individualmente.
+**Estado:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`.  
+**Candidato:** PR #236, código validado em `00b928e33e1e92b5f0921477e2409b9c7f16adba`; HEAD de validação final `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`, OPEN / DRAFT / UNMERGED. Todos os checks no HEAD `0a3a979` estão SUCCESS. Atualizações posteriores são somente documentação, sem alteração de código, manifest ou lockfile.  
+**Fontes recuperadas:** PR #195 (Lot H overrides) e PR #208 (Firebase Admin 14.7.0); os heads históricos não foram mergeados.
 
-**Conteúdo que não pode se perder:** CLI Prisma local e explícito na versão compatível com o client/schema/scripts atuais; lockfile reproduzível; correções de segurança relevantes; compatibilidade entre Node, React/ReactDOM, Next, Tailwind, TypeScript, ESLint e Prisma.
+**Conteúdo preservado e executado:**
+- [x] Manifest e lockfile reconciliados; Prisma CLI 5.22.0 explícita em devDependencies, client 5.22.0 e `prisma generate` PASS.
+- [x] Lot H overrides reaplicados sobre main atual; OIDC 4.0.8 e PostCSS 8.5.23.
+- [x] Firebase Admin 14.7.0 e cadeia Firestore 9.4.1 / Storage 8.4.0 / Google GAX 6.18.1; engines >=22 compatíveis com Node 22 declarado.
+- [x] Corrigidos semver 7.8.6 e entrada órfã uuid 9.0.1; uuid 11.1.1 sob NextAuth preservada.
+- [x] `npm ci`, TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority, Shared Learning Machine, Next build e Vercel Preview Comments: SUCCESS.
+- [x] Coordination Runtime Witness: SUCCESS; Prisma Client gerado e witness persistido.
+- [x] Golden Runtime Witness: SUCCESS; migrations apenas em Postgres descartável, migration-state, redaction e retry-state validados.
+- [x] Dependency Audit de produção no SHA exato: **0 vulnerabilidades** (0 critical/high/moderate/low), artifact `npm-audit-report-52001038283-1`, ID `17932582562`.
 
-**Execução:**
-- [ ] Fazer inventário atual de `package.json`, `package-lock.json`, `prisma/schema.prisma`, scripts, workflows e versões de runtime declaradas/efetivas.
-- [ ] Confirmar por `npm ci` se a árvore reproduz o lockfile; confirmar que `prisma` CLI é dependência instalada (não deixar `npx` baixar Prisma RC).
-- [ ] Fixar a decisão de versão Prisma em par CLI/client e atualizar scripts/config somente se a migração for explicitamente aprovada; não fazer upgrade major por transitividade.
-- [ ] Recuperar overrides/advisories úteis de #195/#205 sem restaurar o lockfile stale.
-- [ ] Avaliar #207 Lucide isoladamente; a falha histórica comum foi CLI/TypeScript, não demonstra por si incompatibilidade com React 18.
-- [ ] Avaliar #209 OIDC isoladamente; testar `getVercelOidcToken`, request context, cache, scopes e token exchange antes de bump.
-- [ ] Rejeitar os heads atuais #208/#210–#215 com seus motivos específicos, preservando a necessidade/alternativa: Firebase Admin 14 exige Node >=24.12 no audit e ameaça manutenção Node22; TypeScript 7 exige peer range/lint alinhado; Prisma 7 exige migração coordenada; Next 16 precisa React/ESLint compatíveis; @types/node 26 desalinha com runtime Node22; ReactDOM 19 não pareia com React18; tailwind-merge 3 não pareia com Tailwind3.
-- [ ] Rodar `npm ci`, Prisma generate, TypeScript, build, todos os runtime witnesses sintéticos e Dependency Audit no SHA final.
-- [ ] Ler o artifact do audit, registrar critical/high/moderate/low e verificar cada advisory relevante no contexto do projeto.
+**Disposições históricas corrigidas:**
+- PR #208 não é incompatível com Node 22: Firebase Admin 14.7.0 e a cadeia Firestore/Storage usada declaram `>=22`. Seu conteúdo útil foi recuperado na #236; o head antigo continua sem merge.
+- PR #207 Lucide major, #209 OIDC 6.0.5 e #210–#215 não foram importadas em lote; permanecem com decisões individuais.
+- PR #195 e #208 são `RECOVERED_AS_SOURCE`, não `MERGED`.
 
-**Critério de saída:** CLI local explicitamente instalada e compatível; lockfile reprodutível; build e testes passam no mesmo SHA; relatório de audit lido; nenhum comando DDL/migration usado.
+**Critério técnico de saída:** ATENDIDO; audit, npm ci, Prisma generate, TypeScript, contratos, Next build e runtime witnesses SUCCESS no HEAD validado `0a3a979`. Revisão humana pendente; merge não autorizado.
 
-**Não fazer:** `prisma db push`, `prisma migrate deploy`, `migrate resolve`, alteração de schema em Production ou upgrade major implícito.
+**Não fazer:** nenhum merge sem decisão humana; nenhum Prisma db push/migrate em Production, DDL, Neon write, alteração de dados de aluno, trigger, retry, ingestão ou unfreeze.
 
 ### REC-03 — Atualização coordenada GitHub Actions (#200–#204)
 
-**Estado:** `MAPPED / CONSOLIDATION_REQUIRED`.  
-**Dependências:** REC-02 e resolução do drift do Family Edition.
+**Estado:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`.  
+**Dependências:** REC-02 (candidato CI_VERIFIED, PR #236 ainda aguarda revisão/merge) e decisão humana sobre o conteúdo Family Edition.  
+**Main permanece intacta.** Nenhuma atualização de Actions foi aplicada ou mergeada.
 
-**Conteúdo que não pode se perder:** melhorias upload-artifact v7 (#200), download-artifact 8.0.2 (#202), checkout v7 (#201), setup-node v7 (#203) e github-script v9 (#204); exact SHA pins e segurança da supply chain.
+#### Matriz de candidatos históricos
 
-**Execução:**
-- [ ] Inventariar cada workflow afetado, matriz de runners, Node instalado pelo workflow versus Node do projeto, outputs/artifacts e permissões.
-- [ ] Não aplicar upgrades isolados em workflows sobrepostos. Preparar um único lote lógico de atualização quando a reconciliação estiver pronta.
-- [ ] Substituir tags mutáveis por SHA completo e comentário de versão revisada para cada action.
-- [ ] Resolver a divergência do generated Family Edition por revisão pedagógica própria. Comparar o diff no arquivo familiar, registrar aprovação/rejeição e não gerar overwrite automático.
-- [ ] Manter o `Generated portfolio drift gate`; não silenciar, remover nem alterar o fixture para forçar green.
-- [ ] Rodar todos os workflows afetados no SHA final, incluindo Student Family Portfolio Supervision, Golden, Coordination, Dependency Audit, Student Dashboard e Agent Coordination Bus.
-- [ ] Ler todos os logs/artifacts relevantes; confirmar que cada run aponta para o SHA final.
-- [ ] Registrar #200/#202/#204 como candidatos técnicos e #201/#203 como bloqueados até resolução do conteúdo familiar, não como merges já realizados.
+| PR | Action | Release SHA conferido | Resultado dos checks no head histórico | Disposição |
+|---|---|---|---|---|
+| #200 | `actions/upload-artifact@v7` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | Student Dashboard, Golden, Coordination e Dependency Audit SUCCESS | Candidato validado; reconstruir em lote e pin SHA em todos os usos |
+| #201 | `actions/checkout@v7` | `3d3c42e5aac5ba805825da76410c181273ba90b1` | Agent Coordination, Coordination, Golden, Student Dashboard e Dependency Audit SUCCESS; Family Supervision FAILURE | Action validada; bloqueada exclusivamente pelo drift Family Edition |
+| #202 | `actions/download-artifact@v8.0.2` | `9000827ccba6bdab643e8b6fd33ac0654aef8333` | Dependency Audit e demais checks presentes SUCCESS | Candidato validado; manter pin SHA |
+| #203 | `actions/setup-node@v7` | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | Agent Coordination, Coordination, Golden, Student Dashboard e Dependency Audit SUCCESS; Family Supervision FAILURE | Action validada; bloqueada exclusivamente pelo drift Family Edition |
+| #204 | `actions/github-script@v9.0.0` | `3a2844b7e9c422d3c10d287c895573f7108da1b3` (tag anotada `v9.0.0` resolve para este commit) | Dependency Audit e demais checks presentes SUCCESS | Candidato validado; manter pin SHA |
 
-**Critério de saída:** um conjunto coerente de actions, pin SHA completo, todos os gates pertinentes verdes no mesmo SHA e drift familiar resolvido independentemente.
+#### Compatibilidade e segurança da supply chain
+- As cinco releases foram conferidas contra os refs oficiais; o SHA do #204 foi conferido por dereferência da tag anotada `v9.0.0`.
+- Todas as cinco actions usam runtime interno `node24`. Os workflows continuam configurando Node `22` para o projeto via `setup-node`; isso não é upgrade do runtime da aplicação.
+- Os logs dos PRs #201/#203 mostram runner hosted `2.338.2`; checkout v7 e setup-node v7 funcionaram nesse runner. Os logs mostram apenas a falha separada do drift gerado.
+- As PRs históricas usam tags mutáveis `@v7` em parte dos workflows de upload/checkout/setup-node. O lote final deve substituir **todos** os usos por SHAs completos, com comentários de versão; não basta pin apenas no `dependency-audit-auto.yml`.
+- O escopo cobre seis workflows: `agent-coordination-bus.yml`, `coordination-runtime-witness.yml`, `dependency-audit-auto.yml`, `golden-runtime-witness.yml`, `student-dashboard-contract.yml` e `student-family-portfolio-supervision.yml`.
 
+#### Divergência Family Edition — evidência e limite
+- A única diferença do gate está em `docs/student-portfolios/family-edition/gustavo-drummond-de-andrade-salgado-family-edition.md`. Em #201 e #203, `npm ci`, regeneração e `Family portfolio supervision gate` passaram; falhou apenas `git diff --exit-code` após regenerar.
+- Fonte: `data/students/carolvdrummond-gmail-com.firestore.json`, com seis class reports (18 Aug a 29 Sep), progress tracker e next action `School-English Revision + One New Past Story` marcados `teacher-validated`. Última alteração da fonte: commit `0ec2cca79afc86d78477f297b97edeca4e354284`, 30 Sep 2026 16:32Z.
+- Saída gerada: último commit `fff280d6f4941249b27d2c5f65b7b95fa92e3e47`, 30 Sep 2026 04:50Z. A saída foi gerada antes da atualização posterior da fonte; o drift é reproduzível e esperado.
+- O diff atualiza resumo, strengths, learning patterns, prioridades, progress tracker, teacher insight da Aula 6 e next action. Não é uma falha de compatibilidade das Actions.
+- A fonte contém seis aulas e campos CEFR A1/A2; isso não autoriza confundir esta Family Edition com a Family Learning Journey separada, cujo escopo anterior foi cinco aulas e linguagem familiar sem rótulos CEFR. Não há evidência recuperada de aprovação do usuário para substituir a versão familiar anterior por este conteúdo regenerado.
+- **Decisão aplicada:** preservar o arquivo gerado atual; não executar novamente o gerador para sobrescrevê-lo; não remover, silenciar ou alterar o drift gate; não modificar o fixture para forçar green. Exigir aprovação pedagógica explícita antes da regeneração.
+
+#### Execução restante
+- [x] Inventário dos seis workflows e ações alteradas.
+- [x] Conferência dos cinco SHAs oficiais e dos runtimes Node24.
+- [x] Leitura dos checks/logs dos cinco PRs e identificação do único gate impeditivo.
+- [ ] Decisão humana sobre a divergência Family Edition; manter a Family Learning Journey separada da edição canônica de seis aulas.
+- [ ] Após aprovação: reconstruir um único lote sobre a main atual, pin SHA completo em todos os usos, regenerar somente o conteúdo aprovado e executar os seis workflows no mesmo SHA.
+- [ ] Ler logs/artifacts e read-back final do SHA; somente então considerar integração.
+
+**Critério de saída:** ainda NÃO atendido. Nenhuma atualização de Actions integrada; bloqueio é pedagógico/editorial, não técnico de runner/action.
 ### REC-04 — Inventário de privacidade/retention (#100, #107, #196)
 
 **Estado:** `PRESERVED_NOT_INTEGRATED / POLICY_REVIEW_REQUIRED`.  
@@ -610,7 +634,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
   - `Vercel Preview Comments`: SUCCESS.
   - Status combinado `Vercel`: PENDING.
   - Nenhum desses estados IN_PROGRESS/PENDING é tratado como aprovação.
-- **Decisão operacional:** REC-01 permanece `IMPLEMENTED / CI_PENDING`; não `CI_VERIFIED`, não `CLOSED`, não `MERGED`. Não iniciar REC-02 até a leitura dos resultados no HEAD final e a verificação de fechamento da REC-01.
+- **Decisão operacional:** [SUPERSEDED BY 2026-12-26 RECONCILIATION] Este status é histórico e não representa o estado corrente. A PR #234 foi merged; REC-01 está CLOSED. REC-02 pode prosseguir conforme checklist.
 - **Efeito desta sincronização:** este registro será publicado como um novo commit documental na mesma branch da PR #234. Consequentemente, o novo HEAD gerado por esta atualização exigirá novo read-back dos checks; os estados acima pertencem exclusivamente ao HEAD `94c411e` e não serão copiados como se fossem resultados do novo SHA.
 - **Segurança/escopo:** nenhuma dependência, lockfile, dado de aluno, banco, migration, rota de pipeline, freeze, ingestão, retry ou ambiente Production foi alterado ou acionado nesta atualização documental.
 
@@ -639,3 +663,96 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - **Conteúdo incorporado:** `lib/admin-dashboard.ts` usa somente `publishedReportCount` derivado de `ClassReportProjection` com `documentStatus: 'published'`; `canonicalReportCount` histórico não eleva a contagem publicada; falha de banco retorna `undefined`. Self-test focado PASS.
 - **Limites preservados:** nenhuma dependência foi atualizada; vulnerabilidades reais do audit permanecem destinadas à REC-02; nenhum banco, Neon, Production, fonte real, trigger, migration, ingestão, retry, learner-data write ou unfreeze foi executado.
 - **Próxima ação ordenada:** REC-02, conforme checklist mestre, iniciando pela reconciliação de Prisma/toolchain/lockfile; não declarar qualquer outra lane concluída por causa deste merge.
+
+
+
+
+## 2026-12-26 — RECONCILIAÇÃO OBRIGATÓRIA DE ESTADO E INÍCIO REC-02
+
+- **HEAD de referência consultado:** `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1` (main).
+- **PR #234:** API GitHub confirma `state=closed`, `merged=true`; merge commit `b56c61511163edd35b2bea9a41b84a13050575e3`. REC-01 está CLOSED. Todos os trechos anteriores que a descrevem como OPEN/DRAFT/CI_PENDING são snapshots históricos superados, não estado atual.
+- **PR #235:** continua OPEN e não merged; a política universal para agentes está na branch/PR, não incorporada à main. Não confundir validação dos checks com merge.
+- **Proteção da main:** leitura de `/branches/main/protection` devolveu HTTP 403 (permissão administrativa indisponível para esta integração); endpoint de rulesets do repositório retornou lista vazia. Portanto, não há evidência suficiente para afirmar que a proteção clássica está desabilitada. Estado de proteção fica **UNVERIFIED / OWNER CHECK REQUIRED**, e não “false”. Não bloquear leituras/alterações isoladas em branch por uma afirmação não comprovada; não alterar configurações administrativas sem autorização/capacidade.
+- **REC-02 — correção confirmada de manifest:** `package.json` declara `@prisma/client: ^5.8.0`, mas não declara a CLI `prisma`; o `package-lock.json` já registra `prisma: ^5.8.0` no bloco raiz e resolve CLI, Client e Engines em `5.22.0`. O schema usa `prisma-client-js`; o script build executa `prisma generate`. Correção mínima: declarar `prisma: ^5.8.0` explicitamente em `dependencies`, mantendo o lockfile existente e o par resolvido 5.22.0. Não há upgrade major nem migration.
+- **Node:** `package.json` declara `22.x`; a divergência histórica com runtime Vercel 20.x continua sem read-back atual de Vercel e deve permanecer UNVERIFIED, não tratada como fato vigente.
+- **Audit:** workflow de push na main consultado para o SHA acima: `Student Dashboard Contract=success`, `Dependency Audit Report=success`. O sucesso do workflow não significa zero vulnerabilidades; o relatório/artifact precisa ser lido por advisory e fix range.
+- **Alterações desta retomada:** branch isolada `recovery/rec-02-prisma-manifest-2026-12-26`; sem alteração em Production, Neon, dados de aluno, migrations, triggers, ingestão, retry ou `PIPELINE_AUTOMATION_FROZEN`.
+- **Próxima ação:** validar o manifest corrigido por `npm ci`, `prisma generate`, TypeScript/build, runtime witnesses e Dependency Audit no SHA final; depois avaliar PRs #195/#205/#207/#209 individualmente. Não integrar upgrades major #208/#210–#215 por lote.
+
+### REC-02 — execução incremental em 26/12
+- [x] Corrigir os registros históricos contraditórios: trechos antigos de REC-01 foram marcados como superados pela confirmação da PR #234 merged.
+- [x] Reconciliar a evidência de proteção da main: 403 significa falta de permissão de leitura, não branch desprotegida; rulesets do repositório retornam lista vazia.
+- [x] Identificar drift real do manifest: CLI Prisma existe no lockfile mas não em package.json; client e CLI resolvidos em 5.22.0.
+- [ ] Validar npm ci / prisma generate / TypeScript / build / audit no SHA final após declaração explícita da CLI.
+
+
+## REC-02 — snapshot intermediário de validação (26/12/2026) [SUPERSEDED BY FINAL VALIDATION BELOW]
+
+### PR #236 — resultado no SHA `8b5ae3c57f3da7e76086037ea55dbca6587886e1`
+- `npm ci`: SUCCESS; 591 pacotes adicionados; 592 auditados.
+- `prisma` e `@prisma/client` declarados/resolvidos no lockfile em 5.22.0; a declaração explícita da CLI eliminou o drift do manifest.
+- `coordination-runtime-witness`: SUCCESS.
+- `golden-runtime-witness`: SUCCESS.
+- `Vercel Preview Comments`: SUCCESS.
+- `Student Dashboard Contract`: ainda em execução na última consulta; TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority e Shared Learning Machine gates SUCCESS; Next build em execução. Não classificar job inteiro como sucesso.
+- `Read-only production dependency audit`: FAILURE intencional de gate, não falha técnica de npm. `npm audit --omit=dev` reporta 28 vulnerabilidades de produção: 2 critical, 12 high, 13 moderate, 1 low. `npm ci` auditando dependências totais reportou 38 (1 low, 20 moderate, 15 high, 2 critical), métrica diferente; não misturar os dois escopos.
+- Relatório JSON guardado como artifact `npm-audit-report-51999391943-1` (ID `17931669638`).
+
+### Principais famílias / decisões preliminares
+- Critical: `cross-spawn` (<=7.1.0) e `websocket-driver` (<=0.8.2); correções compatíveis disponíveis via overrides de versões patched.
+- High: `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js`, `zod` e transitivos associados. Auditoria identifica fix major para `@vercel/oidc` 6.0.8 / `firebase-admin` 14.7.0 / Next 16.5.3 em alguns caminhos; não aplicar majors automaticamente.
+- [SUPERSEDED] PR #195 foi posteriormente recuperada como fonte: overrides Lot H, OIDC 4.0.8 e PostCSS 8.5.23 foram reaplicados e validados na PR #236; o head antigo não foi mergeado.
+- PR #205 remove a CLI Prisma do lockfile raiz e altera Sharp/PostCSS/Autoprefixer; não importar lockfile sem reconciliar com package.json.
+- PR #207 atualiza Lucide 0.344.0 para 1.94.0; isolado e sem evidência de compatibilidade funcional suficiente. Manter DO NOT INTEGRATE por ora; reavaliar só com testes de API/ícones.
+- PR #209 atualiza `@vercel/oidc` para 6.0.5, ainda dentro do intervalo vulnerável conforme audit atual (fix indicado 6.0.8); não integra como está.
+- [SUPERSEDED] PR #208 foi recuperada como fonte e validada na PR #236; #210–#215 continuam sem integração em lote e exigem análise individual.
+
+### Próxima ação REC-02
+1. Ler artifact/advisories e comparar overrides da #195 com versões fixas atuais.
+2. Criar correção estreita apenas para transitivos com fix compatível e sem major, com lockfile regenerado e teste.
+3. Tratar separadamente `@vercel/oidc` e `firebase-admin` se a correção exigir major; mapear consumidores/API antes de decidir.
+4. Fechar validação #236 (incluindo Next build) e reexecutar os gates no SHA final após sincronização documental.
+
+**Estado no snapshot:** REC-02 IN PROGRESS; superseded pela validação final registrada abaixo. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+
+
+## REC-02 — validação final, recuperação e ponto de retorno (26/12/2026)
+
+### Estado corrente
+- **SHA exato validado:** `00b928e33e1e92b5f0921477e2409b9c7f16adba`.
+- **Base:** `main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`.
+- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), OPEN / DRAFT / UNMERGED; mergeable=true. Nenhum merge foi executado.
+- **REC-02:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`. A execução técnica está validada; a integração na main depende de revisão/decisão humana.
+
+### Recuperação de PRs históricas
+- **PR #195 — RECOVERED_AS_SOURCE:** os overrides Lot H, `@vercel/oidc` 4.0.8 e PostCSS 8.5.23 foram reaplicados sobre a base atual, com lockfile reconciliado. O head antigo da #195 não foi mergeado.
+- **PR #208 — RECOVERED_AS_SOURCE:** a atualização `firebase-admin` 14.7.0 e sua cadeia Google Cloud foram recuperadas no candidato #236. A antiga classificação de incompatibilidade Node 22 estava errada: o pacote e os principais pacotes Firestore/Storage da árvore declaram Node `>=22`; o runtime declarado do projeto é `22.x`. O head antigo da #208 não foi mergeado.
+- O código atual usa os entry points modulares `firebase-admin/app` e `firebase-admin/firestore`; `lib/firebase-admin.ts` mantém o Firestore congelado e lança em runtime. O script legado `scripts/upsert-student-firestore.mjs` permanece no repositório, mas não foi executado nem autorizado por esta lane.
+- PR #207 (Lucide major), #209 (OIDC 6.0.5), #210–#215 não foram importadas em lote. Suas decisões permanecem individuais; não se presume compatibilidade só por serem bumps Dependabot.
+
+### Alterações confirmadas no candidato
+- Prisma CLI `5.22.0` declarada em `devDependencies`, alinhada a `@prisma/client` e ao lockfile; `prisma generate` executado com sucesso.
+- Recuperados os 13 overrides Lot H da #195, mantendo as versões patched; `@vercel/oidc` 4.0.8 e PostCSS 8.5.23.
+- `firebase-admin` 14.7.0, Firestore 9.4.1, Storage 8.4.0 e Google GAX 6.18.1.
+- Últimos achados moderados eliminados: `semver` 7.8.6 para a faixa major 7; entrada órfã `uuid` 9.0.1 removida do lockfile; `uuid` 11.1.1 exigida por NextAuth preservada.
+- Read-back do manifest/lockfile confirmou as dependências raiz correspondentes e ausência de divergências.
+
+### Auditoria de produção
+- Artifact oficial: `npm-audit-report-52001038283-1`, ID `17932582562`; workflow run `52001038283`.
+- Resultado de `npm audit --omit=dev`: **0 vulnerabilidades** — 0 critical, 0 high, 0 moderate, 0 low.
+- Evolução comprovada: 28 (baseline) → 8 (Lot H) → 2 (Firebase Admin 14.7) → 0 (semver/uuid).
+- A auditoria foi executada no mesmo SHA exato acima; não se transferiu resultado de branches ou heads históricos.
+
+### Gates no SHA exato — todos concluídos
+- `npm ci`: SUCCESS.
+- `Read-only production dependency audit`: SUCCESS; zero vulnerabilidades.
+- `Student Dashboard Contract`: SUCCESS — TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority, Shared Learning Machine e Next build SUCCESS.
+- `coordination-runtime-witness`: SUCCESS — Prisma Client gerado, witness executado e persistido.
+- `golden-runtime-witness`: SUCCESS — baseline e migrations executados apenas em Postgres descartável; migration-state, Golden witness, redaction e retry-state gates SUCCESS.
+- `Vercel Preview Comments`: SUCCESS.
+- `Upsert high/critical dependency issues`: SKIPPED porque o relatório não contém high/critical; isso é o resultado esperado, não falha.
+
+### Limites preservados
+- Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+- As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
+- **Próximo passo:** revisão humana da PR #236. Não marcar REC-02 como merged/closed antes da integração efetiva na main e read-back do merge commit.
