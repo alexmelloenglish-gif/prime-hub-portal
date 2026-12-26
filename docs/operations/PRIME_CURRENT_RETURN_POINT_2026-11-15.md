@@ -1661,3 +1661,37 @@ Na main SHA `dd6f47761cef904dd4c804a4f3327f4b4881e837` foi confirmado:
 **Registro de closure:** `PRIME_EXECUTION_CLOSURE_LEDGER.md`.  
 **Fila documental:** `PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.  
 **Status atual deve ser recuperado deste ponto único e do checklist mestre, não do handoff histórico ou de snapshots de 23/12.**
+
+
+---
+
+## 2026-12-26 — COMPLEMENTO DE EVIDÊNCIA / CHECKS #231–#233 E REC-00B
+
+Este complemento é posterior à atualização REC-82 acima e prevalece apenas sobre os campos de evidência que atualiza.
+
+### PRs #231–#233 — checks exatos atuais
+Read-back dos `check-runs` vinculados aos HEADs atuais consultados:
+- **#231** — `117c8359d5e32c86c0b5e199dd523231cef68e1e`: 4/4 SUCCESS (Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract, Vercel Preview Comments). Ainda sem review humano; não comprova autorização dinâmica de guardião/aluno por relação persistida nem renderização/teste com segunda configuração.
+- **#232** — `e3448c065cb9cf5387826f8b7ef915b7688bb49c`: 4/4 SUCCESS (Coordination Runtime Witness, Student Dashboard Contract, Golden Runtime Witness, Vercel Preview Comments). Sem review humano e sem teste focado de regressão para a condição 2xx sem Transcript/PipelineRun durável. Não é prova de execução Production.
+- **#233** — `c544adb4535b300b882e38c718fd5112bb0c42cc`: 4/4 SUCCESS (Student Dashboard Contract, Coordination Runtime Witness, Golden Runtime Witness, Vercel Preview Comments). Sem review humano; é mudança documental. Checks anteriores QUEUED/PENDING para esse SHA foram supersedidos pelos resultados SUCCESS acima.
+- As três PRs permanecem OPEN/DRAFT/UNMERGED. A mudança de HEAD exige novo conjunto de checks no novo SHA; não reutilizar sucesso de SHA anterior.
+
+### Issue #112 e autorização operacional
+- Issue #112 foi relida em 26/12 e continua **OPEN**.
+- Gates A/B/C permanecem **BLOCKED / NOT STARTED**.
+- Production deployment/alias/runtime e Neon private project/schema read permanecem **NOT VERIFIED** no checkpoint de acesso atual.
+- Não há autorização para Production trigger, migration, DB/learner/attendance write, OAuth reauthorization, deployment, merge/release ou unfreeze sem autorização explícita específica e gates/evidências.
+
+### REC-00B — proteção de branch
+- Checkpoint de segurança na Issue #112: repository rulesets GET retornou `[]`; branch protection GET retornou HTTP 403 para a integração. Logo, o estado de proteção efetiva da `main` é **NOT VERIFIED**.
+- Ação requerida do proprietário no GitHub: PR-only/direct push block, pelo menos uma aprovação, dismiss de stale approvals, resolução obrigatória de conversas, bloqueio de force-push e branch deletion, aplicado também a administradores; sem bypass não autorizado.
+- Depois da configuração, reler rulesets e branch protection com acesso autorizado e testar que direct update é rejeitado. Não escolher required-check contexts sem antes reler os nomes exatos dos checks.
+- Esta ação externa não foi executada. Não declarar branch protection ativa.
+
+### Sequência a partir deste complemento
+1. O proprietário fecha REC-00B (proteção branch) e mantém Issue #112 como gate, sem executar Machine.
+2. REC-01: isolar a correção de contagem publicada da #176, sem reaplicar os guards da #222.
+3. Prosseguir REC-02–REC-11 na ordem do checklist mestre, registrando destino e prova por delta.
+4. Não criar PR nova enquanto a fase de reconciliação das 82 PRs estiver em curso, salvo aprovação explícita posterior.
+
+**Main após commits documentais desta entrega:** `91352c165f5ede50a1c1bd643922e94163f3a943`. Este SHA contém somente atualizações documentais do controle REC-82; ele não representa alteração de código de aplicação, merge de PR, deploy ou Production proof.
