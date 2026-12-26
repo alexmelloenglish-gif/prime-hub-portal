@@ -595,3 +595,20 @@ A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogad
 - #206 permanece CLOSED/MERGED em 047bccae41c6c46ff9380873f42e143e7cc4a942; não pertence ao conjunto não mergeado.
 - Nenhuma das 13 PRs fechadas foi mergeada. Nenhum merge/deploy/Production/Neon write, migration, learner-data write, ingestão, retry ou alteração do freeze foi executado nesta atualização.
 - O estado 71/81 não fecha a auditoria dos 18 workstreams nem das 33 branches órfãs; F0/F1 e a matriz requisito→main→teste→runtime permanecem abertas.
+
+
+---
+
+## 2026-12-26 — OVERRIDE DE FOTOGRAFIA VIVA / RECUPERAÇÃO SEM PERDA
+
+Esta checklist mantém o nome e os registros históricos do snapshot de 23/12. Não reescrever retroativamente contagens, estados ou decisões daquele dia.
+
+**GitHub read-back em 26/12/2026:** 155 PRs no total; 73 merged; 82 sem merge; destas, 24 OPEN (incluindo drafts) e 58 CLOSED/UNMERGED. Main SHA consultada: `dd6f47761cef904dd4c804a4f3327f4b4881e837`.
+
+As PRs #231, #232 e #233 passaram a integrar o inventário vivo. PRs merged desde a fotografia anterior, incluindo #175, #206 e #222, não pertencem ao conjunto atual de 82. A lista nominal de IDs e a decisão de preservação/ação para cada PR estão em:
+
+`docs/operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+
+**Regra:** esta checklist histórica permanece a prova das análises e decisões anteriores. O novo checklist não apaga nenhuma linha; acrescenta a fila de execução e os itens que surgiram depois do snapshot. Uma PR CLOSED/UNMERGED não autoriza descartar seu conteúdo. Nenhum trabalho é encerrado sem origem, delta, destino, prova e read-back.
+
+**Limite desta atualização:** correção de inventário e navegação documental. Não equivale a auditoria semântica integral de todos os 82 patches, nem a implementação, CI, Preview, Production/runtime, merge ou encerramento dos workstreams. O freeze `PIPELINE_AUTOMATION_FROZEN=true` permanece.
