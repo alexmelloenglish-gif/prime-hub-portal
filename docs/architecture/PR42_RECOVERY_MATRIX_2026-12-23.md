@@ -308,3 +308,17 @@ Esta seção substitui afirmações anteriores desta matriz que diziam que a jor
 - Awareness persisted lifecycle e execução end-to-end atual continuam sem prova. Histórico/documentos preservados não equivalem a runtime recuperado.
 - Conclusão corrigida: **documentação histórica #42 recuperada na main; implementação funcional, parte dos contratos/código pedagógico e corpus Cláudio apenas parcialmente recuperados ou ainda em branches abertas.** Não declarar a recuperação total nem fazer merge da #42 histórica em bloco.
 - Nenhum JSON de aluno, Production/Neon, migration, Teacher Authority, deployment ou freeze foi alterado nesta revisão.
+
+
+## 8. Continuação seletiva — 2026-12-26
+
+A leitura direta do componente em `main` confirmou duas lacunas que a classificação anterior não havia capturado: (a) a configuração `learnerName` era usada na reflexão, mas não na saudação principal, que ainda lia `firstName` diretamente do perfil; (b) a interface exibia uma barra fixa de 58%, sem vínculo demonstrado com uma medida canônica. Portanto, a afirmação anterior de neutralização completa do componente era excessiva.
+
+Correção preparada em branch derivada da `main`, sem reabrir nem fazer merge da PR histórica #42:
+- Branch: `recovery/pr42-journey-presentation-neutrality-2026-12-26`
+- PR draft: [#231](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/231)
+- Componente: saudação agora usa `learnerName`; indicador fixo de 58% removido.
+- Self-test: adicionadas asserções para impedir regressão desses dois pontos.
+- Read-back dos dois arquivos no branch confirmou as alterações e ausência de nomes Gustavo/Carol/Guilherme no componente compartilhado.
+
+**Estado de validação:** read-back textual PASS. O teste Node, TypeScript, build, autorização da rota familiar e renderização com segunda configuração ainda NÃO foram executados nesta etapa. PR #231 permanece draft e não deve ser mergeada até essas verificações. Nenhuma escrita em dados de aluno, migration, Production write, deploy ou mudança de freeze ocorreu.
