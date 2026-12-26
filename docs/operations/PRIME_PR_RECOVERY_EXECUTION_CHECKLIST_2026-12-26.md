@@ -872,3 +872,11 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Rerodar Coordination Runtime Witness, Golden Runtime Witness e Student Dashboard Contract no SHA final exato.
 - [ ] Concluir revisão funcional/Preview; Vercel não validado por rate-limit/acesso.
 - [ ] Manter PR #230 em draft; merge somente após revisão e decisão explícita do proprietário.
+
+## 2026-12-26 — REC-03 CLOSED / PR #238 MERGED
+
+- [x] Merge da PR #238 executado em 26/12/2026 às 20:53:37Z; merge commit `3d80298114da9bfde06616ae1fd839d49bd51634`.
+- [x] Read-back na `main`: blob idêntico ao da PR (`90e46412...`), conteúdo regenerado presente, drift zero, supervision PASS.
+- [x] Workflows de push no merge commit SUCCESS (Student Dashboard Contract, Dependency Audit, pages build). Vercel FAIL apenas por rate-limit de plataforma.
+- [x] REC-03 `CLOSED` (regeneração Family Edition). Actions #200–#204 seguem como trilha separada não executada.
+- [x] Drift gate preservado; `PIPELINE_AUTOMATION_FROZEN=true` intacto; nenhuma escrita Production/Neon.

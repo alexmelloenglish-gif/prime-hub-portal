@@ -1136,3 +1136,8 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - A branch #230 ainda requer sincronização de base e nova execução exata dos gates. Preservar o histórico de heads arquivados; atualizar a PR existente, sem criar outra.
 - Branch API da main retornou protected=false / protection.enabled=false na leitura atual. Não modificar settings sem autorização.
 - Preview Vercel ainda não validado; o check anterior foi rate-limited / acesso à equipe não confirmado.
+
+## 2026-12-26 — REC-03 CLOSED / PR #238 merged
+
+- **Estado:** `CLOSED` (regeneração Family Edition). Merge commit `3d80298114da9bfde06616ae1fd839d49bd51634`; read-back na `main` com blob idêntico (`90e46412ad4b18c91e68c376593fea303fb413a5`), drift zero e supervision PASS; workflows de push no merge commit SUCCESS. Vercel FAIL apenas por rate-limit de plataforma; sem declaração de Preview/Production deployment.
+- **Próxima ação:** nenhuma nesta lane. Actions #200–#204 permanecem trilha separada.
