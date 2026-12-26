@@ -1597,3 +1597,10 @@ Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile re
 - Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
 - A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
 - A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.
+
+
+## Atualização de retomada — 26/12/2026 — PR #42
+
+A recuperação seletiva da apresentação compartilhada foi aberta como PR draft [#231](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/231), branch `recovery/pr42-journey-presentation-neutrality-2026-12-26`, derivada da `main`. Corrige a saudação para usar `JourneyPresentationConfig.learnerName`, remove a barra fixa de 58% sem base canônica e amplia o self-test. A PR histórica #42 continua fechada, sem merge; nenhum conteúdo antigo foi reintegrado em bloco.
+
+Read-back dos dois arquivos no branch: PASS. Execução de Node self-test, TypeScript, build, segunda configuração de renderização e auditoria de autorização familiar: PENDENTE. #231 permanece draft; não mergear antes dessas verificações. Sem alterações em dados de alunos, migrations, Production, deploy ou freeze operacional. Detalhes e evidências: `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`, seção 8.
