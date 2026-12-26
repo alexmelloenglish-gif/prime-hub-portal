@@ -1934,3 +1934,17 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Estado correto:** REC-03 `REGENERATED / CI_VERIFIED / MERGE_PENDING`. Não declarar CLOSED nem Production-deployed até merge + read-back na main.
 - **Limites preservados:** nenhuma escrita em Production/Neon, migration, trigger, retry, ingestão, alteração de fonte de aluno ou de `PIPELINE_AUTOMATION_FROZEN=true`. Drift gate não foi suprimido nem alterado.
 - **Próxima ação:** merge da PR #238 após decisão explícita (gates de CI verdes no SHA exato; Preview Vercel pendente apenas por rate-limit); read-back pós-merge na main e atualização deste ponto único.
+
+
+## 2026-12-26 — REC-03 MERGED / POST-MERGE READ-BACK (20:53:37Z)
+
+- GitHub API confirmou PR #238: state=closed, merged=true, merged_at=2026-12-26T20:53:37Z; merge commit 3d80298114da9bfde06616ae1fd839d49bd51634.
+- HEAD da main lido após o merge: 3d80298114da9bfde06616ae1fd839d49bd51634. Compare da base 5986d635d970f633a6265c6240033816ca5d637b até o merge: 9 commits; arquivos alterados incluem os três registros canônicos e somente a Family Edition de Gustavo.
+- Read-back da Family Edition: arquivo na main tem o mesmo blob SHA 90e46412ad4b18c91e68c376593fea303fb413a5 que o arquivo no head da PR #238; conteúdo idêntico confirmado.
+- CI no head exato da PR #238 (10f770bfa0d29bd69cf09a63c21f28555789ddd4): Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness e Student Family Portfolio Supervision = SUCCESS.
+- Workflows no merge commit / push: Dependency Audit Report = SUCCESS; Student Family Portfolio Supervision = SUCCESS; Student Dashboard Contract ainda IN_PROGRESS na consulta. Não declarar o último como sucesso até novo read-back.
+- Vercel: o check da PR registrou rate-limit de plataforma; nenhum Preview foi validado nesta verificação.
+- Estado REC-03: MERGED / CI_VERIFIED quanto à integração e aos quatro workflows do head da PR. A verificação pós-merge do Student Dashboard Contract permanece pendente até o run de push concluir. Nenhuma alteração em fonte de aluno, Production/Neon, migration, trigger, retry, ingestão ou PIPELINE_AUTOMATION_FROZEN=true.
+- FB-01 / PR #230: continua OPEN / DRAFT / UNMERGED; head d813f502e5a45e5578fee08051a5059d7016126c, base registrada 5986d635d970f633a6265c6240033816ca5d637b, GitHub mergeable=false. A main avançou com REC-03; a comparação confirma que a diferença em relação ao head #230 está restrita aos 9 arquivos de código da #230 (sem alteração concorrente nesses caminhos), mas a branch precisa ser sincronizada com a nova base antes de qualquer merge. Preservar a PR existente; não criar outra.
+- Proteção da main: leitura atual do endpoint de branch retornou protected=false e protection.enabled=false. Isso é evidência atual de ausência de branch protection no endpoint consultado; não alterar configuração administrativa sem autorização.
+- Próxima execução: (1) confirmar conclusão do Student Dashboard Contract no push 52007182190; (2) retomar FB-01, sincronizando a branch #230 com main e reexecutando os três gates no novo SHA; (3) Preview/revisão funcional ainda depende de acesso Vercel. Não mergear #230 sem decisão explícita.
