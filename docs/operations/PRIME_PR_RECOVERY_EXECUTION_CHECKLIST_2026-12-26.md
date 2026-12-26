@@ -1,7 +1,7 @@
 # PRIME — checklist mestre de execução e preservação das PRs não mergeadas
 
 **Criado:** 2026-12-26  
-**Status:** ACTIVE / REC-00 read-back concluído; REC-01 IMPLEMENTED / CI_PENDING; demais lanes aguardando ordem
+**Status:** ACTIVE / REC-00 read-back concluído; REC-01 CLOSED; REC-02 MERGED / CI_VERIFIED; REC-03 MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`  
 **Branch operacional:** `main`  
 **SHA da main confirmado no GitHub no baseline histórico:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`
@@ -234,8 +234,8 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 ### REC-02 — Baseline Prisma, manifest e lockfile (dependências #195, #205, #207–#215)
 
 **Estado:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`.  
-**Candidato:** PR #236, código validado em `00b928e33e1e92b5f0921477e2409b9c7f16adba`; HEAD de validação final `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`, OPEN / DRAFT / UNMERGED. Todos os checks no HEAD `0a3a979` estão SUCCESS. Atualizações posteriores são somente documentação, sem alteração de código, manifest ou lockfile.  
-**Fontes recuperadas:** PR #195 (Lot H overrides) e PR #208 (Firebase Admin 14.7.0); os heads históricos não foram mergeados.
+**Integração:** PR #236 MERGED em 26/12/2026 às 20:19:30Z; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`. Código validado em `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`; commits subsequentes antes do merge eram somente documentação. No merge commit, Dependency Audit Report e Student Dashboard Contract em push concluíram SUCCESS.  
+**Fontes recuperadas:** PR #195 (Lot H overrides) e PR #208 (Firebase Admin 14.7.0); os heads históricos não foram mergeados. A PR #236 integrou as correções recuperadas, mas NÃO removeu Firebase: `firebase-admin@14.7.0` permanece no manifest/lockfile. A remoção do dashboard runtime segue na trilha #230; aposentadoria total exige inventário e decisão arquitetural próprios.
 
 **Conteúdo preservado e executado:**
 - [x] Manifest e lockfile reconciliados; Prisma CLI 5.22.0 explícita em devDependencies, client 5.22.0 e `prisma generate` PASS.
@@ -248,9 +248,9 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 - [x] Dependency Audit de produção no SHA exato: **0 vulnerabilidades** (0 critical/high/moderate/low), artifact `npm-audit-report-52001038283-1`, ID `17932582562`.
 
 **Disposições históricas corrigidas:**
-- PR #208 não é incompatível com Node 22: Firebase Admin 14.7.0 e a cadeia Firestore/Storage usada declaram `>=22`. Seu conteúdo útil foi recuperado na #236; o head antigo continua sem merge.
+- PR #208: Firebase Admin 14.7.0 e a cadeia Firestore/Storage declaram `>=22`, compatível com Node `22.x` declarado no projeto. Seu conteúdo útil foi recuperado na #236; o head antigo continua sem merge. A atualização de segurança não equivale a decisão de manter Firebase definitivamente.
 - PR #207 Lucide major, #209 OIDC 6.0.5 e #210–#215 não foram importadas em lote; permanecem com decisões individuais.
-- PR #195 e #208 são `RECOVERED_AS_SOURCE`, não `MERGED`.
+- PR #195 e #208 são `RECOVERED_AS_SOURCE`, não `MERGED`; PR #236 é a integração que trouxe esses deltas para `main`.
 
 **Critério técnico de saída:** ATENDIDO; audit, npm ci, Prisma generate, TypeScript, contratos, Next build e runtime witnesses SUCCESS no HEAD validado `0a3a979`. Revisão humana pendente; merge não autorizado.
 
@@ -259,7 +259,7 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 ### REC-03 — Atualização coordenada GitHub Actions (#200–#204)
 
 **Estado:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`.  
-**Dependências:** REC-02 (candidato CI_VERIFIED, PR #236 ainda aguarda revisão/merge) e decisão humana sobre o conteúdo Family Edition.  
+**Dependências:** REC-02 agora MERGED / CI_VERIFIED; permanece necessária decisão humana sobre o conteúdo Family Edition.  
 **Main permanece intacta.** Nenhuma atualização de Actions foi aplicada ou mergeada.
 
 #### Matriz de candidatos históricos
@@ -721,8 +721,8 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 ### Estado corrente
 - **SHA exato validado:** `00b928e33e1e92b5f0921477e2409b9c7f16adba`.
 - **Base:** `main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`.
-- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), OPEN / DRAFT / UNMERGED; mergeable=true. Nenhum merge foi executado.
-- **REC-02:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`. A execução técnica está validada; a integração na main depende de revisão/decisão humana.
+- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), MERGED; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`.
+- **REC-02:** `MERGED / CI_VERIFIED`. Integração confirmada na main; não implica deploy Production nem runtime verification.
 
 ### Recuperação de PRs históricas
 - **PR #195 — RECOVERED_AS_SOURCE:** os overrides Lot H, `@vercel/oidc` 4.0.8 e PostCSS 8.5.23 foram reaplicados sobre a base atual, com lockfile reconciliado. O head antigo da #195 não foi mergeado.
@@ -755,4 +755,16 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 ### Limites preservados
 - Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
 - As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
-- **Próximo passo:** revisão humana da PR #236. Não marcar REC-02 como merged/closed antes da integração efetiva na main e read-back do merge commit.
+- **Próximo passo:** REC-03, mantendo bloqueada qualquer regeneração da Family Edition até decisão pedagógica explícita. Firebase permanece no manifest; a remoção é trilha arquitetural separada.
+
+
+## 2026-12-26 — ATUALIZAÇÃO PÓS-MERGE DA PR #236
+
+- [x] Confirmar via GitHub API `state=closed`, `merged=true`, `merged_at=2026-12-26T20:19:30Z`.
+- [x] Registrar merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`, identificado como commit mais recente da branch padrão `main`.
+- [x] Conferir os cinco arquivos da PR: ponto único, Closure Ledger, checklist, `package.json` e `package-lock.json`.
+- [x] Conferir no merge commit os workflows de push `Dependency Audit Report` e `Student Dashboard Contract`: ambos SUCCESS.
+- [x] Preservar a prova do SHA de código `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`: npm ci, TypeScript, contratos, Canonical strict, G6, Shared Learning Machine, Next build, Coordination/Golden Runtime Witness, Preview e Dependency Audit SUCCESS; audit de produção com zero vulnerabilidades.
+- [x] Atualizar a classificação da REC-02 para `MERGED / CI_VERIFIED`; não promover para Production-deployed ou runtime-verified.
+- [x] Registrar explicitamente que Firebase NÃO foi removido: `firebase-admin@14.7.0` permanece em `package.json` e `package-lock.json`. A remoção do dashboard runtime é sucessora #230; aposentadoria total do Firebase permanece como trabalho arquitetural separado, sem execução automática.
+- [ ] REC-03: resolver revisão pedagógica da Family Edition antes de regenerar; não sobrescrever conteúdo de aluno nem suprimir o drift gate.
