@@ -820,3 +820,15 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Reapply the 9 code files on latest main `10a54b7e5ed4e0b6ffa83f26d49842ce1e621b57`, preserve head `f4e5420`, and update existing PR #230 with force-with-lease.
 - [ ] Rerun Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract on final head.
 - [ ] Keep PR draft; no merge until Preview/functional review and separate owner approval.
+
+
+## 2026-12-26 — FB-01 / FINAL BASE AND CI CLOSURE
+
+- [x] Final base `5986d635d970f633a6265c6240033816ca5d637b` synchronized; final head `d813f502e5a45e5578fee08051a5059d7016126c`.
+- [x] Exact-head Coordination Runtime Witness SUCCESS (`52005143573`).
+- [x] Exact-head Golden Runtime Witness SUCCESS (`52005143524`).
+- [x] Exact-head Student Dashboard Contract SUCCESS (`52005143546`), including TypeScript, Student Dashboard v1.0, Learning Data Availability self-test, Canonical strict, G6, Shared Learning Machine and Next build gates.
+- [x] Previous candidate heads archived; no new PR created; existing PR #230 updated in place.
+- [ ] Preview/functional review after owner approves Vercel team-access consent; current deployment lookup 403, no Preview/Production claim.
+- [ ] Merge PR #230 only after Preview/functional review and separate explicit owner approval.
+- [ ] Retire Firebase SDK only after manual maintenance script is replaced or formally retired.
