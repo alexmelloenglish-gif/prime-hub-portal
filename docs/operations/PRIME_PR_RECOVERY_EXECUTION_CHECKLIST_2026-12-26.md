@@ -16,9 +16,9 @@
 
 ## 1. Fotografia viva e reconciliação do inventário
 
-A consulta ao GitHub retornou **155 PRs no total**, das quais **73 merged** e **82 sem merge**. As 82 sem merge estão distribuídas em:
+A consulta ao GitHub retornou **155 PRs no total**, das quais **74 merged** e **81 sem merge** após a integração da PR #236. As 81 sem merge estão distribuídas em:
 
-- **24 OPEN** (incluindo drafts).
+- **23 OPEN** (incluindo drafts).
 - **58 CLOSED / UNMERGED**.
 - **0** tratadas como descartadas por estarem fechadas. O fechamento da PR não prova que seu conteúdo foi perdido, integrado ou desnecessário.
 
@@ -86,7 +86,7 @@ A checklist histórica `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` per
 | #204 | CLOSED / UNMERGED | Candidata de github-script v9; consolidar com #200–#203, rebase, SHA pin e validar script atual/permissões/outputs. |
 | #205 | CLOSED / UNMERGED | Não integrar head. Preservar bumps úteis de sharp/autoprefixer/PostCSS; reconstruir lockfile junto com CLI Prisma estável e validações de dependência/TypeScript. |
 | #207 | CLOSED / UNMERGED | Não integrar head. Preservar a intenção de upgrade Lucide para uma revisão isolada futura; falha observada era Prisma CLI/TypeScript e não prova incompatibilidade Lucide–React 18. |
-| #208 | CLOSED / UNMERGED | Não integrar head. Firebase Admin 14 traz requisito Node 24.12 observado no audit, enquanto runtime declarado pelo projeto era Node 22; dependência continua necessária ao script de manutenção até aposentadoria autorizada. |
+| #208 | CLOSED / UNMERGED | Não integrar head histórico. Seu delta Firebase Admin 14.7.0 foi recuperado como fonte na #236; engines >=22 são compatíveis com Node 22.x declarado. A dependência permanece necessária ao script manual de manutenção até aposentadoria autorizada. |
 | #209 | CLOSED / UNMERGED | Não integrar head. Preservar candidato OIDC 6 para PR isolada após Prisma/lockfile; validar getVercelOidcToken, contexto, cache, scopes e token exchange. |
 | #210 | CLOSED / UNMERGED | Não integrar head. TypeScript 7 conflita com peer range então observado de @typescript-eslint/parser; exige upgrade coordenado de lint/toolchain. |
 | #211 | CLOSED / UNMERGED | Não integrar head. Prisma 7 exige migração coordenada de CLI, config, schema e scripts; não misturar com correção de lockfile nem executar migration. |
@@ -770,7 +770,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] REC-03: resolver revisão pedagógica da Family Edition antes de regenerar; não sobrescrever conteúdo de aluno nem suprimir o drift gate.
 
 
-## 2026-12-26 — REC-04 / STATUS DA REMOÇÃO FIREBASE DO DASHBOARD
+## 2026-12-26 — FB-01 / STATUS DA REMOÇÃO FIREBASE DO DASHBOARD
 
 - [x] Confirmar que PR #236 NÃO removeu Firebase; `firebase-admin@14.7.0` está presente no `package.json` e `package-lock.json`.
 - [x] Ler o código da main: `lib/student-data.ts` ainda importa `firebase-admin/firestore` e `@/lib/firebase-admin`, e contém o caminho de consulta Firestore. A remoção do runtime dashboard não está integrada.
