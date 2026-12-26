@@ -768,3 +768,15 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Atualizar a classificação da REC-02 para `MERGED / CI_VERIFIED`; não promover para Production-deployed ou runtime-verified.
 - [x] Registrar explicitamente que Firebase NÃO foi removido: `firebase-admin@14.7.0` permanece em `package.json` e `package-lock.json`. A remoção do dashboard runtime é sucessora #230; aposentadoria total do Firebase permanece como trabalho arquitetural separado, sem execução automática.
 - [ ] REC-03: resolver revisão pedagógica da Family Edition antes de regenerar; não sobrescrever conteúdo de aluno nem suprimir o drift gate.
+
+
+## 2026-12-26 — REC-04 / STATUS DA REMOÇÃO FIREBASE DO DASHBOARD
+
+- [x] Confirmar que PR #236 NÃO removeu Firebase; `firebase-admin@14.7.0` está presente no `package.json` e `package-lock.json`.
+- [x] Ler o código da main: `lib/student-data.ts` ainda importa `firebase-admin/firestore` e `@/lib/firebase-admin`, e contém o caminho de consulta Firestore. A remoção do runtime dashboard não está integrada.
+- [x] Ler a PR #230: escopo inclui retirar Firestore do caminho do dashboard, remover o adaptador desativado, manter diagnóstico HTTP 410 e adicionar estados current/historical/unavailable + self-test.
+- [x] Confirmar que #230 preserva `firebase-admin` e `scripts/upsert-student-firestore.mjs` para script manual de manutenção. Não tratar remoção do dashboard como aposentadoria integral do SDK/serviço.
+- [x] Read-back do head #230 `3105b341688821e014526b21be19afeb7708aa43`: Coordination Runtime Witness, Golden Runtime Witness e Student Dashboard Contract SUCCESS.
+- [ ] Reconciliar/rebasear #230 sobre a main pós-#236. Base atual da PR ainda é `acc5799ad9676ca42fd0fd92477e9b3be1258a94`; mergeable=false.
+- [ ] Rerodar todos os gates no SHA reconciliado e revisar Preview. Não usar checks do head antigo como prova do novo.
+- [ ] Só depois da integração do dashboard runtime, avaliar aposentadoria do SDK/script manual e eventual remoção total de Firebase, com inventário de consumidores e substituto aprovado.
