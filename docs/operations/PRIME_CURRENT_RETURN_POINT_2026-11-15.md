@@ -2,19 +2,18 @@
 
 ## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
 
-- **Main:** `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`; permanece sem alterações por esta REC-02.
-- **REC-01:** fechada quanto ao delta da PR #234, merged pelo commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
-- **REC-02:** correções de dependências implementadas e todos os gates passaram no SHA de código `00b928e33e1e92b5f0921477e2409b9c7f16adba`, incluindo audit de produção com zero vulnerabilidades e Next build.
-- **Branch candidata atual:** `recovery/rec-02-prisma-manifest-2026-12-26`; HEAD validado `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`. Todos os checks nesse HEAD estão SUCCESS; os commits de sincronização deste registro são somente documentação, sem alteração de código, manifest ou lockfile. Estado operacional: `CI_VERIFIED / HUMAN_REVIEW_PENDING`.
-- **PR #236:** OPEN / DRAFT / UNMERGED, base main; checks do HEAD `0a3a979` SUCCESS; não houve autorização de merge.
-- **REC-03:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`. PRs #200–#204 são candidatas históricas fechadas sem merge. Os SHAs de release foram conferidos; #200/#202/#204 tiveram checks verdes; #201/#203 passam nos demais gates, mas falham no `Generated portfolio drift gate` por divergência em um único arquivo Family Edition de Gustavo. Nenhum arquivo pedagógico foi sobrescrito.
-- **Próxima ação:** revisão humana da PR #236 e decisão pedagógica sobre a Family Edition gerada antes de formar o lote único de Actions. Não fazer merge nem overwrite sem decisão explícita.
-- **Node/Vercel:** `package.json` declara Node `22.x`; runtime efetivo da Vercel permanece **UNVERIFIED**. A referência antiga a Node `20.x` não foi confirmada nesta reconciliação e não deve ser tratada como fato.
-- **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; a leitura administrativa retornou 403, o que não prova ausência de proteção.
-- `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, deploy ou merge foi executado.
+- **Main:** `938fb17ec2be25fc769d9dcf206670abb4df7f90` — merge commit da PR #236, confirmado como HEAD mais recente da branch padrão `main` na consulta GitHub.
+- **REC-01:** fechada quanto ao delta da PR #234; merge commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
+- **REC-02:** **MERGED / CI_VERIFIED**. PR #236 merged em 26/12/2026 às 20:19:30Z; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`. O HEAD de código validado antes do merge foi `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`; commits posteriores na branch eram documentais. No merge commit, os workflows de push `Dependency Audit Report` e `Student Dashboard Contract` concluíram SUCCESS. Os witnesses Coordination e Golden Runtime, npm ci, TypeScript e Next build passaram no SHA de código validado. Auditoria `npm audit --omit=dev`: zero vulnerabilidades.
+- **Escopo REC-02:** Prisma CLI 5.22.0 declarada; overrides Lot H, `@vercel/oidc` 4.0.8, PostCSS 8.5.23, Firebase Admin 14.7.0 e cadeia Google Cloud reconciliados. Nenhuma migration/alteração de schema, aplicação, dado de aluno ou Production write foi executada.
+- **Firebase — decisão pendente, não removido:** `firebase-admin@14.7.0` permanece em `package.json` e `package-lock.json`; o merge da #236 atualizou/reconciliou a dependência, não a removeu. A remoção do Firebase do runtime do dashboard continua como linha arquitetural separada (PRs históricas #169/#197 e sucessora #230), e a aposentadoria total exige inventário de consumidores, substitutos, scripts de manutenção e plano de desligamento. Não inferir cancelamento da decisão de remoção nem executar remoção sem reconciliação arquitetural.
+- **REC-03:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`. PRs #200–#204 são candidatas históricas fechadas sem merge. SHAs de release conferidos; #200/#202/#204 tiveram checks verdes; #201/#203 falham somente no `Generated portfolio drift gate` por divergência na Family Edition de Gustavo. Nenhum conteúdo pedagógico foi sobrescrito.
+- **Próxima ação:** continuar REC-03 sem sobrescrever a Family Edition; aguardar decisão pedagógica explícita antes de regeneração. Em paralelo, manter a remoção Firebase como item arquitetural separado e mapear consumidores atuais sem executar writes.
+- **Node/Vercel:** `package.json` declara Node `22.x`; runtime efetivo da Vercel permanece **UNVERIFIED**.
+- **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; leitura administrativa retornou 403, o que não prova ausência de proteção.
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, unfreeze ou deploy foi executado nesta reconciliação.
 
-Este snapshot prevalece sobre estados históricos mais abaixo neste documento. Após o read-back final dos checks no HEAD documental, atualizar este bloco e o Ledger se houver mudança material.
-
+Este snapshot prevalece sobre estados históricos mais abaixo neste documento. Os registros antigos de REC-02 que dizem OPEN/DRAFT/UNMERGED são snapshots superados pela confirmação da PR #236 merged.
 
 **Documento-base:** 15 de novembro de 2026  
 **Última atualização operacional:** 26 de dezembro de 2026
@@ -1881,8 +1880,8 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 ### Estado corrente
 - **SHA exato validado:** `00b928e33e1e92b5f0921477e2409b9c7f16adba`.
 - **Base:** `main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`.
-- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), OPEN / DRAFT / UNMERGED; mergeable=true. Nenhum merge foi executado.
-- **REC-02:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`. A execução técnica está validada; a integração na main depende de revisão/decisão humana.
+- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), MERGED em 26/12/2026 às 20:19:30Z; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`.
+- **REC-02:** `MERGED / CI_VERIFIED`; integração confirmada na `main`. Não confundir merge com deploy Production ou runtime verification.
 
 ### Recuperação de PRs históricas
 - **PR #195 — RECOVERED_AS_SOURCE:** os overrides Lot H, `@vercel/oidc` 4.0.8 e PostCSS 8.5.23 foram reaplicados sobre a base atual, com lockfile reconciliado. O head antigo da #195 não foi mergeado.
@@ -1913,6 +1912,6 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - `Upsert high/critical dependency issues`: SKIPPED porque o relatório não contém high/critical; isso é o resultado esperado, não falha.
 
 ### Limites preservados
-- Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+- O merge da PR #236 ocorreu. Nenhum deploy Production, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi executado.
 - As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
-- **Próximo passo:** revisão humana da PR #236. Não marcar REC-02 como merged/closed antes da integração efetiva na main e read-back do merge commit.
+- **Próximo passo:** REC-03; manter pendente a revisão pedagógica da Family Edition antes de qualquer regeneração. A remoção Firebase é trilha arquitetural separada.
