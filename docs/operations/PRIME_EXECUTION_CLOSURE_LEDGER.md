@@ -1116,3 +1116,23 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Evidência:** gerador executado (9 edições; 1 arquivo alterado: Gustavo, 22+/23-); PR #238 head `10f770bfa0d29bd69cf09a63c21f28555789ddd4`; CI SUCCESS no SHA exato em Family Portfolio Supervision (drift gate incluído), Student Dashboard Contract, Coordination e Golden Runtime Witness. Vercel FAIL apenas por rate-limit ("retry in 24 hours").
 - **Blocker:** merge pendente de decisão explícita; Preview Vercel indisponível por rate-limit.
 - **Próxima ação:** merge + read-back pós-merge na main; atualizar ponto único.
+
+
+## 2026-12-26 — REC-03 / PR #238 MERGED — PROVA PÓS-MERGE
+
+- PR #238: closed / merged=true em 2026-12-26T20:53:37Z; merge commit 3d80298114da9bfde06616ae1fd839d49bd51634.
+- HEAD da main read-back: 3d80298114da9bfde06616ae1fd839d49bd51634.
+- Family Edition Gustavo em main e no head PR 10f770bfa0d29bd69cf09a63c21f28555789ddd4 possui blob SHA idêntico 90e46412ad4b18c91e68c376593fea303fb413a5; conteúdo conferido byte a byte.
+- CI exato no head da PR: Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness e Student Family Portfolio Supervision SUCCESS.
+- Workflows de push do merge commit: Dependency Audit Report SUCCESS; Student Family Portfolio Supervision SUCCESS; Student Dashboard Contract run 52007182190 ainda IN_PROGRESS na consulta. Read-back final deste workflow pendente.
+- Vercel rate-limited; Preview não validado. Não é falha dos quatro workflows acima.
+- REC-03 classificada MERGED / CI_VERIFIED quanto à integração e CI do head da PR; não declarar pós-merge Student Dashboard Contract fechado até o run de push concluir.
+- Limites: sem Production/Neon write, migration, learner-data source mutation, trigger, retry, ingestão ou unfreeze.
+
+## 2026-12-26 — FB-01 / NOVA BASE APÓS MERGE REC-03
+
+- PR #230 read-back: OPEN / DRAFT / UNMERGED; head d813f502e5a45e5578fee08051a5059d7016126c; base 5986d635d970f633a6265c6240033816ca5d637b; GitHub mergeable=false.
+- Main agora está em 3d80298114da9bfde06616ae1fd839d49bd51634. Compare main → head #230 confirma que os únicos arquivos divergentes do head são os nove arquivos de código da FB-01; o merge REC-03 não alterou esses nove caminhos.
+- A branch #230 ainda requer sincronização de base e nova execução exata dos gates. Preservar o histórico de heads arquivados; atualizar a PR existente, sem criar outra.
+- Branch API da main retornou protected=false / protection.enabled=false na leitura atual. Não modificar settings sem autorização.
+- Preview Vercel ainda não validado; o check anterior foi rate-limited / acesso à equipe não confirmado.
