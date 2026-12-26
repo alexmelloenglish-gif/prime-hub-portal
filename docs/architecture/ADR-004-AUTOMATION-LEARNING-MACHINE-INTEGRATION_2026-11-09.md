@@ -19,7 +19,7 @@ The current operational baseline remains constrained:
 - The automatic webhook acknowledges authenticated Pub/Sub deliveries with HTTP 204 while frozen; it does not enqueue a durable event.
 - The Drive cron route returns HTTP 503 while frozen.
 - `/api/pipeline/ingest` returns HTTP 503 before calling the shared runner while frozen.
-- The manual admin route invokes the shared runner and does not consult the global freeze constant. This is a distinct operational path and must remain governed by explicit authorization.
+- Current-main read-back (2026-12-26): the manual admin route checks `PIPELINE_AUTOMATION_FROZEN` and returns HTTP 503 before reading/acquiring `sourceFileId`. The intended manual witness lane is therefore not currently executable while the global freeze is true. Do not remove or bypass this guard without an explicit owner-approved route-specific authorization design and the Issue #112 operational gates.
 - `vercel.json` schedules `/api/cron/meet-attendance`, not `/api/cron/drive-transcripts`.
 - No end-to-end Production proof is implied by merged code or synthetic CI.
 
@@ -145,7 +145,7 @@ The freeze behavior is not uniform:
 - webhook: authenticated delivery is acknowledged with 204 while frozen; no durable event is created;
 - Drive cron route: returns 503 while frozen;
 - automatic ingest endpoint: returns 503 before shared-runner invocation;
-- manual Admin route: can invoke the shared runner independently of that freeze constant.
+- manual Admin route: current main checks the global freeze and returns HTTP 503 before Drive acquisition; it cannot currently invoke the shared runner while frozen. Any future manual-only authorization must be separate from automatic-ingest activation and explicitly approved.
 
 This asymmetry is a documented control gap, not an invitation to trigger the manual route. Before any operational witness, the owner must explicitly authorize the environment, actor, source, route, expected mutation and rollback/stop conditions. Current Issue #112 release controls remain authoritative and prohibit Production operations, merge, deployment and unfreeze absent separate explicit approval.
 
@@ -153,7 +153,7 @@ This asymmetry is a documented control gap, not an invitation to trigger the man
 
 1. `docs/drive-event-trigger.md` claims the daily Drive cron is enabled, but `vercel.json` does not schedule it. Correct the document or schedule only through a separately approved change.
 2. Webhook acknowledgment while frozen prevents Pub/Sub retry storms but does not durably record the event. Recovery therefore depends on a later source-folder reconciliation; that recovery has not been proven operationally.
-3. Manual Admin route bypasses the global automation freeze. Decide and implement separate, explicit controls for automatic ingestion and manual Machine execution only after authorization.
+3. Current main's manual Admin route is blocked by the global automation freeze (HTTP 503 before Drive acquisition). The manual-vs-automatic control separation remains unresolved. Do not remove the guard or trigger a real source until the owner-approved authorization design and Issue #112 Gates A/B/C permit it.
 4. `moveToProcessed()` attempts per-file Drive relocation after ingest acceptance. Decide whether this is desired; do not treat HTTP acceptance as proof of full Machine completion.
 5. Existing handoffs contain stale/conflicting checkpoints. This ADR and its traceability matrix are the architecture reference; live status must always be revalidated against current SHA, PR metadata, code and runtime evidence.
 6. Exact Production execution, provider provenance, real teacher review, projection and authenticated read-back remain separate proof requirements. Merged PRs and CI do not close them.
@@ -224,6 +224,21 @@ A proposal to replace or recreate either system is invalid unless it cites new c
 - source acknowledgment without durable event capture requires reconciliation recovery;
 - file archival policy and manual-vs-automatic freeze controls need owner decisions;
 - documentation must be synchronized when implementation changes.
+
+## 2026-12-26 — exact-main freeze and entry-route read-back
+
+This addendum records implementation state, not authorization to execute a source or change the freeze.
+
+Read-back SHA: `dd6f47761cef904dd4c804a4f3327f4b4881e837`.
+
+- `app/api/admin/learning-machine/run/route.ts`: after same-origin, authenticated-admin checks, the route checks `PIPELINE_AUTOMATION_FROZEN`; when true it returns HTTP 503 before parsing the request body, reading `sourceFileId`, acquiring the Drive document, or invoking `executeSharedLearningMachine()`.
+- `app/api/webhooks/drive-events/route.ts`: authenticated Pub/Sub delivery is acknowledged with HTTP 204 while frozen; when unfrozen, the handler calls `reconcileDriveTranscripts()`.
+- `app/api/cron/drive-transcripts/route.ts`: returns HTTP 503 while frozen; when unfrozen, it calls `reconcileDriveTranscripts()`.
+- `app/api/pipeline/ingest/route.ts`: returns HTTP 503 while frozen before parsing the payload or invoking the shared runner.
+- `vercel.json`: schedules only `/api/cron/meet-attendance`; no Drive reconciliation cron is scheduled.
+- `PIPELINE_AUTOMATION_FROZEN` remains literal `true`.
+
+This read-back corrects the older manual-route statements in this ADR. It does not change the freeze, authorize a manual Production trigger, or establish a Production Machine witness. Issue #112 remains the operational release gate; its current record says Gates A/B/C are BLOCKED / NOT STARTED and explicitly withholds Production triggers and related mutations. Preserve Gustavo's source and historical authority records; do not trigger, assemble a candidate, or create a ValidationTask outside the shared Machine.
 
 ## 11. References
 

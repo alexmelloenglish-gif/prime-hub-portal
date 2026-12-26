@@ -1604,3 +1604,36 @@ Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile re
 A recuperação seletiva da apresentação compartilhada foi aberta como PR draft [#231](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/231), branch `recovery/pr42-journey-presentation-neutrality-2026-12-26`, derivada da `main`. Corrige a saudação para usar `JourneyPresentationConfig.learnerName`, remove a barra fixa de 58% sem base canônica e amplia o self-test. A PR histórica #42 continua fechada, sem merge; nenhum conteúdo antigo foi reintegrado em bloco.
 
 Read-back dos dois arquivos no branch: PASS. Execução de Node self-test, TypeScript, build, segunda configuração de renderização e auditoria de autorização familiar: PENDENTE. #231 permanece draft; não mergear antes dessas verificações. Sem alterações em dados de alunos, migrations, Production, deploy ou freeze operacional. Detalhes e evidências: `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`, seção 8.
+
+
+## 2026-12-26 — execução supervisionada / estado reconciliado
+
+**Read-back:** 26/12/2026, 13:02 BRT. Esta seção é a fotografia operacional mais recente verificada nesta execução; não substitui nem reescreve os registros históricos anteriores.
+
+### GitHub
+- `main`: `dd6f47761cef904dd4c804a4f3327f4b4881e837` (commit documental de 26/12 08:01:41 UTC; não altera código da Machine).
+- PRs abertas: 24.
+- [PR #232](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/232): OPEN / DRAFT / UNMERGED; HEAD `e3448c065cb9cf5387826f8b7ef915b7688bb49c`; apenas `lib/drive-reconciliation.ts`; quatro check-runs SUCCESS e Vercel Preview concluído. Sem review humano e sem testes focados de reconciliação; o corpo declara revisão estática apenas. A main ainda contém o caminho que pode mover para Processed após HTTP 2xx não duplicado.
+- [PR #233](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/233): OPEN / DRAFT / UNMERGED; HEAD `45dae1dacaaad17271f5aaacf17f186342443f1c`; documentação ADR-004, um arquivo no diff original. Os quatro check-runs (Vercel Preview Comments, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness) terminaram SUCCESS; status Vercel SUCCESS / deployment concluído às 15:02:47 UTC. Sem review humano. Não autoriza bypass do freeze.
+- A leitura dos diffs confirma que #176 e #178 ambos alteram a rota manual, além de retry/UI/docs. Não portar seus branches inteiros: a rota atual da main preserva a exigência de `sourceFileId` canônico e não aceita transcript fornecido pelo caller.
+
+### Execução e autoridade
+- `PIPELINE_AUTOMATION_FROZEN=true` confirmado no código.
+- Rota manual: HTTP 503 antes de ler/adquirir `sourceFileId`; webhook autenticado reconhece Pub/Sub com 204 enquanto congelado, sem enqueue durável; cron Drive e ingest retornam 503; `vercel.json` agenda Meet Attendance, não Drive reconciliation.
+- [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) continua sendo o tracker operacional: Gates A/B/C BLOCKED / NOT STARTED; o texto vigente não autoriza trigger Production, mutação de learner/attendance, OAuth reauthorization, migration, merge/release ou unfreeze.
+- [Issue #58](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/58) continua como registro histórico/prova; comentários governantes [#5939113394](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/58#issuecomment-5939113394) e [#5939285950](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/58#issuecomment-5939285950) permanecem em vigor.
+- Gustavo 29/09 continua sendo a primeira testemunha pretendida: Google Doc `1F3Oe87eEUgTLOO9d7MupI_C5mU-5U-ESUr_gQYC0Gks`, aba `Transcrição` (`t.ororffpf4ito`). Nenhuma fonte foi lida/disparada nesta execução; nenhum candidate/ValidationTask foi criado. Registros históricos/backfilled Gustavo/Louise com IDs de run/transcript nulos não contam como Machine proof.
+- Meet Attendance segue bloqueado até credencial OAuth independente do organizador, scope `meetings.space.readonly` e refresh token offline.
+
+### Infraestrutura e limites
+- Neon: consulta pública em 26/12 às 04:13 UTC reporta Database Connectivity e Project/Branch Operations operacionais, inclusive AWS us-east-1 ([status](https://neonstatus.com/)). Isso não é leitura administrativa do projeto `holy-block-04720208`, branch `br-cold-cloud-anwml3lu`, schema ou conexão SQL. A recuperação do acesso administrativo continua OPEN conforme `NEON_ACCESS_RECOVERY_2026-12-21.md`; a reconciliação de schema de 21/12 é snapshot read-only, não autorização de escrita.
+- Vercel: página oficial reporta serviços operacionais e sem incidente publicado em 25/12 ([status](https://vercel.statuspage.io/)). O estado público do fornecedor e os Previews acima não identificam alias/runtime Production privado; esse read-back permanece NOT VERIFIED nesta execução.
+- A proteção de `main` não foi comprovada: rulesets vazios; leitura da branch protection retorna 403 à integração.
+
+### Próxima ação segura
+1. PR #232: adicionar/executar testes focados para 2xx/`not_proven`, falha, resposta inválida e ausência de execução durável; obter review humano antes de integração.
+2. PR #233: revisão documental e integração somente pelo gate normal.
+3. Não executar Gustavo até autorização operacional explícita e Gates A/B/C concluídos; não remover o freeze. Quando autorizado, exigir a mesma linhagem persistida: sourceFileId real, transcriptId persistido, shared PipelineRun, trigger origin, provider/model attempt provenance, artefatos, gates determinísticos, candidate e ValidationTask; parar em Teacher Authority específica.
+4. Provar a entrada automática separadamente, mantendo o freeze até sua própria prova e gate de ativação.
+
+**Nenhuma** escrita Neon/Production, migration, operação Drive, OAuth, deployment Production, merge/release, alteração pedagógica ou mudança do freeze foi feita nesta execução.
