@@ -1973,3 +1973,19 @@ O read-back mais recente corrige qualquer interpretação de que a REC-02 esteja
 - **Main:** permanece `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`; nenhum commit transitivo foi merged.
 
 Portanto, o estado correto da REC-02 é **`IMPLEMENTED / CI_PARTIAL / BLOCKED_BY_RESIDUAL_HIGH_FINDINGS`**. A revisão humana continua necessária para a decisão de integração, mas não é o único bloqueio e não deve ser registrada como se a validação técnica já estivesse concluída. A próxima ação é concluir os checks da #236, revisar os quatro findings high residuais da #237 e decidir separadamente os caminhos major de `@vercel/oidc`, `firebase-admin` e Next/PostCSS. `npm audit fix --force` continua proibido e `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado.
+
+## 2026-12-26 — PR #236 com checks técnicos concluídos
+
+Novo read-back após o último commit documental confirma que o HEAD `d499396ff1bbb43cd11014a212ce0e04a5b54056` da PR [#236](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236) concluiu todos os checks técnicos:
+
+- `Dependency Audit`: SUCCESS;
+- `Student Dashboard Contract`: SUCCESS;
+- `Coordination Runtime Witness`: SUCCESS;
+- `Golden Runtime Witness`: SUCCESS;
+- `Vercel Preview Comments`: SUCCESS;
+- `Vercel`: SUCCESS, deployment concluído;
+- `Upsert high/critical dependency issues`: SKIPPED, conforme esperado para o evento.
+
+O resultado consolidado foi **6 SUCCESS, 1 SKIPPED, 0 FAILURE e 0 PENDING**. Portanto, a validação técnica da PR #236 está concluída. A PR continua `OPEN / DRAFT / UNMERGED`, sem merge commit, e o `mergeStateStatus` ainda foi reportado como `UNSTABLE`.
+
+O que permanece é revisão humana, retirada do Draft se aprovada e decisão explícita de merge. Isso não encerra a remediação transitiva da PR #237: ela continua separada, com bloqueio do Dependency Audit por findings high residuais. `main` permanece em `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`; nenhuma alteração de Production, Neon, banco, dados de aluno ou `PIPELINE_AUTOMATION_FROZEN` foi realizada.
