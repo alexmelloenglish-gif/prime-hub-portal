@@ -1,7 +1,21 @@
 # PRIME Digital Hub — ponto único de retomada
 
+## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
+
+- **Main:** `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`; permanece sem alterações por esta REC-02.
+- **REC-01:** fechada quanto ao delta da PR #234, merged pelo commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
+- **REC-02:** correções de dependências implementadas e todos os gates passaram no SHA de código `00b928e33e1e92b5f0921477e2409b9c7f16adba`, incluindo audit de produção com zero vulnerabilidades e Next build.
+- **Branch candidata atual:** `recovery/rec-02-prisma-manifest-2026-12-26`, HEAD `27ce3af469159c1e09e664ab299c784bea21b900`; os commits após `00b928e` são somente sincronização documental (ponto único, ledger e checklist). Os gates foram disparados novamente para esse HEAD e estavam QUEUED no último read-back; até conclusão, estado operacional é `CODE_CANDIDATE_CI_VERIFIED / DOCS_HEAD_REVALIDATION_PENDING`.
+- **PR #236:** OPEN / DRAFT / UNMERGED, base main; não houve autorização de merge. Próxima ação única: ler todos os checks do HEAD `27ce3af`; se verdes, entregar para revisão humana.
+- **Node/Vercel:** `package.json` declara Node `22.x`; runtime efetivo da Vercel permanece **UNVERIFIED**. A referência antiga a Node `20.x` não foi confirmada nesta reconciliação e não deve ser tratada como fato.
+- **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; a leitura administrativa retornou 403, o que não prova ausência de proteção.
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, deploy ou merge foi executado.
+
+Este snapshot prevalece sobre estados históricos mais abaixo neste documento. Após o read-back final dos checks no HEAD documental, atualizar este bloco e o Ledger se houver mudança material.
+
+
 **Documento-base:** 15 de novembro de 2026  
-**Última atualização operacional:** 23 de dezembro de 2026
+**Última atualização operacional:** 26 de dezembro de 2026
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`  
@@ -27,14 +41,14 @@ O PRIME tem uma base de produto publicada, protegida e com melhorias recentes de
 - O build deixou de depender de download remoto de Google Fonts e passou a usar stacks de fontes offline.
 - A recuperação de infraestrutura foi documentada sem registrar secrets.
 
-## Produção atual
+## Snapshot de produção observado em 15/11/2026 (não revalidado nesta reconciliação)
 
 - **Deployment mais recente observado:** `dpl_CxijiWjnj5R8RhCV7L3eNLgN6YeL`.
 - **Commit servido:** `fa2e0282af9d358a8580f5316e619023977de772`.
 - **Estado:** `READY` / Production.
 - **Domínios:** `www.primedigitalhub.com.br` e `primedigitalhub.com.br`.
 - **Projeto Vercel:** `prj_97TXOV8QcAMgFZUbbZ0MaSNjvSXX`.
-- **Observação operacional:** o projeto Vercel informa Node `20.x`, enquanto `package.json` declara `node: 22.x`. Tratar como divergência de ambiente a verificar, não como motivo para alterar imediatamente.
+- **Observação operacional:** `package.json` declara Node `22.x`; o runtime efetivo da Vercel permanece UNVERIFIED. A antiga referência a Node `20.x` não foi revalidada e não deve ser usada como fato.
 
 ### Leituras públicas executadas em 15/11
 
