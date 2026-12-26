@@ -131,5 +131,5 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 - A fonte normativa única é operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md.
 - A raiz AGENTS.md é a entrada comum. CLAUDE.md, GEMINI.md, .github/copilot-instructions.md e .cursor/rules/prime-agent-execution.mdc são apenas ponteiros de compatibilidade, não políticas independentes.
 - CONTRIBUTING.md e README tornam a mesma regra visível a colaboradores humanos.
-- A política foi implementada em branch isolada docs/agent-execution-preservation-policy-2026-12-26, baseada em main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1; adoção global na main depende do merge da PR dessa entrega.
+- A política foi implementada em branch isolada docs/agent-execution-preservation-policy-2026-12-26, baseada em main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1; PR #235 está OPEN / READY FOR REVIEW / UNMERGED. Adoção global na main depende do merge desta PR.
 - Após o merge, toda alteração material exige preservação de deltas/proveniência, validação por SHA exato, atualização dos documentos canônicos aplicáveis, commit/blob SHA e read-back.
