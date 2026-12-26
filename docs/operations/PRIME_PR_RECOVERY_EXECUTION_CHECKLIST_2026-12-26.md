@@ -502,3 +502,45 @@ A cada alteração material:
 ---
 
 **Regra final:** nenhum dos 82 trabalhos poderá ser apagado da memória operacional por fechamento da PR, sucessão, duplicidade, rejeição de head ou mudança de branch. Cada um só sai da fila quando seu conteúdo estiver comprovadamente integrado, absorvido, preservado com destino e próximo passo explícitos, ou formalmente classificado como não necessário com a justificativa e a evidência registradas.
+
+
+---
+
+## 9. Correção de evidência — read-back dos checks exatos e controles de repositório (26/12/2026)
+
+Esta seção prevalece sobre descrições provisórias de validação das PRs #231–#233 na primeira edição deste checklist. Os resultados foram relidos diretamente em `commits/{head}/check-runs`.
+
+### 9.1 Checks exatos das PRs de recuperação abertas
+
+| PR | HEAD consultado | Checks exatos | O que permanece sem prova |
+|---:|---|---|---|
+| #231 | `117c8359d5e32c86c0b5e199dd523231cef68e1e` | 4/4 SUCCESS: Golden Runtime Witness run 51906426152; Coordination Runtime Witness run 51906426137; Student Dashboard Contract run 51906426200; Vercel Preview Comments SUCCESS. | Sem review humano; não há prova de autorização dinâmica de responsável/learner com relação persistida nem teste de segunda configuração/renderização; checks sintéticos não fecham a autorização real. |
+| #232 | `e3448c065cb9cf5387826f8b7ef915b7688bb49c` | 4/4 SUCCESS: Coordination Runtime Witness run 51932232876; Student Dashboard Contract run 51932232909; Golden Runtime Witness run 51932233053; Vercel Preview Comments SUCCESS. | Sem review humano e sem teste de regressão focado para confirmar que uma resposta HTTP 2xx sem Transcript/PipelineRun durável não move a fonte; CI/Preview não equivale a prova Production. |
+| #233 | `c544adb4535b300b882e38c718fd5112bb0c42cc` | 4/4 SUCCESS no SHA atual: Student Dashboard Contract run 51972492895; Coordination Runtime Witness run 51972492814; Golden Runtime Witness run 51972492839; Vercel Preview Comments SUCCESS. | Sem review humano; é mudança documental. Não prova runtime, autorização de trigger ou correção operacional além do read-back do código já realizado. |
+
+**Correção importante:** os quatro checks de #233 agora estão verdes no HEAD `c544adb...`; qualquer referência anterior a workflows QUEUED/PENDING pertencia à fotografia anterior e está supersedida. As três PRs permanecem OPEN/DRAFT/UNMERGED. Nenhuma está autorizada para merge por esta leitura.
+
+### 9.2 REC-00B — proteção da branch main / segurança do repositório
+
+**Estado:** `BLOCKED / OWNER_ACTION_REQUIRED`.
+
+O checkpoint ativo da Issue #112 de 26/12 registra:
+- leitura de repository rulesets retornou lista vazia;
+- leitura do endpoint de branch protection retornou HTTP 403 para a integração; portanto o estado efetivo de branch protection não foi confirmado;
+- não declarar a branch protegida nem desprotegida com base somente nessa leitura;
+- ação exigida do proprietário em GitHub Settings → Branches / Rulesets: PR-only (bloquear direct pushes), ao menos uma aprovação, dismiss stale approvals após novos commits, exigir resolução de conversas, bloquear force-push e branch deletion, aplicar também a administradores; não configurar nomes de required checks antes de ler os contextos reais de checks aprovados.
+
+**Execução:**
+- [ ] Proprietário aplica ruleset/proteção apropriada à `main`.
+- [ ] Releitura de rulesets e `GET /branches/main/protection` com acesso autorizado.
+- [ ] Teste controlado de que direct update é rejeitado, sem abrir exceção de bypass.
+- [ ] Registrar o ID/escopo do ruleset e evidência no ponto único/Issue #112.
+- [ ] Até essa verificação, tratar branch protection como NOT VERIFIED e evitar qualquer afirmação de proteção efetiva.
+
+Esta é uma ação de configuração externa que não foi executada por esta entrega. REC-00B é parte da salvaguarda P0 e precede a próxima mudança de código/documentação sensível.
+
+### 9.3 Limites de operação e acesso
+- Issue #112 permanece OPEN; Gates A/B/C permanecem BLOCKED / NOT STARTED.
+- Production deployment, alias e runtime seguem NOT VERIFIED segundo o checkpoint ativo da Issue #112.
+- Neon privado/Production schema read atual e Vercel Production alias/runtime não foram verificados nesta entrega.
+- Nenhuma alteração nestes estados é inferida a partir de GitHub check SUCCESS ou Preview Comments.
