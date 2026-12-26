@@ -989,3 +989,23 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 4. Fechar validação #236 (incluindo Next build) e reexecutar os gates no SHA final após sincronização documental.
 
 **Estado:** REC-02 IN PROGRESS; PR #236 OPEN/DRAFT, não merged. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+
+
+## REC-02 — recuperação de dependências aplicada no candidato atual (26/12/2026)
+
+### Evidência de origem e aplicação
+- A PR histórica #195 foi inspecionada por inteiro: alterava somente `package.json` e `package-lock.json`, e seu HEAD `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff` teve os gates Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract e Dependency Audit SUCCESS.
+- O artifact oficial da #195 mostrou **0 critical, 0 high, 8 moderate, 0 low** no escopo de produção. Isso foi usado como evidência de origem, não como validação do novo candidato.
+- A correção foi reaplicada na branch atual sobre o main vigente, preservando todos os scripts e as alterações recentes do `package.json`. Foram incorporados os 13 overrides de segurança da #195, `@vercel/oidc` 4.0.8, PostCSS 8.5.23 e lockfile correspondente. Prisma CLI 5.22.0 foi mantido, agora como devDependency (necessária no build, sem necessidade no runtime de produção), alinhado ao lockfile e ao fluxo de build.
+- O lockfile foi lido de volta e conferido contra o manifest: OIDC 4.0.8, PostCSS 8.5.23 e Prisma 5.22.0 correspondem; os overrides incluem busboy 3.2.2, grpc-js 1.14.5, cross-spawn 7.1.2, websocket-driver 0.8.3, nanoid 3.3.18, fast-xml-parser 5.12.1, fast-xml-builder 1.3.2, protobufjs 7.6.6, source-map-js 1.2.2 e form-data 2.5.6, além dos demais overrides registrados no manifest.
+
+### Validação do candidato atual
+- Novo HEAD após sincronização do manifest e lockfile: `9bfee008baceaa7d2c31871895bc2feff7004668`.
+- PR #236 permanece OPEN / DRAFT / UNMERGED.
+- No momento do read-back, Vercel Preview Comments SUCCESS; Dependency Audit, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness estavam em execução/queued. **Nenhum resultado da #195 é transferido como sucesso para este SHA.**
+- O build completo no SHA anterior `8b5ae3c57f3da7e76086037ea55dbca6587886e1` passou, incluindo Next build; como as dependências mudaram depois, esse resultado não substitui a validação do SHA atual.
+
+### Disposição
+- PR #195: RECOVERED_AS_SOURCE; não integrar seu head antigo nem fechar a PR histórica automaticamente.
+- PR #236: REC-02 IN PROGRESS; aguardar gates exatos do SHA atual, especialmente `npm ci`, audit de produção e build.
+- Não houve merge, deploy, Production write, Neon, migration, alteração de dados de aluno, trigger, retry, ingestão ou mudança em `PIPELINE_AUTOMATION_FROZEN`.
