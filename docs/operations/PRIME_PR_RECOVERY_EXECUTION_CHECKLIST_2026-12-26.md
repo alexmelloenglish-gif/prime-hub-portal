@@ -1,7 +1,7 @@
 # PRIME — checklist mestre de execução e preservação das PRs não mergeadas
 
 **Criado:** 2026-12-26  
-**Status:** ACTIVE / REC-00 read-back concluído; REC-01 CLOSED; REC-02 MERGED / CI_VERIFIED; REC-03 MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED
+**Status:** ACTIVE / REC-00 read-back concluído; REC-01 CLOSED; REC-02 MERGED / CI_VERIFIED; REC-03 PEDAGOGICAL_APPROVAL_GRANTED / REGENERATION_PENDING
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`  
 **Branch operacional:** `main`  
 **SHA da main confirmado no GitHub no baseline histórico:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`
@@ -791,6 +791,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Reapply functional delta to a new branch based on current main, excluding stale documentation snapshots.
 - [x] Preserve old #230 head `3105b341688821e014526b21be19afeb7708aa43` at `archive/pr-230-pre-main-reconciliation-2026-12-26`.
 - [x] Update existing PR #230 head branch with force-with-lease to `8bfd71fcc3909c1bb696c491f5335efdb87c5cd6`; no new PR created.
+- [x] Sync branch with main documentation commits; current PR head `f4e5420996b1d42f0a8b80d6034156786bc21672`. Preserve `8bfd71f` at `archive/pr-230-ci-verified-pre-doc-sync-2026-12-26`.
 - [x] Confirm PR #230 has 9 changed code files, base current main, `mergeable=true`, still OPEN / DRAFT / UNMERGED.
 - [x] Exact-head workflows on `8bfd71fcc3909c1bb696c491f5335efdb87c5cd6`: Coordination Runtime Witness SUCCESS (`52004204757`), Golden Runtime Witness SUCCESS (`52004204801`), Student Dashboard Contract SUCCESS (`52004204754`). Do not reuse checks from old head.
 - [ ] Review Vercel Preview and learner-facing status/identity behavior; no Production deploy.
@@ -806,3 +807,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] REC-03: executar regeneração da Family Edition com evidência/read-back e registrar a entrega no ponto único.
 - [ ] FB-01: revisão funcional/Preview da PR #230 quando disponível; merge somente após gates + revisão no SHA final.
 - [ ] Aposentadoria integral do Firebase SDK: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
+
+- [ ] Vercel Preview review: access returned 403 for team `contato-6706`; one-time team authorization link issued, awaiting owner approval. No Preview/Production claim.
+- [x] Main moved three documentation-only commits after PR base `cd3bf946`; compare shows no source-file overlap and GitHub reports mergeable=true. No code changes from main were omitted.
+- [ ] Merge PR #230 only after Preview/functional review and separate owner approval.
