@@ -1,0 +1,504 @@
+# PRIME — checklist mestre de execução e preservação das PRs não mergeadas
+
+**Criado:** 2026-12-26  
+**Status:** ACTIVE / execução controlada ainda não iniciada, exceto baseline read-only identificado neste documento  
+**Repositório:** `alexmelloenglish-gif/prime-hub-portal`  
+**Branch operacional:** `main`  
+**SHA da main confirmado no GitHub nesta rodada:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`  
+**Fonte de estado:** GitHub Pull Requests API, duas páginas de `state=all`, reconciliadas com `merged_at` e a referência `main`; corte em 26/12/2026.  
+**Autoridade documental única:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+> Este é o checklist de execução da recuperação. Não substitui o ponto único de retorno, o Audit Register, o Closure Ledger, a Issue #112, as ADRs ou os contratos especializados. O ponto único continua sendo a única porta de entrada. Este documento transforma as decisões de auditoria em tarefas rastreáveis e define o que precisa sobreviver antes de qualquer fechamento de trabalho.
+
+---
+
+## 1. Fotografia viva e reconciliação do inventário
+
+A consulta ao GitHub retornou **155 PRs no total**, das quais **73 merged** e **82 sem merge**. As 82 sem merge estão distribuídas em:
+
+- **24 OPEN** (incluindo drafts).
+- **58 CLOSED / UNMERGED**.
+- **0** tratadas como descartadas por estarem fechadas. O fechamento da PR não prova que seu conteúdo foi perdido, integrado ou desnecessário.
+
+A checklist histórica `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` permanece preservada com seu nome e seus snapshots. O inventário vivo foi ampliado depois dela: a consulta atual inclui as PRs #231, #232 e #233; também exclui da lista não mergeada PRs anteriormente pendentes que agora aparecem como merged, entre elas #175, #206 e #222. **Não reescrever a fotografia histórica de 23/12.** Esta é a correção de estado em 26/12.
+
+### 1.1 Lista completa reconciliada — cada PR aparece uma única vez
+
+| PR | Estado GitHub em 26/12 | Destino de preservação / ação executável |
+|---:|---|---|
+| #1 | CLOSED / UNMERGED | Preservar a intenção de manter transcript drafts ao longo do Class Report; comparar com o fluxo atual de drafts/publicação. Não ressuscitar o head antigo sem teste de regressão no contrato atual. |
+| #18 | CLOSED / UNMERGED | Preservar candidate/review/publication firewall, transições e proveniência. Comparar com as quatro tabelas de autoridade e o schema atual; não reaplicar migration ou stack histórica. |
+| #19 | CLOSED / UNMERGED | Preservar captura isolada Meet/Gemini e separação CandidateRecord/autoridade. Reavaliar somente contra a arquitetura ADR-004 atual; sem trigger ou fonte real. |
+| #20 | CLOSED / UNMERGED | Preservar os limites da auditoria piloto e suas distinções de evidência. Não usar como prova de aluno nem como substituto de fonte primária. |
+| #30 | CLOSED / UNMERGED | Preservar extração pedagógica rigorosa e non-lossy. Reconciliar requisitos com #223/#224 e manter conteúdo source-grounded, lacunas explícitas e rótulo AI Draft. |
+| #35 | CLOSED / UNMERGED | Preservar requisitos de acesso familiar/learner e o histórico de contas. Comparar com G6 e relação persistida atual; não executar scripts de provisionamento antigos. |
+| #36 | CLOSED / UNMERGED | Preservar o contrato de consumo de projeção por studentId/autoridade G6. Verificar sucessores e contrato atual; não duplicar o consumidor. |
+| #37 | CLOSED / UNMERGED | Preservar instrumentação de prova G6 como teste/artefato, não como autorização de Production. Comparar com os witnesses existentes. |
+| #39 | CLOSED / UNMERGED | Preservar os princípios de governança já cobertos pela camada sistêmica adotada; não duplicar o canon nem promover texto PROPOSED a ADOPTED. |
+| #40 | CLOSED / UNMERGED | Preservar a constituição da jornada e os contratos contextuais que ainda não tenham adoção comprovada. Comparar com os contratos atuais; não substituir versões canônicas. |
+| #42 | CLOSED / UNMERGED | Não fazer merge da branch histórica. Os seis documentos estão preservados em `docs/architecture/provenance/pr-42-2026-09-20/`; manter follow-ups de jornada, Awareness, Golden Witness e reconciliação pedagógica conforme a matriz #42. |
+| #46 | CLOSED / UNMERGED | Preservar CEFR formal, self-correction e ObservationDebt. Consolidar com #223/#225/#226 sem duplicar módulos; não promover CEFR por replay ou inferência. |
+| #49 | CLOSED / UNMERGED | Preservar inventário de fontes Cláudio e resultados de recuperação. Fonte bruta 17/08 recuperada; 02/03 e 13/07 continuam não recuperadas no snapshot auditado. Candidate segue sem autoridade docente. |
+| #52 | CLOSED / UNMERGED | Preservar a recuperação limpa do corpus Cláudio e seus limites. Sem merge separado ou replay de Production; comparar deltas com #49/#223 e manter proveniência. |
+| #53 | CLOSED / UNMERGED | Preservar o ajuste de missão/Next Step de Ítalo apenas se ainda existir necessidade no contrato/UI atual; validar contra a main antes de qualquer port. |
+| #55 | CLOSED / UNMERGED | Preservar o Plan B da jornada Cláudio como artefato de contingência histórico; não duplicar a jornada canônica nem alterar dados. |
+| #59 | CLOSED / UNMERGED | Marcar o runner/histórico de runs como absorvido pela linha integrada #65. Conservar vínculo de proveniência e evidência; não criar outro shared runner. |
+| #60 | CLOSED / UNMERGED | Marcar a ponte de projeções ao dashboard como absorvida pela linha #65, sujeita aos contratos atuais. Não inferir que isso comprova uma execução real atual. |
+| #61 | CLOSED / UNMERGED | Preservar a fase 1 do Coordination Bus como absorvida pela #65 e pela continuação de coordenação; não criar infraestrutura paralela. |
+| #64 | CLOSED / UNMERGED | Preservar fase 2 do Coordination Bus como absorvida na linha #65; manter witnesses e prova de ACK separados. |
+| #66 | CLOSED / UNMERGED | Preservar Golden Learning Machine witness como parte da linha #65. Confirmar cobertura atual dos critérios; não confundir witness sintético com execução Production. |
+| #67 | CLOSED / UNMERGED | Preservar o witness de wake/ACK da coordenação como absorvido pela linha #65; manter resultado e condições de teste. |
+| #68 | CLOSED / UNMERGED | Duplicata da #67 pelo mesmo head/branch; manter apenas a referência histórica e a decisão de duplicidade. Nenhuma segunda integração. |
+| #73 | CLOSED / UNMERGED | Supersedida pelo header atual. Registrar como não necessária separadamente; não restaurar posição/layout antigo sem requisito atual. |
+| #75 | CLOSED / UNMERGED | Preservar a limpeza de lesson trace como absorvida pela #79; não fazer cherry-pick independente. |
+| #77 | CLOSED / UNMERGED | Preservar a limpeza de legacy failed processing como absorvida pela #79; não fazer cherry-pick independente. |
+| #88 | CLOSED / UNMERGED | Preservar lineage truth como absorvida pela #91; validar apenas se a main atual mantém o contrato. |
+| #92 | CLOSED / UNMERGED | Preservar trigger/reconciliation wiring como absorvido pela #93. A existência do código não autoriza reativar automação. |
+| #96 | CLOSED / UNMERGED | Conteúdo de recuperação de acesso foi portado e atualizado por #101; conferir o runbook atual apenas se surgir lacuna concreta. |
+| #100 | OPEN | Não mergear o head como pacote. Preservar requisitos de privacidade/retention como fonte da linha #196; política segue proposta, sem TTL/delete/anonymization executados. |
+| #104 | CLOSED / UNMERGED | Preservar correção de orphan transcript/retry e redaction de witness como absorvida pela #105. Confirmar por código/teste específico antes de alegar runtime fechado. |
+| #107 | OPEN | Não mergear o head como pacote. Preservar wrappers/scripts de inventário e escopo delimitado junto da #196; ampliar inventário somente com revisão de privacidade. |
+| #108 | OPEN / DRAFT | Tratar como umbrella/histórico de aceitação da Issue #58, não como pacote integrável. Distribuir requisitos e witnesses únicos entre #109–#111 e os contratos atuais. |
+| #109 | OPEN | Preservar witnesses únicos de regressão/closure da Issue #58. Mapear critério por critério ao Closure Ledger; não duplicar testes que já existam. |
+| #110 | OPEN | Candidato de implementação central da linha #58, mas com blockers. Isolar o delta útil, rebasear somente após mapear requisitos e corrigir falhas; não integrar head inteiro sem gates. |
+| #111 | OPEN | Preservar suíte de regressão adicional e consolidar com #110 sem duplicar witnesses. Cada assertion deve mapear a um critério de aceitação. |
+| #168 | OPEN | Duplicada/sucedida pela família #177/#195. Preservar a intenção de remediação; não aplicar lockfile/base antiga. |
+| #169 | OPEN | Não mergear head antigo. Preservar a análise de remoção Firebase do runtime de dashboard; linha sucessora #178/#197/#230, com manutenção e dependência necessárias preservadas. |
+| #170 | OPEN | Preservar a distinção current/historical snapshot e os casos de disponibilidade; parte está absorvida em #178/#230, mas mixed e proveniência ainda precisam de reconciliação. |
+| #171 | OPEN | Preservar somente fatos únicos de reconciliação da Issue #58; o checkpoint é antigo e não substitui o ponto único. |
+| #176 | OPEN | Não reaplicar o pacote. #222 absorveu os guards de freeze; preservar o delta exclusivo de contagem de relatórios publicados em `lib/admin-dashboard.ts` e corrigi-lo em trilha estreita com teste. |
+| #177 | OPEN | Duplicata da #168 nos três arquivos comparados; preservar apenas como evidência de duplicidade. A linha de segurança mais recente é #195, rebaseada e validada, sem merge cego. |
+| #178 | OPEN | Não mergear o pacote. Preservar estado current/historical/mixed/unavailable, proveniência item a item, fail-closed e writer de manutenção; consolidar criticamente com #230. |
+| #192 | CLOSED / UNMERGED | Delta de sourceFileId obrigatório já absorvido pela merged #206. Não restaurar fallback de transcript em raw-body/caller-supplied payload. |
+| #193 | CLOSED / UNMERGED | Preservar desenho one-shot (token hash-only, source-bound, expiração curta, consumo atômico, concorrência) sem integrar head. Completar constraints, revogação/audit, vínculo de owner e testes HTTP; migration exige gates e aprovação explícita. |
+| #194 | CLOSED / UNMERGED | Snapshot de reconciliação Neon preservado na main; não mesclar novamente. Atualizar apenas com novo read-only evidence; os números de 21/12 não são fotografia de 26/12. |
+| #195 | OPEN / DRAFT | Candidata de base para Lot H, mas está atrás da main. Preservar Prisma CLI 5.22.0, overrides e remediação útil; rebase/lockfile novo/npm ci/TypeScript/build/audit exact-head antes de decisão. |
+| #196 | OPEN / DRAFT | Preservar scanner de inventário limitado, self-test e proposta de retenção. Reavaliar wrappers/scripts e limites; não afirmar cobertura de DB, blob, áudio, imagem, PDF ou fontes remotas, nem executar retenção. |
+| #197 | CLOSED / UNMERGED | Não reabrir/mesclar: sucessora funcional #230 foi derivada em branch limpa. Preservar a proveniência do delta Firebase/current-historical. |
+| #198 | CLOSED / UNMERGED | Checkpoint antigo duplicado/supersedido. Não substituir nem criar segundo ponto de retorno; fatos válidos já estão no ponto único. |
+| #199 | CLOSED / UNMERGED | Handoff de 21/09 é histórico. Preservar apenas o fato único confirmado no código (webhook/cron quando descongelados); não copiar handoff para autoridade atual. |
+| #200 | CLOSED / UNMERGED | Candidata de atualização upload-artifact; consolidar com #202–#204, pin completo por SHA, rebase e rerun no SHA final. |
+| #201 | CLOSED / UNMERGED | Não integrar até resolver drift do Family Edition por revisão pedagógica própria. Nunca suprimir o drift gate nem regenerar conteúdo de aluno para forçar verde. |
+| #202 | CLOSED / UNMERGED | Candidata de download-artifact; consolidar com #200–#204, rebase, SHA pin e teste de consumo de artifacts. |
+| #203 | CLOSED / UNMERGED | Não integrar até resolver o mesmo drift de Family Edition da #201; setup-node v7 passou no caminho próprio, mas o conjunto de workflows precisa ficar coerente. |
+| #204 | CLOSED / UNMERGED | Candidata de github-script v9; consolidar com #200–#203, rebase, SHA pin e validar script atual/permissões/outputs. |
+| #205 | CLOSED / UNMERGED | Não integrar head. Preservar bumps úteis de sharp/autoprefixer/PostCSS; reconstruir lockfile junto com CLI Prisma estável e validações de dependência/TypeScript. |
+| #207 | CLOSED / UNMERGED | Não integrar head. Preservar a intenção de upgrade Lucide para uma revisão isolada futura; falha observada era Prisma CLI/TypeScript e não prova incompatibilidade Lucide–React 18. |
+| #208 | CLOSED / UNMERGED | Não integrar head. Firebase Admin 14 traz requisito Node 24.12 observado no audit, enquanto runtime declarado pelo projeto era Node 22; dependência continua necessária ao script de manutenção até aposentadoria autorizada. |
+| #209 | CLOSED / UNMERGED | Não integrar head. Preservar candidato OIDC 6 para PR isolada após Prisma/lockfile; validar getVercelOidcToken, contexto, cache, scopes e token exchange. |
+| #210 | CLOSED / UNMERGED | Não integrar head. TypeScript 7 conflita com peer range então observado de @typescript-eslint/parser; exige upgrade coordenado de lint/toolchain. |
+| #211 | CLOSED / UNMERGED | Não integrar head. Prisma 7 exige migração coordenada de CLI, config, schema e scripts; não misturar com correção de lockfile nem executar migration. |
+| #212 | CLOSED / UNMERGED | Não integrar head. Next 16 exige alinhamento de React/React DOM/ESLint/Node; manter versão corrente até plano coordenado e testes. |
+| #213 | CLOSED / UNMERGED | Não integrar head. Tipos Node 26 não correspondem ao runtime declarado 22 no snapshot auditado; alinhar types ao runtime real antes de upgrade. |
+| #214 | CLOSED / UNMERGED | Não integrar head. ReactDOM/types 19 não pareiam com React/types 18; upgrade deve ser coordenado, nunca isolado. |
+| #215 | CLOSED / UNMERGED | Não integrar head. tailwind-merge 3 requer Tailwind 4 no contexto auditado; preservar 2.6.x até upgrade de Tailwind coordenado. |
+| #217 | CLOSED / UNMERGED | Preservar delta que remove conteúdo learner-specific/58%/CTA da projeção compartilhada; integrar com familyMode e autorização persistida, não isoladamente. |
+| #218 | CLOSED / UNMERGED | Preservar resolver de relação persistida AccountLearnerRelation/G6 e witnesses; exige reimplementação/teste dinâmico de sessão/rota e projeção por studentId. |
+| #219 | CLOSED / UNMERGED | Preservar reconciliação aditiva do schema legado e checksum de migration confirmado; não executar DDL nem substituir schema atual pelo histórico. |
+| #220 | CLOSED / UNMERGED | Preservar CAS/hash/transação da decisão docente. Exigir testes DB concorrentes, escopo professor→aluno e read-back de PipelineEvent antes de integração. |
+| #221 | OPEN / DRAFT | Não mergear pacote documental. Portar seletivamente inventário de 18 frentes/33 branches órfãs e fatos únicos; não duplicar seis documentos #42 já preservados. |
+| #223 | OPEN / DRAFT | Linha principal de recuperação #30/#42/#46/#49/#52. Não mergear head antigo: preservar módulos non-lossy/CEFR/ObservationDebt/corpus e workflows, corrigir findings críticos/high e consolidar #224–#226. |
+| #224 | CLOSED / UNMERGED | Preservar diferenças de prompt/contrato non-lossy e assertions exclusivas; adjudicar semanticamente com #223 antes de qualquer port. |
+| #225 | CLOSED / UNMERGED | Confirmar que os três arquivos G2 duplicados por blob na #223 preservam o requisito formal de avaliação CEFR; não integrar subconjunto duplicado. |
+| #226 | CLOSED / UNMERGED | Confirmar que a consolidação preserva os módulos e as assertions adicionais de CEFR do self-test #223; não assumir equivalência pelo simples compartilhamento de blobs. |
+| #227 | OPEN / DRAFT | Não integrar head isolado: UI data-driven/familyMode é útil, mas resolução por email não prova AccountLearnerRelation. Combinar #218 e projeção atual autorizada por studentId. |
+| #228 | OPEN / DRAFT | Portar fatos únicos do audit Firebase #169 para os registros atuais; não mesclar documentos divergentes como pacote. |
+| #229 | OPEN | Preservar a primeira fatia de DB/runtime guard; obter Actions no SHA exato e completar matriz dos 15 critérios Golden Witness. Codex/self-test isolado não fecha runtime. |
+| #230 | OPEN / DRAFT | Sucessora da #197, candidata a rebase/revisão; preservar remoção Firebase do dashboard runtime e estados de disponibilidade. Completar mixed, sourceRunId→published ClassReport, falhas parciais e integração G6. Preview rate-limited no snapshot de auditoria. |
+| #231 | OPEN / DRAFT | Preservar neutralidade da apresentação #42: learnerName na saudação, retirar barra 58% sem fonte canônica e proteger por self-test. Read-back textual foi visto; Node self-test, TypeScript, build, autorização da rota familiar e segunda configuração de render continuam pendentes. |
+| #232 | OPEN / DRAFT | Preservar fonte Drive até prova durável. O patch remove movimento para pasta processada após resposta HTTP 2xx; revisar idempotência/reconciliação e só considerar arquivamento após Transcript/PipelineRun lineage/read-back. |
+| #233 | OPEN / DRAFT | Preservar correção factual do freeze na ADR-004: Server Action/admin manual também bloqueados; webhook ACK 204 sem reconciliação; Drive cron e ingest 503; vercel.json agenda Meet, não Drive. O código foi lido na main; decidir port documental sem tratar draft como merged. |
+
+---
+
+## 2. Regra de não perda — invariantes obrigatórios
+
+1. **Nenhum trabalho desaparece por status GitHub.** CLOSED/UNMERGED significa somente que aquele head não foi incorporado pelo GitHub. Antes de encerrar a linha, registrar onde cada requisito, arquivo, teste, dado de proveniência e decisão foi preservado.
+2. **Não mesclar branch antiga como pacote quando a auditoria diz não.** Reimplementar seletivamente sobre a main atual, mantendo origem PR/commit/path/blob e razão do não-merge.
+3. **Não chamar “absorvido” sem correspondência verificável.** O destino precisa apontar para PR/commit/blob/arquivo/teste atual, e a equivalência deve ser semântica quando houver contrato pedagógico ou de estado.
+4. **Não usar “documentado” como sinônimo de implementado.** Código, teste, Preview, Production, runtime e autoridade são provas diferentes.
+5. **Não apagar branches, documentos, históricos, snapshots ou dados de aluno nesta recuperação.** A limpeza física não faz parte deste checklist; duplicidade é resolvida com referência e classificação, não com exclusão.
+6. **Não abrir PR nova durante a reconciliação do inventário de 82 PRs**, salvo decisão explícita posterior do proprietário. Trabalhar nos itens e branches já existentes; se uma linha precisar de reimplementação, registrar o patch proposto e a necessidade, sem abrir outra PR antes de o backlog atual estar reconciliado.
+7. **Não executar mudanças de produção:** `PIPELINE_AUTOMATION_FROZEN=true` permanece; sem migration, DDL, SQL write, source ingestion, retry de aluno real, Drive move/archive, Teacher Authority, OAuth, deployment, merge ou unfreeze sem autorização específica e gates aplicáveis.
+8. **Não usar conteúdo de learner como fixture ou material de teste indiscriminado.** Preservar os dados e identidades atuais; testes com alunos reais exigem escopo/autorização próprios.
+
+### 2.1 Vocabulário de estado obrigatório
+
+| Estado | Significado |
+|---|---|
+| `IDENTIFIED` | Trabalho identificado e origem PR/commit/path registrada. |
+| `MAPPED` | Delta/requisito mapeado para destino ou gap explícito. |
+| `DECIDED` | Destino justificado: integrar, absorver, portar, preservar, duplicado, supersedido ou rejeitar head. |
+| `IMPLEMENTED` | Delta aplicado em código/docs no destino registrado. |
+| `CI_VERIFIED` | Gates passaram no SHA exato do artefato final. |
+| `PREVIEW_VERIFIED` | Preview testado no SHA exato, quando aplicável. |
+| `MERGED` | GitHub confirma merge e main inclui o delta. |
+| `PRODUCTION_DEPLOYED` | Deployment de produção no commit que contém o delta, quando aplicável. |
+| `RUNTIME_VERIFIED` | Fluxo real ou witness autorizado prova o comportamento esperado. |
+| `READ_BACK_VERIFIED` | Fonte persistida e projeções foram relidas e reconciliadas. |
+| `CLOSED` | Todas as provas exigidas para aquela natureza de tarefa existem e foram vinculadas. |
+| `PRESERVED_NOT_INTEGRATED` | O trabalho foi preservado e mapeado, mas ainda não foi integrado; permanece pendente e não pode ser contado como concluído. |
+| `BLOCKED` | Próximo passo impedido por dependência, falha ou ausência de autorização; motivo e primeiro passo para desbloquear são obrigatórios. |
+
+---
+
+## 3. Protocolo único para cada PR ou delta
+
+Não começar uma PR pelo título ou pela memória do agente. Para cada item, executar na ordem:
+
+- [ ] **Identidade:** registrar número da PR, URL, estado GitHub, draft, branch, head SHA atual, base SHA, merge-base e timestamp de leitura.
+- [ ] **Escopo:** obter descrição, comentários relevantes, lista completa de arquivos, commits e diff. Separar arquivos novos, modificados, removidos, dados/fixtures e artefatos binários.
+- [ ] **Semântica:** traduzir cada mudança em requisitos/testes/contratos observáveis. Não inferir equivalência apenas por nomes, títulos, contagem de commits ou igualdade parcial de arquivos.
+- [ ] **Reconciliação:** comparar com main no SHA corrente, sucessoras, PRs merged, documentos canônicos, contratos e ADRs. Identificar o que já entrou, o que entrou parcialmente, o que divergiu e o que nunca entrou.
+- [ ] **Proveniência:** para cada delta útil, gravar origem PR+SHA+path e destino pretendido (arquivo atual, teste, documento, nova revisão existente ou backlog). Para dados, registrar IDs e hashes quando disponíveis, sem copiar nem expor payload sensível.
+- [ ] **Risco:** registrar perda potencial, regressão, alteração pedagógica, segurança, autorização, privacidade, dependência/toolchain, migration/Production e compatibilidade de runtime.
+- [ ] **Decisão por delta:** classificar cada item como `INTEGRATED`, `PARTIALLY_INTEGRATED`, `PORT_REQUIRED`, `PRESERVED_NOT_INTEGRATED`, `DUPLICATE`, `SUPERSEDED`, `HISTORICAL_ONLY` ou `REJECT_HEAD_KEEP_REQUIREMENT`.
+- [ ] **Destino executável:** especificar arquivo/commit/PR existente, teste e owner/decisor. “Revisar depois” não é destino suficiente.
+- [ ] **Implementação controlada:** aplicar apenas o delta aprovado, sem reintroduzir o restante da branch histórica; manter uma única trilha de recuperação por requisito.
+- [ ] **Validação:** executar testes apropriados no SHA exato final; ler logs e artifacts que suportam as conclusões. Registrar os testes que não foram executados e por quê.
+- [ ] **Deploy/runtime:** somente se autorizado e aplicável, validar Preview e depois Production; confirmar deployment commit, runtime e read-back. READY/CI/merge isolados não fecham a tarefa.
+- [ ] **Fechamento:** atualizar matriz por PR, checklist, Closure Ledger, Audit Register quando aplicável, e sempre o ponto único por último; reler todos os documentos alterados e confirmar SHA/commit/blob.
+- [ ] **Estado final:** só usar `CLOSED` com prova completa. Sem integração, manter `PRESERVED_NOT_INTEGRATED`; com bloqueio, `BLOCKED`.
+
+### 3.1 Modelo mínimo de registro por delta
+
+| Campo obrigatório | Conteúdo |
+|---|---|
+| Lane / requisito | ID estável e resultado que precisa existir |
+| Origem | PR, URL, head SHA, commit(s), paths e blob(s) |
+| Atual main | SHA consultado e implementação/teste atual |
+| Gap | Ausente / parcial / equivalente / conflitante |
+| Destino | Arquivo, teste, PR/branch existente ou documento |
+| Risco e limite | Regressão, dado, segurança, dependência ou autorização |
+| Ação seguinte | Uma ação concreta, verificável |
+| Evidência | Run ID/log/artifact/Preview/deployment/read-back |
+| Estado | Vocabulário da seção 2.1 |
+| Encerramento | Commit/merge SHA, read-back e justificativa final |
+
+---
+
+## 4. Ordem de execução — fila única de trabalho
+
+A ordem abaixo é intencional: primeiro preservar o estado e impedir mutação acidental; depois resolver toolchain/CI; então reconciliar dados/autoridade; somente depois executar testemunhas operacionais, sempre sob autorização.
+
+### REC-00 — Baseline, freeze e salvaguardas
+
+**Estado:** `READ_ONLY_CODE_BASELINE_VERIFIED` para os paths listados abaixo; runtime operacional NÃO executado; freeze continua ON.  
+**Prioridade:** P0 / pré-condição de todas as demais lanes.
+
+Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
+
+| Superfície | Evidência no código main | Resultado read-only |
+|---|---|---|
+| Constante global | `lib/pipeline-freeze.ts`, blob `76bf178b1cd03dd36e7e1abbf3d3e1f1b95e731f` | `PIPELINE_AUTOMATION_FROZEN = true` |
+| Admin Machine POST | `app/api/admin/learning-machine/run/route.ts`, blob `0d436395020481a72156b4169bfe6c8b39f6e712` | 503 antes de ler body/sourceFileId ou adquirir Drive |
+| Admin retry POST | `app/api/admin/pipeline/retry/route.ts`, blob `825dda9840afd92d637fd48f9c2fa7b980d813a4` | 503 antes de chamar retry |
+| Server Action manual | `app/dashboard/admin/intelligence/machine/actions.ts`, blob `90cd7272e2c93a88e5903021ae7f2004ebfe406f` | checa freeze antes de ler sourceFileId/preparar transcript |
+| Admin process-drive | `app/api/admin/process-drive/route.ts`, blob `2afbc350c520445d92341fd9e718050f56740f3a` | 503 enquanto frozen |
+| Webhook Drive | `app/api/webhooks/drive-events/route.ts`, blob `151f31422148540af9b09ec2573fe55aac3d3d1a` | ACK autenticado 204 enquanto frozen; não reconcilia nem cria evento durável |
+| Drive cron | `app/api/cron/drive-transcripts/route.ts`, blob `d68d823d63a9e42b99ce9a64f858ea14669c3450` | 503 enquanto frozen |
+| Ingest | `app/api/pipeline/ingest/route.ts`, blob `1309fda6604c07e0b11b6d024a2d3bd312ba54c8` | 503 antes de parse/runner |
+| Vercel Cron | `vercel.json`, blob `25684120f32d9e190c36d2a19038455c0eb8c506` | agenda `/api/cron/meet-attendance`; não agenda Drive transcripts |
+
+**Ações:**
+- [x] Ler a constante e as rotas acima no SHA indicado, sem invocá-las.
+- [x] Corrigir a leitura documental antiga de que a rota manual bypassaria o freeze: no SHA atual tanto a rota como a Server Action estão bloqueadas.
+- [ ] Preservar o freeze durante todas as lanes de recuperação.
+- [ ] Antes de qualquer witness real, reconciliar Issue #112 e Gates A/B/C, definir ambiente, ator, learner/source, rota, mutações esperadas, rollback e stop conditions, obter aprovação explícita do proprietário e atualizar o ponto único.
+- [ ] Não testar rotas com source real para “confirmar” bloqueio; a prova nesta etapa é leitura de código, não trigger operacional.
+
+**Critério de saída:** baseline code read-back armazenado, freeze continua true e nenhuma chamada de execução foi feita. REC-00 não significa autorização de execução nem prova de Production.
+
+### REC-01 — Correção exclusiva da contagem de Class Reports (#176)
+
+**Estado:** `MAPPED / PORT_REQUIRED`.  
+**Dependência:** REC-00.  
+**Origem:** #176; os guards de freeze foram absorvidos separadamente pela merged #222.
+
+**Conteúdo que não pode se perder:** a distinção entre contagem de Class Reports publicados e quantidade histórica de reports no snapshot do aluno. No main atual, `lib/admin-dashboard.ts` ainda contém `Math.max(student.canonicalReportCount ?? 0, publishedReportCount)` e, em fallback, atribui `student.canonicalReportCount ?? 0` a `publishedReportCount`. Isso pode apresentar contagem snapshot/histórica como se fosse contagem publicada.
+
+**Execução:**
+- [ ] Especificar a semântica: published count deriva somente de Class Reports que satisfaçam o estado published exigido; canonical snapshot count não pode elevar o published count.
+- [ ] Escrever self-test que cubra: published count menor que snapshot count; zero published; erro de banco; null/undefined; múltiplos reports não publicados; published real.
+- [ ] Corrigir somente a função/contrato da contagem, sem reaplicar os guards da #222.
+- [ ] Executar self-test, TypeScript, build e os workflows afetados no SHA final.
+- [ ] Ler o resultado do dashboard/admin e comprovar que zero published não vira count histórico.
+- [ ] Registrar o delta #176 como parcialmente absorvido pela #222 e o count como recuperado apenas quando commit+teste+read-back confirmarem.
+
+**Não fazer:** merge da #176 antiga como pacote; não reintroduzir guards ou rotas históricas; não alterar contagens armazenadas de aluno.
+
+### REC-02 — Baseline Prisma, manifest e lockfile (dependências #195, #205, #207–#215)
+
+**Estado:** `BLOCKED / TOOLCHAIN_RECONCILIATION_REQUIRED`.  
+**Origem principal:** #195 e bumps úteis #205/#207/#209; comparar as demais PRs do lote Dependabot individualmente.
+
+**Conteúdo que não pode se perder:** CLI Prisma local e explícito na versão compatível com o client/schema/scripts atuais; lockfile reproduzível; correções de segurança relevantes; compatibilidade entre Node, React/ReactDOM, Next, Tailwind, TypeScript, ESLint e Prisma.
+
+**Execução:**
+- [ ] Fazer inventário atual de `package.json`, `package-lock.json`, `prisma/schema.prisma`, scripts, workflows e versões de runtime declaradas/efetivas.
+- [ ] Confirmar por `npm ci` se a árvore reproduz o lockfile; confirmar que `prisma` CLI é dependência instalada (não deixar `npx` baixar Prisma RC).
+- [ ] Fixar a decisão de versão Prisma em par CLI/client e atualizar scripts/config somente se a migração for explicitamente aprovada; não fazer upgrade major por transitividade.
+- [ ] Recuperar overrides/advisories úteis de #195/#205 sem restaurar o lockfile stale.
+- [ ] Avaliar #207 Lucide isoladamente; a falha histórica comum foi CLI/TypeScript, não demonstra por si incompatibilidade com React 18.
+- [ ] Avaliar #209 OIDC isoladamente; testar `getVercelOidcToken`, request context, cache, scopes e token exchange antes de bump.
+- [ ] Rejeitar os heads atuais #208/#210–#215 com seus motivos específicos, preservando a necessidade/alternativa: Firebase Admin 14 exige Node >=24.12 no audit e ameaça manutenção Node22; TypeScript 7 exige peer range/lint alinhado; Prisma 7 exige migração coordenada; Next 16 precisa React/ESLint compatíveis; @types/node 26 desalinha com runtime Node22; ReactDOM 19 não pareia com React18; tailwind-merge 3 não pareia com Tailwind3.
+- [ ] Rodar `npm ci`, Prisma generate, TypeScript, build, todos os runtime witnesses sintéticos e Dependency Audit no SHA final.
+- [ ] Ler o artifact do audit, registrar critical/high/moderate/low e verificar cada advisory relevante no contexto do projeto.
+
+**Critério de saída:** CLI local explicitamente instalada e compatível; lockfile reprodutível; build e testes passam no mesmo SHA; relatório de audit lido; nenhum comando DDL/migration usado.
+
+**Não fazer:** `prisma db push`, `prisma migrate deploy`, `migrate resolve`, alteração de schema em Production ou upgrade major implícito.
+
+### REC-03 — Atualização coordenada GitHub Actions (#200–#204)
+
+**Estado:** `MAPPED / CONSOLIDATION_REQUIRED`.  
+**Dependências:** REC-02 e resolução do drift do Family Edition.
+
+**Conteúdo que não pode se perder:** melhorias upload-artifact v7 (#200), download-artifact 8.0.2 (#202), checkout v7 (#201), setup-node v7 (#203) e github-script v9 (#204); exact SHA pins e segurança da supply chain.
+
+**Execução:**
+- [ ] Inventariar cada workflow afetado, matriz de runners, Node instalado pelo workflow versus Node do projeto, outputs/artifacts e permissões.
+- [ ] Não aplicar upgrades isolados em workflows sobrepostos. Preparar um único lote lógico de atualização quando a reconciliação estiver pronta.
+- [ ] Substituir tags mutáveis por SHA completo e comentário de versão revisada para cada action.
+- [ ] Resolver a divergência do generated Family Edition por revisão pedagógica própria. Comparar o diff no arquivo familiar, registrar aprovação/rejeição e não gerar overwrite automático.
+- [ ] Manter o `Generated portfolio drift gate`; não silenciar, remover nem alterar o fixture para forçar green.
+- [ ] Rodar todos os workflows afetados no SHA final, incluindo Student Family Portfolio Supervision, Golden, Coordination, Dependency Audit, Student Dashboard e Agent Coordination Bus.
+- [ ] Ler todos os logs/artifacts relevantes; confirmar que cada run aponta para o SHA final.
+- [ ] Registrar #200/#202/#204 como candidatos técnicos e #201/#203 como bloqueados até resolução do conteúdo familiar, não como merges já realizados.
+
+**Critério de saída:** um conjunto coerente de actions, pin SHA completo, todos os gates pertinentes verdes no mesmo SHA e drift familiar resolvido independentemente.
+
+### REC-04 — Inventário de privacidade/retention (#100, #107, #196)
+
+**Estado:** `PRESERVED_NOT_INTEGRATED / POLICY_REVIEW_REQUIRED`.  
+**Conteúdo que não pode se perder:** scanner de inventário delimitado, wrappers/scripts utilizáveis, escopo e limites do #100, política de retenção como proposta identificada e separação entre metadados, transcript, áudio e outros objetos.
+
+**Execução:**
+- [ ] Reexaminar `git ls-files` e o script no SHA atual; confirmar quais caminhos e padrões realmente verifica.
+- [ ] Restaurar apenas wrappers úteis de #107, com self-test e output agregado que não exponha valores nem caminhos identificáveis.
+- [ ] Deixar explícito o que NÃO é coberto: DB, blobs/storage remoto, áudio, imagens, PDFs, conteúdo não rastreado, histórico Git, fontes externas e contas de terceiros.
+- [ ] Mapear classes de dado, finalidade, owner, base/retention proposta, dependências e risco; separar proposta de política aprovada.
+- [ ] Obter revisão de privacidade/jurídica e decisão do proprietário antes de qualquer retenção efetiva.
+- [ ] Somente após aprovação separada desenhar/validar operações de retenção; nenhuma exclusão/anonymization/TTL é parte deste checklist.
+
+**Critério de saída:** inventário reproduzível e limitado, self-test/CI, política com decisão explícita e sem mutação não autorizada. Scanner não equivale a política nem a limpeza de dados.
+
+### REC-05 — Dashboard availability + Firebase + G6 ( #169, #170, #178, #197, #218, #227, #230)
+
+**Estado:** `CORE_RECOVERY / SEMANTIC_RECONCILIATION_REQUIRED`.  
+**Dependências:** REC-00, REC-02 quando afetar build.
+
+**Conteúdo que não pode se perder:**
+- remoção de Firebase Admin/Firestore do caminho de leitura do dashboard;
+- manutenção/ingest writer e seu script de manutenção até decisão explícita de aposentadoria;
+- estados current, mixed, historical e unavailable, sem apresentar snapshot histórico como corrente;
+- proveniência por item e vínculo `PortfolioProjection.sourceRunId → published ClassReport`;
+- relação persistida AccountLearnerRelation/G6, autorização de responsável/aluno e projeção resolvida pelo studentId da relação;
+- tratamento explícito de falha parcial de query; ausência de dados atuais não pode ser convertida em estado current nem esconder histórico.
+
+**Execução:**
+- [ ] Fazer matriz de comportamento por estado (current/mixed/historical/unavailable), por fonte e por query; definir como o dashboard exibe cada um sem juízo pedagógico falso.
+- [ ] Inspecionar #178 e #230 lado a lado; preservar deltas úteis sem mesclar heads antigos.
+- [ ] Confirmar que #230 não remove script de manutenção nem sua dependência Firebase Admin antes da aposentadoria formal.
+- [ ] Completar `mixed` e proveniência item a item; validar sourceRunId contra ClassReport publicado/não-placeholder.
+- [ ] Distinguir “query parcial falhou” de “histórico disponível” e “sem dado”; não fazer fallback silencioso.
+- [ ] Integrar UI data-driven/familyMode de #227 com a relação persistida e o resolver de #218; resolver por email isolado não fecha G6.
+- [ ] Testar conta proprietária, estudante autorizado, guardião vinculado e tentativas negativas A→B; incluir ausência de relação, relação revogada, sessão ausente, estudante sem projeção, histórico somente, mistura current+historical e erro parcial.
+- [ ] Validar que learner-only prompts não aparecem em familyMode e que o sinal visual de teacher-validated/portfolio-confirmed permaneça reconhecível sem expor nomenclatura interna.
+- [ ] Reconciliar #231 depois que o código-base de #227 estiver estável; executar self-test, TypeScript, build, autorização realista de rota e segunda configuração de apresentação antes de considerar qualquer merge.
+
+**Critério de saída:** leitura atual e histórica explicitamente separadas, vínculo de fonte publicado verificável, autorização persistida demonstrada, nenhuma fuga A→B, familyMode correto e CI/runtime tests no SHA exato.
+
+### REC-06 — One-shot witness e autorização manual (#193, #222, #229, #233)
+
+**Estado:** `DESIGN_PRESERVATION / BLOCKED_BY_GATES_AND_OWNER_APPROVAL`.  
+**Contexto:** #222 está merged e os guards atuais de freeze foram read-back; #193 está fechada sem merge; #229 é apenas primeira fatia de runtime guard; #233 é draft documental.
+
+**Conteúdo que não pode se perder:** token randômico persistido apenas como hash, vínculo obrigatório a uma source, consumo atômico e único, janela curta/expiração, resistência à concorrência/replay, audit trail e fronteira entre manual witness e automação.
+
+**Execução:**
+- [ ] Mapear os 15 critérios Golden Witness da matriz #42 e marcar coberto/parcial/não coberto por teste executável.
+- [ ] Revisar constraints DB para token não vazio, expiry máximo, source/owner binding, consumo único, revogação e audit metadata.
+- [ ] Cobrir service + rota HTTP + sessão/role + same-origin/CORS + Drive fetch + timeout/falha transient + wrong source + replay + expired + concurrent calls + read-back.
+- [ ] Documentar como manual witness se separa de webhook/cron/automatic ingest sem retirar o freeze global.
+- [ ] Reconciliar ADR-004 com o read-back exato de 26/12; #233 registra a correção factual, mas draft não é merged.
+- [ ] Não criar migration nem tentar adquirir fonte real nesta lane até Gates A/B/C fechados conforme Issue #112 e aprovação específica do proprietário para ambiente, identidade, source, route, expected write, rollback e stop conditions.
+
+**Critério de saída:** testes executáveis cobrem todos os critérios necessários; esquema/migration revisado em ambiente seguro; gates aprovados; autorização específica registrada. Isso ainda NÃO autoriza o primeiro trigger automaticamente: a autorização do trigger deve ser uma decisão separada.
+
+### REC-07 — Neon, migrations e Prisma schema (#194, #219)
+
+**Estado:** `READ_ONLY_RECONCILIATION_REQUIRED`.  
+**Conteúdo que não pode se perder:** snapshot #194 com data e proveniência; 20 migrations reportadas em 21/12; 16/20 checksums comprovados naquele snapshot; quatro fontes ainda sem recuperação; quatro tabelas de autoridade e 50 colunas que não estão modeladas no Prisma daquele snapshot; modelos históricos correspondentes como pista de recuperação aditiva.
+
+**Execução:**
+- [ ] Tratar #194 como snapshot de 21/12, nunca como leitura de 26/12.
+- [ ] Recuperar as fontes/hashes das migrations `20260817000000_init_schema_baseline`, `20260817160000_complete_pipeline_contract`, `20260819070000_reconcile_legacy_schema` e `20260826090000_adopt_pipeline_schema` em Git/PR/artifacts/backups autorizados; não alegar inexistência antes de busca exaustiva.
+- [ ] Reconciliar checksum de cada arquivo com `_prisma_migrations` em leitura somente quando acesso seguro e autorizado estiver disponível.
+- [ ] Comparar os quatro modelos históricos com schema Prisma atual campo a campo; usar como delta aditivo, nunca como substituto integral do schema atual.
+- [ ] Confirmar status atual das tabelas/colunas, dependências e constraints com leitura read-only; registrar limitação se Neon read estiver indisponível.
+- [ ] Preparar plano de migration reversível apenas após fontes/checksums e schema terem sido reconciliados e ADR-003/Issue #112 permitirem análise.
+- [ ] Nenhum `migrate deploy`, `migrate resolve`, DDL, `db push` ou write em Production.
+
+**Critério de saída:** quatro fontes/hashes identificados ou exceções formalmente registradas, schema diffs revisados, leitura contemporânea disponível e plano aprovado — sem aplicar migration nesta lane.
+
+### REC-08 — Recuperação pedagógica e Portfolio vNext (#30, #42, #46, #49, #52, #223–#226)
+
+**Estado:** `SELECTIVE_RECOVERY / LEARNER_DATA_PROTECTED`.  
+**Não mergear #42 nem #223 em bloco.**
+
+**Conteúdo que não pode se perder:**
+- seis documentos originais de #42 em `docs/architecture/provenance/pr-42-2026-09-20/`;
+- 17 blocos contratuais e 15 critérios Golden Witness da matriz #42;
+- extração não-lossy, CEFR formal assessment, self-correction e ObservationDebt;
+- provenance/source hashes, distinção source evidence vs memory, e estado candidate vs published/teacher-authorized;
+- campos/tracker/objetivos exclusivos que possam ter sido movidos ou renomeados, não removidos;
+- fontes Cláudio: 17/08 raw recuperado como candidate; 02/03 raw não recuperado; 13/07 referência existente mas conteúdo raw não recuperado; 28/08 synthetic excluído de evidência pedagógica.
+
+**Execução:**
+- [ ] Manter a proveniência dos seis documentos #42 sem copiá-los de novo em caminhos paralelos.
+- [ ] Comparar os 12 paths funcionais da #42 com main, #223–#226 e successors; usar diff semântico por contrato/campo/lessonId, não apenas git diff agregado.
+- [ ] Criar matriz de requisitos para os 17 blocos e mapa de cobertura dos 15 critérios Golden Witness; cada linha aponta para código/teste/evidência existente ou gap.
+- [ ] Consolidar #223 com #224/#225/#226; preservar assertions adicionais de CEFR no self-test #223; verificar prompt/contract changes #224; não duplicar arquivos G2 que têm blobs compartilhados.
+- [ ] Tratar os 38 findings de audit do head antigo #223 (15 high, 2 critical, 20 moderate, 1 low, conforme snapshot auditado) como blocker do head; obter audit novo depois do rebase, não assumir que findings atuais continuam iguais.
+- [ ] Para Eduarda, preservar sete attendances e sete reports; rastrear concept-vs-language e try-first pela projeção atual/lesson evidence sem duplicar trackers ou alterar JSON.
+- [ ] Para Louise, preservar B1 atual, alvo B2 e quatro lesson IDs; mapear trackers/objetivos por lessonId. Não promover B2.
+- [ ] Para Cláudio, preservar 17/08 candidate e lacunas 02/03 e 13/07; não fabricar transcript, aula, attendance ou source hash; Teacher Authority permanece pendente.
+- [ ] Revisar sinal visual azul de professor confirmado sem expor labels internos; não converter NOT_ASSESSED, UNKNOWN ou historical em avaliação.
+- [ ] Validar segundo family config, lifecycle de Awareness e projeção cumulativa somente em testes/fixtures autorizados, sem escrita em aluno real.
+
+**Critério de saída:** cada bloco/critério #42 tem destino rastreável; nenhuma evidência ou estado learner foi sobrescrito; os gaps continuam explícitos; tests non-lossy e pedagógicos passam no SHA final; autoridade humana permanece intacta.
+
+### REC-09 — Golden Witness, Issue #58, 15 critérios e coordenação (#66–#68, #108–#111, #229)
+
+**Estado:** `PARTIAL_COVERAGE / RUNTIME_NOT_CERTIFIED`.  
+**Dependências:** REC-02, REC-05, REC-06, REC-08 e Issue #112.
+
+**Execução:**
+- [ ] Extrair os 15 critérios da matriz #42 e associar cada um a teste executável, run ID, log e resultado.
+- [ ] Marcar RT-01 a RT-15 como coberto, parcial, não coberto ou bloqueado; sem preencher lacuna com narrativa.
+- [ ] Reconciliar os witnesses #66/#67/#68 absorvidos e os testes #109/#111 com as implementações atuais; eliminar duplicação sem eliminar assertions únicas.
+- [ ] Tratar #110 como core candidato com blockers explícitos; mapear P2/falhas e dependências.
+- [ ] Revisar #229 no head exato e completar coverage; ausência de Actions no SHA da auditoria não pode ser substituída por review textual.
+- [ ] Para qualquer witness real, exigir gates e autorização específicos; o resultado sintético não equivale a runtime real nem a teacher approval.
+- [ ] Read-back final de PipelineRun, provider provenance, Evidence, Learning Signal, Teacher Insight/Authority, CLR, projection, Class Report e Portfolio sob a mesma source/lesson lineage, se e somente se execução real for autorizada.
+
+**Critério de saída:** todos os critérios exigidos com evidência executável e cadeia lineage verificada; Issue #58 e #112 atualizadas; sem declarar E2E completo por CI ou deployment READY.
+
+### REC-10 — Documentação, branches sem PR e continuidade (#171, #198, #199, #221, #228, #233)
+
+**Estado:** `ACTIVE_DOCUMENTATION_RECONCILIATION`.  
+**Entrega documental iniciada por este checklist.**
+
+**Execução:**
+- [ ] Portar apenas requisitos/fatos de #221 e #228 que ainda não estejam no Audit Register, Checklist, Matrix ou ponto único.
+- [ ] Manter 33 branches órfãs como inventário de origem, comparar cada branch contra main e entre branches; ainda não declarar semanticamente analisadas.
+- [ ] Fazer map de 18 frentes históricas para lanes estáveis deste documento; não confundir 77/77 caminhos inventariados com 77 patches revisados semanticamente.
+- [ ] Confirmar a correção factual proposta por #233 com read-back da constante, rotas, Server Action e vercel.json; atualizar documento canônico sem criar segundo ponto de retorno.
+- [ ] Preservar snapshots históricos #198/#199 sem permitir que substituam o current return point.
+- [ ] Auditar links/referências cruzadas somente nos documentos autorizados; os 12 artefatos individuais em student-portfolios continuam fora de limpeza/alteração.
+- [ ] Não renomear ou remover checklist histórica, matriz de auditoria ou arquivos de proveniência nesta etapa.
+
+**Critério de saída:** todas as 18 frentes têm lane e owner/next action; 33 branches têm decisão por branch; links e documentos atuais read-back; ponto único atualizado por último. D1–D3 seguem com status próprios e não são fechados por esta entrega.
+
+### REC-11 — Preservação de fonte Drive e política de arquivamento (#92, #193, #206, #232, #233)
+
+**Estado:** `SOURCE_PRESERVATION_GUARD / POLICY_NOT_APPROVED`.
+
+**Execução:**
+- [ ] Revisar #232 no SHA exato: eliminar o movimento para a pasta processed logo após ingest 2xx.
+- [ ] Testar cenários 2xx sem Transcript persistido, duplicate, PipelineRun failed, retry, timeout, Drive permission error, partial write e read-back de source identity.
+- [ ] Definir condição durável e verificável para arquivar: sourceFileId/sourceHash vinculados a Transcript persistido; PipelineRun com estado aceito/terminal conforme contrato; provenance e evidência correlacionadas; read-back verificado.
+- [ ] Garantir que o arquivamento seja idempotente, reversível quando suportado e não esconda falha parcial.
+- [ ] Definir política e owner de retenção/arquivo; não assumir que pasta processed equivale a aceite pedagógico nem que aceitar ingest significa concluir Machine.
+- [ ] Não mover fonte Drive real nesta fase.
+
+**Critério de saída:** origem permanece disponível até prova durável; regra de archive está aprovada, testada e reconciliada com política; nenhuma alteração real Drive durante checklist.
+
+---
+
+## 5. Mapa das 18 frentes históricas do Audit Register para as lanes atuais
+
+O mapa preserva o vocabulário de trabalho do registro consolidado. Uma frente pode atravessar mais de uma lane; isto não cria duplicação nem autoriza duas implementações.
+
+| Frente histórica | PRs / origem do trabalho | Lane(s) desta checklist | Item que não pode ser perdido |
+|---:|---|---|---|
+| 1. Portfolio vNext, Awareness e memória longitudinal | #42, #223 | REC-05, REC-08, REC-09 | contratos, Awareness lifecycle, memória longitudinal e 15 critérios |
+| 2. Guardrails pedagógicos CEFR, self-correction e ObservationDebt | #46, #223, #225, #226 | REC-08, REC-09 | formal assessment, não promoção por replay, dívida de observação e auto-correção |
+| 3. Extração pedagógica non-lossy | #30, #223, #224 | REC-08 | conteúdo source-grounded, nenhum campo descartado sem equivalência e AI Draft |
+| 4. Corpus e proveniência Cláudio | #49, #52, #223 | REC-08 | raw 17/08, gaps 02/03 e 13/07, candidate-only e authority pendente |
+| 5. Candidate/Review/Publication Firewall | #18, #19, #219 | REC-07, REC-08, REC-09 | separação Candidate→Review→Canonicalization→Published projection, schema e hashes |
+| 6. G6 identidade e autorização conta→learner | #35, #36, #37, #218, #227, #230 | REC-05 | relação persistida, studentId canônico, negativo A→B |
+| 7. Governança e constituição da jornada | #39, #40, #42, #221 | REC-08, REC-10 | contratos, audiência e versão/adoption status |
+| 8. Auditoria de evidência piloto | #20 | REC-08, REC-09 | limite de evidência e input provenance; não usar replay cego como prova Production |
+| 9. Learning Machine, runner, retry e coordenação | #59, #61, #64, #66–#68, #75, #77, #88, #92, #104, #109–#111, #192, #206, #222, #232 | REC-00, REC-06, REC-09, REC-11 | um shared runner, lineage, retry/idempotência, ACK/coordenação e fonte preservada |
+| 10. Issue #58 e Gates A/B/C | #108–#111 | REC-06, REC-09 | matriz de aceitação e witnesses; gates não presumidos |
+| 11. One-shot witness authorization | #193, #229, #233 | REC-06 | token hash-only, source binding, atomic consume, expiry, owner, audit |
+| 12. Neon/Prisma/migrations | #194, #195, #205, #211, #219 | REC-02, REC-07 | CLI/lockfile, 4 source hashes faltantes, 4 authority tables, read-only |
+| 13. Privacidade e retenção | #100, #107, #196 | REC-04 | scanner delimitado, política pendente, nenhum deletion/TTL |
+| 14. Firebase, snapshots, freeze e disponibilidade | #169, #170, #176–#178, #197, #222, #230, #233 | REC-00, REC-01, REC-05, REC-06 | current/mixed/historical/unavailable, no false current, freeze, writer |
+| 15. Segurança e dependências | #168, #177, #195, #200–#215 | REC-02, REC-03 | versions, overrides, Prisma CLI, runtime/peer compatibility, action SHA pins |
+| 16. Produto, dashboards, jornadas, transcript drafts, family editions e missão | #1, #35, #40, #42, #53, #55, #60, #73, #175, #217, #227, #231 | REC-01, REC-05, REC-08 | UX por audiência, family drift review, reports publicados, missão, jornada |
+| 17. Governança documental e anti-retrabalho | #39, #40, #171, #198, #199, #221, #228, #233 | REC-10 | ponto único, índice, ledger, audit register, histórico e proveniência |
+| 18. 33 branches sem PR autoral correspondente | inventário #221 | REC-10 | comparar branch→main e branch→branch, cada arquivo/commit com destino |
+
+---
+
+## 6. Critérios de encerramento por tipo de trabalho
+
+### 6.1 Código / runtime
+Não fechar com patch ou commit local. Exigir: diff revisado, teste de contrato, self-tests, TypeScript, build, workflows pertinentes no SHA exato, review de regressão, Preview quando aplicável, merge aprovado, deployment commit quando aplicável e runtime/read-back adequado.
+
+### 6.2 Documentação / contrato
+Não fechar porque o texto foi escrito. Exigir: fonte citada, precedência entre docs, link e referências cruzadas, marcação de snapshot/histórico, read-back, blob SHA, commit SHA, atualização do ponto único e sincronização do Ledger/Audit Register quando impactados.
+
+### 6.3 Dados pedagógicos / aluno
+Não fechar com arquivo JSON presente ou transcript encontrado. Exigir source identity, source hash, lineage, lessonId, estado Candidate/Review/Published, autoridade do professor, projeção correta, status sem promoção indevida, ausência de cross-learner leakage e read-back compatível. Sem aprovação docente, estado fica candidate/pending.
+
+### 6.4 Infraestrutura / database
+Não fechar com conexão estabelecida ou migration listada. Exigir provenance dos arquivos e checksums, schema diff, ambiente identificado, aprovação, plano de rollback, logs e leitura posterior. Nesta fase, todas as atividades ficam read-only.
+
+### 6.5 Dependências / supply chain
+Não fechar com Dependabot verde. Exigir compatibilidade de runtime/peer, manifest+lockfile, CLI local e pin, npm ci, testes, audit de artifact lido e workflows no SHA final.
+
+---
+
+## 7. Regras de sincronização documental e leitura de retorno
+
+A cada alteração material:
+1. Atualizar primeiro este checklist ou o documento especializado afetado.
+2. Atualizar o Closure Ledger com estado, evidência, blocker e próxima ação.
+3. Atualizar Audit Register se a mudança afetar a fila documental, as 18 frentes ou D0–D3.
+4. Atualizar o índice se surgir um novo documento operacional ou mudança de precedência.
+5. Atualizar **por último** `PRIME_CURRENT_RETURN_POINT_2026-11-15.md`, que permanece a única porta de entrada.
+6. Reler todos os arquivos alterados via GitHub e registrar commit/blob SHA; nenhuma atualização documental é considerada concluída sem read-back.
+7. O handoff de 05/11 é histórico. Não criar handoff corrente concorrente nem atualizar seu conteúdo operacional para substituir o ponto único.
+8. Issue #112 continua governando Gates A/B/C; atualizar a Issue apenas quando houver mudança comprovada de aceitação ou gate, sem supor que documentação fecha o gate.
+
+---
+
+## 8. Estado desta entrega — 26/12/2026
+
+**Executado nesta atualização:**
+- [x] Consultados os dois lotes da GitHub Pull Requests API e a referência `main`.
+- [x] Reconciliados 155 PRs: 73 merged; 82 sem merge; 24 open; 58 closed/unmerged.
+- [x] Read-back do freeze e das superfícies administrativas/webhook/cron/ingest/Server Action em main SHA `dd6f47761cef904dd4c804a4f3327f4b4881e837`.
+- [x] Confirmado que o webhook faz ACK sem criar reconciliação durável enquanto frozen.
+- [x] Confirmado que `vercel.json` agenda Meet attendance, não Drive transcript reconciliation.
+- [x] Verificado que #231, #232 e #233 estão OPEN/DRAFT e seu conteúdo está descrito como preservação, não merge.
+- [ ] Execução/implementação de REC-01 a REC-11 — NÃO INICIADA nesta entrega.
+- [ ] Testes CI/local dos heads de todas as PRs — NÃO EXECUTADOS nesta entrega.
+- [ ] Preview/Production/Neon runtime read — NÃO EXECUTADOS nesta entrega.
+- [ ] Merge, deploy, migration, SQL/Production write, learner-data write, source ingestion, retry, Drive archival, Teacher Authority ou unfreeze — NÃO EXECUTADOS.
+
+**Próxima ação executável (uma só):** REC-01 — isolar e corrigir a contagem de Class Reports publicados originada pela #176, mantendo os guards de freeze já absorvidos pela #222 fora desse patch. Não abrir PR nova enquanto a regra de não criação de PRs desta fase estiver vigente; primeiro registrar a estratégia no backlog e reutilizar apenas lane/branch existente depois de confirmar que não reintroduz um pacote histórico.
+
+**Ponto de retorno único:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.  
+**Critério de encerramento:** `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`.  
+**Fila documental:** `docs/operations/PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.  
+**Contrato da PR #42:** `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`.  
+**Snapshots e decisões das 81 PRs anteriores:** `docs/operations/PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` e `PRIME_Auditoria_Consolidada_Blocos_1_a_6_REVISAO_2026-12-26.pdf`.
+
+---
+
+**Regra final:** nenhum dos 82 trabalhos poderá ser apagado da memória operacional por fechamento da PR, sucessão, duplicidade, rejeição de head ou mudança de branch. Cada um só sai da fila quando seu conteúdo estiver comprovadamente integrado, absorvido, preservado com destino e próximo passo explícitos, ou formalmente classificado como não necessário com a justificativa e a evidência registradas.
