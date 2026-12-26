@@ -649,4 +649,4 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - Todo agente deve entrar por AGENTS.md, ler o ponto único e depois a política, Audit Register, índice, Closure Ledger e esta checklist/artefato especializado antes de agir.
 - A regra de não perda desta checklist permanece obrigatória: toda PR/delta precisa de destino verificável; CLOSED/UNMERGED não significa descartável.
 - A lane REC-01 está CLOSED após PR #234 merged; as demais lanes não herdam esse encerramento.
-- A política e os entrypoints foram preparados em branch isolada docs/agent-execution-preservation-policy-2026-12-26 a partir de main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1. Não estão disponíveis a agentes que usam apenas a main até o merge da PR correspondente.
+- A política e os entrypoints estão na PR #235 (OPEN / READY FOR REVIEW / UNMERGED), branch docs/agent-execution-preservation-policy-2026-12-26, a partir de main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1. Não estão disponíveis a agentes que usam apenas a main até o merge da PR #235.
