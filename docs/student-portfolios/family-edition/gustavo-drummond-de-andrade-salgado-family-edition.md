@@ -11,7 +11,7 @@
 
 ### Resumo para o aluno e a família
 
-Este portfólio reúne 6 aulas com relatórios completos e a memória de aprendizagem atualmente confirmada. O foco atual é Usar inglês para contar experiências reais, diferenciar presente e passado, construir respostas completas, recuperar linguagem útil e consolidar did/didn’t + verbo base, percebendo melhor o próprio processo de aprendizagem. Neste ciclo, em seis aulas, Gustavo voltou várias vezes ao inglês do passado em contextos pessoais. Em 15 de setembro, percebeu que “I don’t” não combinava com uma pergunta no passado e corrigiu para “No, I didn’t”. Em 29 de setembro, produziu respostas, perguntas e um pequeno relato no passado, corrigindo várias formas depois de uma pista; did/didn’t + verbo base continua como prioridade. Próximo passo: My English Journey Check-In + a new real story.
+Este portfólio reúne 6 aulas com relatórios completos e a memória de aprendizagem atualmente confirmada. O foco atual é Usar inglês para contar experiências reais, diferenciar presente e passado, construir respostas completas, recuperar linguagem útil e consolidar did/didn’t + verbo base, percebendo melhor o próprio processo de aprendizagem. Neste ciclo, em seis aulas, Gustavo voltou várias vezes ao inglês do passado em contextos pessoais. Em 15 de setembro, percebeu que “I don’t” não combinava com uma pergunta no passado e corrigiu para “No, I didn’t”. Em 29 de setembro, produziu respostas, perguntas e um pequeno relato no passado, corrigindo várias formas depois de uma pista; did/didn’t + verbo base continua como prioridade. Próximo passo: School-English Revision + One New Past Story.
 
 ## 2. Your Learning Snapshot
 
@@ -32,10 +32,10 @@ Usar inglês para contar experiências reais, diferenciar presente e passado, co
 
 ## 5. Forças e evidências / Strengths & Evidence
 
-- **Real-life speaking / Falar sobre a própria vida:** Gustavo participates willingly and uses English to talk about holidays, school, sports, games, family and other parts of his own world.
-- **Past stories / Contar o que aconteceu:** Past forms have returned across several lessons. Sometimes they come independently; sometimes a clue or model is still useful.
-- **Now or past? / Entender Do e Did:** Present answers are more accessible. Past answers are becoming more available, but consistency still varies.
-- **Noticing & self-correction / Perceber e tentar de novo:** On 15 September, Gustavo noticed that “I don't” did not match a past question and changed it to “No, I didn't”.
+- **Real-life speaking / Falar sobre a própria vida:** Gustavo participates willingly and uses English to talk about his own experiences, school, games, food, family and other parts of his world. Meaningful communication is a clear strength.
+- **Past stories / Contar o que aconteceu:** Past English is becoming genuinely usable. Across the six lessons Gustavo has produced personal past statements, questions, short answers and a short retell. Some forms come independently and others become more accurate after a clue.
+- **Now or past? / Entender Do e Did:** Gustavo increasingly notices whether a message is about now or the past and can repair several Do/Did and present/past mismatches. The next step is greater consistency while speaking spontaneously.
+- **Noticing & self-correction / Perceber e tentar de novo:** Self-monitoring is now a real longitudinal pattern. Gustavo has corrected some forms on his own and has also used small cues effectively. This is positive evidence of a skill becoming more reliable.
 
 ## 6. Padrões de aprendizagem / Learning Patterns
 
@@ -45,18 +45,17 @@ Em seis aulas, Gustavo voltou várias vezes ao inglês do passado em contextos p
 
 | Prioridade | Por que importa agora |
 | --- | --- |
-| Tell real stories about the past | Past forms become more meaningful when they help Gustavo talk about his own experiences rather than exist only as a grammar exercise. |
-| Listen for NOW vs PAST | Choosing between Do...? and Did...? depends first on noticing the time meaning of the question. |
-| Try to retrieve before receiving help | A clue or model can support learning, but the next useful evidence comes from seeing what returns when Gustavo tries first. |
-| Become a learning detective | Gustavo is beginning to notice his own language. Brief reflection can help him recognize what he used, what he corrected and what he wants to try again. |
+| Tell real stories about the past | Past English is already appearing in meaningful communication. The next step is making that language more reliable across a complete story without interrupting the first attempt. |
+| Notice NOW vs PAST while speaking | Gustavo can often recover the correct time form and has shown real self-monitoring. More spontaneous mixed present/past questions will help that noticing become more consistent. |
+| Make did / didn't + base verb more automatic | This is now a precise form-level priority inside an otherwise increasingly productive past-time system. |
 
 ## 8. Próxima ação e acompanhamento / Next Action & Follow-up
 
-**My English Journey Check-In + a new real story**
+**School-English Revision + One New Past Story**
 
-Start with a short self-awareness check-in about the language explored in these six lessons. Then invite Gustavo to tell a new past story, listen for Do/Did, retrieve key language before help and notice one thing he can now see about his own English.
+Start with a 60–90 second personal past story with no correction during the first attempt. Briefly mix Do/Did and did/didn't + base-form questions, then prioritize the upcoming school assessment content: sea life, must, can't, don't and question comprehension.
 
-**Resultado esperado:** Compare Gustavo's own perception of what feels easy, possible with help or still needing study with fresh performance evidence from selected tasks.
+**Resultado esperado:** Prepare Gustavo for the upcoming school-English assessment while preserving a short first-attempt window to observe how past-time language and self-correction now work with less interruption.
 
 ## 9. Memória pedagógica e próximo ciclo / Learning Memory & Next Cycle
 
@@ -81,12 +80,12 @@ Este portfólio mostra apenas informações confirmadas e úteis para acompanhar
 
 | Área | Estado | O que isso significa |
 | --- | --- | --- |
-| Real-life speaking / Falar sobre a própria vida | Strong | Gustavo participates willingly and uses English to talk about holidays, school, sports, games, family and other parts of his own world. |
-| Past stories / Contar o que aconteceu | Improving | Past forms have returned across several lessons. Sometimes they come independently; sometimes a clue or model is still useful. |
-| Now or past? / Entender Do e Did | Improving | Present answers are more accessible. Past answers are becoming more available, but consistency still varies. |
-| Noticing & self-correction / Perceber e tentar de novo | Improving | On 15 September, Gustavo noticed that “I don't” did not match a past question and changed it to “No, I didn't”. |
-| Remembering & retrieving / Lembrar e recuperar | Improving | Some Science language was still available after one week; other ideas benefited from another encounter. Both are useful evidence for what to revisit. |
-| English for learning / Inglês para aprender outras coisas | Improving | Gustavo used English to work with nutrients and digestion, showing that English can function as a tool for learning, not only as the lesson subject. |
+| Real-life speaking / Falar sobre a própria vida | Strong | Gustavo participates willingly and uses English to talk about his own experiences, school, games, food, family and other parts of his world. Meaningful communication is a clear strength. |
+| Past stories / Contar o que aconteceu | Improving | Past English is becoming genuinely usable. Across the six lessons Gustavo has produced personal past statements, questions, short answers and a short retell. Some forms come independently and others become more accurate after a clue. |
+| Now or past? / Entender Do e Did | Improving | Gustavo increasingly notices whether a message is about now or the past and can repair several Do/Did and present/past mismatches. The next step is greater consistency while speaking spontaneously. |
+| Noticing & self-correction / Perceber e tentar de novo | Improving | Self-monitoring is now a real longitudinal pattern. Gustavo has corrected some forms on his own and has also used small cues effectively. This is positive evidence of a skill becoming more reliable. |
+| Remembering & retrieving / Lembrar e recuperar | Improving | Retrieval varies by item and context. Several past forms are available in meaningful production, while some vocabulary or forms still benefit from another encounter or a clue. |
+| English for learning / Inglês para aprender outras coisas | Improving | Gustavo has used English to work with Science and school-assessment content, showing that English can function as a tool for learning as well as the lesson subject. |
 
 ## 13. Current Goals
 
@@ -178,18 +177,18 @@ Returned to general English after the Science review. Gustavo checked Science me
 
 ### Aula 6 — 29 September 2026
 **Tema:** Class Report - 29 Sep 2026
-Gustavo used Simple Past in affirmative answers, short answers, questions and a short retelling. He repaired several present/past errors after cues and retrieved irregular forms including went, ate, had and saw, while did/didn't + base verb remained inconsistent.
+Gustavo used past-time English across personal statements, short answers, questions and a short retelling. Several forms were produced without a direct language model, while other present/past forms became more accurate after a clue. did/didn't + base verb remained inconsistent, making it a precise next priority rather than evidence that Past Simple is unavailable.
 **Foco da aula:** Simple Past retrieval • Do / Did • Past questions and short answers • Irregular past forms • Short retelling • School-English assessment support
 **Linguagem trabalhada:** went • ate • had • saw • fish • whale • shark • starfish • octopus • squid
-**Leitura do professor:** Transfer points — Evidence: Gustavo produced forms such as “Yes, I did”, “I ate ...”, “Yesterday I went to school” and “He ate barbecue and ice cream”. After cues, he repaired forms such as “Do you watch TV yesterday?” → “Did you watch TV yesterday?” and “I go at home at five” → “I went home at five”. Boundary: “I didn't went to school” still appeared, so did/didn't + base verb remains an active priority and broad independent self-correction is not claimed. Next verification: Mix present/past questions unpredictably, retrieve frequent irregular verbs before modelling and ask for a short personal past retell.
+**Leitura do professor:** Transfer points — Evidence: Gustavo used past language across several communicative functions, including “I played volleyball...”, “Did you go to the mall?”, “Yes, I did”, “I ate...”, “Where did you go?”, “Did you play?” and “He ate barbecue and ice cream”. He also showed both self-initiated and cue-supported repair. Interpretation: Past-time language is increasingly usable in communication, and self-monitoring is becoming a genuine longitudinal pattern. Boundary: reliability still varies by form and condition; “I didn't went to school” shows that did/didn't + base verb remains an active precision priority. Next verification: Begin with one uninterrupted personal past story, record autonomous versus cue-supported repair separately, then move into the upcoming school-English assessment revision.
 
 ## 18. Recommended Next Steps
 
-**My English Journey Check-In + a new real story**
+**School-English Revision + One New Past Story**
 
-Start with a short self-awareness check-in about the language explored in these six lessons. Then invite Gustavo to tell a new past story, listen for Do/Did, retrieve key language before help and notice one thing he can now see about his own English.
+Start with a 60–90 second personal past story with no correction during the first attempt. Briefly mix Do/Did and did/didn't + base-form questions, then prioritize the upcoming school assessment content: sea life, must, can't, don't and question comprehension.
 
-**Resultado esperado:** Compare Gustavo's own perception of what feels easy, possible with help or still needing study with fresh performance evidence from selected tasks.
+**Resultado esperado:** Prepare Gustavo for the upcoming school-English assessment while preserving a short first-attempt window to observe how past-time language and self-correction now work with less interruption.
 
 ## 19. PRIME DIGITAL HUB
 
