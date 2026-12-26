@@ -1,7 +1,7 @@
 # PRIME — checklist mestre de execução e preservação das PRs não mergeadas
 
 **Criado:** 2026-12-26  
-**Status:** ACTIVE / REC-00 read-back concluído; REC-01 IMPLEMENTED / CI_PENDING; demais lanes aguardando ordem
+**Status:** ACTIVE / REC-00 read-back concluído; REC-01 CLOSED após PR #234 merged; REC-02–REC-11 aguardam execução ordenada
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`  
 **Branch operacional:** `main`  
 **SHA da main confirmado no GitHub no baseline histórico:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`
@@ -639,3 +639,14 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - **Conteúdo incorporado:** `lib/admin-dashboard.ts` usa somente `publishedReportCount` derivado de `ClassReportProjection` com `documentStatus: 'published'`; `canonicalReportCount` histórico não eleva a contagem publicada; falha de banco retorna `undefined`. Self-test focado PASS.
 - **Limites preservados:** nenhuma dependência foi atualizada; vulnerabilidades reais do audit permanecem destinadas à REC-02; nenhum banco, Neon, Production, fonte real, trigger, migration, ingestão, retry, learner-data write ou unfreeze foi executado.
 - **Próxima ação ordenada:** REC-02, conforme checklist mestre, iniciando pela reconciliação de Prisma/toolchain/lockfile; não declarar qualquer outra lane concluída por causa deste merge.
+
+
+---
+
+## 2026-12-26 — política global obrigatória de execução e preservação de agentes
+
+- A política normativa para todas as lanes está em PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md.
+- Todo agente deve entrar por AGENTS.md, ler o ponto único e depois a política, Audit Register, índice, Closure Ledger e esta checklist/artefato especializado antes de agir.
+- A regra de não perda desta checklist permanece obrigatória: toda PR/delta precisa de destino verificável; CLOSED/UNMERGED não significa descartável.
+- A lane REC-01 está CLOSED após PR #234 merged; as demais lanes não herdam esse encerramento.
+- A política e os entrypoints foram preparados em branch isolada docs/agent-execution-preservation-policy-2026-12-26 a partir de main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1. Não estão disponíveis a agentes que usam apenas a main até o merge da PR correspondente.
