@@ -136,6 +136,10 @@ assert.equal(chooseMatch(closedIndex.get(fingerprint), title).match.state, 'clos
 const workflowSource = (await import('node:fs')).readFileSync('.github/workflows/dependency-audit-auto.yml', 'utf8');
 assert.match(workflowSource, /github\.paginate\(github\.rest\.issues\.listForRepo/);
 assert.match(workflowSource, /state: 'all', per_page: 100/);
+assert.match(workflowSource, /dependencyFields/);
+assert.match(workflowSource, /package-lock\\.json/);
+assert.match(workflowSource, /JSON\.stringify\(selected\(base\)\)/);
+assert.doesNotMatch(workflowSource, /grep -Eq '\^\(package\\\.json\|package-lock\\\.json\)\$'/);
 assert.doesNotMatch(workflowSource, /github\.rest\.search\.issuesAndPullRequests/);
 assert.doesNotMatch(workflowSource, /findIssueMatches\(fingerprint\)/);
 console.log('dependency-audit-workflow-self-test: all assertions passed');

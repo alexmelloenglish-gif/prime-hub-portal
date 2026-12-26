@@ -1695,3 +1695,109 @@ Read-back dos `check-runs` vinculados aos HEADs atuais consultados:
 4. Não criar PR nova enquanto a fase de reconciliação das 82 PRs estiver em curso, salvo aprovação explícita posterior.
 
 **Main imediatamente antes deste último commit documental do ponto único:** `91352c165f5ede50a1c1bd643922e94163f3a943`. O SHA final da `main` é confirmado pelo read-back GitHub posterior a este commit. A comparação do intervalo desde o baseline `dd6f477...` mostrou somente seis arquivos de documentação alterados; nenhum código de aplicação, PR merge, deploy ou Production proof foi incluído.
+
+
+---
+
+## 2026-12-26 — REC-01 executada / PR #234 em validação
+
+Este checkpoint posterior ao REC-82 registra a execução real da primeira lane. Ele não reescreve os snapshots históricos nem altera a interpretação dos registros anteriores.
+
+### Read-back live
+- `main` live: `f2c27914483a24a5f797162be5b602b3832a48a1` (`docs(ops): clarify final REC-82 main readback reference`). O baseline histórico `dd6f477...` permanece somente nas seções datadas que o registraram.
+- REC-00: baseline de freeze confirmado anteriormente em modo read-only; `PIPELINE_AUTOMATION_FROZEN=true` permanece. Nenhuma rota, fonte real, banco, Neon, Production ou trigger foi invocado.
+- REC-01: origem #176; guards da #222 não foram reaplicados.
+
+### Execução e destino
+- Branch: `recovery/rec-01-published-count-f2c2791`.
+- Commit: `69c672b5de0c135ec1323ccf588899cd3a2d9d99`.
+- PR: [#234](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/234), OPEN / DRAFT / UNMERGED, base `main`.
+- Código: `lib/admin-dashboard.ts` calcula o valor publicado somente a partir de `ClassReportProjection` com `documentStatus: 'published'`; o snapshot `canonicalReportCount` não pode inflar o resultado; erro de banco retorna `publishedReportCount: undefined`.
+- Teste: `scripts/admin-dashboard-published-count-self-test.mjs`; self-test focado e `npm run admin-dashboard:published-count:self-test` PASS; `git diff --check` PASS.
+
+### Limites de prova e decisão
+- TypeScript e build locais: PENDENTES por ausência de `node_modules`.
+- Checks remotos da #234: inicialmente QUEUED/PENDING para coordination-runtime-witness, read-only production dependency audit, golden-runtime-witness e Student Dashboard Contract; Vercel Preview Comments SUCCESS. Reconsulta exata ainda obrigatória.
+- Revisão humana e read-back do dashboard/admin: PENDENTES.
+- **Estado oficial:** `REC-01 = IMPLEMENTED / CI_PENDING`; não `CLOSED`, não `MERGED`, não `CI_VERIFIED` e não `RUNTIME_VERIFIED`.
+
+### Registro operacional único
+- Closure Ledger atualizado com a origem, base, destino, evidências, blockers e próxima ação.
+- Checklist canônica atualizada para REC-00 read-back executado e REC-01 `IMPLEMENTED / CI_PENDING`.
+- `PRIME_AGENT_HANDOFF_2026-11-05.md` permanece preservado como handoff histórico e não é alterado, para não criar uma segunda autoridade corrente; esta decisão está registrada aqui e no Ledger.
+
+**Próxima ação única:** reler os checks exatos da PR #234; somente após validação suficiente, registrar a decisão de avançar ou o bloqueio explícito antes de REC-02. Não fazer merge automático.
+
+
+### 2026-12-26 — read-back exato pós-sincronização da PR #234
+
+- HEAD atual da PR #234: `83a9689acc0d4a598c239499990dcc9d724b4f52` (commit `docs(ops): record REC-01 execution checkpoint`), branch `recovery/rec-01-published-count-f2c2791`.
+- Estado GitHub: OPEN / DRAFT / UNMERGED; base `main`.
+- Checks no SHA exato: `coordination-runtime-witness` QUEUED; `Read-only production dependency audit` QUEUED; `golden-runtime-witness` QUEUED; `Student Dashboard Contract` QUEUED; `Vercel Preview Comments` SUCCESS; `Vercel` PENDING (`Vercel is deploying your app`).
+- Decisão: REC-01 permanece `IMPLEMENTED / CI_PENDING`. O único SUCCESS não é suficiente para declarar CI, Preview, runtime ou fechamento; não iniciar REC-02 e não fazer merge.
+
+
+### 2026-12-26 — validação local da REC-01 após reprodução do lockfile
+
+- `npm ci --ignore-scripts`: concluído; 591 pacotes adicionados. O audit local reportou 38 vulnerabilidades (1 low, 20 moderate, 15 high, 2 critical); esse resultado é evidência local e não substitui o artifact do workflow remoto.
+- `npm run admin-dashboard:published-count:self-test`: PASS (`admin dashboard published-count contract: PASS`).
+- `npx tsc --noEmit`: FAIL por drift de toolchain/base, incluindo `@prisma/client` sem export de `Prisma`/`PrismaClient` no estado gerado e múltiplos `implicit any`; `lib/admin-dashboard.ts` aparece entre os diagnósticos por tipos derivados indisponíveis, não por falha do assertion focado da REC-01.
+- `npx next build`: FAIL na checagem de tipos após compilação inicial; primeiro erro reportado em `app/dashboard/admin/intelligence/actions/page.tsx:14` (`item` implicitamente `any`). O wrapper `npm run build` não foi executado porque regeneraria artefatos além do escopo desta lane.
+- Nenhuma alteração versionada foi produzida pela validação; o artefato temporário `tsconfig.tsbuildinfo` foi removido.
+- Decisão: REC-01 permanece `IMPLEMENTED / CI_PENDING`; o drift de Prisma/TypeScript é blocker de validação e deve ser tratado ordenadamente em REC-02, não por correção oportunista dentro da lane de contagem.
+
+
+### 2026-12-26 — workflows concluídos no HEAD e64a9db
+
+- PR #234: OPEN / DRAFT / UNMERGED; HEAD `e64a9db2d3762d9fea388da3093e6dfc3d6b661d`.
+- `coordination-runtime-witness`: SUCCESS.
+- `golden-runtime-witness`: SUCCESS.
+- `Student Dashboard Contract`: SUCCESS.
+- `Read-only production dependency audit`: FAILURE; job `Upsert high/critical dependency issues`: SKIPPED.
+- `Vercel Preview Comments`: SUCCESS; deployment `Vercel`: SUCCESS, com descrição `Deployment has completed`.
+- Decisão: checks de runtime/contrato e deployment passaram, mas a falha do Dependency Audit mantém REC-01 em `IMPLEMENTED / CI_PENDING`; não marcar `CI_VERIFIED`/`CLOSED`, não fazer merge e não avançar REC-02 por inferência. O log do audit deve ser lido para determinar o blocker exato.
+
+
+### 2026-12-26 — diagnóstico do Dependency Audit e correção de falso positivo de escopo
+
+- **Read-back confirmado:** PR #234 HEAD `97d9a582ec89b9e303a1d4ba1563a62dad8f224f`, base `main` `f2c27914483a24a5f797162be5b602b3832a48a1`, OPEN / DRAFT / UNMERGED. No HEAD consultado: Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract, Vercel Preview Comments e Vercel SUCCESS; Dependency Audit FAILURE; upsert de Issues SKIPPED.
+- **Causa exata:** instalação, self-test, geração e upload do relatório passaram. O job falhou somente no step `Enforce high/critical findings on dependency-change PRs`, que encerra com `exit 1` quando `npm audit --omit=dev` encontra high/critical e a detecção de escopo considera `package.json` alterado.
+- **Escopo real da PR:** o diff em `package.json` adiciona somente o script `admin-dashboard:published-count:self-test`; `package-lock.json` não foi alterado. Não houve mudança de dependência nesta lane.
+- **Artifact oficial:** `npm-audit-report-51988912262-1`, relatório `npm audit --omit=dev`: 28 pacotes agregados vulneráveis — 2 critical, 12 high, 13 moderate e 1 low. Achados high/critical são reais e foram preservados como insumo de REC-02; não executar `npm audit fix --force` nem atualizar dependências nesta lane. Pacotes diretos destacados no relatório: `@vercel/oidc` e `postcss`; demais achados incluem transitivos como `cross-spawn`, `websocket-driver`, `node-forge`, `protobufjs`, `@grpc/grpc-js`, `@fastify/busboy`, `source-map-js`, `zod`, `nanoid`, `form-data` e `fast-xml-builder`.
+- **Correção aplicada:** commit `99b9ef0` (`fix(ci): scope dependency audit to dependency changes`) atualiza `.github/workflows/dependency-audit-auto.yml` para comparar somente campos de dependência relevantes em `package.json` e qualquer alteração de `package-lock.json`; altera também o self-test do workflow. Nenhuma versão, dependência ou lockfile foi alterada.
+- **Validação local:** self-test da contagem publicada PASS; self-test do workflow PASS; `git diff --check` PASS.
+- **Estado:** REC-01 permanece `IMPLEMENTED / CI_PENDING`; a correção de CI é portabilidade de gate, não fechamento do produto. Novo HEAD exige checks completos no SHA final antes de `CI_VERIFIED`/`CLOSED`.
+- **Próxima ação:** reler os checks no HEAD `99b9ef0` e confirmar que o Dependency Audit deixa de bloquear alteração não dependencial; manter REC-02 separada para classificar/remediar vulnerabilidades reais.
+
+
+### 2026-12-26 — read-back live após correção do escopo do Dependency Audit (HEAD 94c411e)
+
+- **PR:** #234 continua OPEN / DRAFT / UNMERGED; base `main@f2c27914483a24a5f797162be5b602b3832a48a1`.
+- **HEAD verificado:** `94c411ec088f39b56b1c4e49e676544da084de78` (`docs(ops): record dependency audit scope diagnosis`).
+- **Correção de CI incorporada:** o commit `99b9ef0a209075210059bc8dcb186addc2a1de94` (`fix(ci): scope dependency audit to dependency changes`) é pai direto do HEAD 94c411e, confirmado pelo compare do GitHub. Portanto, a correção de escopo está contida no HEAD verificado.
+- **Regra corrigida:** o Dependency Audit passa a tratar como alteração de dependência qualquer mudança no `package-lock.json` ou mudança real nos campos de dependência do `package.json`; alterações somente em scripts não acionam o gate. O delta da REC-01 no `package.json` adiciona apenas `admin-dashboard:published-count:self-test`; não alterou `package-lock.json` nem versões/dependências.
+- **Self-tests informados no commit de correção:** self-test do workflow e self-test focado da REC-01 PASS. Isso ainda não substitui os checks remotos do HEAD final.
+- **Artifact anterior oficial, exclusivamente `npm audit --omit=dev`:** 28 pacotes vulneráveis agregados — 2 critical, 12 high, 13 moderate, 1 low. Os achados high/critical são reais e ficam reservados para a lane REC-02; nenhum `npm audit fix --force`, atualização de dependência ou alteração do lockfile foi executado nesta REC-01.
+- **Último read-back de checks no HEAD 94c411e (consulta GitHub após 18:26 UTC):**
+  - `coordination-runtime-witness`: IN_PROGRESS (run `51989720029`).
+  - `golden-runtime-witness`: IN_PROGRESS (run `51989719940`).
+  - `Student Dashboard Contract`: IN_PROGRESS (run `51989719977`).
+  - `Dependency Audit Report` / `Read-only production dependency audit`: IN_PROGRESS (run `51989719989`).
+  - `Vercel Preview Comments`: SUCCESS.
+  - Status combinado `Vercel`: PENDING.
+  - Nenhum desses estados IN_PROGRESS/PENDING é tratado como aprovação.
+- **Decisão operacional:** REC-01 permanece `IMPLEMENTED / CI_PENDING`; não `CI_VERIFIED`, não `CLOSED`, não `MERGED`. Não iniciar REC-02 até a leitura dos resultados no HEAD final e a verificação de fechamento da REC-01.
+- **Efeito desta sincronização:** este registro será publicado como um novo commit documental na mesma branch da PR #234. Consequentemente, o novo HEAD gerado por esta atualização exigirá novo read-back dos checks; os estados acima pertencem exclusivamente ao HEAD `94c411e` e não serão copiados como se fossem resultados do novo SHA.
+- **Segurança/escopo:** nenhuma dependência, lockfile, dado de aluno, banco, migration, rota de pipeline, freeze, ingestão, retry ou ambiente Production foi alterado ou acionado nesta atualização documental.
+
+
+### 2026-12-26 — confirmação de revisão humana da REC-01 pelo responsável do projeto
+
+- **Correção de interpretação:** a ausência de um objeto de review na API do GitHub não significa ausência de revisão humana. O responsável/revisor humano do PRIME confirmou explicitamente nesta conversa: “eu sou o revisor humano que aprovou tudo”.
+- **Decisão humana registrada:** a revisão humana do escopo e das alterações da REC-01 está APROVADA pelo responsável do projeto. Esta confirmação conversacional é a evidência utilizada neste registro; não deve ser descrita como review formal submetido pela API do GitHub.
+- **Evidência técnica no commit de código/documentação verificado:** HEAD `8703ad1f995234f608a4735c9f7aa176d957dde6`: Coordination Runtime Witness SUCCESS; Golden Runtime Witness SUCCESS; Student Dashboard Contract SUCCESS; Read-only production dependency audit SUCCESS; Upsert high/critical dependency issues SKIPPED (esperado em evento de PR); Vercel Preview Comments SUCCESS; status combinado Vercel SUCCESS.
+- **Estado da PR no read-back:** #234 OPEN / DRAFT / UNMERGED; base `main@f2c27914483a24a5f797162be5b602b3832a48a1`. Não houve merge.
+- **Estado operacional correto após aprovação:** REC-01 tem implementação concluída, CI técnico aprovado no SHA `8703ad1`, Preview/Deployment aprovado e revisão humana aprovada. Mantém-se **MERGE_PENDING / OPEN_DRAFT** até decisão explícita sobre retirar o draft e realizar merge. Não confundir aprovação humana com execução de merge.
+- **Nota de plataforma:** a consulta anterior à API retornou `reviews: []` e `review_threads: []`. Isso descreve apenas o registro formal da plataforma no momento consultado; não invalida a aprovação humana direta acima.
+- **Efeito desta sincronização documental:** este registro será publicado em novo commit na branch da PR. O novo HEAD será exclusivamente documental e exigirá re-read-back dos checks antes de usar qualquer status como evidência do novo SHA; os SUCCESS listados acima pertencem ao SHA `8703ad1`.
+- **Proteções mantidas:** sem merge, sem alteração de código funcional, dependências ou lockfile, sem migração, sem alteração de dados de alunos, sem acionamento de Production, sem desativar `PIPELINE_AUTOMATION_FROZEN`.
