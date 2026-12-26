@@ -1745,3 +1745,14 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - `npx next build`: FAIL na checagem de tipos após compilação inicial; primeiro erro reportado em `app/dashboard/admin/intelligence/actions/page.tsx:14` (`item` implicitamente `any`). O wrapper `npm run build` não foi executado porque regeneraria artefatos além do escopo desta lane.
 - Nenhuma alteração versionada foi produzida pela validação; o artefato temporário `tsconfig.tsbuildinfo` foi removido.
 - Decisão: REC-01 permanece `IMPLEMENTED / CI_PENDING`; o drift de Prisma/TypeScript é blocker de validação e deve ser tratado ordenadamente em REC-02, não por correção oportunista dentro da lane de contagem.
+
+
+### 2026-12-26 — workflows concluídos no HEAD e64a9db
+
+- PR #234: OPEN / DRAFT / UNMERGED; HEAD `e64a9db2d3762d9fea388da3093e6dfc3d6b661d`.
+- `coordination-runtime-witness`: SUCCESS.
+- `golden-runtime-witness`: SUCCESS.
+- `Student Dashboard Contract`: SUCCESS.
+- `Read-only production dependency audit`: FAILURE; job `Upsert high/critical dependency issues`: SKIPPED.
+- `Vercel Preview Comments`: SUCCESS; deployment `Vercel`: SUCCESS, com descrição `Deployment has completed`.
+- Decisão: checks de runtime/contrato e deployment passaram, mas a falha do Dependency Audit mantém REC-01 em `IMPLEMENTED / CI_PENDING`; não marcar `CI_VERIFIED`/`CLOSED`, não fazer merge e não avançar REC-02 por inferência. O log do audit deve ser lido para determinar o blocker exato.
