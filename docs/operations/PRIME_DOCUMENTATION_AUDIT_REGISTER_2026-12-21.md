@@ -467,3 +467,42 @@ Correção da frase de contagem do lote 8: foram extraídos **25 destinos**, com
 - Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
 - A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
 - A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.
+
+
+---
+
+## 2026-12-26 — REC-82 execution checklist / 82 live unmerged PRs
+
+**Current GitHub read-back:** 155 PRs total; 73 merged; **82 unmerged = 24 OPEN + 58 CLOSED/UNMERGED**. Main baseline at this read-back: `dd6f47761cef904dd4c804a4f3327f4b4881e837`.
+
+The detailed action plan and 82-row disposition matrix are now centralized in:
+`operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+
+This register remains the documentation-audit queue; the new checklist is the PR/content recovery execution matrix. Neither replaces the single return point or Closure Ledger.
+
+### Crosswalk: 18 historic workstreams → execution lanes
+1. Portfolio vNext/Awareness/memory → REC-05, REC-08, REC-09.
+2. CEFR/self-correction/ObservationDebt → REC-08, REC-09.
+3. Non-lossy pedagogical extraction → REC-08.
+4. Cláudio primary-source provenance → REC-08.
+5. Candidate/Review/Publication firewall → REC-07, REC-08, REC-09.
+6. G6 identity/account→learner access → REC-05.
+7. Journey governance/constitution → REC-08, REC-10.
+8. Pilot evidence audit → REC-08, REC-09.
+9. Learning Machine/runner/retry/coordination → REC-00, REC-06, REC-09, REC-11.
+10. Issue #58 and Gates A/B/C → REC-06, REC-09.
+11. One-shot witness authorization → REC-06.
+12. Neon/Prisma/migrations → REC-02, REC-07.
+13. Privacy/retention → REC-04.
+14. Firebase/snapshots/freeze/availability → REC-00, REC-01, REC-05, REC-06.
+15. Security/dependencies → REC-02, REC-03.
+16. Product/dashboard/journeys/family editions/mission → REC-01, REC-05, REC-08.
+17. Documentation/anti-rework governance → REC-10.
+18. 33 branches without matching author PR → REC-10.
+
+### State boundary
+- All 82 current unmerged PR IDs are individually mapped in the new execution checklist, including #231–#233.
+- CLOSED/UNMERGED does not mean work discarded; all items retain a disposition and preservation/action note.
+- The 33 orphan branches and 18 workstreams are not semantically closed by inventory alone.
+- D1–D3 remain on their own audit statuses. This checklist does not mark the entire documentation audit complete.
+- No PR merge, code change, deploy, Production/Neon write, migration, learner data write, ingestion, retry or unfreeze was performed as part of this documentation update.
