@@ -4,22 +4,27 @@
 **Status:** ÍNDICE OPERACIONAL / primeira reconciliação  
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`
 
-> **Regra absoluta:** todo agente começa por `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Este índice organiza a navegação; não substitui o ponto único e não declara implementação, runtime ou gates concluídos.
+> **Regra absoluta:** todo agente carrega `AGENTS.md`, começa operacionalmente por `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md` e lê em seguida `PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md`. Este índice organiza a navegação; não substitui o ponto único nem a política normativa.
 
 ## 1. Ordem obrigatória de leitura
 
-1. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — única porta de entrada e fonte resumida do estado corrente, bloqueios e próxima ação.
-2. [Documentation Audit Register](PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md) — fila documental única, cobertura D1–D3 e controle anti-retrabalho.
-3. Este índice — localização, função e precedência dos documentos; não substitui o ponto único nem a fila.
-4. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — critérios de prova, evidências e encerramento.
-5. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
-6. ADR-004 e demais ADRs aplicáveis — contratos arquiteturais, autoridade e limites de integração.
-7. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governança etc.
-8. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
+1. AGENTS.md (raiz) — entrada obrigatória carregada por agentes compatíveis; os arquivos-ponte de Claude, Gemini, Cursor e Copilot apontam para ele.
+2. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — primeira leitura operacional e fonte resumida do estado corrente, bloqueios e próxima ação.
+3. [Política obrigatória de execução, preservação e coordenação](PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md) — fonte normativa única para todos os agentes.
+4. [Documentation Audit Register](PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md) — fila documental única, cobertura D1–D3 e controle anti-retrabalho.
+5. Este índice — localização, função e precedência dos documentos; não substitui o ponto único nem a fila.
+6. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — critérios de prova, evidências e encerramento.
+7. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
+8. ADR-004 e demais ADRs aplicáveis — contratos arquiteturais, autoridade e limites de integração.
+9. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governança etc.
+10. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
 ## 2. Documentos de coordenação e operações
 
 | Documento | Papel / regra |
 |---|---|
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/prime-agent-execution.mdc` | Entradas obrigatórias/ponteiros de agentes; encaminham para a mesma política normativa. |
+| `PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md` | **Política normativa única** de execução, não perda, coordenação, validação por SHA, aprovação humana e segurança. |
+| `CONTRIBUTING.md` | Entrada de leitura e regras mínimas para contribuidores humanos. |
 | `PRIME_CURRENT_RETURN_POINT_2026-11-15.md` | **Ponto único.** Atualizar após toda mudança material. |
 | `PRIME_AGENT_HANDOFF_2026-11-05.md` | Histórico de transição; não é fonte corrente concorrente. |
 | `PRIME_EXECUTION_CLOSURE_LEDGER.md` | Critérios de prova/encerramento; manter sincronizado quando o estado de closure mudar. |
@@ -119,3 +124,12 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 - Ler depois do ponto único, Audit Register, índice e Closure Ledger; usar como checklist executável para a fila de PRs. Não substitui esses controles e não autoriza merge/deploy/Production/Neon writes, migrations, triggers, retries ou unfreeze.
 - `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` permanece como snapshot/predecessor histórico. O novo checklist é a fotografia viva e a fila de execução atual; não renomear nem apagar o documento histórico.
 - Cada PR/delta só pode avançar quando o destino do seu conteúdo estiver explicitado por PR/commit/path/blob/teste. CLOSED/UNMERGED nunca é motivo suficiente para descartar o patch.
+
+
+## 13. Política normativa de agentes e preservação — 2026-12-26
+
+- A fonte normativa única é operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md.
+- A raiz AGENTS.md é a entrada comum. CLAUDE.md, GEMINI.md, .github/copilot-instructions.md e .cursor/rules/prime-agent-execution.mdc são apenas ponteiros de compatibilidade, não políticas independentes.
+- CONTRIBUTING.md e README tornam a mesma regra visível a colaboradores humanos.
+- A política foi implementada em branch isolada docs/agent-execution-preservation-policy-2026-12-26, baseada em main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1; adoção global na main depende do merge da PR dessa entrega.
+- Após o merge, toda alteração material exige preservação de deltas/proveniência, validação por SHA exato, atualização dos documentos canônicos aplicáveis, commit/blob SHA e read-back.
