@@ -1141,3 +1141,16 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 
 - **Estado:** `CLOSED` (regeneração Family Edition). Merge commit `3d80298114da9bfde06616ae1fd839d49bd51634`; read-back na `main` com blob idêntico (`90e46412ad4b18c91e68c376593fea303fb413a5`), drift zero e supervision PASS; workflows de push no merge commit SUCCESS. Vercel FAIL apenas por rate-limit de plataforma; sem declaração de Preview/Production deployment.
 - **Próxima ação:** nenhuma nesta lane. Actions #200–#204 permanecem trilha separada.
+
+
+## 2026-12-26 — FB-01 / PR #230 REBASE FINAL APÓS REC-03
+
+- Main base: 306a1e19e676aeb5ce69ab700c374ac9cee56963. PR #230 head atualizado: a114fdb8107302bd229b3b081a415965ea6dcf62.
+- Head anterior d813f502e5a45e5578fee08051a5059d7016126c preservado em archive/pr-230-pre-rec03-main-sync-2026-12-26; demais heads históricos permanecem preservados.
+- Compare base→head confirma somente os 9 arquivos de código FB-01; read-back dos 9 caminhos confirma igualdade com o candidato; o adaptador lib/firebase-admin.ts está removido.
+- PR #230 OPEN / DRAFT / UNMERGED; mergeable=true.
+- Exact-head CI: Coordination Runtime Witness SUCCESS (52007605364); Golden Runtime Witness SUCCESS (52007605322); Student Dashboard Contract SUCCESS (52007605298).
+- Vercel deployment lookup: 403 no escopo contato-6706. Novo consentimento de equipe emitido, aguardando aprovação. Preview não validado.
+- PR description atualizada com a reconciliação e evidências; nenhuma PR nova criada.
+- Nenhum merge/deploy/Production write/Neon write/migration/learner-data write/credencial Firebase/unfreeze. firebase-admin@14.7.0 e script manual preservados.
+- Próximo gate: consentimento Vercel → Preview + revisão funcional → decisão explícita do proprietário sobre merge. Manter DRAFT até lá.
