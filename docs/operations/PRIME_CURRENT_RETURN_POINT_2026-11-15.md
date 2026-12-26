@@ -1801,3 +1801,17 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Nota de plataforma:** a consulta anterior à API retornou `reviews: []` e `review_threads: []`. Isso descreve apenas o registro formal da plataforma no momento consultado; não invalida a aprovação humana direta acima.
 - **Efeito desta sincronização documental:** este registro será publicado em novo commit na branch da PR. O novo HEAD será exclusivamente documental e exigirá re-read-back dos checks antes de usar qualquer status como evidência do novo SHA; os SUCCESS listados acima pertencem ao SHA `8703ad1`.
 - **Proteções mantidas:** sem merge, sem alteração de código funcional, dependências ou lockfile, sem migração, sem alteração de dados de alunos, sem acionamento de Production, sem desativar `PIPELINE_AUTOMATION_FROZEN`.
+
+
+## 2026-12-26 — FECHAMENTO REC-01 / PR #234 MERGED
+
+- **Estado corrente:** REC-01 `CLOSED` quanto ao delta de recuperação implementado; não confundir com fechamento das demais lanes REC-02–REC-11.
+- **Origem:** PR #176, delta exclusivo da contagem de Class Reports publicados; guards de freeze permanecem atribuídos à PR #222 merged.
+- **Base:** `main` antes da integração `f2c27914483a24a5f797162be5b602b3832a48a1`.
+- **HEAD validado antes do merge:** `47610fc945602d8965eda2fb28c8fa6992b080a0`.
+- **PR:** [#234](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/234), Draft removido, revisão humana aprovada e PR merged.
+- **Merge commit na main:** `b56c61511163edd35b2bea9a41b84a13050575e3` (`Merge PR #234: REC-01 published count recovery`), confirmado em `origin/main`.
+- **Checks no HEAD final:** Coordination Runtime Witness SUCCESS; Golden Runtime Witness SUCCESS; Student Dashboard Contract SUCCESS; Read-only production dependency audit SUCCESS; Vercel Preview Comments SUCCESS; Vercel deployment SUCCESS; upsert de Issues SKIPPED conforme esperado em evento de PR.
+- **Conteúdo incorporado:** `lib/admin-dashboard.ts` usa somente `publishedReportCount` derivado de `ClassReportProjection` com `documentStatus: 'published'`; `canonicalReportCount` histórico não eleva a contagem publicada; falha de banco retorna `undefined`. Self-test focado PASS.
+- **Limites preservados:** nenhuma dependência foi atualizada; vulnerabilidades reais do audit permanecem destinadas à REC-02; nenhum banco, Neon, Production, fonte real, trigger, migration, ingestão, retry, learner-data write ou unfreeze foi executado.
+- **Próxima ação ordenada:** REC-02, conforme checklist mestre, iniciando pela reconciliação de Prisma/toolchain/lockfile; não declarar qualquer outra lane concluída por causa deste merge.
