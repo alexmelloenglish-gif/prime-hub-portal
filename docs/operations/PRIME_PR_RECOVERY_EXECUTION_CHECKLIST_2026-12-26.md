@@ -842,3 +842,12 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] PR #230 base sync remains pending: GitHub currently reports `mergeable=false` because main advanced after base `5986d635`. Do not merge.
 - [ ] Vercel Preview remains pending until owner approves the team-access consent link; no Preview/Production claim.
 - [ ] After base sync, re-read PR state and exact-head checks; merge only after Preview/functional review and explicit approval.
+
+## 2026-12-26 — REC-03 EXECUTADA / PR #238
+
+- [x] Decisão pedagógica explícita aplicada (proprietário, 26/12/2026; registrada no ponto único).
+- [x] `node scripts/generate-family-portfolios.mjs` executado: 9 edições geradas; apenas `gustavo-drummond-de-andrade-salgado-family-edition.md` alterado (22+/23-).
+- [x] Gates locais: supervision PASS; student-dashboard:self-test PASS; canonical:validate:strict PASS (0 errors; 2 warnings pré-existentes Rafael).
+- [x] PR #238 aberta (head `10f770b`), MERGEABLE; CI no SHA exato SUCCESS nos 4 workflows (Family Portfolio Supervision incl. drift gate, Student Dashboard Contract, Coordination, Golden). Vercel FAIL somente por rate-limit de plataforma.
+- [ ] Merge da PR #238 + read-back na main (pendente de decisão explícita; não executado nesta sessão).
+- [x] Drift gate preservado (não suprimido/alterado); nenhuma fonte de aluno alterada; `PIPELINE_AUTOMATION_FROZEN=true` intacto.

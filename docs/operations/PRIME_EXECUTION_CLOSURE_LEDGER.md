@@ -1109,3 +1109,10 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - Exact code head `d813f502e5a45e5578fee08051a5059d7016126c` remains CI-verified 3/3 SUCCESS.
 - PR #230 is OPEN / DRAFT / UNMERGED. Its base is `5986d635d970f633a6265c6240033816ca5d637b`; main has advanced by three documentation-only commits after that base. Compare shows no changed source-code files overlapping the PR, but GitHub currently reports `mergeable=false`.
 - Do not claim mergeable or merge. The next technical step is a controlled base sync after Vercel Preview access is restored; rerun exact-head checks if code changes. The Vercel consent link has been issued and user approval is pending.
+
+## 2026-12-26 — REC-03 / PR #238 (regeneração Family Edition)
+
+- **Estado:** `REGENERATED / CI_VERIFIED / MERGE_PENDING` (não CLOSED; não Production-deployed).
+- **Evidência:** gerador executado (9 edições; 1 arquivo alterado: Gustavo, 22+/23-); PR #238 head `10f770bfa0d29bd69cf09a63c21f28555789ddd4`; CI SUCCESS no SHA exato em Family Portfolio Supervision (drift gate incluído), Student Dashboard Contract, Coordination e Golden Runtime Witness. Vercel FAIL apenas por rate-limit ("retry in 24 hours").
+- **Blocker:** merge pendente de decisão explícita; Preview Vercel indisponível por rate-limit.
+- **Próxima ação:** merge + read-back pós-merge na main; atualizar ponto único.
