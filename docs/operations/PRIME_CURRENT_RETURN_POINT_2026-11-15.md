@@ -6,7 +6,9 @@
 - **REC-01:** fechada quanto ao delta da PR #234, merged pelo commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
 - **REC-02:** correções de dependências implementadas e todos os gates passaram no SHA de código `00b928e33e1e92b5f0921477e2409b9c7f16adba`, incluindo audit de produção com zero vulnerabilidades e Next build.
 - **Branch candidata atual:** `recovery/rec-02-prisma-manifest-2026-12-26`; HEAD validado `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`. Todos os checks nesse HEAD estão SUCCESS; os commits de sincronização deste registro são somente documentação, sem alteração de código, manifest ou lockfile. Estado operacional: `CI_VERIFIED / HUMAN_REVIEW_PENDING`.
-- **PR #236:** OPEN / DRAFT / UNMERGED, base main; checks do HEAD `0a3a979` SUCCESS; não houve autorização de merge. Próxima ação única: revisão humana da PR #236; não fazer merge sem decisão explícita.
+- **PR #236:** OPEN / DRAFT / UNMERGED, base main; checks do HEAD `0a3a979` SUCCESS; não houve autorização de merge.
+- **REC-03:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`. PRs #200–#204 são candidatas históricas fechadas sem merge. Os SHAs de release foram conferidos; #200/#202/#204 tiveram checks verdes; #201/#203 passam nos demais gates, mas falham no `Generated portfolio drift gate` por divergência em um único arquivo Family Edition de Gustavo. Nenhum arquivo pedagógico foi sobrescrito.
+- **Próxima ação:** revisão humana da PR #236 e decisão pedagógica sobre a Family Edition gerada antes de formar o lote único de Actions. Não fazer merge nem overwrite sem decisão explícita.
 - **Node/Vercel:** `package.json` declara Node `22.x`; runtime efetivo da Vercel permanece **UNVERIFIED**. A referência antiga a Node `20.x` não foi confirmada nesta reconciliação e não deve ser tratada como fato.
 - **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; a leitura administrativa retornou 403, o que não prova ausência de proteção.
 - `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, deploy ou merge foi executado.
