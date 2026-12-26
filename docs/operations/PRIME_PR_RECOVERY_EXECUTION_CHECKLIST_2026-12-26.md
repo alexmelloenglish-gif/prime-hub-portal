@@ -792,7 +792,9 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Preserve old #230 head `3105b341688821e014526b21be19afeb7708aa43` at `archive/pr-230-pre-main-reconciliation-2026-12-26`.
 - [x] Update existing PR #230 head branch with force-with-lease to `8bfd71fcc3909c1bb696c491f5335efdb87c5cd6`; no new PR created.
 - [x] Confirm PR #230 has 9 changed code files, base current main, `mergeable=true`, still OPEN / DRAFT / UNMERGED.
-- [ ] Wait for exact-head workflows: Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract. Do not reuse checks from old head.
+- [x] Exact-head workflows on `8bfd71fcc3909c1bb696c491f5335efdb87c5cd6`: Coordination Runtime Witness SUCCESS (`52004204757`), Golden Runtime Witness SUCCESS (`52004204801`), Student Dashboard Contract SUCCESS (`52004204754`). Do not reuse checks from old head.
 - [ ] Review Vercel Preview and learner-facing status/identity behavior; no Production deploy.
 - [ ] Request separate merge decision after exact-head gates and functional review.
 - [ ] Plan Firebase SDK/script retirement separately; do not remove dependency while `scripts/upsert-student-firestore.mjs` remains in use.
+
+- [ ] Preview review remains pending: Vercel deployment lookup returned 403 for team scope `contato-6706`; no Preview/Production result claimed and no deployment created.
