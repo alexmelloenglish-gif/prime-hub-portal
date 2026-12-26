@@ -1604,3 +1604,60 @@ Não mergear. Os bumps sharp/autoprefixer/PostCSS são úteis, mas o lockfile re
 A recuperação seletiva da apresentação compartilhada foi aberta como PR draft [#231](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/231), branch `recovery/pr42-journey-presentation-neutrality-2026-12-26`, derivada da `main`. Corrige a saudação para usar `JourneyPresentationConfig.learnerName`, remove a barra fixa de 58% sem base canônica e amplia o self-test. A PR histórica #42 continua fechada, sem merge; nenhum conteúdo antigo foi reintegrado em bloco.
 
 Read-back dos dois arquivos no branch: PASS. Execução de Node self-test, TypeScript, build, segunda configuração de renderização e auditoria de autorização familiar: PENDENTE. #231 permanece draft; não mergear antes dessas verificações. Sem alterações em dados de alunos, migrations, Production, deploy ou freeze operacional. Detalhes e evidências: `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`, seção 8.
+
+
+---
+
+## 2026-12-26 — PONTO ÚNICO ATUALIZADO / RECUPERAÇÃO SEM PERDA DAS 82 PRs
+
+**Esta é a atualização operacional vigente e prevalece sobre fotografias de inventário anteriores.** As seções datadas anteriores permanecem preservadas como histórico; não reescrever contagens antigas.
+
+### Estado vivo confirmado no GitHub
+- `main` consultada nesta atualização: `dd6f47761cef904dd4c804a4f3327f4b4881e837` (baseline antes dos commits documentais desta entrega).
+- GitHub PR API: 155 PRs totais; 73 merged; **82 sem merge = 24 OPEN + 58 CLOSED/UNMERGED**.
+- A lista nominal de todas as 82 PRs e o destino de preservação/ação de cada uma estão em `docs/operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+- As PRs #231, #232 e #233 estão incluídas na fila viva; #175, #206 e #222 aparecem como merged e não contam mais como não mergeadas.
+- O caminho histórico `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` permanece preservado com seus dados de 23/12. Seu apêndice 26/12 aponta para o checklist vivo, sem reescrever a fotografia anterior.
+
+### Baseline de segurança — read-back de código, sem execução
+Na main SHA `dd6f47761cef904dd4c804a4f3327f4b4881e837` foi confirmado:
+- `lib/pipeline-freeze.ts`: `PIPELINE_AUTOMATION_FROZEN = true`.
+- Admin Machine POST, retry POST, Server Action manual e admin process-drive verificam o freeze antes da execução/aquisição de fonte e ficam bloqueados.
+- Drive webhook: ACK autenticado 204 enquanto frozen, sem executar reconciliação ou criar evento durável.
+- Drive cron: HTTP 503 enquanto frozen.
+- Pipeline ingest: HTTP 503 antes de parse/runner.
+- `vercel.json`: cron agendado para Meet attendance; não agenda Drive transcript reconciliation.
+
+**Natureza desta prova:** leitura direta do código e configuração no SHA indicado. Nenhuma rota foi invocada, nenhuma fonte foi adquirida/processada e nenhum runtime witness foi executado. Isto não fecha Gates A/B/C nem autoriza qualquer trigger.
+
+### Nova matriz única de execução
+- Criado `docs/operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md` com 82 PRs individualmente mapeadas, 11 lanes REC-00–REC-11, crosswalk das 18 frentes históricas, no-loss invariants, protocolo por delta, dependências, validação e critério de encerramento.
+- A matriz preserva explicitamente os deltas de #176 não absorvidos pelo freeze #222; #193 one-shot; #195 toolchain; #196 privacy; #200–#204 workflow batch; #223–#226 recovery pedagógica; #230 dashboard availability; #231 presentation neutrality; #232 source archival protection; #233 freeze correction.
+- Nenhuma PR fechada foi tratada como conteúdo descartável. `PRESERVED_NOT_INTEGRATED` significa preservado e ainda pendente, não concluído.
+- A primeira ação de execução após esta entrega é REC-01: isolar a correção da contagem de Class Reports published derivada da #176, sem reaplicar os guards da #222.
+
+### Controle e precedência documental sincronizados
+- Checklist de execução: `PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+- Closure Ledger: novo controle `REC-82-2026-12-26`, com baseline, estados de cada lane, blockers e critérios de fechamento.
+- Audit Register: crosswalk das 18 frentes históricas para REC-00–REC-11; D1–D3 não foram declaradas concluídas.
+- Documentation Index: checklist nova registrada; ordem de precedência preservada.
+- Checklist histórica 77/81: apêndice de contagem e link para a fila viva; histórico não foi reescrito.
+- Handoff de 05/11: relido como documento histórico; não alterado e não convertido em ponto de retorno concorrente.
+- Este ponto único foi atualizado por último, mantendo-se como única porta de entrada.
+
+### Estado real da entrega e limites
+- [x] Inventário GitHub 155/73/82 e estados 24/58 reconciliados.
+- [x] 82 IDs associados a destino/ação no checklist.
+- [x] Baseline read-only de freeze e rotas principais verificado na main.
+- [x] Checklist nova, Index, Audit Register, Closure Ledger e checklist histórica atualizados.
+- [ ] REC-01 a REC-11 implementados — ainda não iniciados.
+- [ ] CI/Preview no SHA final de cada recuperação — não executados nesta entrega.
+- [ ] Production, Neon, Drive, ingestão, retry ou runtime witness — não executados.
+- [ ] Merges/deploys/migrations/Production writes/learner-data writes — não executados.
+
+**Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true` permanece. Não abrir PR nova durante a fase de reconciliação das 82 sem aprovação específica. Não executar migration/DDL/SQL write, OAuth change, data mutation, real learner source processing, archival, Teacher Authority, deployment, merge ou unfreeze por inferência. Issue #112 e Gates A/B/C continuam como gate operacional independente.
+
+**Próxima ação:** REC-01 no checklist mestre.  
+**Registro de closure:** `PRIME_EXECUTION_CLOSURE_LEDGER.md`.  
+**Fila documental:** `PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md`.  
+**Status atual deve ser recuperado deste ponto único e do checklist mestre, não do handoff histórico ou de snapshots de 23/12.**
