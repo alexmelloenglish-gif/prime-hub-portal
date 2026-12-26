@@ -98,7 +98,7 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                 My English Journey
               </p>
               <h1 className="mt-3 max-w-4xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl md:text-6xl">
-                Hi, {firstName}! 👋
+                Hi, {learnerName}! 👋
                 <span className="mt-2 block text-[#0057b8]">Olha quanta coisa seu inglês já fez.</span>
               </h1>
               <p className="mt-5 max-w-3xl text-base font-medium leading-7 text-slate-700 sm:text-lg">
@@ -135,9 +135,6 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                 </div>
                 <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-200">WHERE I AM NOW</p>
                 <p className="mt-2 text-2xl font-black">{student.currentLevel}</p>
-                <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/15">
-                  <div className="h-full w-[58%] rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300" />
-                </div>
                 <p className="mt-3 text-sm leading-6 text-blue-100">
                   Caminhando em direção ao <strong className="text-white">{student.targetLevel}</strong>.
                   O importante não é correr: é perceber o que você já consegue fazer com inglês.
