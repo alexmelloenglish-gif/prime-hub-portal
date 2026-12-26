@@ -2,7 +2,7 @@
 
 ## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
 
-- **Main atual:** `3aa6de260ef83266c8b7825454c8397f96e0d7c8` (último commit documental de sincronização desta entrega). PR #236 permanece integrada em `938fb17ec2be25fc769d9dcf206670abb4df7f90`. O código da FB-01 foi reaplicado sobre a base `ed3746e4159d56fe33d0760a8043fc7d1285edea`; a branch está 3 commits documentais atrás, sem divergência de arquivos de código.
+- **Main no início da última reconciliação:** `10a54b7e5ed4e0b6ffa83f26d49842ce1e621b57`. PR #236 permanece integrada em `938fb17ec2be25fc769d9dcf206670abb4df7f90`. O código FB-01 foi aplicado sobre base `cd3bf9467ed85c8d3b84e161d0bc7b6ee44d6d09`; commits posteriores na main são documentais e precisam ser incorporados à branch antes de revisão final.
 - **REC-01:** fechada quanto ao delta da PR #234; merge commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
 - **REC-02:** **MERGED / CI_VERIFIED**. PR #236 merged em 26/12/2026 às 20:19:30Z; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`. O HEAD de código validado antes do merge foi `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`; commits posteriores na branch eram documentais. No merge commit, os workflows de push `Dependency Audit Report` e `Student Dashboard Contract` concluíram SUCCESS. Os witnesses Coordination e Golden Runtime, npm ci, TypeScript e Next build passaram no SHA de código validado. Auditoria `npm audit --omit=dev`: zero vulnerabilidades.
 - **Escopo REC-02:** Prisma CLI 5.22.0 declarada; overrides Lot H, `@vercel/oidc` 4.0.8, PostCSS 8.5.23, Firebase Admin 14.7.0 e cadeia Google Cloud reconciliados. Nenhuma migration/alteração de schema, aplicação, dado de aluno ou Production write foi executada.
