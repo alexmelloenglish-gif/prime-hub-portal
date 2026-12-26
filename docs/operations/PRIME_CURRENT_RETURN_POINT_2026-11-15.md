@@ -1735,3 +1735,13 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - Estado GitHub: OPEN / DRAFT / UNMERGED; base `main`.
 - Checks no SHA exato: `coordination-runtime-witness` QUEUED; `Read-only production dependency audit` QUEUED; `golden-runtime-witness` QUEUED; `Student Dashboard Contract` QUEUED; `Vercel Preview Comments` SUCCESS; `Vercel` PENDING (`Vercel is deploying your app`).
 - Decisão: REC-01 permanece `IMPLEMENTED / CI_PENDING`. O único SUCCESS não é suficiente para declarar CI, Preview, runtime ou fechamento; não iniciar REC-02 e não fazer merge.
+
+
+### 2026-12-26 — validação local da REC-01 após reprodução do lockfile
+
+- `npm ci --ignore-scripts`: concluído; 591 pacotes adicionados. O audit local reportou 38 vulnerabilidades (1 low, 20 moderate, 15 high, 2 critical); esse resultado é evidência local e não substitui o artifact do workflow remoto.
+- `npm run admin-dashboard:published-count:self-test`: PASS (`admin dashboard published-count contract: PASS`).
+- `npx tsc --noEmit`: FAIL por drift de toolchain/base, incluindo `@prisma/client` sem export de `Prisma`/`PrismaClient` no estado gerado e múltiplos `implicit any`; `lib/admin-dashboard.ts` aparece entre os diagnósticos por tipos derivados indisponíveis, não por falha do assertion focado da REC-01.
+- `npx next build`: FAIL na checagem de tipos após compilação inicial; primeiro erro reportado em `app/dashboard/admin/intelligence/actions/page.tsx:14` (`item` implicitamente `any`). O wrapper `npm run build` não foi executado porque regeneraria artefatos além do escopo desta lane.
+- Nenhuma alteração versionada foi produzida pela validação; o artefato temporário `tsconfig.tsbuildinfo` foi removido.
+- Decisão: REC-01 permanece `IMPLEMENTED / CI_PENDING`; o drift de Prisma/TypeScript é blocker de validação e deve ser tratado ordenadamente em REC-02, não por correção oportunista dentro da lane de contagem.

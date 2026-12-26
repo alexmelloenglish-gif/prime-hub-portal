@@ -867,3 +867,12 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - HEAD verificado: `83a9689acc0d4a598c239499990dcc9d724b4f52`; branch `recovery/rec-01-published-count-f2c2791`; PR #234 OPEN / DRAFT / UNMERGED, base `main`.
 - Checks: `coordination-runtime-witness` QUEUED; `Read-only production dependency audit` QUEUED; `golden-runtime-witness` QUEUED; `Student Dashboard Contract` QUEUED; `Vercel Preview Comments` SUCCESS; `Vercel` PENDING/deploying.
 - Read-back de encerramento: insuficiente para `CI_VERIFIED`, `PREVIEW_VERIFIED`, `RUNTIME_VERIFIED` ou `CLOSED`; REC-01 continua `IMPLEMENTED / CI_PENDING`. Não avançar REC-02 nem fazer merge.
+
+
+### 2026-12-26 — validação local adicional da REC-01
+
+- `npm ci --ignore-scripts`: PASS para reprodução da árvore; audit local: 38 vulnerabilidades (1 low, 20 moderate, 15 high, 2 critical), sujeito à confirmação pelo workflow oficial.
+- Self-test focado `admin-dashboard:published-count:self-test`: PASS.
+- `npx tsc --noEmit`: FAIL no estado atual por drift Prisma/tipos e diagnósticos `implicit any`, incluindo referências fora do delta funcional e tipos derivados de `@prisma/client`.
+- `npx next build`: FAIL na etapa de type-check (`app/dashboard/admin/intelligence/actions/page.tsx:14`, `item` implicitamente `any`) depois da compilação inicial. Wrapper de build não executado para evitar regeneração de artefatos fora da lane.
+- Estado: `IMPLEMENTED / CI_PENDING`; bloqueio de toolchain registrado para REC-02. Não alterar código de REC-02 dentro desta PR sem nova decisão de escopo.

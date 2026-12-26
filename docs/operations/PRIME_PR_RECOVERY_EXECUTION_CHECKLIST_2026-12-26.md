@@ -560,3 +560,12 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - `Vercel Preview Comments`: SUCCESS.
 - `Vercel`: PENDING, em deployment.
 - **Estado permanece:** `IMPLEMENTED / CI_PENDING`; não marcar `CI_VERIFIED`, `PREVIEW_VERIFIED`, `RUNTIME_VERIFIED` ou `CLOSED`.
+
+
+### Validação local adicional — REC-01 — 2026-12-26
+
+- [x] Reproduzir dependências com `npm ci --ignore-scripts`; audit local observado: 38 vulnerabilidades (1 low, 20 moderate, 15 high, 2 critical), sem tratar isso como fechamento.
+- [x] Self-test focado da contagem publicada: PASS.
+- [ ] TypeScript: FAIL por drift de Prisma/tipos e múltiplos `implicit any`; registrar e encaminhar à REC-02.
+- [ ] Build: FAIL no type-check em `app/dashboard/admin/intelligence/actions/page.tsx:14`; compilação inicial ocorreu, mas o build não é verde.
+- **Estado permanece:** `IMPLEMENTED / CI_PENDING`; nenhum merge, deploy, migration, Production/Neon write, ingestão, retry ou unfreeze foi executado.
