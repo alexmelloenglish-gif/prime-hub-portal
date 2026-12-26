@@ -13,6 +13,7 @@
     "portfolio:truth-audit": "node scripts/portfolio-class-report-truth-audit.mjs",
     "verify:student-dashboard": "npm run student-dashboard:self-test && npm run canonical:validate:strict",
     "eligibility:self-test": "node scripts/eligibility-boundary-self-test.mjs",
+    "admin-dashboard:published-count:self-test": "node scripts/admin-dashboard-published-count-self-test.mjs",
     "canonical:validate": "node scripts/canonical-consistency-validator.mjs",
     "canonical:validate:strict": "node scripts/canonical-consistency-validator.mjs --strict",
     "build": "node scripts/rebuild-landing-assets.mjs && npm run drive-transcript:self-test && npm run model-provider:self-test && npm run teacher-intelligence:self-test && npm run status-color:self-test && npm run student-dashboard:self-test && npm run eligibility:self-test && npm run canonical:validate:strict && npm run canonical-readback:g3:self-test && npm run canonical-independent-projection:g4:self-test && npm run canonical-learning-intelligence:g5:self-test && npm run g6:account-learner:self-test && npm run learning-narrative:self-test && prisma generate && next build",
