@@ -645,3 +645,17 @@ Este handoff continua sendo histórico. Para o estado operacional, prevalecem o 
 - Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
 - A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
 - A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.
+
+
+## 2026-12-26 — continuidade da recuperação seletiva da PR #42
+
+Este handoff permanece um registro histórico; o estado operacional vigente e a próxima ação ficam exclusivamente no ponto único de retomada `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`.
+
+- A recuperação seletiva foi aberta como PR draft [#231](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/231), branch `recovery/pr42-journey-presentation-neutrality-2026-12-26`, base `main`.
+- HEAD verificado: `117c8359d5e32c86c0b5e199dd523231cef68e1e`. Estado verificado: OPEN, DRAFT, não mergeada; três commits e dois arquivos alterados.
+- Escopo: saudação usa `JourneyPresentationConfig.learnerName`; removida a barra fixa `w-[58%]`; self-test ampliado para proteger esses comportamentos. A PR histórica #42 continua fechada sem merge.
+- Read-back textual dos arquivos foi registrado no branch. Execução do self-test, TypeScript, build, segunda configuração de renderização e auditoria de autorização familiar permanecem pendentes até evidência no HEAD exato.
+- Não mergear #231 nesta etapa. Não houve alteração de dados de alunos, migrations, Production/Neon, deploy ou freeze operacional.
+- Próxima ação restrita: acompanhar os checks do HEAD exato e concluir somente as validações/correções dentro da PR #231. Não abrir nova frente.
+
+Detalhamento e estado operacional: ponto único de retomada, atualização de 26/12/2026, e `docs/architecture/PR42_RECOVERY_MATRIX_2026-12-23.md`, seção 8.
