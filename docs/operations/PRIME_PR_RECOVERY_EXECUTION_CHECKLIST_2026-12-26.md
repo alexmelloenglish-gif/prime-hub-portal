@@ -832,3 +832,13 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Preview/functional review after owner approves Vercel team-access consent; current deployment lookup 403, no Preview/Production claim.
 - [ ] Merge PR #230 only after Preview/functional review and separate explicit owner approval.
 - [ ] Retire Firebase SDK only after manual maintenance script is replaced or formally retired.
+
+
+## 2026-12-26 — FB-01 / POST-DOCUMENTATION READ-BACK
+
+- [x] Final code head `d813f502e5a45e5578fee08051a5059d7016126c` passed Coordination, Golden Runtime Witness and Student Dashboard Contract (3/3 SUCCESS).
+- [x] Canonical point, closure ledger and checklist synchronized with exact-head evidence.
+- [x] Compare confirms main's subsequent commits are documentation-only and do not overlap the 9 PR code files.
+- [ ] PR #230 base sync remains pending: GitHub currently reports `mergeable=false` because main advanced after base `5986d635`. Do not merge.
+- [ ] Vercel Preview remains pending until owner approves the team-access consent link; no Preview/Production claim.
+- [ ] After base sync, re-read PR state and exact-head checks; merge only after Preview/functional review and explicit approval.
