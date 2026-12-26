@@ -233,8 +233,8 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 
 ### REC-02 — Baseline Prisma, manifest e lockfile (dependências #195, #205, #207–#215)
 
-**Estado:** `CODE_CANDIDATE_CI_VERIFIED / DOCS_HEAD_REVALIDATION_PENDING`.  
-**Candidato:** PR #236, código validado em `00b928e33e1e92b5f0921477e2409b9c7f16adba`; HEAD documental atual (SHA lido diretamente no PR #236), OPEN / DRAFT / UNMERGED. Os commits após o SHA de código são apenas documentação; gates reexecutados no HEAD documental estavam QUEUED no último read-back.  
+**Estado:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`.  
+**Candidato:** PR #236, código validado em `00b928e33e1e92b5f0921477e2409b9c7f16adba`; HEAD de validação final `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`, OPEN / DRAFT / UNMERGED. Todos os checks no HEAD `0a3a979` estão SUCCESS. Atualizações posteriores são somente documentação, sem alteração de código, manifest ou lockfile.  
 **Fontes recuperadas:** PR #195 (Lot H overrides) e PR #208 (Firebase Admin 14.7.0); os heads históricos não foram mergeados.
 
 **Conteúdo preservado e executado:**
@@ -252,7 +252,7 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 - PR #207 Lucide major, #209 OIDC 6.0.5 e #210–#215 não foram importadas em lote; permanecem com decisões individuais.
 - PR #195 e #208 são `RECOVERED_AS_SOURCE`, não `MERGED`.
 
-**Critério técnico de saída:** ATENDIDO no SHA de código `00b928e`; read-back final dos gates ainda necessário no HEAD documental vigente antes de liberar revisão humana.
+**Critério técnico de saída:** ATENDIDO; audit, npm ci, Prisma generate, TypeScript, contratos, Next build e runtime witnesses SUCCESS no HEAD validado `0a3a979`. Revisão humana pendente; merge não autorizado.
 
 **Não fazer:** nenhum merge sem decisão humana; nenhum Prisma db push/migrate em Production, DDL, Neon write, alteração de dados de aluno, trigger, retry, ingestão ou unfreeze.
 
