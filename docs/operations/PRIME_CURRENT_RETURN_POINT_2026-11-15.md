@@ -13,6 +13,14 @@
 - **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; leitura administrativa retornou 403, o que não prova ausência de proteção.
 - `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, unfreeze ou deploy foi executado nesta reconciliação.
 
+## 2026-12-26 — DECISÃO PEDAGÓGICA EXPLÍCITA DO PROPRIETÁRIO / REC-03 LIBERADA PARA REGENERAÇÃO
+
+- **Decisão:** o proprietário/responsável do projeto declarou nesta sessão, em 26/12/2026: "Está aprovada. Você tem decisão pedagógica explícita para a regeneração. Revisão pedagógica pendente? Não, já está aqui aprovada. Registra."
+- **Efeito:** a revisão pedagógica da Family Edition deixa de estar pendente como bloqueio de aprovação. O estado `FAMILY_EDITION_REVIEW_REQUIRED` está superado pela decisão explícita acima; a regeneração da Family Edition está autorizada, sem aguardar família adicional.
+- **Escopo preservado:** esta decisão não autoriza, por si só, merge da PR #230, deploy, escrita em Production/Neon, migration, alteração de dados de aluno fora da regeneração aprovada, trigger, retry, ingestão ou descongelamento de `PIPELINE_AUTOMATION_FROZEN=true`. Permanecem exigidos read-back, gates no SHA final e registro da entrega antes de qualquer fechamento.
+- **FB-01 / PR #230 (estado lido nesta sessão):** reconciliação já executada por sessão anterior/paralela sobre a base `ed3746e4159d56fe33d0760a8043fc7d1285edea`, head `8bfd71fcc3909c1bb696c491f5335efdb87c5cd6`, OPEN / DRAFT / UNMERGED, `mergeable=true`. Os três gates de CI no SHA exato (Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract) estão SUCCESS. O check `Vercel` consta como falha por rate-limit de build ("Deployment rate limited — retry in 24 hours"), sem Preview validado; isso é limitação de plataforma, não falha do código. A branch está atrás da `main` apenas em commits documentais, sem divergência de arquivos de código.
+- **Próxima ação:** (1) executar a regeneração REC-03 da Family Edition sob a aprovação pedagógica registrada, com evidência e read-back; (2) revisão funcional/Preview da PR #230 quando o rate-limit da Vercel permitir, antes de qualquer decisão de merge; (3) aposentadoria integral do SDK Firebase permanece lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
+
 Este snapshot prevalece sobre estados históricos mais abaixo neste documento. Os registros antigos de REC-02 que dizem OPEN/DRAFT/UNMERGED são snapshots superados pela confirmação da PR #236 merged; estados antigos da PR #230 anteriores ao head `8bfd71f` também são históricos.
 
 **Documento-base:** 15 de novembro de 2026  

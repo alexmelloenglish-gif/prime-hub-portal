@@ -798,3 +798,11 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Plan Firebase SDK/script retirement separately; do not remove dependency while `scripts/upsert-student-firestore.mjs` remains in use.
 
 - [ ] Preview review remains pending: Vercel deployment lookup returned 403 for team scope `contato-6706`; no Preview/Production result claimed and no deployment created.
+
+## 2026-12-26 — DECISÃO PEDAGÓGICA REC-03 / REGISTRO DESTA SESSÃO
+
+- [x] Decisão pedagógica explícita do proprietário registrada: Family Edition **APROVADA** para regeneração (26/12/2026, nesta sessão). Estado anterior `FAMILY_EDITION_REVIEW_REQUIRED` superado; não aguardar família adicional.
+- [x] FB-01: rebase/reconciliação da PR #230 já executada (base `ed3746e`, head `8bfd71f`, mergeable=true); não duplicar. Gates de CI SUCCESS no SHA exato; Preview Vercel bloqueado por rate-limit de plataforma.
+- [ ] REC-03: executar regeneração da Family Edition com evidência/read-back e registrar a entrega no ponto único.
+- [ ] FB-01: revisão funcional/Preview da PR #230 quando disponível; merge somente após gates + revisão no SHA final.
+- [ ] Aposentadoria integral do Firebase SDK: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
