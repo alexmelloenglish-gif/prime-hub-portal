@@ -4,6 +4,12 @@
 
 The [Learning Journey Amendment](docs/governance/LEARNING-JOURNEY-AMENDMENT-2026-09-19.md) records the proposed constitutional hierarchy, versioned presentation contracts, compatibility boundaries and implementation status. Its [source audit](docs/audits/LEARNING_JOURNEY_PRESENTATION_AUDIT_2026-09-19.md) identifies remaining work without claiming production compliance.
 
+## Required repository and agent policy
+
+All agents and contributors must read [AGENTS.md](AGENTS.md), the [single current return point](docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md) and the [PRIME execution and preservation policy](docs/operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md) before acting. Provider-specific files are pointers to the same single policy.
+
+The setup commands and environment notes elsewhere in this README are historical project guidance, not authorization for Production operations. Validate any command against the current return point, the canonical policy and the required operational gates before execution.
+
 Next.js application with:
 
 - Google-only authentication through NextAuth
