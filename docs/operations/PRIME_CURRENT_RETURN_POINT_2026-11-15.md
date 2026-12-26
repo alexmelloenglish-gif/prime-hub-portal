@@ -6,7 +6,7 @@
 - **REC-01:** fechada quanto ao delta da PR #234, merged pelo commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
 - **REC-02:** correções de dependências implementadas e todos os gates passaram no SHA de código `00b928e33e1e92b5f0921477e2409b9c7f16adba`, incluindo audit de produção com zero vulnerabilidades e Next build.
 - **Branch candidata atual:** `recovery/rec-02-prisma-manifest-2026-12-26`, HEAD documental vigente — confirmar pelo read-back GitHub do PR #236; os commits após `00b928e` são somente sincronização documental (ponto único, ledger e checklist). Os gates foram disparados novamente após a sincronização documental e estavam QUEUED no último read-back; até conclusão, estado operacional é `CODE_CANDIDATE_CI_VERIFIED / DOCS_HEAD_REVALIDATION_PENDING`.
-- **PR #236:** OPEN / DRAFT / UNMERGED, base main; não houve autorização de merge. Próxima ação única: ler todos os checks do HEAD `27ce3af`; se verdes, entregar para revisão humana.
+- **PR #236:** OPEN / DRAFT / UNMERGED, base main; não houve autorização de merge. Próxima ação única: ler todos os checks do HEAD documental vigente (SHA lido diretamente do PR #236); se verdes, entregar para revisão humana.
 - **Node/Vercel:** `package.json` declara Node `22.x`; runtime efetivo da Vercel permanece **UNVERIFIED**. A referência antiga a Node `20.x` não foi confirmada nesta reconciliação e não deve ser tratada como fato.
 - **Proteção da branch main:** **UNVERIFIED / OWNER CHECK REQUIRED**; a leitura administrativa retornou 403, o que não prova ausência de proteção.
 - `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto. Nenhum Production write, Neon write, migration de Production, learner-data write, trigger, retry, ingestão, deploy ou merge foi executado.
