@@ -1858,3 +1858,70 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 4. Fechar validação #236 (incluindo Next build) e reexecutar os gates no SHA final após sincronização documental.
 
 **Estado:** REC-02 IN PROGRESS; PR #236 OPEN/DRAFT, não merged. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+
+
+## 2026-12-26 — REC-02 correção estreita transitiva executada
+
+Este bloco supersede o estado operacional anterior da REC-02 quanto à execução da correção transitiva. Os snapshots anteriores permanecem preservados como histórico.
+
+### Branch, commit e escopo
+
+- **Branch de execução:** `recovery/rec-02-transitive-overrides-2026-12-26`.
+- **Base:** PR #236, branch `recovery/rec-02-prisma-manifest-2026-12-26`, HEAD de entrada `0f10c5086f90c72ff922036e5c040a3939af6344`.
+- **Commit publicado:** `3c09937080b4442a18392d47873a54cc6a5f69d9` — `fix(deps): pin compatible transitive security patches`.
+- **PR de revisão:** [criar/abrir PR da branch de overrides](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/new/recovery/rec-02-transitive-overrides-2026-12-26).
+- **Arquivos alterados:** somente `package.json` e `package-lock.json`.
+- **Não executado:** `npm audit fix --force`, merge, deploy, escrita Production/Neon, migration, DDL, trigger, ingestão, retry, learner-data write ou unfreeze.
+
+### Correção aplicada
+
+Foram adicionados overrides transitivos versionados, mantendo as majors diretas da PR #236 e Prisma/Client em `5.22.0`:
+
+- `cross-spawn` `7.1.1`;
+- `websocket-driver` `0.8.3`;
+- `@fastify/busboy` `3.2.7`;
+- `@grpc/grpc-js` `1.14.7`;
+- `@protobufjs/utf8` `1.1.2`;
+- `@tootallnate/once` `2.0.1`;
+- `fast-xml-builder` `1.3.4`;
+- `fast-xml-parser` `5.12.2`;
+- `form-data` `2.5.6`;
+- `nanoid` `3.3.20`;
+- `node-forge` `1.4.5`;
+- `postcss-selector-parser` `6.1.6`;
+- `protobufjs` `7.6.6`;
+- `semver` `7.8.6`;
+- `source-map-js` `1.3.0`.
+
+Não foram incluídos `@vercel/oidc`, `firebase-admin`, Next, PostCSS direto, TypeScript, Lucide ou Prisma em lane major/direta. Esses itens continuam separados para análise de consumidores, API e runtime.
+
+### Evidência de instalação e testes
+
+- `npm install --package-lock-only --ignore-scripts`: SUCCESS; lockfile regenerado sem `--force`.
+- `npm ci --ignore-scripts`: SUCCESS; 589 pacotes instalados na árvore final.
+- `npm ls --all`: SUCCESS.
+- `npm ls prisma @prisma/client`: SUCCESS.
+- `npx --no-install prisma generate`: SUCCESS; Prisma Client `5.22.0`.
+- `npx --no-install tsc --noEmit`: SUCCESS.
+- `admin-dashboard:published-count:self-test`: PASS.
+- `student-dashboard:self-test`: PASS.
+- `teacher-intelligence:self-test`: PASS.
+- `shared-learning-machine:self-test`: PASS.
+- `npm run build`: SUCCESS; Next `15.5.29` compilou e gerou as 28 páginas. Permanecem apenas warnings já conhecidos de `<img>`, variável não utilizada e módulo TypeScript sem `type: module`; não houve erro de build.
+
+### Auditoria após a correção
+
+Os escopos permanecem separados:
+
+- **Produção (`npm audit --omit=dev`):** 13 findings — 9 moderate, 4 high, 0 critical, 0 low. Baseline anterior: 28 findings, incluindo 2 critical. Os dois critical de `cross-spawn` e `websocket-driver` foram eliminados.
+- **Árvore completa (`npm audit`):** 23 findings — 16 moderate, 7 high, 0 critical, 0 low. Baseline anterior: 38 findings.
+
+Os findings restantes estão concentrados principalmente nos caminhos `@vercel/oidc`/`zod` e `firebase-admin`/Google Cloud/UUID, além de `Next`/`PostCSS`; os fixes indicados exigem versões major ou análise separada. Não considerar a lane completamente encerrada até a revisão do SHA publicado e a decisão registrada para cada advisory residual.
+
+### Estado operacional e próxima ação
+
+- **REC-02 transitiva:** `IMPLEMENTED / VALIDATED / REVIEW_PENDING` no commit `3c09937080b4442a18392d47873a54cc6a5f69d9`.
+- **PR #236:** continua `OPEN / DRAFT / UNMERGED`; não foi alterada nem mergeada por esta execução.
+- **Main:** não alterada.
+- **Próxima ação:** abrir/revisar a PR da branch de overrides, repetir os gates no SHA final publicado e registrar a decisão por advisory residual. Depois, tratar `@vercel/oidc`, `firebase-admin` e Next/PostCSS em lanes próprias; não aplicar upgrades major por lote.
+- **Invariantes:** `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado. Nenhuma operação de Production, Neon, learner data ou Teacher Authority foi executada.
