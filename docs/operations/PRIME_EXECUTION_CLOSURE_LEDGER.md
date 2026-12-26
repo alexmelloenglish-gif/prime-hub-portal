@@ -777,3 +777,53 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - Onze estados da checklist foram corrigidos para CLOSED: #193, #194 e #197–#205. As decisões técnicas desses itens já estavam registradas; apenas o estado GitHub estava desatualizado.
 - A fila de disposição ainda pendente permanece #221–#230 (10 PRs); 71/81 têm decisão final.
 - A #230 foi validada 3/3 no head 3105b341688821e014526b21be19afeb7708aa43. Depois da sincronização documental da main, a branch ficou 15 ahead / 2 behind; precisa sincronizar e repetir os checks no head final antes de qualquer merge.
+
+
+---
+
+## 2026-12-26 — REC-82 NO-LOSS PR RECOVERY EXECUTION CONTROL
+
+**Control ID:** `REC-82-2026-12-26`  
+**Status:** ACTIVE / BASELINE READ-ONLY VERIFIED / IMPLEMENTATION NOT STARTED  
+**Canonical execution matrix:** `docs/operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`  
+**Main SHA at baseline:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`
+
+### Live inventory and scope
+- GitHub PR API read-back returned 155 total PRs: 73 merged and 82 unmerged.
+- Unmerged split: 24 OPEN (including drafts) and 58 CLOSED/UNMERGED.
+- All 82 IDs are individually mapped in the canonical execution checklist. Closed/unmerged is not a discard decision.
+- Historical checklist `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` remains unchanged as a dated 81-item predecessor; current live additions and count correction are attached there as an override and in the new checklist.
+
+### Baseline evidence recorded (read-only)
+- Main literal `PIPELINE_AUTOMATION_FROZEN = true` in `lib/pipeline-freeze.ts`.
+- Admin Machine POST and retry POST are blocked with HTTP 503 before execution while frozen.
+- Admin Machine Server Action checks the freeze before reading `sourceFileId` or preparing the Drive transcript.
+- Admin process-drive route is blocked while frozen.
+- Authenticated Drive webhook returns ACK 204 while frozen and does not invoke reconciliation/create a durable event.
+- Drive cron returns 503 while frozen; ingest returns 503 before parse/runner.
+- `vercel.json` schedules Meet attendance only, not Drive transcript reconciliation.
+- This is exact-main code read-back only; no endpoint invocation, real source processing, runtime witness, Preview, Production or Neon read was performed in this checkpoint.
+
+### Execution lane register
+| Lane | State | Next executable action | Closure requirement |
+|---|---|---|---|
+| REC-00 — freeze/safety baseline | READ_ONLY_CODE_BASELINE_VERIFIED | Keep freeze unchanged; reconcile Issue #112 before any future witness | Separate approved gates, route/source/actor/environment, rollback and stop conditions; no inferred permission |
+| REC-01 — #176 published Class Report count | MAPPED / PORT_REQUIRED | Isolate count semantics and regression matrix without replaying #222 freeze guards | Self-test, TS, build, affected workflows, dashboard/admin read-back |
+| REC-02 — Prisma/toolchain/lockfile | BLOCKED / TOOLCHAIN_RECONCILIATION_REQUIRED | Inventory manifests, lockfile, Prisma CLI/client, Node, scripts and audit | npm ci, local CLI, generate, TS/build, witnesses and read audit artifact on same SHA |
+| REC-03 — Actions #200–#204 | CONSOLIDATION_REQUIRED | Resolve Family Edition drift and prepare one coherent action batch with SHA pins | All affected workflows pass on same final SHA; content drift separately adjudicated |
+| REC-04 — privacy #100/#107/#196 | PRESERVED_NOT_INTEGRATED | Restore bounded scanner/test/wrappers and document coverage limits | Privacy/legal/owner review; no TTL, deletion or anonymization without separate approval |
+| REC-05 — Firebase/dashboard/G6 | CORE_RECOVERY | Reconcile #178/#230 with #218/#227; preserve writer, mixed and item provenance | Data status, sourceRunId→published report, query failure states, relation-based auth, A→B negative tests |
+| REC-06 — one-shot witness #193/#229 | BLOCKED_BY_GATES_AND_OWNER_APPROVAL | Map all 15 criteria; design constraints and full HTTP tests | Gates A/B/C and explicit source/actor/environment/write/rollback approval; migration separately approved |
+| REC-07 — Neon/schema #194/#219 | READ_ONLY_RECONCILIATION_REQUIRED | Recover four migration source files/hashes and compare authority schema | Contemporary read-only evidence and reviewed diff; no DDL/write/migrate |
+| REC-08 — pedagogical/Portfolio #30/#42/#46/#223–226 | SELECTIVE_RECOVERY / LEARNER_DATA_PROTECTED | Requirement-by-requirement map, source and lessonId preservation | Tests and human authority; no learner JSON overwrite/CEFR promotion |
+| REC-09 — Golden Witness / Issue #58 | PARTIAL_COVERAGE / RUNTIME_NOT_CERTIFIED | Map RT-01–RT-15 to executable tests/evidence | Required witnesses and lineage read-back; CI is not Production proof |
+| REC-10 — docs/33 orphan branches | ACTIVE_DOCUMENTATION_RECONCILIATION | Port unique facts from #221/#228 and compare each orphan branch | Decision and destination for every path/branch; update index/register/point and read-back |
+| REC-11 — Drive source preservation #232 | SOURCE_PRESERVATION_GUARD / POLICY_NOT_APPROVED | Review remove-after-2xx delta; test durable Transcript/PipelineRun condition | Source archival idempotence and explicit policy; no real Drive move |
+
+### Recovery control invariants
+- Do not close a PR/task when its unique content has no recorded destination.
+- A rejected or superseded head may still contain requirements worth preserving.
+- Do not create a replacement PR during this 82-PR reconciliation phase unless separately authorized.
+- Do not merge, deploy, execute source ingestion/retry, alter Teacher Authority, write Production/Neon, run migrations or disable the freeze by inference.
+- Use `PRESERVED_NOT_INTEGRATED` when content is safe and mapped but not implemented; it is not equivalent to `CLOSED`.
+- On each material change, record exact PR/head, destination commit/path/blob, checks at exact SHA, runtime/read-back as applicable, blocker and next action; update this Ledger and the single return point.
