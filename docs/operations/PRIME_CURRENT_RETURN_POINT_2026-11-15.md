@@ -1956,3 +1956,16 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Workflows de push no merge commit:** Student Dashboard Contract, Dependency Audit Report e pages build SUCCESS. `Vercel` permanece FAIL apenas por rate-limit de plataforma ("Deployment rate limited — retry in 24 hours"); nenhum Preview/Production deployment é declarado por esta entrega.
 - **Estado:** REC-03 `CLOSED` quanto à regeneração da Family Edition (aprovação pedagógica explícita + regeneração + CI no SHA exato + merge + read-back/drift zero na main). As atualizações GitHub Actions #200–#204 permanecem trilha separada, não executada por esta entrega.
 - **Limites preservados:** nenhuma escrita em Production/Neon, migration, trigger, retry, ingestão, alteração de fonte de aluno ou de `PIPELINE_AUTOMATION_FROZEN=true`. Drift gate preservado.
+
+
+## 2026-12-26 — FB-01 / PR #230 FINAL BASE SYNC APÓS REC-03
+
+- PR #230 foi mantida na branch existente, sem PR duplicada. Head anterior d813f502e5a45e5578fee08051a5059d7016126c preservado em archive/pr-230-pre-rec03-main-sync-2026-12-26.
+- Base usada: main@306a1e19e676aeb5ce69ab700c374ac9cee56963, já contendo o merge #238 e a documentação pós-merge. Novo head: a114fdb8107302bd229b3b081a415965ea6dcf62.
+- Compare base→head: 9 commits e exatamente 9 arquivos funcionais da FB-01; nenhum arquivo adicional. Read-back dos 9 caminhos confirmou conteúdo idêntico ao candidato aplicado; lib/firebase-admin.ts ausente no novo head. O dashboard mantém snapshots estáticos versionados e usa Prisma/Neon para projeção; não há import/runtime Firestore no caminho de leitura.
+- PR #230: OPEN / DRAFT / UNMERGED; GitHub mergeable=true. Checks no SHA exato a114fdb: Coordination Runtime Witness SUCCESS, Golden Runtime Witness SUCCESS e Student Dashboard Contract SUCCESS (runs 52007605364, 52007605322, 52007605298).
+- PR body atualizado com base/head, arquivos preservados, escopo, checks e limites de segurança.
+- Vercel Preview continua UNVERIFIED: deployment lookup retornou 403 no escopo contato-6706. Novo link de consentimento foi emitido; aguarda aprovação do proprietário. Não há Preview nem Production deployment reivindicado.
+- Proteção da main: endpoint atual retornou protected=false / protection.enabled=false. Nenhuma alteração administrativa foi feita.
+- Próxima ação: proprietário aprovar o consentimento Vercel; depois consultar Preview, revisar comportamento funcional de status/identidade e decidir separadamente sobre merge. PR #230 permanece draft. Não remover firebase-admin@14.7.0 nem scripts/upsert-student-firestore.mjs; aposentadoria integral segue lane separada.
+- Segurança: nenhum merge, deploy, Production/Neon write, migration, alteração de dados de aluno, credenciais Firebase, trigger, retry, ingestão ou unfreeze. PIPELINE_AUTOMATION_FROZEN=true permanece.
