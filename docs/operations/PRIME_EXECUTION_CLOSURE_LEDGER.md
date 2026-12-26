@@ -809,7 +809,7 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 |---|---|---|---|
 | REC-00 — freeze/safety baseline | READ_ONLY_CODE_BASELINE_VERIFIED | Keep freeze unchanged; reconcile Issue #112 before any future witness | Separate approved gates, route/source/actor/environment, rollback and stop conditions; no inferred permission |
 | REC-01 — #176 published Class Report count | MAPPED / PORT_REQUIRED | Isolate count semantics and regression matrix without replaying #222 freeze guards | Self-test, TS, build, affected workflows, dashboard/admin read-back |
-| REC-02 — Prisma/toolchain/lockfile | CI_VERIFIED / HUMAN_REVIEW_PENDING | PR #236: manifest/lock reconciled; Prisma CLI 5.22; Lot H + Firebase Admin 14.7; production audit 0 vulnerabilities | All checks SUCCESS at HEAD 0a3a979; later commits are documentation-only; human review required before merge |
+| REC-02 — Prisma/toolchain/lockfile | MERGED / CI_VERIFIED | PR #236 merged at `938fb17ec2be25fc769d9dcf206670abb4df7f90`; Prisma CLI 5.22; Lot H + Firebase Admin 14.7; production audit 0 vulnerabilities | Code SHA `0a3a979` passed npm ci, TypeScript, Next build, Coordination/Golden witnesses and dependency audit; merge-commit push checks Dependency Audit + Student Dashboard SUCCESS. No Production deployment/runtime claim. Firebase Admin remains present; removal is separate architecture lane. |
 | REC-03 — Actions #200–#204 | MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED | Exact release SHAs verified; #200/#202/#204 checks green; #201/#203 fail only generated Family Edition drift on one Gustavo file | No workflow upgrade merged; explicit pedagogical approval required before regenerating output and preparing one coherent batch |
 | REC-04 — privacy #100/#107/#196 | PRESERVED_NOT_INTEGRATED | Restore bounded scanner/test/wrappers and document coverage limits | Privacy/legal/owner review; no TTL, deletion or anonymization without separate approval |
 | REC-05 — Firebase/dashboard/G6 | CORE_RECOVERY | Reconcile #178/#230 with #218/#227; preserve writer, mixed and item provenance | Data status, sourceRunId→published report, query failure states, relation-based auth, A→B negative tests |
@@ -996,8 +996,8 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 ### Estado corrente
 - **SHA exato validado:** `00b928e33e1e92b5f0921477e2409b9c7f16adba`.
 - **Base:** `main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`.
-- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), OPEN / DRAFT / UNMERGED; mergeable=true. Nenhum merge foi executado.
-- **REC-02:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`. A execução técnica está validada; a integração na main depende de revisão/decisão humana.
+- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), MERGED; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`.
+- **REC-02:** `MERGED / CI_VERIFIED`. Integração confirmada na main; não implica deploy Production nem runtime verification.
 
 ### Recuperação de PRs históricas
 - **PR #195 — RECOVERED_AS_SOURCE:** os overrides Lot H, `@vercel/oidc` 4.0.8 e PostCSS 8.5.23 foram reaplicados sobre a base atual, com lockfile reconciliado. O head antigo da #195 não foi mergeado.
@@ -1030,4 +1030,16 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 ### Limites preservados
 - Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
 - As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
-- **Próximo passo:** revisão humana da PR #236. Não marcar REC-02 como merged/closed antes da integração efetiva na main e read-back do merge commit.
+- **Próximo passo:** REC-03, mantendo o bloqueio de aprovação pedagógica para regeneração da Family Edition. Firebase Admin permanece no manifest; sua remoção é uma decisão arquitetural separada.
+
+
+## 2026-12-26 — REC-02 / PR #236 MERGED — READ-BACK PÓS-MERGE
+
+- GitHub Pull Requests API: PR #236 `state=closed`, `merged=true`, `merged_at=2026-12-26T20:19:30Z`; merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`.
+- A consulta dos commits recentes do repositório identificou `938fb17...` como commit mais recente; o commit contém a integração da PR #236 na branch padrão `main`.
+- Arquivos alterados pela PR #236: `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`, `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`, `docs/operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`, `package.json`, `package-lock.json`.
+- SHA de código previamente validado: `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`; commits posteriores antes do merge foram documentais. No merge commit `938fb17...`, os workflows de push `Dependency Audit Report` (run `52003186094`) e `Student Dashboard Contract` (run `52003186157`) concluíram SUCCESS.
+- No SHA de código validado: `npm ci`, TypeScript, Student Dashboard contracts, Canonical strict, G6 authority, Shared Learning Machine, Next build, Coordination Runtime Witness, Golden Runtime Witness, Vercel Preview Comments e Dependency Audit concluíram SUCCESS; `npm audit --omit=dev` reportou zero vulnerabilidades.
+- Alterações funcionais de aplicação: nenhuma. Nenhum schema, dado de aluno, Production DB, Neon Production, migration de Production, trigger, retry, ingestão ou freeze foi alterado.
+- **Firebase:** `firebase-admin@14.7.0` continua declarado em `package.json` e no lockfile; Firestore/Storage e dependências Google associadas permanecem na árvore. A PR #236 não removeu Firebase. A remoção do dashboard runtime é trilha sucessora #230; aposentadoria integral deve ser mapeada separadamente, inclusive scripts legados e consumidores. Não executar remoção ou desativação de recurso sem plano e autorização.
+- **Estado:** REC-02 `MERGED / CI_VERIFIED`; a lane não deve ser chamada de Production-deployed/runtime-verified apenas pelo merge.
