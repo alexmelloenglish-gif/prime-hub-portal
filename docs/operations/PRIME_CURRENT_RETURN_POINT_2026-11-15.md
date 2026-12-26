@@ -1789,3 +1789,15 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Decisão operacional:** REC-01 permanece `IMPLEMENTED / CI_PENDING`; não `CI_VERIFIED`, não `CLOSED`, não `MERGED`. Não iniciar REC-02 até a leitura dos resultados no HEAD final e a verificação de fechamento da REC-01.
 - **Efeito desta sincronização:** este registro será publicado como um novo commit documental na mesma branch da PR #234. Consequentemente, o novo HEAD gerado por esta atualização exigirá novo read-back dos checks; os estados acima pertencem exclusivamente ao HEAD `94c411e` e não serão copiados como se fossem resultados do novo SHA.
 - **Segurança/escopo:** nenhuma dependência, lockfile, dado de aluno, banco, migration, rota de pipeline, freeze, ingestão, retry ou ambiente Production foi alterado ou acionado nesta atualização documental.
+
+
+### 2026-12-26 — confirmação de revisão humana da REC-01 pelo responsável do projeto
+
+- **Correção de interpretação:** a ausência de um objeto de review na API do GitHub não significa ausência de revisão humana. O responsável/revisor humano do PRIME confirmou explicitamente nesta conversa: “eu sou o revisor humano que aprovou tudo”.
+- **Decisão humana registrada:** a revisão humana do escopo e das alterações da REC-01 está APROVADA pelo responsável do projeto. Esta confirmação conversacional é a evidência utilizada neste registro; não deve ser descrita como review formal submetido pela API do GitHub.
+- **Evidência técnica no commit de código/documentação verificado:** HEAD `8703ad1f995234f608a4735c9f7aa176d957dde6`: Coordination Runtime Witness SUCCESS; Golden Runtime Witness SUCCESS; Student Dashboard Contract SUCCESS; Read-only production dependency audit SUCCESS; Upsert high/critical dependency issues SKIPPED (esperado em evento de PR); Vercel Preview Comments SUCCESS; status combinado Vercel SUCCESS.
+- **Estado da PR no read-back:** #234 OPEN / DRAFT / UNMERGED; base `main@f2c27914483a24a5f797162be5b602b3832a48a1`. Não houve merge.
+- **Estado operacional correto após aprovação:** REC-01 tem implementação concluída, CI técnico aprovado no SHA `8703ad1`, Preview/Deployment aprovado e revisão humana aprovada. Mantém-se **MERGE_PENDING / OPEN_DRAFT** até decisão explícita sobre retirar o draft e realizar merge. Não confundir aprovação humana com execução de merge.
+- **Nota de plataforma:** a consulta anterior à API retornou `reviews: []` e `review_threads: []`. Isso descreve apenas o registro formal da plataforma no momento consultado; não invalida a aprovação humana direta acima.
+- **Efeito desta sincronização documental:** este registro será publicado em novo commit na branch da PR. O novo HEAD será exclusivamente documental e exigirá re-read-back dos checks antes de usar qualquer status como evidência do novo SHA; os SUCCESS listados acima pertencem ao SHA `8703ad1`.
+- **Proteções mantidas:** sem merge, sem alteração de código funcional, dependências ou lockfile, sem migração, sem alteração de dados de alunos, sem acionamento de Production, sem desativar `PIPELINE_AUTOMATION_FROZEN`.
