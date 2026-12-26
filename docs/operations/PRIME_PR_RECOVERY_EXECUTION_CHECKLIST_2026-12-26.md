@@ -851,3 +851,24 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] PR #238 aberta (head `10f770b`), MERGEABLE; CI no SHA exato SUCCESS nos 4 workflows (Family Portfolio Supervision incl. drift gate, Student Dashboard Contract, Coordination, Golden). Vercel FAIL somente por rate-limit de plataforma.
 - [ ] Merge da PR #238 + read-back na main (pendente de decisão explícita; não executado nesta sessão).
 - [x] Drift gate preservado (não suprimido/alterado); nenhuma fonte de aluno alterada; `PIPELINE_AUTOMATION_FROZEN=true` intacto.
+
+
+## REC-03 — FECHAMENTO PÓS-MERGE (26/12/2026)
+
+- [x] Confirmar PR #238 merged=true em 20:53:37Z.
+- [x] Confirmar merge commit e HEAD da main: 3d80298114da9bfde06616ae1fd839d49bd51634.
+- [x] Fazer read-back da Family Edition de Gustavo na main e comparar com o head da PR: blob SHA idêntico 90e46412ad4b18c91e68c376593fea303fb413a5.
+- [x] Confirmar quatro workflows SUCCESS no SHA exato da PR #238: Family Portfolio Supervision, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness.
+- [x] Confirmar no push do merge: Dependency Audit Report SUCCESS e Student Family Portfolio Supervision SUCCESS.
+- [ ] Confirmar Student Dashboard Contract no push do merge (run 52007182190 estava IN_PROGRESS no último read-back).
+- [x] Preservar drift gate; nenhuma fonte de aluno alterada; PIPELINE_AUTOMATION_FROZEN=true mantido.
+- [ ] Atualizar o ponto único/ledger/checklist após o run pós-merge concluir.
+
+## FB-01 — PR #230 / PRÓXIMA EXECUÇÃO
+
+- [x] Reconfirmar PR #230 OPEN / DRAFT / UNMERGED, head d813f502e5a45e5578fee08051a5059d7016126c.
+- [x] Confirmar nova base main@3d80298114da9bfde06616ae1fd839d49bd51634 e que a divergência de código se limita aos nove arquivos da FB-01.
+- [ ] Sincronizar a branch da PR #230 com a main atual, preservando os heads arquivados.
+- [ ] Rerodar Coordination Runtime Witness, Golden Runtime Witness e Student Dashboard Contract no SHA final exato.
+- [ ] Concluir revisão funcional/Preview; Vercel não validado por rate-limit/acesso.
+- [ ] Manter PR #230 em draft; merge somente após revisão e decisão explícita do proprietário.
