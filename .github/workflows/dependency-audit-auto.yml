@@ -47,9 +47,34 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: bash
         run: |
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" \
-            | grep -Eq '^(package\.json|package-lock\.json)$'; then
+          base_sha="${{ github.event.pull_request.base.sha }}"
+          head_sha="${{ github.event.pull_request.head.sha }}"
+          if git diff --name-only "$base_sha" "$head_sha" | grep -qx 'package-lock\.json'; then
             echo "manifests_changed=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$base_sha" "$head_sha" | grep -qx 'package.json'; then
+            base_package_json="$(mktemp)"
+            git show "$base_sha:package.json" > "$base_package_json"
+            if node - "$base_package_json" package.json <<'NODE'
+          const fs = require('node:fs');
+          const [basePath, headPath] = process.argv.slice(2);
+          const base = JSON.parse(fs.readFileSync(basePath, 'utf8'));
+          const head = JSON.parse(fs.readFileSync(headPath, 'utf8'));
+          const dependencyFields = [
+            'dependencies', 'devDependencies', 'optionalDependencies',
+            'peerDependencies', 'peerDependenciesMeta', 'bundledDependencies',
+            'bundleDependencies', 'overrides', 'resolutions', 'packageManager'
+          ];
+          const selected = (pkg) => Object.fromEntries(
+            dependencyFields.map((field) => [field, pkg[field] ?? null])
+          );
+          process.exit(JSON.stringify(selected(base)) === JSON.stringify(selected(head)) ? 1 : 0);
+          NODE
+            then
+              echo "manifests_changed=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "manifests_changed=false" >> "$GITHUB_OUTPUT"
+            fi
+            rm -f "$base_package_json"
           else
             echo "manifests_changed=false" >> "$GITHUB_OUTPUT"
           fi
