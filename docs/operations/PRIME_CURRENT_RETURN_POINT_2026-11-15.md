@@ -1830,7 +1830,7 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - **Próxima ação:** validar o manifest corrigido por `npm ci`, `prisma generate`, TypeScript/build, runtime witnesses e Dependency Audit no SHA final; depois avaliar PRs #195/#205/#207/#209 individualmente. Não integrar upgrades major #208/#210–#215 por lote.
 
 
-## REC-02 — resultado da validação e próximo passo (26/12/2026)
+## REC-02 — snapshot intermediário de validação (26/12/2026) [SUPERSEDED BY FINAL VALIDATION BELOW]
 
 ### PR #236 — resultado no SHA `8b5ae3c57f3da7e76086037ea55dbca6587886e1`
 - `npm ci`: SUCCESS; 591 pacotes adicionados; 592 auditados.
@@ -1845,11 +1845,11 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 ### Principais famílias / decisões preliminares
 - Critical: `cross-spawn` (<=7.1.0) e `websocket-driver` (<=0.8.2); correções compatíveis disponíveis via overrides de versões patched.
 - High: `@fastify/busboy`, `@grpc/grpc-js`, `@vercel/oidc`, `fast-xml-builder`, `form-data`, `nanoid`, `node-forge`, `postcss`, `protobufjs`, `source-map-js`, `zod` e transitivos associados. Auditoria identifica fix major para `@vercel/oidc` 6.0.8 / `firebase-admin` 14.7.0 / Next 16.5.3 em alguns caminhos; não aplicar majors automaticamente.
-- PR #195 contém um conjunto de overrides úteis e `@vercel/oidc` 4.0.8, mas permanece OPEN/DRAFT e sua base é anterior. É fonte de recuperação, não autorização para importar o lockfile completo.
+- [SUPERSEDED] PR #195 foi posteriormente recuperada como fonte: overrides Lot H, OIDC 4.0.8 e PostCSS 8.5.23 foram reaplicados e validados na PR #236; o head antigo não foi mergeado.
 - PR #205 remove a CLI Prisma do lockfile raiz e altera Sharp/PostCSS/Autoprefixer; não importar lockfile sem reconciliar com package.json.
 - PR #207 atualiza Lucide 0.344.0 para 1.94.0; isolado e sem evidência de compatibilidade funcional suficiente. Manter DO NOT INTEGRATE por ora; reavaliar só com testes de API/ícones.
 - PR #209 atualiza `@vercel/oidc` para 6.0.5, ainda dentro do intervalo vulnerável conforme audit atual (fix indicado 6.0.8); não integra como está.
-- PRs #208, #210–#215 continuam fora da integração em lote; upgrades major exigem análise individual.
+- [SUPERSEDED] PR #208 foi recuperada como fonte e validada na PR #236; #210–#215 continuam sem integração em lote e exigem análise individual.
 
 ### Próxima ação REC-02
 1. Ler artifact/advisories e comparar overrides da #195 com versões fixas atuais.
@@ -1857,24 +1857,46 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 3. Tratar separadamente `@vercel/oidc` e `firebase-admin` se a correção exigir major; mapear consumidores/API antes de decidir.
 4. Fechar validação #236 (incluindo Next build) e reexecutar os gates no SHA final após sincronização documental.
 
-**Estado:** REC-02 IN PROGRESS; PR #236 OPEN/DRAFT, não merged. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+**Estado no snapshot:** REC-02 IN PROGRESS; superseded pela validação final registrada abaixo. Nenhum Production write, Neon, migration, dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
 
 
-## REC-02 — recuperação de dependências aplicada no candidato atual (26/12/2026)
+## REC-02 — validação final, recuperação e ponto de retorno (26/12/2026)
 
-### Evidência de origem e aplicação
-- A PR histórica #195 foi inspecionada por inteiro: alterava somente `package.json` e `package-lock.json`, e seu HEAD `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff` teve os gates Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract e Dependency Audit SUCCESS.
-- O artifact oficial da #195 mostrou **0 critical, 0 high, 8 moderate, 0 low** no escopo de produção. Isso foi usado como evidência de origem, não como validação do novo candidato.
-- A correção foi reaplicada na branch atual sobre o main vigente, preservando todos os scripts e as alterações recentes do `package.json`. Foram incorporados os 13 overrides de segurança da #195, `@vercel/oidc` 4.0.8, PostCSS 8.5.23 e lockfile correspondente. Prisma CLI 5.22.0 foi mantido, agora como devDependency (necessária no build, sem necessidade no runtime de produção), alinhado ao lockfile e ao fluxo de build.
-- O lockfile foi lido de volta e conferido contra o manifest: OIDC 4.0.8, PostCSS 8.5.23 e Prisma 5.22.0 correspondem; os overrides incluem busboy 3.2.2, grpc-js 1.14.5, cross-spawn 7.1.2, websocket-driver 0.8.3, nanoid 3.3.18, fast-xml-parser 5.12.1, fast-xml-builder 1.3.2, protobufjs 7.6.6, source-map-js 1.2.2 e form-data 2.5.6, além dos demais overrides registrados no manifest.
+### Estado corrente
+- **SHA exato validado:** `00b928e33e1e92b5f0921477e2409b9c7f16adba`.
+- **Base:** `main@bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`.
+- **PR #236:** [fix(deps): recover Lot H and Firebase Admin security remediation for REC-02](https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/236), OPEN / DRAFT / UNMERGED; mergeable=true. Nenhum merge foi executado.
+- **REC-02:** `CI_VERIFIED / HUMAN_REVIEW_PENDING`. A execução técnica está validada; a integração na main depende de revisão/decisão humana.
 
-### Validação do candidato atual
-- Novo HEAD após sincronização do manifest e lockfile: `9bfee008baceaa7d2c31871895bc2feff7004668`.
-- PR #236 permanece OPEN / DRAFT / UNMERGED.
-- No momento do read-back, Vercel Preview Comments SUCCESS; Dependency Audit, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness estavam em execução/queued. **Nenhum resultado da #195 é transferido como sucesso para este SHA.**
-- O build completo no SHA anterior `8b5ae3c57f3da7e76086037ea55dbca6587886e1` passou, incluindo Next build; como as dependências mudaram depois, esse resultado não substitui a validação do SHA atual.
+### Recuperação de PRs históricas
+- **PR #195 — RECOVERED_AS_SOURCE:** os overrides Lot H, `@vercel/oidc` 4.0.8 e PostCSS 8.5.23 foram reaplicados sobre a base atual, com lockfile reconciliado. O head antigo da #195 não foi mergeado.
+- **PR #208 — RECOVERED_AS_SOURCE:** a atualização `firebase-admin` 14.7.0 e sua cadeia Google Cloud foram recuperadas no candidato #236. A antiga classificação de incompatibilidade Node 22 estava errada: o pacote e os principais pacotes Firestore/Storage da árvore declaram Node `>=22`; o runtime declarado do projeto é `22.x`. O head antigo da #208 não foi mergeado.
+- O código atual usa os entry points modulares `firebase-admin/app` e `firebase-admin/firestore`; `lib/firebase-admin.ts` mantém o Firestore congelado e lança em runtime. O script legado `scripts/upsert-student-firestore.mjs` permanece no repositório, mas não foi executado nem autorizado por esta lane.
+- PR #207 (Lucide major), #209 (OIDC 6.0.5), #210–#215 não foram importadas em lote. Suas decisões permanecem individuais; não se presume compatibilidade só por serem bumps Dependabot.
 
-### Disposição
-- PR #195: RECOVERED_AS_SOURCE; não integrar seu head antigo nem fechar a PR histórica automaticamente.
-- PR #236: REC-02 IN PROGRESS; aguardar gates exatos do SHA atual, especialmente `npm ci`, audit de produção e build.
-- Não houve merge, deploy, Production write, Neon, migration, alteração de dados de aluno, trigger, retry, ingestão ou mudança em `PIPELINE_AUTOMATION_FROZEN`.
+### Alterações confirmadas no candidato
+- Prisma CLI `5.22.0` declarada em `devDependencies`, alinhada a `@prisma/client` e ao lockfile; `prisma generate` executado com sucesso.
+- Recuperados os 13 overrides Lot H da #195, mantendo as versões patched; `@vercel/oidc` 4.0.8 e PostCSS 8.5.23.
+- `firebase-admin` 14.7.0, Firestore 9.4.1, Storage 8.4.0 e Google GAX 6.18.1.
+- Últimos achados moderados eliminados: `semver` 7.8.6 para a faixa major 7; entrada órfã `uuid` 9.0.1 removida do lockfile; `uuid` 11.1.1 exigida por NextAuth preservada.
+- Read-back do manifest/lockfile confirmou as dependências raiz correspondentes e ausência de divergências.
+
+### Auditoria de produção
+- Artifact oficial: `npm-audit-report-52001038283-1`, ID `17932582562`; workflow run `52001038283`.
+- Resultado de `npm audit --omit=dev`: **0 vulnerabilidades** — 0 critical, 0 high, 0 moderate, 0 low.
+- Evolução comprovada: 28 (baseline) → 8 (Lot H) → 2 (Firebase Admin 14.7) → 0 (semver/uuid).
+- A auditoria foi executada no mesmo SHA exato acima; não se transferiu resultado de branches ou heads históricos.
+
+### Gates no SHA exato — todos concluídos
+- `npm ci`: SUCCESS.
+- `Read-only production dependency audit`: SUCCESS; zero vulnerabilidades.
+- `Student Dashboard Contract`: SUCCESS — TypeScript, Student Dashboard v1.0, Canonical strict, G6 authority, Shared Learning Machine e Next build SUCCESS.
+- `coordination-runtime-witness`: SUCCESS — Prisma Client gerado, witness executado e persistido.
+- `golden-runtime-witness`: SUCCESS — baseline e migrations executados apenas em Postgres descartável; migration-state, Golden witness, redaction e retry-state gates SUCCESS.
+- `Vercel Preview Comments`: SUCCESS.
+- `Upsert high/critical dependency issues`: SKIPPED porque o relatório não contém high/critical; isso é o resultado esperado, não falha.
+
+### Limites preservados
+- Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
+- As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
+- **Próximo passo:** revisão humana da PR #236. Não marcar REC-02 como merged/closed antes da integração efetiva na main e read-back do merge commit.
