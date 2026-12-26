@@ -9,7 +9,6 @@ import { extractGoogleDocsTranscript, type GoogleDocsTranscriptExtraction } from
 const DRIVE_API = 'https://www.googleapis.com/drive/v3'
 const DOCS_API = 'https://docs.googleapis.com/v1'
 const GOOGLE_MEET_ROOT_FOLDER_ID = process.env.GOOGLE_MEET_ROOT_FOLDER_ID?.trim() || '1LipcZbo-LNgCNOvjYzFpOzecOf4byDGL'
-const PROCESSED_FOLDER_ID = process.env.GOOGLE_DRIVE_PROCESSED_FOLDER_ID?.trim() || '1omPN8i31cwFeBLzEyQ5yOKnbmhMnhnO7'
 const INGEST_URL = process.env.PRIME_PIPELINE_INGEST_URL?.trim() || 'https://www.primedigitalhub.com.br/api/pipeline/ingest'
 const PROJECT_NUMBER = '567332591101'
 const VERCEL_TEAM_SLUG = 'prime-digital-hun-dasboard'
@@ -245,27 +244,6 @@ async function listDriveTranscriptsRecursively(auth: ReturnType<typeof getDriveA
 
   await walk(rootFolderId)
   return documents
-}
-
-async function moveToProcessed(auth: ReturnType<typeof getDriveAuth>, file: DriveFile): Promise<void> {
-  const currentParents = (file.parents || []).filter((parentId) => parentId !== PROCESSED_FOLDER_ID)
-  const params = new URLSearchParams({
-    addParents: PROCESSED_FOLDER_ID,
-    fields: 'id,parents',
-  })
-  if (currentParents.length) params.set('removeParents', currentParents.join(','))
-
-  const authHeaders = await auth.getRequestHeaders()
-  const headers = new Headers(authHeaders)
-  headers.set('Accept', 'application/json')
-  headers.set('Content-Type', 'application/json')
-  const response = await fetch(`${DRIVE_API}/files/${encodeURIComponent(file.id)}?${params.toString()}`, {
-    method: 'PATCH',
-    headers,
-    body: '{}',
-    cache: 'no-store',
-  })
-  if (!response.ok) throw new Error(`drive_move_processed_http_${response.status}`)
 }
 
 async function exportGoogleDoc(auth: ReturnType<typeof getDriveAuth>, fileId: string): Promise<GoogleDocsTranscriptExtraction> {
@@ -513,13 +491,10 @@ export async function reconcileDriveTranscripts(): Promise<ReconciliationResult>
       console.log(JSON.stringify({ event: 'drive_ingest_duplicate', fileRef: safeFileRef(file.id), sourceHash: payload.metadata.sourceHash.slice(0, 12) }))
     } else {
       result.submitted += 1
-      console.log(JSON.stringify({ event: 'drive_ingest_accepted', fileRef: safeFileRef(file.id), sourceHash: payload.metadata.sourceHash.slice(0, 12) }))
-      try {
-        await moveToProcessed(auth, file)
-        console.log(JSON.stringify({ event: 'drive_source_archived', fileRef: safeFileRef(file.id), destinationRef: safeFileRef(PROCESSED_FOLDER_ID) }))
-      } catch (error) {
-        console.warn(JSON.stringify({ event: 'drive_archive_failed', fileRef: safeFileRef(file.id), error: sanitizeError(error) }))
-      }
+      // An HTTP 2xx is only an ingest response, not durable Machine proof.
+      // Preserve the original Drive source until a separately approved archival
+      // policy can verify the persisted Transcript/PipelineRun lineage.
+      console.log(JSON.stringify({ event: 'drive_ingest_response_received', fileRef: safeFileRef(file.id), sourceHash: payload.metadata.sourceHash.slice(0, 12) }))
     }
   }
 
