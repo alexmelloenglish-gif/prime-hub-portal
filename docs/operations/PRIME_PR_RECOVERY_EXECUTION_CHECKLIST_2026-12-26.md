@@ -258,23 +258,44 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 
 ### REC-03 — Atualização coordenada GitHub Actions (#200–#204)
 
-**Estado:** `MAPPED / CONSOLIDATION_REQUIRED`.  
-**Dependências:** REC-02 e resolução do drift do Family Edition.
+**Estado:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`.  
+**Dependências:** REC-02 (candidato CI_VERIFIED, PR #236 ainda aguarda revisão/merge) e decisão humana sobre o conteúdo Family Edition.  
+**Main permanece intacta.** Nenhuma atualização de Actions foi aplicada ou mergeada.
 
-**Conteúdo que não pode se perder:** melhorias upload-artifact v7 (#200), download-artifact 8.0.2 (#202), checkout v7 (#201), setup-node v7 (#203) e github-script v9 (#204); exact SHA pins e segurança da supply chain.
+#### Matriz de candidatos históricos
 
-**Execução:**
-- [ ] Inventariar cada workflow afetado, matriz de runners, Node instalado pelo workflow versus Node do projeto, outputs/artifacts e permissões.
-- [ ] Não aplicar upgrades isolados em workflows sobrepostos. Preparar um único lote lógico de atualização quando a reconciliação estiver pronta.
-- [ ] Substituir tags mutáveis por SHA completo e comentário de versão revisada para cada action.
-- [ ] Resolver a divergência do generated Family Edition por revisão pedagógica própria. Comparar o diff no arquivo familiar, registrar aprovação/rejeição e não gerar overwrite automático.
-- [ ] Manter o `Generated portfolio drift gate`; não silenciar, remover nem alterar o fixture para forçar green.
-- [ ] Rodar todos os workflows afetados no SHA final, incluindo Student Family Portfolio Supervision, Golden, Coordination, Dependency Audit, Student Dashboard e Agent Coordination Bus.
-- [ ] Ler todos os logs/artifacts relevantes; confirmar que cada run aponta para o SHA final.
-- [ ] Registrar #200/#202/#204 como candidatos técnicos e #201/#203 como bloqueados até resolução do conteúdo familiar, não como merges já realizados.
+| PR | Action | Release SHA conferido | Resultado dos checks no head histórico | Disposição |
+|---|---|---|---|---|
+| #200 | `actions/upload-artifact@v7` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | Student Dashboard, Golden, Coordination e Dependency Audit SUCCESS | Candidato validado; reconstruir em lote e pin SHA em todos os usos |
+| #201 | `actions/checkout@v7` | `3d3c42e5aac5ba805825da76410c181273ba90b1` | Agent Coordination, Coordination, Golden, Student Dashboard e Dependency Audit SUCCESS; Family Supervision FAILURE | Action validada; bloqueada exclusivamente pelo drift Family Edition |
+| #202 | `actions/download-artifact@v8.0.2` | `9000827ccba6bdab643e8b6fd33ac0654aef8333` | Dependency Audit e demais checks presentes SUCCESS | Candidato validado; manter pin SHA |
+| #203 | `actions/setup-node@v7` | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | Agent Coordination, Coordination, Golden, Student Dashboard e Dependency Audit SUCCESS; Family Supervision FAILURE | Action validada; bloqueada exclusivamente pelo drift Family Edition |
+| #204 | `actions/github-script@v9.0.0` | `3a2844b7e9c422d3c10d287c895573f7108da1b3` (tag anotada `v9.0.0` resolve para este commit) | Dependency Audit e demais checks presentes SUCCESS | Candidato validado; manter pin SHA |
 
-**Critério de saída:** um conjunto coerente de actions, pin SHA completo, todos os gates pertinentes verdes no mesmo SHA e drift familiar resolvido independentemente.
+#### Compatibilidade e segurança da supply chain
+- As cinco releases foram conferidas contra os refs oficiais; o SHA do #204 foi conferido por dereferência da tag anotada `v9.0.0`.
+- Todas as cinco actions usam runtime interno `node24`. Os workflows continuam configurando Node `22` para o projeto via `setup-node`; isso não é upgrade do runtime da aplicação.
+- Os logs dos PRs #201/#203 mostram runner hosted `2.338.2`; checkout v7 e setup-node v7 funcionaram nesse runner. Os logs mostram apenas a falha separada do drift gerado.
+- As PRs históricas usam tags mutáveis `@v7` em parte dos workflows de upload/checkout/setup-node. O lote final deve substituir **todos** os usos por SHAs completos, com comentários de versão; não basta pin apenas no `dependency-audit-auto.yml`.
+- O escopo cobre seis workflows: `agent-coordination-bus.yml`, `coordination-runtime-witness.yml`, `dependency-audit-auto.yml`, `golden-runtime-witness.yml`, `student-dashboard-contract.yml` e `student-family-portfolio-supervision.yml`.
 
+#### Divergência Family Edition — evidência e limite
+- A única diferença do gate está em `docs/student-portfolios/family-edition/gustavo-drummond-de-andrade-salgado-family-edition.md`. Em #201 e #203, `npm ci`, regeneração e `Family portfolio supervision gate` passaram; falhou apenas `git diff --exit-code` após regenerar.
+- Fonte: `data/students/carolvdrummond-gmail-com.firestore.json`, com seis class reports (18 Aug a 29 Sep), progress tracker e next action `School-English Revision + One New Past Story` marcados `teacher-validated`. Última alteração da fonte: commit `0ec2cca79afc86d78477f297b97edeca4e354284`, 30 Sep 2026 16:32Z.
+- Saída gerada: último commit `fff280d6f4941249b27d2c5f65b7b95fa92e3e47`, 30 Sep 2026 04:50Z. A saída foi gerada antes da atualização posterior da fonte; o drift é reproduzível e esperado.
+- O diff atualiza resumo, strengths, learning patterns, prioridades, progress tracker, teacher insight da Aula 6 e next action. Não é uma falha de compatibilidade das Actions.
+- A fonte contém seis aulas e campos CEFR A1/A2; isso não autoriza confundir esta Family Edition com a Family Learning Journey separada, cujo escopo anterior foi cinco aulas e linguagem familiar sem rótulos CEFR. Não há evidência recuperada de aprovação do usuário para substituir a versão familiar anterior por este conteúdo regenerado.
+- **Decisão aplicada:** preservar o arquivo gerado atual; não executar novamente o gerador para sobrescrevê-lo; não remover, silenciar ou alterar o drift gate; não modificar o fixture para forçar green. Exigir aprovação pedagógica explícita antes da regeneração.
+
+#### Execução restante
+- [x] Inventário dos seis workflows e ações alteradas.
+- [x] Conferência dos cinco SHAs oficiais e dos runtimes Node24.
+- [x] Leitura dos checks/logs dos cinco PRs e identificação do único gate impeditivo.
+- [ ] Decisão humana sobre a divergência Family Edition; manter a Family Learning Journey separada da edição canônica de seis aulas.
+- [ ] Após aprovação: reconstruir um único lote sobre a main atual, pin SHA completo em todos os usos, regenerar somente o conteúdo aprovado e executar os seis workflows no mesmo SHA.
+- [ ] Ler logs/artifacts e read-back final do SHA; somente então considerar integração.
+
+**Critério de saída:** ainda NÃO atendido. Nenhuma atualização de Actions integrada; bloqueio é pedagógico/editorial, não técnico de runner/action.
 ### REC-04 — Inventário de privacidade/retention (#100, #107, #196)
 
 **Estado:** `PRESERVED_NOT_INTEGRATED / POLICY_REVIEW_REQUIRED`.  
