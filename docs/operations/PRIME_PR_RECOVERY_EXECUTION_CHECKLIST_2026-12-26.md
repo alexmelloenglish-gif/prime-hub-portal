@@ -780,3 +780,19 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Reconciliar/rebasear #230 sobre a main pós-#236. Base atual da PR ainda é `acc5799ad9676ca42fd0fd92477e9b3be1258a94`; mergeable=false.
 - [ ] Rerodar todos os gates no SHA reconciliado e revisar Preview. Não usar checks do head antigo como prova do novo.
 - [ ] Só depois da integração do dashboard runtime, avaliar aposentadoria do SDK/script manual e eventual remoção total de Firebase, com inventário de consumidores e substituto aprovado.
+
+
+## 2026-12-26 — FB-01 / PR #230 RECONCILIATION EXECUTION
+
+- [x] Read current return point first; verify PR #236 remains merged.
+- [x] Confirm current base main SHA `ed3746e4159d56fe33d0760a8043fc7d1285edea`.
+- [x] Compare PR #230 old head to current main; verify merge-base `acc5799ad9676ca42fd0fd92477e9b3be1258a94`.
+- [x] Verify six pre-existing code files are blob-identical between merge-base and current main; no newer edits in those files would be overwritten.
+- [x] Reapply functional delta to a new branch based on current main, excluding stale documentation snapshots.
+- [x] Preserve old #230 head `3105b341688821e014526b21be19afeb7708aa43` at `archive/pr-230-pre-main-reconciliation-2026-12-26`.
+- [x] Update existing PR #230 head branch with force-with-lease to `8bfd71fcc3909c1bb696c491f5335efdb87c5cd6`; no new PR created.
+- [x] Confirm PR #230 has 9 changed code files, base current main, `mergeable=true`, still OPEN / DRAFT / UNMERGED.
+- [ ] Wait for exact-head workflows: Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract. Do not reuse checks from old head.
+- [ ] Review Vercel Preview and learner-facing status/identity behavior; no Production deploy.
+- [ ] Request separate merge decision after exact-head gates and functional review.
+- [ ] Plan Firebase SDK/script retirement separately; do not remove dependency while `scripts/upsert-student-firestore.mjs` remains in use.
