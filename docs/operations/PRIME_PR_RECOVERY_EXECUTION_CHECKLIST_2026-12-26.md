@@ -880,3 +880,20 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Workflows de push no merge commit SUCCESS (Student Dashboard Contract, Dependency Audit, pages build). Vercel FAIL apenas por rate-limit de plataforma.
 - [x] REC-03 `CLOSED` (regeneração Family Edition). Actions #200–#204 seguem como trilha separada não executada.
 - [x] Drift gate preservado; `PIPELINE_AUTOMATION_FROZEN=true` intacto; nenhuma escrita Production/Neon.
+
+
+## FB-01 — PR #230 / BASE SYNC E CI EXATO (26/12/2026)
+
+- [x] Reconciliar a PR existente #230 sobre main@306a1e19e676aeb5ce69ab700c374ac9cee56963, pós-merge REC-03.
+- [x] Preservar o head anterior d813f502e5a45e5578fee08051a5059d7016126c em archive/pr-230-pre-rec03-main-sync-2026-12-26.
+- [x] Reaplicar somente os nove arquivos funcionais da FB-01; compare confirma 9 arquivos e nenhum delta adicional.
+- [x] Read-back dos nove caminhos no novo head a114fdb8107302bd229b3b081a415965ea6dcf62; lib/firebase-admin.ts removido do dashboard runtime.
+- [x] Confirmar PR #230 OPEN / DRAFT / UNMERGED e mergeable=true.
+- [x] Coordination Runtime Witness SUCCESS no SHA exato (run 52007605364).
+- [x] Golden Runtime Witness SUCCESS no SHA exato (run 52007605322).
+- [x] Student Dashboard Contract SUCCESS no SHA exato (run 52007605298).
+- [ ] Obter aprovação do consentimento Vercel para o escopo contato-6706.
+- [ ] Inspecionar Preview da branch e revisar status current/historical/unavailable e comportamento de identidade/permissão.
+- [ ] Decisão explícita do proprietário sobre merge; manter PR em DRAFT até lá.
+- [x] Preservar firebase-admin@14.7.0 e scripts/upsert-student-firestore.mjs; aposentadoria total não faz parte da FB-01.
+- [x] PIPELINE_AUTOMATION_FROZEN=true preservado; sem Production/Neon write, migration, learner-data mutation, credencial, trigger, retry, ingestão ou deploy.
