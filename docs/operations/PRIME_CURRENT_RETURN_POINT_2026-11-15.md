@@ -1727,3 +1727,11 @@ Este checkpoint posterior ao REC-82 registra a execução real da primeira lane.
 - `PRIME_AGENT_HANDOFF_2026-11-05.md` permanece preservado como handoff histórico e não é alterado, para não criar uma segunda autoridade corrente; esta decisão está registrada aqui e no Ledger.
 
 **Próxima ação única:** reler os checks exatos da PR #234; somente após validação suficiente, registrar a decisão de avançar ou o bloqueio explícito antes de REC-02. Não fazer merge automático.
+
+
+### 2026-12-26 — read-back exato pós-sincronização da PR #234
+
+- HEAD atual da PR #234: `83a9689acc0d4a598c239499990dcc9d724b4f52` (commit `docs(ops): record REC-01 execution checkpoint`), branch `recovery/rec-01-published-count-f2c2791`.
+- Estado GitHub: OPEN / DRAFT / UNMERGED; base `main`.
+- Checks no SHA exato: `coordination-runtime-witness` QUEUED; `Read-only production dependency audit` QUEUED; `golden-runtime-witness` QUEUED; `Student Dashboard Contract` QUEUED; `Vercel Preview Comments` SUCCESS; `Vercel` PENDING (`Vercel is deploying your app`).
+- Decisão: REC-01 permanece `IMPLEMENTED / CI_PENDING`. O único SUCCESS não é suficiente para declarar CI, Preview, runtime ou fechamento; não iniciar REC-02 e não fazer merge.

@@ -548,3 +548,15 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - Production deployment, alias e runtime seguem NOT VERIFIED segundo o checkpoint ativo da Issue #112.
 - Neon privado/Production schema read atual e Vercel Production alias/runtime não foram verificados nesta entrega.
 - Nenhuma alteração nestes estados é inferida a partir de GitHub check SUCCESS ou Preview Comments.
+
+
+### Read-back de checks — REC-01 / PR #234 — 2026-12-26
+
+- HEAD atual: `83a9689acc0d4a598c239499990dcc9d724b4f52`; PR OPEN / DRAFT / UNMERGED.
+- `coordination-runtime-witness`: QUEUED.
+- `Read-only production dependency audit`: QUEUED.
+- `golden-runtime-witness`: QUEUED.
+- `Student Dashboard Contract`: QUEUED.
+- `Vercel Preview Comments`: SUCCESS.
+- `Vercel`: PENDING, em deployment.
+- **Estado permanece:** `IMPLEMENTED / CI_PENDING`; não marcar `CI_VERIFIED`, `PREVIEW_VERIFIED`, `RUNTIME_VERIFIED` ou `CLOSED`.

@@ -860,3 +860,10 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Blockers:** checks/revisão/read-back pendentes; não fazer merge automático nem iniciar REC-02 até a validação suficiente da REC-01 ou registro explícito do bloqueio.
 - **Próxima ação:** sincronizar o ponto único e a checklist (este registro), depois reler os checks exatos da #234. Manter `PIPELINE_AUTOMATION_FROZEN=true`; nenhuma rota, fonte real, banco, Neon, Production, trigger, ingestão, retry, migration ou unfreeze foi executado.
 - **Handoff:** `PRIME_AGENT_HANDOFF_2026-11-05.md` foi preservado como documento histórico, conforme a autoridade documental do ponto único; o estado corrente deve ser recuperado deste Ledger, do checklist e do ponto único, sem criar um segundo registro concorrente.
+
+
+### 2026-12-26 — read-back exato da PR #234 após sincronização documental
+
+- HEAD verificado: `83a9689acc0d4a598c239499990dcc9d724b4f52`; branch `recovery/rec-01-published-count-f2c2791`; PR #234 OPEN / DRAFT / UNMERGED, base `main`.
+- Checks: `coordination-runtime-witness` QUEUED; `Read-only production dependency audit` QUEUED; `golden-runtime-witness` QUEUED; `Student Dashboard Contract` QUEUED; `Vercel Preview Comments` SUCCESS; `Vercel` PENDING/deploying.
+- Read-back de encerramento: insuficiente para `CI_VERIFIED`, `PREVIEW_VERIFIED`, `RUNTIME_VERIFIED` ou `CLOSED`; REC-01 continua `IMPLEMENTED / CI_PENDING`. Não avançar REC-02 nem fazer merge.
