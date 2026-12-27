@@ -923,3 +923,14 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Preview Vercel e revisão funcional (consentimento `contato-6706` aguarda aprovação; nenhum deployment validado).
 - [ ] Decisão explícita do proprietário sobre merge; manter PR em DRAFT até lá.
 - [x] `firebase-admin@14.7.0` e `scripts/upsert-student-firestore.mjs` preservados; `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write.
+
+## 2026-12-26 — FB-01 / PR #230 MERGEADA (PASSOS 4–5)
+
+- [x] Preview Vercel para o SHA `4213636`: deployment `8872812782`, environment Preview, status success (URL protegida por SSO; sem acesso anônimo).
+- [x] Revisão funcional no head exato: sem Firebase/Firestore no caminho de leitura; estados current/historical/unavailable explícitos; aviso ao aluno; rota legada HTTP 410; self-test de disponibilidade.
+- [x] Decisão explícita do proprietário confirmada; PR ready-for-review e mergeada em 2026-12-27T02:00:38Z (merge commit `2814c9eb959ff440be0240d73af55b7622f5ee35`).
+- [x] Read-back na main: 9 arquivos byte-idênticos ao head; `lib/firebase-admin.ts` removido; SDK `firebase-admin@14.7.0` e script manual preservados.
+- [x] Workflows de push no merge commit SUCCESS (Student Dashboard Contract, Dependency Audit, pages build/deploy).
+- [ ] Revisão visual autenticada do Preview (SSO Vercel) — pendente de acesso do proprietário; não bloqueou o merge por decisão explícita.
+- [ ] Aposentadoria integral do SDK Firebase: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
+- [x] `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write manual, migration ou unfreeze.

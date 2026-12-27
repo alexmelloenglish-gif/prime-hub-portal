@@ -1172,3 +1172,9 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Estado:** PR #230 OPEN / DRAFT / UNMERGED sincronizada sobre a `main` `88110870abc1acace5168817ef879bc2b649b679`; novo head `42136364467b2d9b0320d5677a51e712302e0716`; `mergeable=true` / `clean`; exactly 9 arquivos FB-01 (read-back byte-idêntico ao candidato validado `a114fdb`, preservado em `archive/pr-230-pre-integrity-sync-2026-12-26`).
 - **Evidência:** gates no SHA exato SUCCESS — Student Dashboard Contract, Coordination Runtime Witness, Golden Runtime Witness (Vercel Preview Comments SUCCESS sem deployment validado). Compare `main...head`: ahead 1, behind 0.
 - **Próxima ação:** Preview Vercel + revisão funcional após aprovação do consentimento `contato-6706`; merge somente após decisão explícita separada. Sem Production/Neon write, migration ou unfreeze; aposentadoria integral do SDK Firebase permanece lane separada.
+
+## 2026-12-26 — FB-01 / PR #230 MERGED / READ-BACK NA MAIN
+
+- **Estado:** `MERGED` (FB-01). Merge commit `2814c9eb959ff440be0240d73af55b7622f5ee35` em 2026-12-27T02:00:38Z; head mergeado `42136364467b2d9b0320d5677a51e712302e0716` sobre a base `88110870abc1acace5168817ef879bc2b649b679`.
+- **Evidência:** gates 3/3 SUCCESS no SHA exato; Preview Vercel deployment `8872812782` status success (SSO-protected); revisão funcional do código (sem Firebase no caminho de leitura, estados current/historical/unavailable, HTTP 410 legado); read-back byte-idêntico dos 9 arquivos na `main`; workflows de push no merge commit SUCCESS.
+- **Próxima ação:** nenhuma nesta lane. Aposentadoria integral do SDK Firebase segue separada; Actions #200–#204 seguem trilha própria. Sem Production/Neon write manual ou unfreeze.
