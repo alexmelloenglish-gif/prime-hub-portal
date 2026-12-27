@@ -1216,3 +1216,13 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - Seis workflows foram enfileirados no evento pull_request: Dependency Audit Report (52120169176), Student Family Portfolio Supervision (52120169125), Agent Coordination Bus (52120169159), Golden Runtime Witness (52120169232), Coordination Runtime Witness (52120169202), Student Dashboard Contract (52120169222).
 - Read-back: todos QUEUED, ainda sem conclusão. Vercel Preview Comments = success não equivale aos seis checks Actions.
 - PR Draft, não merged. O update deste ledger mudará o HEAD; validar os workflows novamente no HEAD final.
+
+
+## 2026-12-27 — REC-03 CI VERDE / PR #242 COORDINATION BUS / INVENTÁRIO
+
+- **REC-03:** PR Draft #243 segue OPEN / UNMERGED. Seis workflows SUCCESS no SHA exato `bd8011a48f8c36460d52c5242811da5651f9207d`: Agent Coordination Bus (52120227537), Coordination Runtime Witness (52120227497), Dependency Audit Report (52120227551), Golden Runtime Witness (52120227477), Student Family Portfolio Supervision (52120227482), Student Dashboard Contract (52120227498). Job Agent Coordination Bus confirmou self-tests Phase 1 e Phase 2, Prisma e TypeScript SUCCESS. Não houve merge.
+- **Coordination Bus:** PR #242 MERGED em 27/12/2026; merge commit `e325a2a684e749cc10b4452cdcb2f7de4738dc58`. Main contém dispatch GET via CRON_SECRET, receiver autenticado, lease-bound ACK e retry/backoff; schedule Vercel a cada 15 minutos. Variáveis efetivas de Production não foram verificadas; `.env.example` contém placeholders. Wake live e ACK de outro agente permanecem NOT VERIFIED. Acesso Vercel Board não autorizado e conector Neon sem autenticação; nenhum evento criado.
+- **Inventário GitHub:** 165 PRs consultadas em quatro faixas temporais + open: 81 merged, 65 closed/unmerged, 19 open; total sem merge = 84. Snapshot anterior (155 total, 58 closed-unmerged, 23 open) permanece histórico.
+- **Branches:** 205 refs listadas. Crosswalk branch↔PR não concluído; número de órfãs não determinado. Nenhuma exclusão ou movimentação de refs.
+- **REC-05:** implementação não iniciada nesta execução; mixed, falha parcial, identidade G6 por studentId e validação sourceRunId continuam gap aberto.
+- **Safety:** sem deploy, Production/Neon write, migration, learner-data write, trigger/retry/ingestão, alteração de Teacher Authority ou unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto.
