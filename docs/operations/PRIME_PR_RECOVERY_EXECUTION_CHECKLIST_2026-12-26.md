@@ -299,18 +299,17 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 **Critério de saída:** Family Edition — ATENDIDO/`CLOSED` (PR #238 merged, drift zero na main). Actions #200–#204 — ainda NÃO atendido: nenhuma atualização de Actions integrada; bloqueio restante é a execução da trilha separada, não mais pedagógico/editorial.
 ### REC-04 — Inventário de privacidade/retention (#100, #107, #196)
 
-**Estado:** `PRESERVED_NOT_INTEGRATED / POLICY_REVIEW_REQUIRED`.  
+**Estado:** `INVENTORY_RESTORED_IN_DRAFT_PR / POLICY_REVIEW_REQUIRED`. Inventário limitado restaurado sobre a `main` `ef03aff` na PR #239 (OPEN/DRAFT, head `5b04b3a`, checks SUCCESS no SHA exato); merge aguarda decisão explícita separada. Política permanece proposta — nenhum prazo aprovado.  
 **Conteúdo que não pode se perder:** scanner de inventário delimitado, wrappers/scripts utilizáveis, escopo e limites do #100, política de retenção como proposta identificada e separação entre metadados, transcript, áudio e outros objetos.
 
 **Execução:**
-- [ ] Reexaminar `git ls-files` e o script no SHA atual; confirmar quais caminhos e padrões realmente verifica.
-- [ ] Restaurar apenas wrappers úteis de #107, com self-test e output agregado que não exponha valores nem caminhos identificáveis.
-- [ ] Deixar explícito o que NÃO é coberto: DB, blobs/storage remoto, áudio, imagens, PDFs, conteúdo não rastreado, histórico Git, fontes externas e contas de terceiros.
-- [ ] Mapear classes de dado, finalidade, owner, base/retention proposta, dependências e risco; separar proposta de política aprovada.
+- [x] Reexaminar `git ls-files` e o script no SHA atual; confirmar quais caminhos e padrões realmente verifica. (472 arquivos em `ef03aff`; 5 categorias por padrão de caminho; 2 padrões de conteúdo: e-mail-like e URLs Google Docs.)
+- [x] Restaurar apenas wrappers úteis de #107, com self-test e output agregado que não exponha valores nem caminhos identificáveis. (PR #239: scanner/self-test de #107/#196 — idênticos entre si e superiores a #100, que retinha caminhos —, wrappers npm de #107 e step de CI de #196; self-test PASS local e no CI.)
+- [x] Deixar explícito o que NÃO é coberto: DB, blobs/storage remoto, áudio, imagens, PDFs, conteúdo não rastreado, histórico Git, fontes externas e contas de terceiros. (Seção de escopo/limitações da política restaurada + `scanScope.limitations` do scanner, testado pelo self-test.)
+- [x] Mapear classes de dado, finalidade, owner, base/retention proposta, dependências e risco; separar proposta de política aprovada. (Mapa de classes adicionado à proposta em `docs/governance/PRIME_DATA_RETENTION_POLICY.md`; owners apenas propostos a confirmar; prazos seguem proposta.)
 - [ ] Obter revisão de privacidade/jurídica e decisão do proprietário antes de qualquer retenção efetiva.
 - [ ] Somente após aprovação separada desenhar/validar operações de retenção; nenhuma exclusão/anonymization/TTL é parte deste checklist.
 
-**Critério de saída:** inventário reproduzível e limitado, self-test/CI, política com decisão explícita e sem mutação não autorizada. Scanner não equivale a política nem a limpeza de dados.
 
 ### REC-05 — Dashboard availability + Firebase + G6 ( #169, #170, #178, #197, #218, #227, #230)
 
