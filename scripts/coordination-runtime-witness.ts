@@ -236,9 +236,28 @@ async function main() {
     })
     assert.equal(releasedReadBack.ackStatus, 'PENDING')
     assert.equal(releasedReadBack.claimedBy, null)
-    assert.equal(releasedReadBack.leaseExpiresAt, null)
+    assert.equal(releasedReadBack.claimedAt, null)
+    assert.ok(releasedReadBack.leaseExpiresAt)
+    assert.ok(releasedReadBack.lastDispatchAt)
+    const retryBackoffMs = releasedReadBack.leaseExpiresAt.getTime() - releasedReadBack.lastDispatchAt.getTime()
+    assert.ok(retryBackoffMs >= 59_000 && retryBackoffMs <= 60_000, `Expected a 60-second retry backoff, received ${retryBackoffMs}ms`)
     assert.equal(releasedReadBack.lastDispatchError, 'WAKE_HTTP_503')
     assert.equal(releasedReadBack.dispatchAttempts, 1)
+
+    const retryDuringBackoff = await claimNextAgentCoordinationEvent({
+      targetRole: TARGET_ROLE,
+      claimedBy: 'retry-worker',
+      workstreamId: 'runtime-proof:wake-failure-retry',
+      leaseSeconds: 300,
+    })
+    assert.equal(retryDuringBackoff, null)
+
+    // Simulate the retry delay elapsing in the disposable witness database rather
+    // than sleeping for 60 seconds in CI.
+    await prisma.agentCoordinationEvent.update({
+      where: { id: failureInsert.event.id },
+      data: { leaseExpiresAt: new Date(Date.now() - 1_000) },
+    })
 
     const retryLease = await claimNextAgentCoordinationEvent({
       targetRole: TARGET_ROLE,
@@ -302,9 +321,11 @@ async function main() {
         eventId: failureInsert.event.id,
         firstDispatchResult: failedDispatch.status,
         firstDispatchError: failedDispatch.error,
-        leaseReleasedAfterFailure:
+        retryBackoffMs,
+        retryBlockedDuringBackoff: retryDuringBackoff === null,
+        leaseReleasedWithBackoff:
           releasedReadBack.claimedBy === null
-          && releasedReadBack.leaseExpiresAt === null,
+          && releasedReadBack.leaseExpiresAt !== null,
         retryWorker: retryLease.claimedBy,
         dispatchAttemptsAfterRetryClaim: retryLease.dispatchAttempts,
         finalAckStatus: finalFailureReadBack.ackStatus,

@@ -13,6 +13,8 @@ import {
   normalizeCoordinationWorkerId,
 } from '@/lib/agent-coordination/active-contract'
 
+const DEFAULT_DISPATCH_RETRY_SECONDS = 60
+
 function asJson(value: Record<string, unknown> | null): Prisma.InputJsonValue | typeof Prisma.DbNull {
   return value ? JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue : Prisma.DbNull
 }
@@ -67,6 +69,9 @@ export async function acknowledgeAgentCoordinationEvent(input: {
   eventId: string
   acknowledgedBy: string
   ackStatus: unknown
+  claimedBy?: string | null
+  allowUnclaimed?: boolean
+  requireActiveLease?: boolean
 }) {
   const prisma = getPrismaClient()
   const eventId = input.eventId.trim()
@@ -79,6 +84,16 @@ export async function acknowledgeAgentCoordinationEvent(input: {
     where: { id: eventId },
   })
   if (!current) throw new Error('Coordination event not found')
+
+  const leaseHolder = current.claimedBy ? current.claimedBy.trim().toLowerCase() : null
+  const suppliedClaimant = input.claimedBy ? input.claimedBy.trim().toLowerCase() : null
+
+  if (input.requireActiveLease && !leaseHolder) {
+    throw new Error('Coordination event has no active lease; claim it before acknowledging')
+  }
+  if (leaseHolder && suppliedClaimant && leaseHolder !== suppliedClaimant) {
+    throw new Error('Coordination event lease is held by another worker')
+  }
 
   const currentStatus = current.ackStatus as AgentCoordinationAckStatus
   if (!canApplyAckTransition(currentStatus, requested)) {
@@ -98,6 +113,7 @@ export async function acknowledgeAgentCoordinationEvent(input: {
     where: {
       id: eventId,
       ackStatus: 'PENDING',
+      ...(leaseHolder ? { claimedBy: leaseHolder } : {}),
     },
     data: {
       ackStatus: requested,
@@ -152,7 +168,6 @@ export async function listPendingAgentCoordinationEvents(input: {
     take: limit,
   })
 }
-
 
 export async function claimNextAgentCoordinationEvent(input: {
   targetRole: string
@@ -216,11 +231,17 @@ export async function releaseAgentCoordinationLease(input: {
   eventId: string
   claimedBy: string
   dispatchError?: string | null
+  retryDelaySeconds?: number
 }) {
   const prisma = getPrismaClient()
   const eventId = input.eventId.trim()
   const claimedBy = normalizeCoordinationWorkerId(input.claimedBy, 'claimedBy')
   if (!eventId) throw new Error('eventId is required')
+
+  const retryDelaySeconds = input.retryDelaySeconds ?? DEFAULT_DISPATCH_RETRY_SECONDS
+  const leaseExpiresAt = retryDelaySeconds > 0
+    ? new Date(Date.now() + retryDelaySeconds * 1000)
+    : null
 
   const released = await prisma.agentCoordinationEvent.updateMany({
     where: {
@@ -231,7 +252,7 @@ export async function releaseAgentCoordinationLease(input: {
     data: {
       claimedBy: null,
       claimedAt: null,
-      leaseExpiresAt: null,
+      leaseExpiresAt,
       lastDispatchAt: new Date(),
       lastDispatchError: input.dispatchError?.slice(0, 4000) || null,
     },

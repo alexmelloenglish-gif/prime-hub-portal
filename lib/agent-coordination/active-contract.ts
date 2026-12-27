@@ -68,3 +68,9 @@ export function resolveAgentWakeTarget(
   const role = normalizeCoordinationWorkerId(targetRole, 'targetRole')
   return parseWakeTargets(raw)[role] ?? null
 }
+
+export function listAgentWakeRoles(
+  raw = process.env.PRIME_AGENT_WAKE_URLS_JSON,
+) {
+  return Object.keys(parseWakeTargets(raw))
+}

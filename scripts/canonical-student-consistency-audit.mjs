@@ -98,12 +98,21 @@ for (const student of registry.students) {
 
 const vercelConfig = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'))
 const configuredCrons = Array.isArray(vercelConfig.crons) ? vercelConfig.crons : []
-const allowedOperationalCronPaths = new Set(['/api/cron/meet-attendance'])
-for (const cron of configuredCrons) {
+assert.equal(configuredCrons.length, 0, 'Legacy Cron Jobs must be migrated to Vercel Schedules')
+const configuredSchedules = Object.values(vercelConfig.schedules ?? {})
+const allowedOperationalSchedules = new Map([
+  ['/api/cron/meet-attendance', '0 4 * * *'],
+  ['/api/coordination/dispatch', '*/15 * * * *'],
+])
+assert.equal(configuredSchedules.length, allowedOperationalSchedules.size, 'Only explicitly authorized operational schedules may be configured')
+for (const schedule of configuredSchedules) {
+  const path = String(schedule?.path ?? '')
   assert.ok(
-    allowedOperationalCronPaths.has(String(cron?.path ?? '')),
-    `Only explicitly authorized operational reconciliation crons may run while the pedagogical pipeline remains frozen: ${cron?.path ?? 'missing-path'}`
+    allowedOperationalSchedules.has(path),
+    `Only explicitly authorized operational reconciliation schedules may run while the pedagogical pipeline remains frozen: ${path || 'missing-path'}`
   )
+  assert.equal(schedule.schedule, allowedOperationalSchedules.get(path), `Unexpected schedule frequency for ${path}`)
+  assert.equal(schedule.requestMethod, 'GET', `Operational schedule must preserve the existing GET handler for ${path}`)
 }
 assert.ok(!JSON.stringify(vercelConfig).includes('/api/ingest'), 'Legacy /api/ingest rewrite must remain removed')
 
