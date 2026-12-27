@@ -929,3 +929,23 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - [ ] Revisão visual autenticada do Preview (SSO Vercel) — pendente de acesso do proprietário; não bloqueou o merge por decisão explícita.
 - [ ] Aposentadoria integral do SDK Firebase: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
 - [x] `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write manual, migration ou unfreeze.
+
+
+---
+
+## 2026-12-27 — REC-03 ACTIONS #200–#204 / RECONSTRUÇÃO SELETIVA
+
+- **Estado GitHub:** #200–#204 CLOSED/UNMERGED. Os cinco heads históricos continham mudanças úteis e a main ainda usava refs antigos nos workflows correspondentes. A antiga trava de drift Family Edition em #201/#203 foi superada pela decisão explícita e regeneração mergeada na PR #238; o drift gate permanece intacto.
+- **Branch de recuperação:** recovery/rec-03-actions-200-204-2026-12-27, base e325a2a684e749cc10b4452cdcb2f7de4738dc58, HEAD b94ec6818dbec4c6685487aaf94e863f91a5727e; compare: 6 ahead / 0 behind, seis arquivos de workflow alterados.
+- **Arquivos:** .github/workflows/agent-coordination-bus.yml, coordination-runtime-witness.yml, dependency-audit-auto.yml, golden-runtime-witness.yml, student-dashboard-contract.yml, student-family-portfolio-supervision.yml.
+- **Pins aplicados:** checkout v7 3d3c42e5aac5ba805825da76410c181273ba90b1; setup-node v7 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce; upload-artifact v7 cf430e030ddbb5b0abf93d22962f4752f3646cd9; download-artifact v8.0.2 9000827ccba6bdab643e8b6fd33ac0654aef8333; github-script v9 3a2844b7e9c422d3c10d287c895573f7108da1b3. Todos os usos nos seis workflows foram substituídos por SHA completo e comentário de versão.
+- **Validação:** comparação confirma exatamente seis arquivos alterados. fetch_commit_workflow_runs(event=push) não retornou workflows para o SHA final; não há execução de PR porque nenhuma PR foi aberta. Estado correto: RECONSTRUCTED / CI_PENDING, não CI_VERIFIED. Nenhuma PR adicional foi criada, conforme regra da seção 2; nenhum merge ou deploy.
+- **Próxima ação:** obter execução dos seis workflows no SHA exato por fluxo autorizado, mantendo a regra de não abrir PR nova sem decisão explícita. Ler logs e artifacts; corrigir na mesma branch se houver falha; só então pedir decisão de integração.
+
+## 2026-12-27 — REC-05 / ACHADOS DE CONSUMO DASHBOARD + G6 (READ-ONLY)
+
+- lib/student-data-status.ts: tipo LearningDataAvailability contém somente current | historical | unavailable; não existe estado mixed. Self-test cobre quatro estados, mas não mistura de fontes nem falha parcial.
+- lib/student-data.ts: mergePipelineProjection(email, student) consulta PortfolioProjection e ClassReportProjection por studentEmail; o select de ClassReport não inclui pipelineRunId e não há validação de PortfolioProjection.sourceRunId contra report publicado/não-placeholder.
+- mergeDashboardSources: combina databaseAvailable com AND e hasCurrentProjection com OR; uma consulta falha pode fazer a disponibilidade global virar unavailable mesmo quando a outra fonte trouxe projeção. O modelo não expressa disponibilidade mista nem falha parcial.
+- lib/learner-account-resolution.ts implementa resolveAuthorizedLearnerRelation, mas a busca por call sites no código não encontrou uso. getStudentDashboardState(user, requestedStudentEmail) resolve perfil pelo email da sessão e preview por email solicitado somente para admin; a relação persistida G6 não seleciona o studentId consumido pelo dashboard.
+- **Próxima fatia:** testes unitários/contratuais para current/mixed/historical/unavailable e combinações de falha; depois integrar resolução de sessão→AccountLearnerRelation ativa→studentId ao consumidor do dashboard, com negativos A→B, relação ausente/revogada, sessão ausente, múltiplas relações e fonte indisponível. Validar também sourceRunId→ClassReport publicado. Não executar migration nem escrever relações/dados.
