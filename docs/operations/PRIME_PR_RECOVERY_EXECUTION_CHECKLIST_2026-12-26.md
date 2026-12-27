@@ -897,3 +897,11 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [ ] Decisão explícita do proprietário sobre merge; manter PR em DRAFT até lá.
 - [x] Preservar firebase-admin@14.7.0 e scripts/upsert-student-firestore.mjs; aposentadoria total não faz parte da FB-01.
 - [x] PIPELINE_AUTOMATION_FROZEN=true preservado; sem Production/Neon write, migration, learner-data mutation, credencial, trigger, retry, ingestão ou deploy.
+
+## 2026-12-26 — ENTREGA DESTA SESSÃO (MANUS) / CONSOLIDAÇÃO
+
+- [x] Decisão pedagógica explícita registrada no ponto único (`a6f0d58`/`efd4437`/`3e2aac2`).
+- [x] REC-03 regenerada, PR #238 merged (`3d80298`), read-back com drift zero; REC-03 `CLOSED`.
+- [x] Limpeza da frase residual no snapshot (`95c1e5d`).
+- [x] Varredura completa REC-03 no repositório; estado corrente corrigido (`056a3a8`); históricos marcados como superados.
+- [x] Esta entrega formal registrada no ponto único, neste checklist e no Closure Ledger.

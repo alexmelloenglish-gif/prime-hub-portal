@@ -1154,3 +1154,9 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - PR description atualizada com a reconciliação e evidências; nenhuma PR nova criada.
 - Nenhum merge/deploy/Production write/Neon write/migration/learner-data write/credencial Firebase/unfreeze. firebase-admin@14.7.0 e script manual preservados.
 - Próximo gate: consentimento Vercel → Preview + revisão funcional → decisão explícita do proprietário sobre merge. Manter DRAFT até lá.
+
+## 2026-12-26 — ENTREGA DESTA SESSÃO (MANUS) / CONSOLIDAÇÃO
+
+- **Escopo entregue:** registro da decisão pedagógica explícita; regeneração REC-03 + merge PR #238 + read-back (REC-03 `CLOSED`); limpeza do snapshot; varredura completa de menções REC-03 com correção do estado corrente (`056a3a8`) e registro formal desta entrega nos três documentos operacionais.
+- **Evidência:** commits `a6f0d58`, `efd4437`, `3e2aac2`, `95c1e5d`, `056a3a8` na `main`; recontagem remota sem resíduos em posição corrente. Nenhuma escrita Production/Neon, migration, trigger, retry ou unfreeze.
+- **Próxima ação:** nenhuma nesta lane. FB-01/PR #230 aguarda Preview/revisão e decisão de merge separada; Actions #200–#204 seguem trilha própria.
