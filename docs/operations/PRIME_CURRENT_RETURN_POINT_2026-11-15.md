@@ -1,6 +1,6 @@
 # PRIME Digital Hub — ponto único de retomada
 
-## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
+## Estado operacional corrente — 27/12/2026 (prioridade de leitura)
 
 - **Main base final da FB-01:** `2814c9eb959ff440be0240d73af55b7622f5ee35` (merge da PR #230 em 26/12/2026, sobre a base sincronizada `88110870abc1acace5168817ef879bc2b649b679`); PR #236 permanece integrada em `938fb17ec2be25fc769d9dcf206670abb4df7f90`. A atualização desta entrega registra o Preview, a revisão funcional e o merge com read-back (ver seção final FB-01 MERGE).
 - **REC-01:** fechada quanto ao delta da PR #234; merge commit `b56c61511163edd35b2bea9a41b84a13050575e3`.
@@ -2063,3 +2063,15 @@ Registro formal da entrega executada por esta sessão de agente, conforme a regr
 - **Merge:** `gh pr merge 240 --merge --admin` concluído com exit 0; merge commit `7eb1e725e8135f6196a1e34762ffa46a96d07cc4`, mergeado em `2026-12-27T03:28:30Z`; PR #240 `state=MERGED`. O bypass dispensou deliberadamente a aprovação exigida — não houve autoaprovação nem aprovação registrada em nome de terceiro.
 - **Read-back pós-merge:** os 3 arquivos operacionais na `main` são byte-idênticos ao head `341a426` (ponto único, ledger e checklist). Workflows de push no merge commit concluídos: Student Dashboard Contract, Read-only production dependency audit, build, deploy e report-build-status SUCCESS; Upsert high/critical dependency issues SKIPPED sem achados. Ruleset `30600903` confirmado `active` após o merge, com bypass inalterado. `PIPELINE_AUTOMATION_FROZEN=true` intacto na `main`. Backlog de PRs abertas após o merge: 18.
 - **Não executado:** aprovação formal de segundo revisor, remoção/alteração do bypass ou do ruleset, teste de rejeição com ator não-admin (segue `PENDING` com roteiro preparado, verificação da REC-00B **parcial**), ingestão de dados de alunos, escrita em Production/Neon, migration, exclusão, anonimização, TTL, trigger/retry e qualquer alteração do freeze. A Issue #112/Gates A/B/C permanecem `BLOCKED / NOT STARTED`, não fechados por esta entrega.
+
+
+---
+
+
+## 2026-12-27 — RETOMADA PELO PONTO ÚNICO / REC-03 ACTIONS E REC-05 G6
+
+- **Base verificada:** main em e325a2a684e749cc10b4452cdcb2f7de4738dc58 (merge da PR #242). O estado GitHub consultado confirma #234, #236, #238, #239 e #240 como MERGED; #238 encerrou a regeneração Family Edition com drift zero.
+- **REC-03 — reconstrução seletiva executada, CI PENDENTE:** PRs históricas #200–#204 continuam CLOSED/UNMERGED e seus deltas não estavam na main. Foi criada a branch recovery/rec-03-actions-200-204-2026-12-27, baseada no SHA acima. Seis workflows receberam os pins completos: checkout v7 3d3c42e5aac5ba805825da76410c181273ba90b1; setup-node v7 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce; upload-artifact v7 cf430e030ddbb5b0abf93d22962f4752f3646cd9; download-artifact v8.0.2 9000827ccba6bdab643e8b6fd33ac0654aef8333; github-script v9 3a2844b7e9c422d3c10d287c895573f7108da1b3. Branch HEAD b94ec6818dbec4c6685487aaf94e863f91a5727e, seis commits ahead e zero behind da base. Nenhum workflow foi observado no SHA final; não declarar CI_VERIFIED. Nenhuma PR nova foi aberta e nenhum merge ocorreu.
+- **REC-05 — lacunas concretas confirmadas na main:** LearningDataAvailability ainda não contempla mixed; buildLearningDataStatus distingue apenas current/historical/unavailable. mergeDashboardSources combina disponibilidade das fontes com AND e projeções com OR, de modo que falha parcial pode ocultar fonte ainda disponível. mergePipelineProjection consulta por email e não valida PortfolioProjection.sourceRunId contra um ClassReportProjection publicado. resolveAuthorizedLearnerRelation existe, mas a busca de referências não encontrou caller no código; getStudentDashboardState continua resolvendo a identidade pelo email da sessão e preview administrativo por email solicitado. G6 não está integrado ao consumidor do dashboard.
+- **Próxima ação:** manter a branch REC-03 sem merge até obter CI no SHA final por um fluxo autorizado; em REC-05, implementar primeiro contrato/testes para mixed e falha parcial e integrar a resolução persistida AccountLearnerRelation → studentId antes de alterar o consumidor. Exigir testes negativos A→B e validação de sourceRunId; sem migration, learner-data write ou Production.
+- **Limites preservados:** PIPELINE_AUTOMATION_FROZEN=true; sem merge, deploy, Production/Neon write, migration, trigger, retry, ingestão, mudança de Teacher Authority ou mutação de dados de alunos.
