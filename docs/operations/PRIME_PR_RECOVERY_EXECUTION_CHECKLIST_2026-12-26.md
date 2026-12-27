@@ -550,22 +550,18 @@ Esta seção prevalece sobre descrições provisórias de validação das PRs #2
 
 ### 9.2 REC-00B — proteção da branch main / segurança do repositório
 
-**Estado:** `BLOCKED / OWNER_ACTION_REQUIRED`.
+**Estado:** `APPLIED_OPTION_A / VERIFICATION_PARTIAL`. Diagnóstico em sessão autenticada do proprietário (27/12/2026): nenhuma classic branch protection rule e nenhum ruleset; API confirmou `GET /branches/main/protection` = 404 "Branch not protected" e rulesets = `[]` — a `main` estava efetivamente desprotegida. O proprietário confirmou explicitamente a **Opção A** (após pausa de segurança por alerta de potencial prompt injection, sem aplicação antes da confirmação).
 
-O checkpoint ativo da Issue #112 de 26/12 registra:
-- leitura de repository rulesets retornou lista vazia;
-- leitura do endpoint de branch protection retornou HTTP 403 para a integração; portanto o estado efetivo de branch protection não foi confirmado;
-- não declarar a branch protegida nem desprotegida com base somente nessa leitura;
-- ação exigida do proprietário em GitHub Settings → Branches / Rulesets: PR-only (bloquear direct pushes), ao menos uma aprovação, dismiss stale approvals após novos commits, exigir resolução de conversas, bloquear force-push e branch deletion, aplicar também a administradores; não configurar nomes de required checks antes de ler os contextos reais de checks aprovados.
+O checkpoint anterior da Issue #112 de 26/12 registrava rulesets vazios e branch protection HTTP 403 para a integração (estado NOT VERIFIED). A leitura autenticada de 27/12 supersede essa incerteza: não havia proteção clássica nem ruleset.
 
 **Execução:**
-- [ ] Proprietário aplica ruleset/proteção apropriada à `main`.
-- [ ] Releitura de rulesets e `GET /branches/main/protection` com acesso autorizado.
-- [ ] Teste controlado de que direct update é rejeitado, sem abrir exceção de bypass.
-- [ ] Registrar o ID/escopo do ruleset e evidência no ponto único/Issue #112.
-- [ ] Até essa verificação, tratar branch protection como NOT VERIFIED e evitar qualquer afirmação de proteção efetiva.
+- [x] Proprietário aplica ruleset/proteção apropriada à `main`. (Ruleset ativo `Protect main (REC-00B)`, ID `30600903`, alvo `refs/heads/main`: `deletion`, `non_fast_forward`, `pull_request` com 1 aprovação, dismiss stale, resolução de conversas, métodos merge/squash/rebase; sem required status checks nesta fase; bypass `RepositoryRole` actor_id 5, `bypass_mode=always`.)
+- [x] Releitura de rulesets e `GET /branches/main/protection` com acesso autorizado. (Ruleset relido via API com parâmetros completos; proteção clássica permanece 404 por desenho.)
+- [ ] Teste controlado de que direct update é rejeitado, sem abrir exceção de bypass. (Pendente com ator não-admin: o admin possui bypass por desenho da Opção A; push de teste com o mesmo SHA retornou "Everything up-to-date", inconclusivo e sem escrita. Efeito colateral observado: PR #240 em `mergeStateStatus=BLOCKED` aguardando 1 aprovação.)
+- [x] Registrar o ID/escopo do ruleset e evidência no ponto único/Issue #112. (Registrado no ponto único e no ledger; comentário na Issue #112 pendente de acesso de escrita ou registro equivalente.)
+- [x] Até essa verificação, tratar branch protection como NOT VERIFIED e evitar qualquer afirmação de proteção efetiva. (Superado em 27/12: estado anterior era desprotegido; estado atual é protegido com bypass de admin, verificação parcial.)
 
-Esta é uma ação de configuração externa que não foi executada por esta entrega. REC-00B é parte da salvaguarda P0 e precede a próxima mudança de código/documentação sensível.
+Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administradores) travaria o single-owner, pois o GitHub não permite aprovar a própria PR; Opção C (classic branch protection) é legada e sem bypass granular. Migrar para B quando existir segundo aprovador. REC-00B é parte da salvaguarda P0; a Issue #112 e seus Gates A/B/C permanecem como gate operacional separado.
 
 ### 9.3 Limites de operação e acesso
 - Issue #112 permanece OPEN; Gates A/B/C permanecem BLOCKED / NOT STARTED.

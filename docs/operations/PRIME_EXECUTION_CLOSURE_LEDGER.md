@@ -839,10 +839,11 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 - Todas as três PRs permanecem OPEN/DRAFT/UNMERGED. Os checks pertencem aos SHAs exatamente listados; se qualquer head mudar, repetir a validação.
 
 #### REC-00B — proteção main
-- Issue #112 registra rulesets list vazia e GET branch protection HTTP 403 para a integração. Estado da proteção efetiva da main: **NOT VERIFIED**; não inferir nem “protegida” nem “desprotegida”.
-- Ação do proprietário pendente: habilitar PR-only, pelo menos uma aprovação, dismiss stale approvals, conversation resolution, bloquear force-push e branch deletion, incluindo administradores, sem bypass não autorizado.
-- Depois, reler rulesets e branch protection com acesso autorizado e testar rejeição de direct update. Não configurar required-check names antes de verificar os contextos reais.
-- Esse item é um bloqueio externo e não foi executado nesta atualização.
+- **Diagnóstico autenticado (27/12/2026, sessão do proprietário + API):** Settings → Branches sem nenhuma classic rule; Settings → Rulesets "You haven't created any rulesets"; `GET /branches/main/protection` = 404 "Branch not protected"; `GET /rulesets` = `[]`. Estado efetivo anterior: **main desprotegida** (supersede o NOT VERIFIED/403 da integração registrado na Issue #112 em 26/12).
+- **Decisão:** após alerta de potencial prompt injection, aplicação pausada até confirmação explícita do proprietário, que confirmou a **Opção A**. O navegador local desconectou durante a criação (3 falhas de conexão); a mesma Opção A foi aplicada via API com token admin e confirmada por releitura.
+- **Ruleset ativo:** ID `30600903`, `Protect main (REC-00B)`, `target=branch`, `enforcement=active`, include `refs/heads/main`; bypass `RepositoryRole` actor_id 5 (`bypass_mode=always`); regras `deletion`, `non_fast_forward`, `pull_request` (1 aprovação, dismiss stale, resolução de conversas, métodos merge/squash/rebase). Sem required status checks nesta fase. Proteção clássica permanece 404 por desenho.
+- **Verificação:** releitura completa via API OK; efeito observado — PR #240 `mergeStateStatus=BLOCKED` aguardando aprovação. Teste de rejeição com ator não-admin **não executado**: admin tem bypass por desenho da Opção A e o push de teste com o mesmo SHA foi inconclusivo, sem escrita na `main`. Não declarar esse teste como concluído.
+- **Racional:** Opção B (sem bypass, aplicada a administradores) bloquearia o single-owner (GitHub não permite aprovar a própria PR); Opção C (classic) é legada e sem bypass granular. Migrar para B quando existir segundo aprovador. Issue #112/Gates A/B/C permanecem gate operacional separado; REC-00B não os fecha.
 
 #### Gate operacional
 Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deployment/alias/runtime e Neon private read permanecem NOT VERIFIED. Não houve trigger, migration, Production write, learner-data write, OAuth reauthorization, deployment, merge ou unfreeze nesta atualização.
