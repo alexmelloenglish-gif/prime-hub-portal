@@ -1200,3 +1200,10 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - Achados no código da main: ausência do estado mixed; agregação de disponibilidade com AND que pode mascarar fonte parcial; consulta pipeline por email; falta de validação PortfolioProjection.sourceRunId → ClassReportProjection publicado; resolver G6 implementado mas sem caller; dashboard ainda deriva o perfil do email da sessão.
 - Próxima ação: definir e testar a matriz de estados/falhas; integrar AccountLearnerRelation ativa e studentId ao consumidor; testes negativos A→B e validação de proveniência.
 - Limites: sem migration, escrita Production/Neon, alteração de relação/dado de aluno, trigger/retry ou unfreeze.
+
+
+### REC-05 — sucessoras #218/#227 comparadas (27/12/2026)
+
+- #218 CLOSED/DRAFT/UNMERGED fornece adaptador G6 e guards de rotas estáticas; não equivale a integração global do dashboard.
+- #227 OPEN/DRAFT fornece componente de jornada data-driven e familyMode, mas mantém getStudentDashboardState(session.user) por email; não comprova relação persistida.
+- Recuperação requerida: adaptar familyMode de #227 e o contrato de autorização de #218 para um consumidor genérico por studentId resolvido da AccountLearnerRelation ativa. Nenhum merge/port executado nesta subetapa.
