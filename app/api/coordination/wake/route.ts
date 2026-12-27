@@ -57,6 +57,7 @@ export async function POST(request: Request) {
       eventId: proof.coordinationEventId,
       acknowledgedBy: PRODUCTION_WITNESS_ACKNOWLEDGED_BY,
       ackStatus: 'ACKNOWLEDGED',
+      allowUnclaimed: true,
     })
 
     return NextResponse.json(

@@ -1,3 +1,5 @@
+const DEFAULT_DISPATCH_RETRY_SECONDS = 60
+
 export type CoordinationWakeEvent = {
   id: string
   workstreamId: string
@@ -24,6 +26,7 @@ export async function deliverCoordinationWake(input: {
     eventId: string
     claimedBy: string
     dispatchError?: string | null
+    retryDelaySeconds?: number
   }) => Promise<unknown>
 }) {
   const { event } = input
@@ -33,6 +36,7 @@ export async function deliverCoordinationWake(input: {
       eventId: event.id,
       claimedBy: input.claimedBy,
       dispatchError: 'NO_WAKE_TARGET_CONFIGURED',
+      retryDelaySeconds: DEFAULT_DISPATCH_RETRY_SECONDS,
     })
     return {
       status: 'not_configured' as const,
@@ -52,6 +56,7 @@ export async function deliverCoordinationWake(input: {
     sha: event.sha,
     githubCommentUrl: event.githubCommentUrl,
     payload: event.payloadJson,
+    claimedBy: input.claimedBy,
     leaseExpiresAt: event.leaseExpiresAt?.toISOString() ?? null,
   }
 
@@ -74,6 +79,7 @@ export async function deliverCoordinationWake(input: {
         eventId: event.id,
         claimedBy: input.claimedBy,
         dispatchError: message,
+        retryDelaySeconds: DEFAULT_DISPATCH_RETRY_SECONDS,
       })
       return {
         status: 'failed' as const,
@@ -96,6 +102,7 @@ export async function deliverCoordinationWake(input: {
       eventId: event.id,
       claimedBy: input.claimedBy,
       dispatchError: message,
+      retryDelaySeconds: DEFAULT_DISPATCH_RETRY_SECONDS,
     })
     return {
       status: 'failed' as const,

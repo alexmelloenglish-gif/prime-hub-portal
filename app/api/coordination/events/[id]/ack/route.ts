@@ -18,11 +18,15 @@ export async function POST(
     const body = await request.json() as Record<string, unknown>
     const acknowledgedBy =
       typeof body.acknowledgedBy === 'string' ? body.acknowledgedBy : ''
+    const claimedBy =
+      typeof body.claimedBy === 'string' ? body.claimedBy : null
 
     const result = await acknowledgeAgentCoordinationEvent({
       eventId: id,
       acknowledgedBy,
       ackStatus: body.ackStatus,
+      claimedBy,
+      requireActiveLease: true,
     })
 
     return NextResponse.json({
@@ -32,7 +36,11 @@ export async function POST(
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to acknowledge coordination event'
-    const status = message.includes('not found') ? 404 : message.includes('already') || message.includes('raced') ? 409 : 400
+    const status = message.includes('not found')
+      ? 404
+      : message.includes('already') || message.includes('raced') || message.includes('lease')
+        ? 409
+        : 400
     return NextResponse.json({ error: message }, { status })
   }
 }
