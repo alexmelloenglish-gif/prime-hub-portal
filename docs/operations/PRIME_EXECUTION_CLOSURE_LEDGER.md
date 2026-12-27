@@ -1234,3 +1234,9 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - A main já recebeu a linha REC-02 via PR #236 e contém Prisma CLI + overrides compatíveis, mas algumas versões diferem (ex.: @fastify/busboy 3.2.2, @grpc/grpc-js 1.14.5, fast-xml-builder 1.3.2, fast-xml-parser 5.12.1, nanoid 3.3.18, node-forge 1.4.2, source-map-js 1.2.2; cross-spawn na main 7.1.2, superior à versão da #237). Não é uma duplicata byte-idêntica: é uma rodada posterior de pinning.
 - O corpo da #237 relata 13 findings de produção e zero critical na sua própria validação; a documentação de REC-02 após #236 registra audit sem vulnerabilidades. Não misturar resultados de bases/SHAs distintos. O Dependency Audit Report do SHA atual da #243 deve ser lido antes de qualquer nova decisão de pinning.
 - **Disposição:** ANALISADA / NÃO PORTAR AUTOMATICAMENTE. Não há evidência suficiente para cherry-pick de todos os pins da #237 contra a main atual; manter o conteúdo histórico preservado e só reabrir a análise por advisory específico no audit corrente. Nenhuma alteração de dependência foi feita nesta revisão.
+
+## 2026-12-27 — NOTA DE EXATIDÃO DO SHA CI
+
+- Os seis resultados SUCCESS listados nesta entrega pertencem ao SHA de código `bd8011a48f8c36460d52c5242811da5651f9207d`.
+- Após esses resultados, foram acrescentados commits exclusivamente documentais aos três arquivos operacionais. O HEAD atual da branch/PR #243 é `1c71528eceacbcb7842ab747c4f702ce120acf09`, 23 commits ahead e zero behind de `main`.
+- Não há nova execução dos seis workflows associada ao SHA documental `1c71528`; portanto, não afirmar que o check suite está verde no HEAD atual. O código dos seis workflows não mudou após o SHA validado; a PR permanece Draft e sem merge.
