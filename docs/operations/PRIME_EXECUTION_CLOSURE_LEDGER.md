@@ -1207,3 +1207,12 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - #218 CLOSED/DRAFT/UNMERGED fornece adaptador G6 e guards de rotas estáticas; não equivale a integração global do dashboard.
 - #227 OPEN/DRAFT fornece componente de jornada data-driven e familyMode, mas mantém getStudentDashboardState(session.user) por email; não comprova relação persistida.
 - Recuperação requerida: adaptar familyMode de #227 e o contrato de autorização de #218 para um consumidor genérico por studentId resolvido da AccountLearnerRelation ativa. Nenhum merge/port executado nesta subetapa.
+
+
+## 2026-12-27 — PR #243 / CI vehicle
+
+- Criada PR Draft #243: https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/243.
+- Head inicial submetido: 93ec7b9444ba29d49f1ff8d26a245e1075f722f8.
+- Seis workflows foram enfileirados no evento pull_request: Dependency Audit Report (52120169176), Student Family Portfolio Supervision (52120169125), Agent Coordination Bus (52120169159), Golden Runtime Witness (52120169232), Coordination Runtime Witness (52120169202), Student Dashboard Contract (52120169222).
+- Read-back: todos QUEUED, ainda sem conclusão. Vercel Preview Comments = success não equivale aos seis checks Actions.
+- PR Draft, não merged. O update deste ledger mudará o HEAD; validar os workflows novamente no HEAD final.
