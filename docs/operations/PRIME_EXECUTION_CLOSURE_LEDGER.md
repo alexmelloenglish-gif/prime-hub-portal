@@ -1166,3 +1166,9 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Escopo:** grep recursivo no HEAD `dc59aea` (47 menções REC-03 em 4 arquivos) + estados derivados/frases de pendência/itens abertos, com classificação corrente vs. histórico datado.
 - **Correções:** resíduos em posição corrente no checklist (seção REC-03 e itens PR #238/pós-merge) corrigidos; marcadores "superado" acrescentados aos snapshots datados deste ledger e do ponto único. REC-03 permanece `CLOSED`; Actions #200–#204 seguem trilha separada não executada.
 - **Recontagem:** `REGENERATION_PENDING` = 0 como estado (restam apenas autorreferências de contagem); `FAMILY_EDITION_REVIEW_REQUIRED` somente superado; itens abertos REC-03/PR #238 = 0; `MERGE_PENDING` remanescente = REC-01 ou snapshot superado. PR #238 merged (`3d80298`) e push workflows SUCCESS re-verificados via API. Sem Production/Neon write ou unfreeze.
+
+## 2026-12-26 — FB-01 / PR #230 SYNC DE BASE PÓS-REC-03 (PASSOS 1–3)
+
+- **Estado:** PR #230 OPEN / DRAFT / UNMERGED sincronizada sobre a `main` `88110870abc1acace5168817ef879bc2b649b679`; novo head `42136364467b2d9b0320d5677a51e712302e0716`; `mergeable=true` / `clean`; exactly 9 arquivos FB-01 (read-back byte-idêntico ao candidato validado `a114fdb`, preservado em `archive/pr-230-pre-integrity-sync-2026-12-26`).
+- **Evidência:** gates no SHA exato SUCCESS — Student Dashboard Contract, Coordination Runtime Witness, Golden Runtime Witness (Vercel Preview Comments SUCCESS sem deployment validado). Compare `main...head`: ahead 1, behind 0.
+- **Próxima ação:** Preview Vercel + revisão funcional após aprovação do consentimento `contato-6706`; merge somente após decisão explícita separada. Sem Production/Neon write, migration ou unfreeze; aposentadoria integral do SDK Firebase permanece lane separada.

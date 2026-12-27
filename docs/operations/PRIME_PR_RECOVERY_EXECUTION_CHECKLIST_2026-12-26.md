@@ -913,3 +913,13 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Resíduos em posição corrente corrigidos nesta atualização: estado/dependências da seção REC-03, decisão aplicada, execução restante, critério de saída, item "Merge da PR #238" e itens pós-merge (Student Dashboard Contract SUCCESS re-verificado via API; atualização documental executada).
 - [x] Recontagem pós-correção: `REGENERATION_PENDING` = 0 como estado (restam apenas autorreferências de contagem); `FAMILY_EDITION_REVIEW_REQUIRED` apenas em contextos superados; itens abertos REC-03/PR #238 = 0. Históricos datados preservados com marcador de superação.
 - [x] PR #238 re-confirmada merged (`3d80298`, 20:53:37Z); check-runs do merge commit `completed/success` nos workflows de push verificados. Nenhuma escrita Production/Neon; `PIPELINE_AUTOMATION_FROZEN=true` intacto.
+
+## 2026-12-26 — FB-01 / PR #230 SYNC DE BASE PÓS-REC-03 (PASSOS 1–3)
+
+- [x] Re-leitura da PR #230: OPEN / DRAFT / UNMERGED, head `a114fdb` sobre base `306a1e19`, mergeable=true, 7 commits documentais atrás da main, sem sobreposição com os 9 arquivos.
+- [x] Head anterior preservado em `archive/pr-230-pre-integrity-sync-2026-12-26`.
+- [x] Sync sobre a main `88110870abc1acace5168817ef879bc2b649b679`: 9 arquivos reaplicados, read-back byte-idêntico (8 blobs iguais; `lib/firebase-admin.ts` removido); novo head `42136364467b2d9b0320d5677a51e712302e0716` via force-with-lease, sem PR duplicada.
+- [x] Gates no SHA exato `4213636`: Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness SUCCESS; PR mergeable=true/clean; compare main...head ahead 1, behind 0, 9 arquivos.
+- [ ] Preview Vercel e revisão funcional (consentimento `contato-6706` aguarda aprovação; nenhum deployment validado).
+- [ ] Decisão explícita do proprietário sobre merge; manter PR em DRAFT até lá.
+- [x] `firebase-admin@14.7.0` e `scripts/upsert-student-firestore.mjs` preservados; `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write.
