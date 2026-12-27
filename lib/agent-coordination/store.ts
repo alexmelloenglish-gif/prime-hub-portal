@@ -253,7 +253,6 @@ export async function releaseAgentCoordinationLease(input: {
       claimedBy: null,
       claimedAt: null,
       leaseExpiresAt,
-      dispatchAttempts: { increment: 1 },
       lastDispatchAt: new Date(),
       lastDispatchError: input.dispatchError?.slice(0, 4000) || null,
     },
@@ -280,7 +279,6 @@ export async function markAgentCoordinationDispatched(input: {
     data: {
       lastDispatchAt: new Date(),
       lastDispatchError: null,
-      dispatchAttempts: { increment: 1 },
     },
   })
 
