@@ -1226,3 +1226,11 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Branches:** 205 refs listadas. Crosswalk branch↔PR não concluído; número de órfãs não determinado. Nenhuma exclusão ou movimentação de refs.
 - **REC-05:** implementação não iniciada nesta execução; mixed, falha parcial, identidade G6 por studentId e validação sourceRunId continuam gap aberto.
 - **Safety:** sem deploy, Production/Neon write, migration, learner-data write, trigger/retry/ingestão, alteração de Teacher Authority ou unfreeze. `PIPELINE_AUTOMATION_FROZEN=true` permanece intacto.
+
+## 2026-12-27 — PR #237 / FECHADA SEM MERGE — REVISÃO COMPLEMENTAR
+
+- PR #237 foi a única das 65 PRs CLOSED/UNMERGED não listada nominalmente na tabela histórica do checklist; foi examinada nesta retomada.
+- Delta de código: somente `package.json` e `package-lock.json`, além de documentação operacional. Reaplica a declaração Prisma CLI e eleva/redefine overrides transitivos (entre eles @fastify/busboy 3.2.7, @grpc/grpc-js 1.14.7, fast-xml-builder 1.3.4, fast-xml-parser 5.12.2, nanoid 3.3.20, node-forge 1.4.5, source-map-js 1.3.0, websocket-driver 0.8.3 e cross-spawn 7.1.1).
+- A main já recebeu a linha REC-02 via PR #236 e contém Prisma CLI + overrides compatíveis, mas algumas versões diferem (ex.: @fastify/busboy 3.2.2, @grpc/grpc-js 1.14.5, fast-xml-builder 1.3.2, fast-xml-parser 5.12.1, nanoid 3.3.18, node-forge 1.4.2, source-map-js 1.2.2; cross-spawn na main 7.1.2, superior à versão da #237). Não é uma duplicata byte-idêntica: é uma rodada posterior de pinning.
+- O corpo da #237 relata 13 findings de produção e zero critical na sua própria validação; a documentação de REC-02 após #236 registra audit sem vulnerabilidades. Não misturar resultados de bases/SHAs distintos. O Dependency Audit Report do SHA atual da #243 deve ser lido antes de qualquer nova decisão de pinning.
+- **Disposição:** ANALISADA / NÃO PORTAR AUTOMATICAMENTE. Não há evidência suficiente para cherry-pick de todos os pins da #237 contra a main atual; manter o conteúdo histórico preservado e só reabrir a análise por advisory específico no audit corrente. Nenhuma alteração de dependência foi feita nesta revisão.
