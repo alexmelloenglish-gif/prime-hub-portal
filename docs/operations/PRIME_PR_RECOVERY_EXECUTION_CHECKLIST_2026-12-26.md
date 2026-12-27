@@ -956,3 +956,12 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - PR #218: CLOSED/DRAFT/UNMERGED; delta útil inclui lib/journey-access.ts, guards por relação persistida em rotas específicas e witness G6 sintético. É uma camada adaptadora, mas o conjunto de rotas é hardcoded para Gustavo/Cláudio; não integrar como pacote nem tratar os guards como autorização global do dashboard.
 - PR #227: OPEN/DRAFT; delta útil inclui componente data-driven com familyMode, neutralização de conteúdo learner-only e testes de projeção. Porém, a rota continua usando getStudentDashboardState(session.user), cuja resolução atual é email-first; o próprio self-test verifica essa chamada, portanto não prova G6. A rota não deve ser integrada sem trocar o consumidor para a relação persistida.
 - **Decisão de recuperação:** combinar seletivamente o componente familyMode de #227 com o adaptador/contrato de #218 e a relação persistida já presente na main; carregar projeção pelo studentId resolvido. Não usar email equality, slug ou perfil estático como autoridade. Nenhuma branch foi mergeada ou alterada nesta comparação.
+
+
+## 2026-12-27 — PR #243 criada para validação CI REC-03
+
+- PR Draft #243 aberta contra main, usando a branch consolidada REC-03. URL: https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/243.
+- SHA inicial submetido: 93ec7b9444ba29d49f1ff8d26a245e1075f722f8.
+- Foram enfileirados os seis workflows-alvo: Dependency Audit Report (52120169176), Student Family Portfolio Supervision (52120169125), Agent Coordination Bus (52120169159), Golden Runtime Witness (52120169232), Coordination Runtime Witness (52120169202), Student Dashboard Contract (52120169222).
+- Último read-back: os seis runs estavam QUEUED; nenhum resultado final ainda. Vercel Preview Comments reportou success, mas não é CI dos seis workflows.
+- PR permanece Draft e sem merge. Após atualizar este registro, a branch terá novo SHA e os workflows deverão ser verificados novamente no head mais recente.
