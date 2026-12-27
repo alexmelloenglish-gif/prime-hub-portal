@@ -1,7 +1,7 @@
 # PRIME — checklist mestre de execução e preservação das PRs não mergeadas
 
 **Criado:** 2026-12-26  
-**Status:** ACTIVE / REC-00 read-back concluído; REC-01 CLOSED; REC-02 MERGED / CI_VERIFIED; REC-03 PEDAGOGICAL_APPROVAL_GRANTED / REGENERATION_PENDING
+**Status:** ACTIVE / REC-00 read-back concluído; REC-01 CLOSED; REC-02 MERGED / CI_VERIFIED; REC-03 CLOSED
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`  
 **Branch operacional:** `main`  
 **SHA da main confirmado no GitHub no baseline histórico:** `dd6f47761cef904dd4c804a4f3327f4b4881e837`
@@ -755,7 +755,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 ### Limites preservados
 - Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
 - As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
-- **Próximo passo:** REC-03, mantendo bloqueada qualquer regeneração da Family Edition até decisão pedagógica explícita. Firebase permanece no manifest; a remoção é trilha arquitetural separada.
+- **Próximo passo (snapshot histórico superado):** REC-03 concluída — decisão pedagógica explícita concedida e regeneração mergeada (PR #238, REC-03 `CLOSED`). Firebase permanece no manifest; a remoção é trilha arquitetural separada.
 
 
 ## 2026-12-26 — ATUALIZAÇÃO PÓS-MERGE DA PR #236
@@ -767,7 +767,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Preservar a prova do SHA de código `0a3a9798ed2bbd5e4baac65dce0e762b4e6151c2`: npm ci, TypeScript, contratos, Canonical strict, G6, Shared Learning Machine, Next build, Coordination/Golden Runtime Witness, Preview e Dependency Audit SUCCESS; audit de produção com zero vulnerabilidades.
 - [x] Atualizar a classificação da REC-02 para `MERGED / CI_VERIFIED`; não promover para Production-deployed ou runtime-verified.
 - [x] Registrar explicitamente que Firebase NÃO foi removido: `firebase-admin@14.7.0` permanece em `package.json` e `package-lock.json`. A remoção do dashboard runtime é sucessora #230; aposentadoria total do Firebase permanece como trabalho arquitetural separado, sem execução automática.
-- [ ] REC-03: resolver revisão pedagógica da Family Edition antes de regenerar; não sobrescrever conteúdo de aluno nem suprimir o drift gate.
+- [x] REC-03: ~~resolver revisão pedagógica antes de regenerar~~ — decisão pedagógica explícita concedida; regeneração executada e mergeada (PR #238), sem suprimir o drift gate. Ver seção REC-03 CLOSED.
 
 
 ## 2026-12-26 — FB-01 / STATUS DA REMOÇÃO FIREBASE DO DASHBOARD
@@ -804,7 +804,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 
 - [x] Decisão pedagógica explícita do proprietário registrada: Family Edition **APROVADA** para regeneração (26/12/2026, nesta sessão). Estado anterior `FAMILY_EDITION_REVIEW_REQUIRED` superado; não aguardar família adicional.
 - [x] FB-01: rebase/reconciliação da PR #230 já executada (base `ed3746e`, head `8bfd71f`, mergeable=true); não duplicar. Gates de CI SUCCESS no SHA exato; Preview Vercel bloqueado por rate-limit de plataforma.
-- [ ] REC-03: executar regeneração da Family Edition com evidência/read-back e registrar a entrega no ponto único.
+- [x] REC-03: regeneração da Family Edition executada com evidência/read-back e registrada no ponto único (PR #238).
 - [ ] FB-01: revisão funcional/Preview da PR #230 quando disponível; merge somente após gates + revisão no SHA final.
 - [ ] Aposentadoria integral do Firebase SDK: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
 

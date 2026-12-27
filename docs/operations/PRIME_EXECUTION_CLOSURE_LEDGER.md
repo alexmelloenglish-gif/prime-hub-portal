@@ -810,7 +810,7 @@ A #42 está closed/unmerged no GitHub, mas não foi dispensada pelo proprietári
 | REC-00 — freeze/safety baseline | READ_ONLY_CODE_BASELINE_VERIFIED | Keep freeze unchanged; reconcile Issue #112 before any future witness | Separate approved gates, route/source/actor/environment, rollback and stop conditions; no inferred permission |
 | REC-01 — #176 published Class Report count | MAPPED / PORT_REQUIRED | Isolate count semantics and regression matrix without replaying #222 freeze guards | Self-test, TS, build, affected workflows, dashboard/admin read-back |
 | REC-02 — Prisma/toolchain/lockfile | MERGED / CI_VERIFIED | PR #236 merged at `938fb17ec2be25fc769d9dcf206670abb4df7f90`; Prisma CLI 5.22; Lot H + Firebase Admin 14.7; production audit 0 vulnerabilities | Code SHA `0a3a979` passed npm ci, TypeScript, Next build, Coordination/Golden witnesses and dependency audit; merge-commit push checks Dependency Audit + Student Dashboard SUCCESS. No Production deployment/runtime claim. Firebase Admin remains present; removal is separate architecture lane. |
-| REC-03 — Actions #200–#204 | MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED | Exact release SHAs verified; #200/#202/#204 checks green; #201/#203 fail only generated Family Edition drift on one Gustavo file | No workflow upgrade merged; explicit pedagogical approval required before regenerating output and preparing one coherent batch |
+| REC-03 — Family Edition regeneration | CLOSED | Explicit pedagogical approval granted 2026-12-26; regeneration executed (1 Gustavo file, 22+/23-); PR #238 merged `3d80298`; main read-back blob identical, drift zero; push workflows SUCCESS. Vercel FAIL only platform rate-limit | None in this lane. Actions #200–#204 remain a separate, unexecuted track (exact release SHAs previously verified; no workflow upgrade merged) |
 | FB-01 — Firebase dashboard runtime isolation (#169/#197/#230) | CI_VERIFIED / BASE_SYNC_PENDING / PREVIEW_REVIEW_PENDING | PR #230 OPEN / DRAFT / UNMERGED; dashboard Firestore lookup/import removed, disabled adapter deleted, static HTTP 410 route, current/historical/unavailable status; Firebase SDK retained for manual maintenance script | Final validated code head `d813f502e5a45e5578fee08051a5059d7016126c`; 3 exact-head workflows SUCCESS (`52005143573`, `52005143524`, `52005143546`). Main advanced by three documentation-only commits after base `5986d635`; compare shows no code-file overlap, but GitHub currently reports `mergeable=false`. Preview blocked by Vercel team authorization. No merge or SDK retirement. |
 | REC-04 — privacy #100/#107/#196 | PRESERVED_NOT_INTEGRATED | Restore bounded scanner/test/wrappers and document coverage limits | Privacy/legal/owner review; no TTL, deletion or anonymization without separate approval |
 | REC-05 — Firebase/dashboard/G6 | CORE_RECOVERY | Reconcile #178/#230 with #218/#227; preserve writer, mixed and item provenance | Data status, sourceRunId→published report, query failure states, relation-based auth, A→B negative tests |
@@ -1031,7 +1031,7 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 ### Limites preservados
 - Nenhum merge, deploy, Production write, Neon write, migration de Production, alteração de dados de aluno, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN`.
 - As migrations citadas pertencem exclusivamente ao Golden Runtime Witness em banco descartável; não houve ação no banco de produção.
-- **Próximo passo:** REC-03, mantendo o bloqueio de aprovação pedagógica para regeneração da Family Edition. Firebase Admin permanece no manifest; sua remoção é uma decisão arquitetural separada.
+- **Próximo passo (snapshot histórico superado):** REC-03 concluída — aprovação pedagógica explícita concedida, regeneração mergeada (PR #238) e REC-03 `CLOSED`. Firebase Admin permanece no manifest; sua remoção é uma decisão arquitetural separada.
 
 
 ## 2026-12-26 — REC-02 / PR #236 MERGED — READ-BACK PÓS-MERGE
@@ -1112,7 +1112,7 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 
 ## 2026-12-26 — REC-03 / PR #238 (regeneração Family Edition)
 
-- **Estado:** `REGENERATED / CI_VERIFIED / MERGE_PENDING` (não CLOSED; não Production-deployed).
+- **Estado neste snapshot:** `REGENERATED / CI_VERIFIED / MERGE_PENDING` — **superado** pela seção REC-03 CLOSED abaixo (merge + read-back concluídos).
 - **Evidência:** gerador executado (9 edições; 1 arquivo alterado: Gustavo, 22+/23-); PR #238 head `10f770bfa0d29bd69cf09a63c21f28555789ddd4`; CI SUCCESS no SHA exato em Family Portfolio Supervision (drift gate incluído), Student Dashboard Contract, Coordination e Golden Runtime Witness. Vercel FAIL apenas por rate-limit ("retry in 24 hours").
 - **Blocker:** merge pendente de decisão explícita; Preview Vercel indisponível por rate-limit.
 - **Próxima ação:** merge + read-back pós-merge na main; atualizar ponto único.
