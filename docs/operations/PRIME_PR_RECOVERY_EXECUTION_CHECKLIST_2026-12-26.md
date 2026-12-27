@@ -258,9 +258,9 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 
 ### REC-03 — Atualização coordenada GitHub Actions (#200–#204)
 
-**Estado:** `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED`.  
-**Dependências:** REC-02 agora MERGED / CI_VERIFIED; permanece necessária decisão humana sobre o conteúdo Family Edition.  
-**Main permanece intacta.** Nenhuma atualização de Actions foi aplicada ou mergeada.
+**Estado (atualizado na verificação de integridade de 26/12/2026):** regeneração Family Edition **CLOSED** — decisão pedagógica explícita concedida, PR #238 merged (`3d80298`), read-back/drift zero (ver seções finais REC-03 CLOSED). Trilha Actions #200–#204 permanece `MAPPED / ACTIONS_VERIFIED`, separada e não executada. Estado anterior `MAPPED / ACTIONS_VERIFIED / FAMILY_EDITION_REVIEW_REQUIRED` superado.  
+**Dependências:** REC-02 MERGED / CI_VERIFIED. A decisão humana sobre o conteúdo Family Edition foi concedida pelo proprietário em 26/12/2026; não há bloqueio pedagógico remanescente para a regeneração (já executada e mergeada).  
+**Main:** nenhuma atualização de Actions foi aplicada ou mergeada; a Family Edition regenerada já está integrada via PR #238.
 
 #### Matriz de candidatos históricos
 
@@ -284,18 +284,19 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 - Fonte: `data/students/carolvdrummond-gmail-com.firestore.json`, com seis class reports (18 Aug a 29 Sep), progress tracker e next action `School-English Revision + One New Past Story` marcados `teacher-validated`. Última alteração da fonte: commit `0ec2cca79afc86d78477f297b97edeca4e354284`, 30 Sep 2026 16:32Z.
 - Saída gerada: último commit `fff280d6f4941249b27d2c5f65b7b95fa92e3e47`, 30 Sep 2026 04:50Z. A saída foi gerada antes da atualização posterior da fonte; o drift é reproduzível e esperado.
 - O diff atualiza resumo, strengths, learning patterns, prioridades, progress tracker, teacher insight da Aula 6 e next action. Não é uma falha de compatibilidade das Actions.
-- A fonte contém seis aulas e campos CEFR A1/A2; isso não autoriza confundir esta Family Edition com a Family Learning Journey separada, cujo escopo anterior foi cinco aulas e linguagem familiar sem rótulos CEFR. Não há evidência recuperada de aprovação do usuário para substituir a versão familiar anterior por este conteúdo regenerado.
-- **Decisão aplicada:** preservar o arquivo gerado atual; não executar novamente o gerador para sobrescrevê-lo; não remover, silenciar ou alterar o drift gate; não modificar o fixture para forçar green. Exigir aprovação pedagógica explícita antes da regeneração.
+- A fonte contém seis aulas e campos CEFR A1/A2; isso não autoriza confundir esta Family Edition com a Family Learning Journey separada, cujo escopo anterior foi cinco aulas e linguagem familiar sem rótulos CEFR. Não há evidência recuperada de aprovação do usuário para substituir a versão familiar anterior por este conteúdo regenerado. **Atualização (verificação de integridade, 26/12/2026):** a aprovação pedagógica explícita foi concedida pelo proprietário nesta sessão e registrada no ponto único; a regeneração foi executada e mergeada (PR #238).
+- **Decisão aplicada:** preservar o arquivo gerado atual; não executar novamente o gerador para sobrescrevê-lo; não remover, silenciar ou alterar o drift gate; não modificar o fixture para forçar green. Exigir aprovação pedagógica explícita antes da regeneração. — **superado quanto à aprovação/regeneração** pela decisão explícita de 26/12/2026 (regeneração executada, PR #238); a vedação a suprimir/alterar o drift gate permanece válida.
 
 #### Execução restante
 - [x] Inventário dos seis workflows e ações alteradas.
 - [x] Conferência dos cinco SHAs oficiais e dos runtimes Node24.
 - [x] Leitura dos checks/logs dos cinco PRs e identificação do único gate impeditivo.
-- [ ] Decisão humana sobre a divergência Family Edition; manter a Family Learning Journey separada da edição canônica de seis aulas.
-- [ ] Após aprovação: reconstruir um único lote sobre a main atual, pin SHA completo em todos os usos, regenerar somente o conteúdo aprovado e executar os seis workflows no mesmo SHA.
-- [ ] Ler logs/artifacts e read-back final do SHA; somente então considerar integração.
+- [x] Decisão humana sobre a divergência Family Edition — concedida pelo proprietário em 26/12/2026; Family Learning Journey mantida separada da edição canônica de seis aulas.
+- [x] Após aprovação: regeneração Family Edition executada e mergeada (PR #238, drift zero).
+- [ ] (Trilha Actions #200–#204, separada e não executada) Reconstruir um único lote sobre a main atual, pin SHA completo em todos os usos e executar os seis workflows no mesmo SHA.
+- [ ] (Trilha Actions) Ler logs/artifacts e read-back final do SHA; somente então considerar integração das Actions. Read-back da Family Edition já concluído na main.
 
-**Critério de saída:** ainda NÃO atendido. Nenhuma atualização de Actions integrada; bloqueio é pedagógico/editorial, não técnico de runner/action.
+**Critério de saída:** Family Edition — ATENDIDO/`CLOSED` (PR #238 merged, drift zero na main). Actions #200–#204 — ainda NÃO atendido: nenhuma atualização de Actions integrada; bloqueio restante é a execução da trilha separada, não mais pedagógico/editorial.
 ### REC-04 — Inventário de privacidade/retention (#100, #107, #196)
 
 **Estado:** `PRESERVED_NOT_INTEGRATED / POLICY_REVIEW_REQUIRED`.  
@@ -849,7 +850,7 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] `node scripts/generate-family-portfolios.mjs` executado: 9 edições geradas; apenas `gustavo-drummond-de-andrade-salgado-family-edition.md` alterado (22+/23-).
 - [x] Gates locais: supervision PASS; student-dashboard:self-test PASS; canonical:validate:strict PASS (0 errors; 2 warnings pré-existentes Rafael).
 - [x] PR #238 aberta (head `10f770b`), MERGEABLE; CI no SHA exato SUCCESS nos 4 workflows (Family Portfolio Supervision incl. drift gate, Student Dashboard Contract, Coordination, Golden). Vercel FAIL somente por rate-limit de plataforma.
-- [ ] Merge da PR #238 + read-back na main (pendente de decisão explícita; não executado nesta sessão).
+- [x] ~~Merge da PR #238 + read-back na main (pendente de decisão explícita; não executado nesta sessão)~~ — **concluído posteriormente**: PR #238 merged em 26/12/2026 às 20:53:37Z (`3d80298`), read-back com drift zero (ver seções REC-03 CLOSED abaixo).
 - [x] Drift gate preservado (não suprimido/alterado); nenhuma fonte de aluno alterada; `PIPELINE_AUTOMATION_FROZEN=true` intacto.
 
 
@@ -860,9 +861,9 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Fazer read-back da Family Edition de Gustavo na main e comparar com o head da PR: blob SHA idêntico 90e46412ad4b18c91e68c376593fea303fb413a5.
 - [x] Confirmar quatro workflows SUCCESS no SHA exato da PR #238: Family Portfolio Supervision, Student Dashboard Contract, Coordination Runtime Witness e Golden Runtime Witness.
 - [x] Confirmar no push do merge: Dependency Audit Report SUCCESS e Student Family Portfolio Supervision SUCCESS.
-- [ ] Confirmar Student Dashboard Contract no push do merge (run 52007182190 estava IN_PROGRESS no último read-back).
+- [x] Confirmar Student Dashboard Contract no push do merge — SUCCESS: check-run do merge commit `3d80298` consta `completed/success` (re-verificado via API na verificação de integridade de 26/12/2026; o run 52007182190 estava IN_PROGRESS no read-back anterior).
 - [x] Preservar drift gate; nenhuma fonte de aluno alterada; PIPELINE_AUTOMATION_FROZEN=true mantido.
-- [ ] Atualizar o ponto único/ledger/checklist após o run pós-merge concluir.
+- [x] Atualizar o ponto único/ledger/checklist após o run pós-merge concluir — executado (seções REC-03 CLOSED e entrega desta sessão; nova atualização na verificação de integridade de 26/12/2026).
 
 ## FB-01 — PR #230 / PRÓXIMA EXECUÇÃO
 
@@ -905,3 +906,10 @@ Esta é uma ação de configuração externa que não foi executada por esta ent
 - [x] Limpeza da frase residual no snapshot (`95c1e5d`).
 - [x] Varredura completa REC-03 no repositório; estado corrente corrigido (`056a3a8`); históricos marcados como superados.
 - [x] Esta entrega formal registrada no ponto único, neste checklist e no Closure Ledger.
+
+## 2026-12-26 — VERIFICAÇÃO DE INTEGRIDADE REC-03 (MANUS)
+
+- [x] Varredura recursiva completa no HEAD `dc59aea`: 47 menções REC-03 em 4 arquivos + estados derivados, frases de pendência e itens abertos.
+- [x] Resíduos em posição corrente corrigidos nesta atualização: estado/dependências da seção REC-03, decisão aplicada, execução restante, critério de saída, item "Merge da PR #238" e itens pós-merge (Student Dashboard Contract SUCCESS re-verificado via API; atualização documental executada).
+- [x] Recontagem pós-correção: `REGENERATION_PENDING` = 0 como estado (restam apenas autorreferências de contagem); `FAMILY_EDITION_REVIEW_REQUIRED` apenas em contextos superados; itens abertos REC-03/PR #238 = 0. Históricos datados preservados com marcador de superação.
+- [x] PR #238 re-confirmada merged (`3d80298`, 20:53:37Z); check-runs do merge commit `completed/success` nos workflows de push verificados. Nenhuma escrita Production/Neon; `PIPELINE_AUTOMATION_FROZEN=true` intacto.

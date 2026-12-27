@@ -1114,8 +1114,8 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 
 - **Estado neste snapshot:** `REGENERATED / CI_VERIFIED / MERGE_PENDING` — **superado** pela seção REC-03 CLOSED abaixo (merge + read-back concluídos).
 - **Evidência:** gerador executado (9 edições; 1 arquivo alterado: Gustavo, 22+/23-); PR #238 head `10f770bfa0d29bd69cf09a63c21f28555789ddd4`; CI SUCCESS no SHA exato em Family Portfolio Supervision (drift gate incluído), Student Dashboard Contract, Coordination e Golden Runtime Witness. Vercel FAIL apenas por rate-limit ("retry in 24 hours").
-- **Blocker:** merge pendente de decisão explícita; Preview Vercel indisponível por rate-limit.
-- **Próxima ação:** merge + read-back pós-merge na main; atualizar ponto único.
+- **Blocker:** merge pendente de decisão explícita; Preview Vercel indisponível por rate-limit. — **superado quanto ao merge** (executado; ver seção REC-03 CLOSED abaixo); Preview Vercel segue indisponível por rate-limit de plataforma.
+- **Próxima ação:** merge + read-back pós-merge na main; atualizar ponto único. — **concluída** (ver seções abaixo).
 
 
 ## 2026-12-26 — REC-03 / PR #238 MERGED — PROVA PÓS-MERGE
@@ -1124,9 +1124,9 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - HEAD da main read-back: 3d80298114da9bfde06616ae1fd839d49bd51634.
 - Family Edition Gustavo em main e no head PR 10f770bfa0d29bd69cf09a63c21f28555789ddd4 possui blob SHA idêntico 90e46412ad4b18c91e68c376593fea303fb413a5; conteúdo conferido byte a byte.
 - CI exato no head da PR: Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness e Student Family Portfolio Supervision SUCCESS.
-- Workflows de push do merge commit: Dependency Audit Report SUCCESS; Student Family Portfolio Supervision SUCCESS; Student Dashboard Contract run 52007182190 ainda IN_PROGRESS na consulta. Read-back final deste workflow pendente.
+- Workflows de push do merge commit: Dependency Audit Report SUCCESS; Student Family Portfolio Supervision SUCCESS; Student Dashboard Contract run 52007182190 ainda IN_PROGRESS na consulta. Read-back final deste workflow pendente. — **superado** pela seção REC-03 CLOSED abaixo (push SUCCESS).
 - Vercel rate-limited; Preview não validado. Não é falha dos quatro workflows acima.
-- REC-03 classificada MERGED / CI_VERIFIED quanto à integração e CI do head da PR; não declarar pós-merge Student Dashboard Contract fechado até o run de push concluir.
+- REC-03 classificada MERGED / CI_VERIFIED quanto à integração e CI do head da PR; não declarar pós-merge Student Dashboard Contract fechado até o run de push concluir. — **superado** pela seção REC-03 CLOSED abaixo.
 - Limites: sem Production/Neon write, migration, learner-data source mutation, trigger, retry, ingestão ou unfreeze.
 
 ## 2026-12-26 — FB-01 / NOVA BASE APÓS MERGE REC-03
@@ -1160,3 +1160,9 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Escopo entregue:** registro da decisão pedagógica explícita; regeneração REC-03 + merge PR #238 + read-back (REC-03 `CLOSED`); limpeza do snapshot; varredura completa de menções REC-03 com correção do estado corrente (`056a3a8`) e registro formal desta entrega nos três documentos operacionais.
 - **Evidência:** commits `a6f0d58`, `efd4437`, `3e2aac2`, `95c1e5d`, `056a3a8` na `main`; recontagem remota sem resíduos em posição corrente. Nenhuma escrita Production/Neon, migration, trigger, retry ou unfreeze.
 - **Próxima ação:** nenhuma nesta lane. FB-01/PR #230 aguarda Preview/revisão e decisão de merge separada; Actions #200–#204 seguem trilha própria.
+
+## 2026-12-26 — VERIFICAÇÃO DE INTEGRIDADE REC-03 (MANUS)
+
+- **Escopo:** grep recursivo no HEAD `dc59aea` (47 menções REC-03 em 4 arquivos) + estados derivados/frases de pendência/itens abertos, com classificação corrente vs. histórico datado.
+- **Correções:** resíduos em posição corrente no checklist (seção REC-03 e itens PR #238/pós-merge) corrigidos; marcadores "superado" acrescentados aos snapshots datados deste ledger e do ponto único. REC-03 permanece `CLOSED`; Actions #200–#204 seguem trilha separada não executada.
+- **Recontagem:** `REGENERATION_PENDING` = 0 como estado (restam apenas autorreferências de contagem); `FAMILY_EDITION_REVIEW_REQUIRED` somente superado; itens abertos REC-03/PR #238 = 0; `MERGE_PENDING` remanescente = REC-01 ou snapshot superado. PR #238 merged (`3d80298`) e push workflows SUCCESS re-verificados via API. Sem Production/Neon write ou unfreeze.
