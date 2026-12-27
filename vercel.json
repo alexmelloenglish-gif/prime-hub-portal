@@ -2,16 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "buildCommand": "npm run build",
-  "crons": [
-    {
+  "schedules": {
+    "meet-attendance": {
       "path": "/api/cron/meet-attendance",
-      "schedule": "0 4 * * *"
+      "schedule": "0 4 * * *",
+      "requestMethod": "GET"
     },
-    {
+    "coordination-dispatch": {
       "path": "/api/coordination/dispatch",
-      "schedule": "*/5 * * * *"
+      "schedule": "*/15 * * * *",
+      "requestMethod": "GET"
     }
-  ],
+  },
   "rewrites": [
     {
       "source": "/dashboard/student",
