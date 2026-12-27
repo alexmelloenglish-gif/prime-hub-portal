@@ -965,3 +965,45 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - Foram enfileirados os seis workflows-alvo: Dependency Audit Report (52120169176), Student Family Portfolio Supervision (52120169125), Agent Coordination Bus (52120169159), Golden Runtime Witness (52120169232), Coordination Runtime Witness (52120169202), Student Dashboard Contract (52120169222).
 - Último read-back: os seis runs estavam QUEUED; nenhum resultado final ainda. Vercel Preview Comments reportou success, mas não é CI dos seis workflows.
 - PR permanece Draft e sem merge. Após atualizar este registro, a branch terá novo SHA e os workflows deverão ser verificados novamente no head mais recente.
+
+
+## 2026-12-27 — RECONCILIAÇÃO VIVA PÓS-PR #242 E CI REC-03
+
+**Fotografia GitHub consultada em 27/12/2026, particionada por data de criação para evitar o limite de 100 resultados por consulta:**
+
+| Estado | Quantidade |
+|---|---:|
+| Total de PRs | 165 |
+| Merged | 81 |
+| Closed / unmerged | 65 |
+| Open (inclui Draft) | 19 |
+| **Sem merge** | **84** |
+
+A fotografia anterior de 155 PRs / 74 merged / 58 closed-unmerged / 23 open fica preservada como snapshot histórico, não como estado atual. As 19 PRs abertas são: #243, #232, #235, #233, #231, #221, #223, #229, #228, #227, #108, #178, #176, #171, #170, #169, #111, #109 e #110.
+
+### REC-03 — Actions #200–#204
+
+- [x] Reconstrução seletiva em seis workflows com pins SHA completos.
+- [x] PR Draft #243 aberta com autorização do proprietário.
+- [x] Os seis workflows SUCCESS no SHA exato `bd8011a48f8c36460d52c5242811da5651f9207d`: Agent Coordination Bus 52120227537; Coordination Runtime Witness 52120227497; Dependency Audit Report 52120227551; Golden Runtime Witness 52120227477; Student Family Portfolio Supervision 52120227482; Student Dashboard Contract 52120227498.
+- [x] Job do Agent Coordination Bus: setup, checkout do SHA exato, Prisma schema, self-test Phase 1, self-test Phase 2 e TypeScript todos SUCCESS.
+- [ ] Merge da #243 — permanece Draft / OPEN / UNMERGED; exige decisão separada do proprietário.
+
+### Coordination Bus — PR #242
+
+- [x] PR #242 merged; merge commit `e325a2a684e749cc10b4452cdcb2f7de4738dc58`.
+- [x] Código de dispatch GET autenticado por CRON_SECRET, receiver geral autenticado por PRIME_AGENT_WAKE_SECRET, ACK com lease e retry/backoff presentes na main.
+- [x] Schedule `/api/coordination/dispatch` configurado em `vercel.json` a cada 15 minutos.
+- [ ] Verificar valores efetivos dos quatro env vars na Vercel: `CRON_SECRET`, `PRIME_AGENT_BUS_SECRET`, `PRIME_AGENT_WAKE_SECRET`, `PRIME_AGENT_WAKE_URLS_JSON`. `.env.example` mostra apenas placeholders/vazios.
+- [ ] Prova live de dispatch → receiver → ACK de agente real. CI/self-tests não substituem essa prova. Tentativa de acesso ao board Vercel não obteve autorização; Neon connector não autenticou. Nenhum evento foi criado.
+
+### Branches e PRs fechadas sem merge
+
+- [x] Inventário de 205 refs remotas obtido em três páginas do GitHub.
+- [ ] Crosswalk nominal de cada branch para PR/head/estado ainda pendente; portanto, **quantidade de branches órfãs não determinada**.
+- [ ] Revisão individual dos 65 PRs closed/unmerged: o checklist histórico cobre decisões e preservação de conteúdo de 58 itens, mas o conjunto vivo cresceu e precisa reconciliar as sete transições/entradas adicionais e revalidar sucessores. Não marcar o lote inteiro como resolvido.
+- [x] Nenhuma branch removida, force-updated ou descartada durante esta consulta.
+
+### REC-05 — gap de implementação
+
+Sem avanço de implementação nesta execução. Permanecem pendentes: estado `mixed`, agregação por fonte com falha parcial, consumidor do dashboard baseado em relação G6 ativa → studentId, validação `sourceRunId` com relatório publicado e testes negativos A→B / relação ausente / revogada / ambígua. A recuperação das Actions e do Coordination Bus reduz dívida de CI/infraestrutura, mas não fecha esse gap de produto.
