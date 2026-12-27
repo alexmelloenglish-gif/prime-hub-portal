@@ -1007,3 +1007,11 @@ A fotografia anterior de 155 PRs / 74 merged / 58 closed-unmerged / 23 open fica
 ### REC-05 — gap de implementação
 
 Sem avanço de implementação nesta execução. Permanecem pendentes: estado `mixed`, agregação por fonte com falha parcial, consumidor do dashboard baseado em relação G6 ativa → studentId, validação `sourceRunId` com relatório publicado e testes negativos A→B / relação ausente / revogada / ambígua. A recuperação das Actions e do Coordination Bus reduz dívida de CI/infraestrutura, mas não fecha esse gap de produto.
+
+## 2026-12-27 — PR #237 / FECHADA SEM MERGE — REVISÃO COMPLEMENTAR
+
+- PR #237 foi a única das 65 PRs CLOSED/UNMERGED não listada nominalmente na tabela histórica do checklist; foi examinada nesta retomada.
+- Delta de código: somente `package.json` e `package-lock.json`, além de documentação operacional. Reaplica a declaração Prisma CLI e eleva/redefine overrides transitivos (entre eles @fastify/busboy 3.2.7, @grpc/grpc-js 1.14.7, fast-xml-builder 1.3.4, fast-xml-parser 5.12.2, nanoid 3.3.20, node-forge 1.4.5, source-map-js 1.3.0, websocket-driver 0.8.3 e cross-spawn 7.1.1).
+- A main já recebeu a linha REC-02 via PR #236 e contém Prisma CLI + overrides compatíveis, mas algumas versões diferem (ex.: @fastify/busboy 3.2.2, @grpc/grpc-js 1.14.5, fast-xml-builder 1.3.2, fast-xml-parser 5.12.1, nanoid 3.3.18, node-forge 1.4.2, source-map-js 1.2.2; cross-spawn na main 7.1.2, superior à versão da #237). Não é uma duplicata byte-idêntica: é uma rodada posterior de pinning.
+- O corpo da #237 relata 13 findings de produção e zero critical na sua própria validação; a documentação de REC-02 após #236 registra audit sem vulnerabilidades. Não misturar resultados de bases/SHAs distintos. O Dependency Audit Report do SHA atual da #243 deve ser lido antes de qualquer nova decisão de pinning.
+- **Disposição:** ANALISADA / NÃO PORTAR AUTOMATICAMENTE. Não há evidência suficiente para cherry-pick de todos os pins da #237 contra a main atual; manter o conteúdo histórico preservado e só reabrir a análise por advisory específico no audit corrente. Nenhuma alteração de dependência foi feita nesta revisão.
