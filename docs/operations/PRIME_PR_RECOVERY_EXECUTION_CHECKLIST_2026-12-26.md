@@ -299,12 +299,12 @@ Leitura direta da main em `dd6f47761cef904dd4c804a4f3327f4b4881e837` confirmou:
 **Critério de saída:** Family Edition — ATENDIDO/`CLOSED` (PR #238 merged, drift zero na main). Actions #200–#204 — ainda NÃO atendido: nenhuma atualização de Actions integrada; bloqueio restante é a execução da trilha separada, não mais pedagógico/editorial.
 ### REC-04 — Inventário de privacidade/retention (#100, #107, #196)
 
-**Estado:** `INVENTORY_RESTORED_IN_DRAFT_PR / POLICY_REVIEW_REQUIRED`. Inventário limitado restaurado sobre a `main` `ef03aff` na PR #239 (OPEN/DRAFT, head `5b04b3a`, checks SUCCESS no SHA exato); merge aguarda decisão explícita separada. Política permanece proposta — nenhum prazo aprovado.  
+**Estado:** `INVENTORY_MERGED / POLICY_REVIEW_REQUIRED`. PR #239 mergeada em 2026-12-27T02:43:40Z (merge commit `6708618` sobre `ef03aff`; head `a8ee56a`, checks SUCCESS no SHA exato; read-back 9/9 byte-idêntico; workflows de push no merge commit SUCCESS). Etapa 2 da limpeza segura: #100/#107/#196 fechadas como superseded pela #239. Política permanece proposta — nenhum prazo aprovado; merge não destrava o pipeline.  
 **Conteúdo que não pode se perder:** scanner de inventário delimitado, wrappers/scripts utilizáveis, escopo e limites do #100, política de retenção como proposta identificada e separação entre metadados, transcript, áudio e outros objetos.
 
 **Execução:**
 - [x] Reexaminar `git ls-files` e o script no SHA atual; confirmar quais caminhos e padrões realmente verifica. (472 arquivos em `ef03aff`; 5 categorias por padrão de caminho; 2 padrões de conteúdo: e-mail-like e URLs Google Docs.)
-- [x] Restaurar apenas wrappers úteis de #107, com self-test e output agregado que não exponha valores nem caminhos identificáveis. (PR #239: scanner/self-test de #107/#196 — idênticos entre si e superiores a #100, que retinha caminhos —, wrappers npm de #107 e step de CI de #196; self-test PASS local e no CI.)
+- [x] Restaurar apenas wrappers úteis de #107, com self-test e output agregado que não exponha valores nem caminhos identificáveis. (PR #239 mergeada: scanner/self-test de #107/#196 — idênticos entre si e superiores a #100, que retinha caminhos —, wrappers npm de #107 e step de CI de #196; self-test PASS local e no CI; read-back byte-idêntico na `main`.)
 - [x] Deixar explícito o que NÃO é coberto: DB, blobs/storage remoto, áudio, imagens, PDFs, conteúdo não rastreado, histórico Git, fontes externas e contas de terceiros. (Seção de escopo/limitações da política restaurada + `scanScope.limitations` do scanner, testado pelo self-test.)
 - [x] Mapear classes de dado, finalidade, owner, base/retention proposta, dependências e risco; separar proposta de política aprovada. (Mapa de classes adicionado à proposta em `docs/governance/PRIME_DATA_RETENTION_POLICY.md`; owners apenas propostos a confirmar; prazos seguem proposta.)
 - [ ] Obter revisão de privacidade/jurídica e decisão do proprietário antes de qualquer retenção efetiva.
@@ -550,22 +550,18 @@ Esta seção prevalece sobre descrições provisórias de validação das PRs #2
 
 ### 9.2 REC-00B — proteção da branch main / segurança do repositório
 
-**Estado:** `BLOCKED / OWNER_ACTION_REQUIRED`.
+**Estado:** `APPLIED_OPTION_A / VERIFICATION_PARTIAL`. Diagnóstico em sessão autenticada do proprietário (27/12/2026): nenhuma classic branch protection rule e nenhum ruleset; API confirmou `GET /branches/main/protection` = 404 "Branch not protected" e rulesets = `[]` — a `main` estava efetivamente desprotegida. O proprietário confirmou explicitamente a **Opção A** (após pausa de segurança por alerta de potencial prompt injection, sem aplicação antes da confirmação).
 
-O checkpoint ativo da Issue #112 de 26/12 registra:
-- leitura de repository rulesets retornou lista vazia;
-- leitura do endpoint de branch protection retornou HTTP 403 para a integração; portanto o estado efetivo de branch protection não foi confirmado;
-- não declarar a branch protegida nem desprotegida com base somente nessa leitura;
-- ação exigida do proprietário em GitHub Settings → Branches / Rulesets: PR-only (bloquear direct pushes), ao menos uma aprovação, dismiss stale approvals após novos commits, exigir resolução de conversas, bloquear force-push e branch deletion, aplicar também a administradores; não configurar nomes de required checks antes de ler os contextos reais de checks aprovados.
+O checkpoint anterior da Issue #112 de 26/12 registrava rulesets vazios e branch protection HTTP 403 para a integração (estado NOT VERIFIED). A leitura autenticada de 27/12 supersede essa incerteza: não havia proteção clássica nem ruleset.
 
 **Execução:**
-- [ ] Proprietário aplica ruleset/proteção apropriada à `main`.
-- [ ] Releitura de rulesets e `GET /branches/main/protection` com acesso autorizado.
-- [ ] Teste controlado de que direct update é rejeitado, sem abrir exceção de bypass.
-- [ ] Registrar o ID/escopo do ruleset e evidência no ponto único/Issue #112.
-- [ ] Até essa verificação, tratar branch protection como NOT VERIFIED e evitar qualquer afirmação de proteção efetiva.
+- [x] Proprietário aplica ruleset/proteção apropriada à `main`. (Ruleset ativo `Protect main (REC-00B)`, ID `30600903`, alvo `refs/heads/main`: `deletion`, `non_fast_forward`, `pull_request` com 1 aprovação, dismiss stale, resolução de conversas, métodos merge/squash/rebase; sem required status checks nesta fase; bypass `RepositoryRole` actor_id 5, `bypass_mode=always`.)
+- [x] Releitura de rulesets e `GET /branches/main/protection` com acesso autorizado. (Ruleset relido via API com parâmetros completos; proteção clássica permanece 404 por desenho.)
+- [ ] Teste controlado de que direct update é rejeitado, sem abrir exceção de bypass. (Pendente com ator não-admin: o admin possui bypass por desenho da Opção A; push de teste com o mesmo SHA retornou "Everything up-to-date", inconclusivo e sem escrita. Efeito colateral observado: PR #240 em `mergeStateStatus=BLOCKED` aguardando 1 aprovação. **Roteiro preparado e não executado** em `/home/ubuntu/prime-hub-portal-REC00B-test-command.sh` (local, fora do repo): exige credencial com escrita sem admin/bypass — somente-leitura provaria falta de permissão, não o ruleset — com pré-condição `main=6708618` e pós-condição de `main` inalterada. Checks da PR #240 no SHA `696f890`: 5/5 SUCCESS em 27/12/2026; bloqueio residual é só a aprovação.)
+- [x] Registrar o ID/escopo do ruleset e evidência no ponto único/Issue #112. (Registrado no ponto único, neste checklist e no ledger; comentário publicado na Issue #112 em 27/12/2026: `https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112#issuecomment-8110404659`.)
+- [x] Até essa verificação, tratar branch protection como NOT VERIFIED e evitar qualquer afirmação de proteção efetiva. (Superado em 27/12: estado anterior era desprotegido; estado atual é protegido com bypass de admin, verificação parcial.)
 
-Esta é uma ação de configuração externa que não foi executada por esta entrega. REC-00B é parte da salvaguarda P0 e precede a próxima mudança de código/documentação sensível.
+Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administradores) travaria o single-owner, pois o GitHub não permite aprovar a própria PR; Opção C (classic branch protection) é legada e sem bypass granular. Migrar para B quando existir segundo aprovador. REC-00B é parte da salvaguarda P0; a Issue #112 e seus Gates A/B/C permanecem como gate operacional separado.
 
 ### 9.3 Limites de operação e acesso
 - Issue #112 permanece OPEN; Gates A/B/C permanecem BLOCKED / NOT STARTED.
