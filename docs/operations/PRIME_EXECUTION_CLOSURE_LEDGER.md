@@ -1179,3 +1179,24 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Estado:** `MERGED` (FB-01). Merge commit `2814c9eb959ff440be0240d73af55b7622f5ee35` em 2026-12-27T02:00:38Z; head mergeado `42136364467b2d9b0320d5677a51e712302e0716` sobre a base `88110870abc1acace5168817ef879bc2b649b679`.
 - **Evidência:** gates 3/3 SUCCESS no SHA exato; Preview Vercel deployment `8872812782` status success (SSO-protected); revisão funcional do código (sem Firebase no caminho de leitura, estados current/historical/unavailable, HTTP 410 legado); read-back byte-idêntico dos 9 arquivos na `main`; workflows de push no merge commit SUCCESS.
 - **Próxima ação:** nenhuma nesta lane. Aposentadoria integral do SDK Firebase segue separada; Actions #200–#204 seguem trilha própria. Sem Production/Neon write manual ou unfreeze.
+
+
+---
+
+## 2026-12-27 — REC-03 / REC-05 CHECKPOINT DE EXECUÇÃO
+
+### REC-03 — GitHub Actions #200–#204
+
+- Status: **RECONSTRUCTED / CI_PENDING**.
+- Branch: recovery/rec-03-actions-200-204-2026-12-27.
+- Base: e325a2a684e749cc10b4452cdcb2f7de4738dc58; branch HEAD: b94ec6818dbec4c6685487aaf94e863f91a5727e.
+- Seis workflows reconstruídos com SHA pins completos para checkout v7, setup-node v7, upload-artifact v7, download-artifact v8.0.2 e github-script v9. O compare confirma seis arquivos e seis commits.
+- Nenhuma execução de workflow foi associada ao SHA final; não há prova de CI. Nenhuma PR nova, merge ou deploy foi realizado.
+- Próxima ação: obter CI exato em fluxo autorizado, inspecionar logs/artifacts e somente depois decidir integração.
+
+### REC-05 — Dashboard availability + Firebase + G6
+
+- Status: **SEMANTIC_RECONCILIATION_REQUIRED / IMPLEMENTATION_NOT_STARTED**.
+- Achados no código da main: ausência do estado mixed; agregação de disponibilidade com AND que pode mascarar fonte parcial; consulta pipeline por email; falta de validação PortfolioProjection.sourceRunId → ClassReportProjection publicado; resolver G6 implementado mas sem caller; dashboard ainda deriva o perfil do email da sessão.
+- Próxima ação: definir e testar a matriz de estados/falhas; integrar AccountLearnerRelation ativa e studentId ao consumidor; testes negativos A→B e validação de proveniência.
+- Limites: sem migration, escrita Production/Neon, alteração de relação/dado de aluno, trigger/retry ou unfreeze.
