@@ -17,6 +17,8 @@ import { ProgressStateBadge } from '@/components/dashboard/progress-state-badge'
 import { VocabularyReuseGrid } from '@/components/dashboard/vocabulary-reuse-grid'
 import { YoungLearnerJourneyDashboard } from '@/components/dashboard/young-learner-journey-dashboard'
 import { authOptions } from '@/lib/auth'
+import { resolveG6DashboardConsumer } from '@/lib/g6-dashboard-consumer'
+import { G6LearningIntelligenceView } from '@/components/dashboard/g6-learning-intelligence-view'
 import { canonicalLessonId } from '@/lib/canonical-student-projection'
 import { resolveCanonicalManageSpaceLinks } from '@/lib/canonical-student-links'
 import {
@@ -89,13 +91,20 @@ function learnerReportTitle(value: string) {
 }
 
 type DashboardPageProps = {
-  searchParams?: Promise<{ studentEmail?: string }>
+  searchParams?: Promise<{ studentEmail?: string; studentId?: string }>
 }
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const session = await getServerSession(authOptions)
   const resolvedSearchParams = searchParams ? await searchParams : undefined
   if (!session?.user) redirect('/login')
+
+  if (!isAdminUser(session.user)) {
+    const g6 = await resolveG6DashboardConsumer(session.user, resolvedSearchParams?.studentId)
+    if (g6.status === 'VERIFIED' || g6.accountLearnerResolution.status !== 'ABSENT') {
+      return <G6LearningIntelligenceView result={g6} />
+    }
+  }
 
   const studentState = await getStudentDashboardState(session.user, resolvedSearchParams?.studentEmail)
   if (!studentState.hasAccess || !studentState.student) {
