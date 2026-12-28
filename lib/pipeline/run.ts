@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { Prisma } from '@prisma/client'
 import { getPrismaClient } from '@/lib/prisma'
 import { ModelGenerationError, runPromptFour, runPromptOne, runPromptThree, runPromptTwo } from './prompts'
@@ -65,6 +65,29 @@ function safeArray(value: unknown): string[] {
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
+}
+
+const TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND = 'prime_teacher_authority_finalization_lease_v1'
+const TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS = 20 * 60 * 1000
+
+function createTeacherAuthorityFinalizationLease() {
+  const acquiredAt = new Date()
+  return {
+    kind: TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND,
+    token: randomUUID(),
+    acquiredAt: acquiredAt.toISOString(),
+    expiresAt: new Date(acquiredAt.getTime() + TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS).toISOString(),
+  }
+}
+
+function readTeacherAuthorityFinalizationLease(value: unknown) {
+  const record = asRecord(value)
+  if (record.kind !== TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND) return null
+  const token = asOptionalString(record.token)
+  const expiresAt = asOptionalString(record.expiresAt)
+  const expiresAtMs = expiresAt ? Date.parse(expiresAt) : Number.NaN
+  if (!token || !Number.isFinite(expiresAtMs)) return null
+  return { token, expiresAtMs }
 }
 
 function asOptionalString(value: unknown): string | undefined {
@@ -797,9 +820,20 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     }
   }
 
+  const existingLease = readTeacherAuthorityFinalizationLease(run.finalManifest)
+  const now = Date.now()
+  const expiredLease = Boolean(existingLease && existingLease.expiresAtMs <= now)
+  // Backward compatibility: older finalizers claimed status=finalizing without
+  // a lease marker. Reclaim only after the same conservative TTL, and compare
+  // updatedAt in the atomic claim so concurrent reclaimers cannot both win.
+  const expiredLegacyClaim = run.status === 'finalizing'
+    && run.finalManifest === null
+    && run.updatedAt.getTime() <= now - TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS
+
   if (
     run.status !== 'awaiting_teacher_authority'
     && !(run.status === 'failed' && run.resumePoint === 'communication_projection')
+    && !(run.status === 'finalizing' && (expiredLease || expiredLegacyClaim))
   ) {
     if (run.status === 'finalizing') {
       return {
@@ -877,17 +911,26 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     throw new Error('G2–G5 canonical gates must all be verified before Shared Machine completion')
   }
 
+  const finalizationLease = createTeacherAuthorityFinalizationLease()
+  const observedManifestFilter = run.finalManifest === null
+    ? Prisma.DbNull
+    : { equals: run.finalManifest as Prisma.InputJsonValue }
   const claim = await prisma.pipelineRun.updateMany({
     where: {
       id: run.id,
       executionMode: SHARED_LEARNING_MACHINE_EXECUTION_MODE,
-      status: { in: ['awaiting_teacher_authority', 'failed'] },
+      status: run.status === 'finalizing'
+        ? 'finalizing'
+        : { in: ['awaiting_teacher_authority', 'failed'] },
       resumePoint: { in: ['awaiting_teacher_authority', 'communication_projection'] },
+      finalManifest: observedManifestFilter,
+      updatedAt: run.updatedAt,
     },
     data: {
       status: 'finalizing',
       currentStage: 'communication_projection',
       resumePoint: 'communication_projection',
+      finalManifest: finalizationLease,
       errorCode: null,
       errorMessage: null,
       completedAt: null,
@@ -1005,12 +1048,6 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
       },
     }
 
-    await persistLearningMachineManifest({
-      pipelineRunId: run.id,
-      manifest,
-      status: 'completed',
-      completed: true,
-    })
     await prisma.pipelineEvent.upsert({
       where: {
         pipelineRunId_eventType_aggregateId: {
@@ -1044,6 +1081,14 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
         },
       },
     })
+    // Persist the completed manifest last: after this transaction succeeds,
+    // the run is complete and there are no further finalizer writes to fail. 
+    await persistLearningMachineManifest({
+      pipelineRunId: run.id,
+      manifest,
+      status: 'completed',
+      completed: true,
+    })
 
     return {
       pipelineRunId: run.id,
@@ -1055,12 +1100,19 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Shared Teacher Authority finalization failed'
-    await prisma.pipelineRun.update({
-      where: { id: run.id },
+    // Only the holder of this exact lease may mark the run failed. If a
+    // stale lease was already reclaimed, this worker must not overwrite it.
+    await prisma.pipelineRun.updateMany({
+      where: {
+        id: run.id,
+        status: 'finalizing',
+        finalManifest: { equals: finalizationLease as Prisma.InputJsonValue },
+      },
       data: {
         status: 'failed',
         currentStage: 'communication_projection',
         resumePoint: 'communication_projection',
+        finalManifest: Prisma.DbNull,
         errorCode: 'TEACHER_AUTHORITY_FINALIZATION_FAILED',
         errorMessage: message,
         completedAt: null,
