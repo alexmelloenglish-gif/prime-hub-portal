@@ -929,3 +929,29 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - [ ] Revisão visual autenticada do Preview (SSO Vercel) — pendente de acesso do proprietário; não bloqueou o merge por decisão explícita.
 - [ ] Aposentadoria integral do SDK Firebase: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
 - [x] `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write manual, migration ou unfreeze.
+
+
+---
+
+## 2026-12-28 — RECUPERAÇÃO DA POLÍTICA OBRIGATÓRIA DE AGENTES (#235)
+
+- **Conteúdo exclusivo recuperado:** política normativa única em `docs/operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md`; entrada universal `AGENTS.md`; ponteiros para Claude, Gemini, Cursor e GitHub Copilot; `CONTRIBUTING.md`; referência visível no README.
+- **Preservação:** PR #235 original tinha 17 commits e 12 arquivos; branch original preservada em `archive/pr235-pre-main-rebase-2026-12-28`. A recuperação reaplica os arquivos sobre main atual sem sobrescrever o ponto único, o ledger, o índice ou a checklist atualizados desde 26/12.
+- **Branch de recuperação:** `docs/recover-pr235-policy-current-main-2026-12-28`, baseada no HEAD main `00bbd10e412ad43c088464f906092231f5dae1b7`. Inclui as sete entradas/política novas e atualizações seletivas de README, índice, checklist, ponto único e ledger.
+- **Estado:** `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`; não declarar merge ou adoção global até checks do SHA final e read-back pós-merge.
+- **Critério:** conferir que todos os ponteiros direcionam à mesma política normativa, validar conteúdo de AGENTS.md e política integral, executar workflows do SHA exato e atualizar os três registros canônicos após merge.
+
+
+## 2026-12-28 — RECUPERAÇÃO EXECUTADA / PRIORIDADE DAS 17 PRs
+
+- PR #243 integrada à main: REC-03 workflows recuperados; merge commit `0627e60e14bf9d5b2a985847fd1b815bc71c8869`.
+- PR #233 integrada à main: leitura atual do ADR-004/freeze; merge commit `86fcc9f0729de7d1dbe2e9705bb5233beee22b5d`.
+- PR #232 integrada à main: preservação da fonte Drive até prova durável; merge commit `8bd010082d40b40e73621dde8ecda9c9300dc3b0`.
+- PR #231 integrada à main: neutralidade da apresentação da jornada / recuperação PR #42; merge commit `1665ce6e61e67c451e56af7cc9e81007cad90c24`.
+- PR #235 permanece em recuperação; a branch original divergiu da main e apresentou conflito. Seu conteúdo foi reaplicado sobre o HEAD atual sem descartar as quatro integrações acima.
+- Das 17 PRs, 4 integradas (#243, #233, #232, #231); 13 ainda precisam de recuperação e decisão explícita. Rebase, inspeção ou CI verde isoladamente não contam como resolução.
+- Próxima prioridade: conteúdo exclusivo de #223 e #221; em seguida dependências PR42 (#227/#229), sem abrir novas frentes de produto.
+- A frente do outro agente sobre processamento manual e gatilho automático permanece separada; não editar os mesmos fluxos em paralelo.
+- `PIPELINE_AUTOMATION_FROZEN=true` permanece ativo. Nenhuma escrita em dados de produção, migração, replay ou alteração de autoridade foi autorizada.
+
+- PR #221 integrada à main como recuperação documental histórica: 18 artefatos de reconciliação/PR42 preservados; merge commit `2c60f304240cc4ccbcce6bbc348c1e8e9fff6a06`. Documentos históricos foram adicionados sem substituir ponto de retorno, handoff ou ledger atuais.
