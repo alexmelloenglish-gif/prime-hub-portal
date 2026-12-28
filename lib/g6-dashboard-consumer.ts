@@ -69,6 +69,11 @@ export type G6DashboardConsumerProjection = {
   consumerProjectionHash: string
 }
 
+export type G6DashboardConsumerChoice = {
+  studentId: string
+  relationType: 'LEARNER_SELF' | 'AUTHORIZED_ACCESS' | 'OTHER_AUTHORIZED'
+}
+
 export type G6DashboardConsumerResult =
   | {
       status: 'VERIFIED'
@@ -79,6 +84,7 @@ export type G6DashboardConsumerResult =
       status: 'ABSENT' | 'NOT_OBSERVABLE'
       accountLearnerResolution: LearnerAccountResolution
       reason: string
+      choices?: G6DashboardConsumerChoice[]
     }
 
 function asObject(value: unknown): JsonObject | null {
@@ -153,11 +159,13 @@ function buildPresentationPayload(value: unknown): G6PresentationPayload {
 function unresolved(
   accountLearnerResolution: LearnerAccountResolution,
   reason: string,
+  choices?: G6DashboardConsumerChoice[],
 ): G6DashboardConsumerResult {
   return {
     status: accountLearnerResolution.status === 'ABSENT' ? 'ABSENT' : 'NOT_OBSERVABLE',
     accountLearnerResolution,
     reason,
+    ...(choices?.length ? { choices } : {}),
   }
 }
 
@@ -194,6 +202,37 @@ export async function resolveG6DashboardConsumer(
     requestedStudentId,
   })
   if (accountLearnerResolution.status !== 'AUTHORIZED') {
+    if (
+      accountLearnerResolution.status === 'NOT_OBSERVABLE' &&
+      accountLearnerResolution.reason === 'AMBIGUOUS_RELATION'
+    ) {
+      try {
+        const prisma = getPrismaClient()
+        const now = new Date()
+        const choices = await prisma.accountLearnerRelation.findMany({
+          where: {
+            userId: account.accountId,
+            status: 'ACTIVE',
+            AND: [
+              { OR: [{ validFrom: null }, { validFrom: { lte: now } }] },
+              { OR: [{ validUntil: null }, { validUntil: { gte: now } }] },
+            ],
+          },
+          orderBy: [{ authorizedAt: 'desc' }, { studentId: 'asc' }],
+          select: { studentId: true, relationType: true },
+        })
+        return unresolved(
+          accountLearnerResolution,
+          accountLearnerResolution.reason,
+          choices.map((choice) => ({
+            studentId: choice.studentId,
+            relationType: choice.relationType as G6DashboardConsumerChoice['relationType'],
+          })),
+        )
+      } catch {
+        return unresolved(accountLearnerResolution, accountLearnerResolution.reason)
+      }
+    }
     return unresolved(accountLearnerResolution, accountLearnerResolution.reason)
   }
 
