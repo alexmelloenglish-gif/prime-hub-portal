@@ -230,3 +230,44 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 - #230: nova candidata baseada na main atual acc5799..., 15 ahead/0 behind. A remoção Firebase do runtime é reaplicada sem trazer o histórico inteiro de #197; a dependência e o script de manutenção são preservados. No read-back, Coordination SUCCESS; Student Dashboard e Golden em andamento. CI exato incompleto e Preview não verificado.
 - #221 branch documental: diverged 175 ahead/175 behind de main; não integrar sem rebase/port revisável. A contagem 181 branches/33 sem PR é o último inventário completo anterior e não foi renovada nesta rodada.
 - Nenhuma escrita em main, Production, Neon ou dados de learners; nenhum merge/deploy/migration/retry/ingestion/Teacher Authority; PIPELINE_AUTOMATION_FROZEN=true. Fase 0 e Fase 1 permanecem abertas.
+
+
+## 2026-12-28 — PR #42 current-main recovery status
+
+> This appendix supersedes the older execution-state statements in Sections 6–8 below. The historical analysis and source hashes remain preserved; only current disposition and implementation status are refreshed.
+
+### PR #223 and PR #227 are now merged
+
+- **#223** merged 2026-12-28 17:05:59 UTC. PR head eae66c7d687fab5246627a730d5f6e5343561f6f; merge commit 26a7e0cc595273c499a9a1715d924f62688ceda4. The six historical PR #42 documents now reside in docs/architecture/provenance/pr-42-2026-09-20/ on current main. They are no longer only on the #223 branch.
+- **#227** merged 2026-12-28 17:09:41 UTC. PR head a7806d3adf1471969112580550b5af8d877f036f; merge commit 652f96ae39066b12813c0813f9ec5f1e9f8b99f9. The data-driven young-learner journey correction is now in main. The old hardcoded learner/family presentation is not to be restored.
+- Original PR #42 remains CLOSED / UNMERGED. Its entire September branch is not a release candidate and must not be merged wholesale.
+
+### Learner JSON preservation
+
+- data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json and data/students/louise-d-silva-nogueira.firestore.json remain protected current-main records.
+- Do not copy the September snapshots over current records, do not reprocess learner data, and do not promote Louise from B1 toward B2 based on the historical PR.
+- Any future changes must be explicit, teacher-authorized and independently read back; this appendix makes no learner-data change.
+
+### Current implementation truth — contract is not runtime
+
+- The 21 December Unified Lesson & Portfolio Contract is the current semantic authority, but it does not itself prove the runtime bank exists.
+- **Portfolio = Lesson Archive + Cumulative Learning Memory** remains a requirement. The current G6 consumer is a single-record consumer of the latest VERIFIED G5 projection; it is not the cumulative Portfolio memory bank and does not satisfy longitudinal accumulation across canonical lesson records.
+- The Family Journey/Awareness contract explicitly states that a persisted awareness event store, authenticated view tracking, notification integration, teacher follow-up queue and independent-executor portability test are not asserted as implemented. The AVAILABLE/DELIVERED/VIEWED/ACKNOWLEDGED lifecycle remains unproven in runtime.
+- The #110 Golden witness now proves synthetic idempotent replay, Teacher Authority role/scope, concurrent finalizer exclusion, stale/legacy lease reclaim, post-publication communication recovery and a single published Class Report. It does not prove the full PR #42 Portfolio/Awareness contract or real Production execution.
+
+### Golden Witness acceptance criteria — refreshed disposition
+
+- **Synthetic evidence now present:** criterion 1 (same-run replay without duplicate rows) and criterion 7 (resume communication projection after post-publication failure using the same approved decision). Evidence is #110 head 9568d98188836502db3e4562f49d70fa6f553a88, Golden artifact #18079012441; Production remains untouched.
+- **Partially covered:** criterion 13 (G6 account-to-learner consumer path for a single learner relation, not independent Teacher/Learner/Family portability across all projections); criterion 15 (communication recovery/idempotency is tested, but full proof that all communication/awareness side effects cannot mutate canonical pedagogical state remains open).
+- **Still requires deterministic executable proof:** criterion 4 (rejected interpretation removes dependent proposals), 5 (corrected report creates version and refreshes derived projections), 6 (late-arriving old lesson preserves chronology), 8 (stale proposal reconciliation), 10 (planned activity is not promoted to completed without evidence), 14 (published-but-unseen remains unacknowledged with persisted awareness lifecycle).
+- Criteria 2, 3, 9, 11 and 12 remain semantic constraints; historical comparison or documentation is not a current runtime witness.
+
+### Remaining PR #42 recovery work — not discarded, not counted in the original 17
+
+1. Implement and test the append-only, versioned, idempotent Portfolio memory bank over confirmed lesson archive records; distinguish it from the G6 latest-G5 vertical slice.
+2. Add deterministic witnesses for chronology, corrections, stale proposal reconciliation and rejection propagation.
+3. Implement and prove persisted Awareness lifecycle events (view/acknowledgement) without allowing communication to mutate canonical learner state.
+4. Revalidate Next verification transport and audience-specific badge language without restoring the obsolete dashboard snapshot.
+5. Preserve the two current learner JSONs and their teacher-approved authority boundaries.
+
+No new PR is created by this appendix. The historical PR #42 remains a source of requirements and provenance; remaining implementation must be recovered selectively from current main after the current four-PR queue is stabilized.
