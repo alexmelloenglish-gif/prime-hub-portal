@@ -401,7 +401,15 @@ const runBeforeApproval = await prisma.pipelineRun.findUnique({
 assert.ok(runBeforeApproval)
 assert.equal(runBeforeApproval.executionMode, 'shared_learning_machine')
 assert.equal(runBeforeApproval.resumePoint, 'awaiting_teacher_authority')
+assert.equal(runBeforeApproval.authorityStatus, 'non_authoritative')
+assert.equal(runBeforeApproval.completedAt, null)
 assert.equal(runBeforeApproval.reviewTasks.length, 0, 'Shared runner must not expose a duplicate ReviewTask authority surface')
+const classReportsBeforeApproval = await prisma.classReportProjection.findMany({
+  where: { pipelineRunId: first.pipelineRunId },
+})
+assert.equal(classReportsBeforeApproval.length, 1)
+assert.equal(classReportsBeforeApproval[0].documentStatus, 'draft')
+assert.equal(classReportsBeforeApproval[0].implementationStatus, 'not_proven')
 
 const authorityTaskBeforeApproval = await prisma.validationTask.findUnique({
   where: { id: first.validationTaskId },
