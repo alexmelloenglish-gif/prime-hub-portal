@@ -913,7 +913,7 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
 
   const finalizationLease = createTeacherAuthorityFinalizationLease()
   const observedManifestFilter = run.finalManifest === null
-    ? Prisma.DbNull
+    ? { equals: Prisma.DbNull }
     : { equals: run.finalManifest as Prisma.InputJsonValue }
   const claim = await prisma.pipelineRun.updateMany({
     where: {
