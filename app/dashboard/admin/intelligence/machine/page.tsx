@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ArrowLeft, ExternalLink, PlayCircle, RefreshCcw } from 'lucide-react'
 import { listDriveTranscriptSourceQueue } from '@/lib/drive-reconciliation'
 import { processDriveTranscriptSource } from './actions'
-import { PIPELINE_AUTOMATION_FROZEN } from '@/lib/pipeline-freeze'
 
 function formatDate(value: string | null) {
   if (!value) return 'Date unavailable'
@@ -51,12 +50,10 @@ export default async function LearningMachineInboxPage({
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600">Learning Machine inbox</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#0a235c]">Real transcript sources waiting for PRIME</h1>
         <p className="mt-3 max-w-4xl text-sm leading-7 text-[#526783]">
-          Manual means manual trigger only. PRIME reads the canonical Drive source, verifies the transcript/learner identity, and sends it through the same shared Learning Machine used by automation.
+          Select a canonical Drive source and run it manually through PRIME. Manual and automatic triggers use the same source-to-Machine processing contract; only the trigger origin differs.
         </p>
-        <div className={PIPELINE_AUTOMATION_FROZEN ? 'mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950' : 'mt-4 rounded-2xl border border-slate-200 bg-[#f8fbff] p-4 text-sm leading-6 text-[#60718d]'}>
-          {PIPELINE_AUTOMATION_FROZEN
-            ? 'Processing is paused by the PRIME operational freeze. Sources remain visible for inspection; no ordinary manual or automatic run can be started.'
-            : 'Automatic ingestion remains a separate trigger into the same Machine. Teacher Authority is still required wherever the Machine reaches an authority boundary.'}
+        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+          Automatic Drive ingestion remains frozen. Administrator-initiated manual processing is available here and does not activate webhook, cron, or automatic ingest triggers. Teacher Authority remains a human decision.
         </div>
       </header>
 
@@ -110,7 +107,7 @@ export default async function LearningMachineInboxPage({
                         </a>
                       ) : null}
 
-                      {source.state === 'not_ingested' && !PIPELINE_AUTOMATION_FROZEN ? (
+                      {source.state === 'not_ingested' ? (
                         <form action={processDriveTranscriptSource}>
                           <input type="hidden" name="sourceFileId" value={source.sourceFileId} />
                           <button
