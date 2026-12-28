@@ -32,7 +32,7 @@ function providerOrder(): ProviderId[] {
 function providerEndpoint(provider: ProviderId): { url: string; init: RequestInit } | null {
   if (provider === 'gemini') {
     const apiKey = process.env.GOOGLE_AI_STUDIO_API_KEY
-    const model = process.env.PRIME_GEMINI_MODEL || process.env.PRIME_PIPELINE_MODEL
+    const model = process.env.PRIME_GEMINI_MODEL || process.env.PRIME_PIPELINE_MODEL || 'gemini-3.7-flash'
     if (!apiKey || !model) return null
     return {
       url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}`,
@@ -87,7 +87,10 @@ async function checkProvider(
 
   const startedAt = Date.now()
   try {
-    const response = await fetchImpl(endpoint.url, endpoint.init)
+    const response = await fetchImpl(endpoint.url, {
+      ...endpoint.init,
+      signal: AbortSignal.timeout(5_000),
+    })
     const latencyMs = Date.now() - startedAt
 
     return {
@@ -103,7 +106,7 @@ async function checkProvider(
       provider,
       status: 'unhealthy',
       latencyMs: Date.now() - startedAt,
-      errorCode: error instanceof Error ? error.message : 'provider_health_error',
+      errorCode: error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'network_error',
       checkedAt,
     }
   }
@@ -120,16 +123,16 @@ export async function checkProviderHealth(input?: {
 
   const healthyCount = providers.filter((item) => item.status === 'healthy').length
   const configuredCount = providers.filter((item) => item.status !== 'not_configured').length
-  const notConfiguredCount = providers.length - configuredCount
+  const unhealthyCount = configuredCount - healthyCount
 
   const overallStatus: ProviderHealthReport['overallStatus'] =
-    providers.length === 0 || configuredCount === 0
+    configuredCount === 0
       ? 'not_configured'
-      : healthyCount === 0
-        ? 'unhealthy'
-        : healthyCount < configuredCount || notConfiguredCount > 0
-          ? 'degraded'
-          : 'healthy'
+      : unhealthyCount === 0
+        ? 'healthy'
+        : healthyCount === 0
+          ? 'unhealthy'
+          : 'degraded'
 
   return { checkedAt, overallStatus, providers }
 }
