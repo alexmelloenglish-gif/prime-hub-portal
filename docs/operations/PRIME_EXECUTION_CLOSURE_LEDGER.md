@@ -1200,3 +1200,12 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Branches órfãs:** listagem paginada retornou mais de 200 branches; o inventário ainda não foi concluído e nenhuma branch foi excluída. Prosseguir paginação, mapear branches a PRs abertas/fechadas/merged e identificar commits exclusivos não alcançados pela main.
 - **Próxima ação obrigatória:** recuperar e reconciliar os 17 PRs nominalmente, um por vez, com diff integral, commits exclusivos, sobreposição, CI do SHA exato e decisão `INTEGRAR` ou `NÃO INTEGRAR` com justificativa. Priorizar #243, #235, #233, #232 e #231; preservar conteúdo recuperável e proveniência. Sem nova PR de feature enquanto houver estoque de recuperação não reconciliado.
 - **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; sem Production/Neon writes, migrations, learner-data writes, triggers, retries, ingestão ou unfreeze.
+
+
+## 2026-12-28 — PR #235 / POLÍTICA NORMATIVA DE AGENTES RECUPERADA SOBRE MAIN ATUAL
+
+- **Origem:** PR #235 (`docs/governance`) continha 17 commits / 12 arquivos; base `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`, 101 commits atrás da main atual na comparação. A branch original foi preservada em `archive/pr235-pre-main-rebase-2026-12-28`.
+- **Conteúdo recuperado:** política normativa única `docs/operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md`, AGENTS.md, CLAUDE.md, GEMINI.md, `.github/copilot-instructions.md`, `.cursor/rules/prime-agent-execution.mdc`, CONTRIBUTING.md e link no README.
+- **Reaplicação seletiva:** branch `docs/recover-pr235-policy-current-main-2026-12-28` parte de `main@00bbd10e412ad43c088464f906092231f5dae1b7`. README, Documentation Index, checklist, ponto único e ledger foram atualizados preservando as mudanças mais recentes da main; os sete arquivos novos foram copiados por blob SHA da PR original.
+- **Estado:** `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`; ainda não merged. A política não é efetiva na main até o merge e read-back.
+- **Próxima ação:** verificar todos os entrypoints e a política integral, validar checks no SHA final e integrar pela PR #235 existente após gates. Sem Production/Neon writes, migration, learner-data write ou unfreeze.
