@@ -101,6 +101,9 @@ jobs:
       - name: Execute student isolation witness (disposable PostgreSQL only)
         run: npm run student-isolation:witness
 
+      - name: Execute G6 account-to-learner authorization witness (disposable PostgreSQL only)
+        run: npm run g6:account-learner:witness
+
       - name: Upload persisted witness evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

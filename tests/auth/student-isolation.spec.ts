@@ -18,13 +18,14 @@ let guardian: { id: string; email: string | null; role: string }
 let fixtureUserIds: string[] = []
 
 before(async () => {
-  ;[admin, studentA, studentB, guardian] = await Promise.all([
-    prisma.user.create({ data: { name: 'Synthetic Admin', email: `admin-${suffix}@invalid.test`, role: 'admin' } }),
-    prisma.user.create({ data: { name: 'Synthetic Student A', email: `student-a-${suffix}@invalid.test`, role: 'student' } }),
-    prisma.user.create({ data: { name: 'Synthetic Student B', email: `student-b-${suffix}@invalid.test`, role: 'student' } }),
-    prisma.user.create({ data: { name: 'Synthetic Guardian', email: `guardian-${suffix}@invalid.test`, role: 'guardian' } }),
-  ])
-  fixtureUserIds = [admin.id, studentA.id, studentB.id, guardian.id]
+  admin = await prisma.user.create({ data: { name: 'Synthetic Admin', email: `admin-${suffix}@invalid.test`, role: 'admin' } })
+  fixtureUserIds.push(admin.id)
+  studentA = await prisma.user.create({ data: { name: 'Synthetic Student A', email: `student-a-${suffix}@invalid.test`, role: 'student' } })
+  fixtureUserIds.push(studentA.id)
+  studentB = await prisma.user.create({ data: { name: 'Synthetic Student B', email: `student-b-${suffix}@invalid.test`, role: 'student' } })
+  fixtureUserIds.push(studentB.id)
+  guardian = await prisma.user.create({ data: { name: 'Synthetic Guardian', email: `guardian-${suffix}@invalid.test`, role: 'guardian' } })
+  fixtureUserIds.push(guardian.id)
   const authorizedAt = new Date(Date.now() - 1_000)
   await prisma.accountLearnerRelation.createMany({
     data: [
