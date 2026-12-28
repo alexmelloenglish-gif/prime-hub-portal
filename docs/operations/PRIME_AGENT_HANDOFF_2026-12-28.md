@@ -154,3 +154,15 @@ Este bloco registra apenas alterações confirmadas por estado remoto do GitHub,
 - Fila das 17: nove PRs integradas antes deste addendum mais #178 = 10/17 integradas; #170 = 1/17 DO NOT INTEGRATE; permanecem 6/17 abertas: #228, #169, #111, #110, #109 e #108. (A #256 é uma PR documental auxiliar e não pertence à fila das 17.)
 - #169 e #108 têm branches ativas seletivamente sincronizadas e branches originais preservadas. #109–#111 ainda não têm archive confirmado neste read-back.
 - Nenhuma operação de Production/Neon/Firestore, migração, escrita de learner, trigger, retry, ingestão ou alteração de PIPELINE_AUTOMATION_FROZEN é autorizada ou declarada por este addendum.
+
+## Recuperação seletiva #108 / #169 — read-back 2026-12-28
+
+- Main verificado: `e1293eb3ab8ae85fe259e955d67ac105876d60c7`.
+- PR #108: branch ativa `chore/issue-58-prime-engine-closure`, HEAD `5f6247a30f5bf7e39a70f659849cce58fb6ca461`, 1 commit ahead / 0 behind, 6 arquivos (241 adições / 13 remoções). HEAD original `06bd1f39ff0b7e9213c93af4e87452b6d81ac8e4` preservado em `archive/pr108-pre-current-main-recovery-2026-12-28`.
+- PR #108 CI exato: 5/5 checks SUCCESS (Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness, Vercel Preview Comments, validação Dependabot). Isso não equivale a deploy: Vercel falhou a implantação Preview por limite `api-deployments-free-per-day` (>100 deploys/24h). PR permanece OPEN / DRAFT / UNMERGED, sem review formal.
+- PR #169: branch ativa `arch/remove-firebase-admin-v2`, HEAD `da7564849cb3360663ef6c503fecbd3508dde52b`, 1 commit ahead / 0 behind, 1 arquivo (10 adições / 10 remoções). HEAD original `090f8e514d50060b9755dec4f490491fdd68e127` preservado em `archive/pr169-pre-selective-recovery-2026-12-28`.
+- PR #169 CI exato: 5/5 checks SUCCESS. Último comentário Vercel disponível neste read-back ainda mostrava Building; deploy/Preview servido não confirmado. PR permanece OPEN / UNMERGED, sem review formal.
+- Decisão corrente: #169 permanece candidata a INTEGRATE seletivo após confirmação do Preview e review; #108 permanece em validação, sem decisão de merge, pois gates de aceitação operacional continuam NOT VERIFIED.
+- As descrições das duas PRs foram atualizadas para refletir HEAD, escopo seletivo, checks e limites reais de deployment. Nenhuma PR foi mesclada.
+- Fila original das 17: 10/17 INTEGRATE já integradas (#178 elevou o total), 1/17 DO NOT INTEGRATE (#170), 6/17 ainda abertas (#228, #169, #111, #110, #109, #108). PR #256 é documentação auxiliar e não entra nessa contagem.
+- Nenhuma ação em Production/Neon/Firestore, migration, learner write, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi executada.
