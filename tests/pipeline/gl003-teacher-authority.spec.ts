@@ -24,7 +24,8 @@ test('synthetic GL-003 fixture retains source and provider provenance', () => {
 test('synthetic Teacher Authority is an explicit persisted decision bound to a reviewer and payload hash', () => {
   assert.match(witness, /authorityTaskBeforeApproval\.type, 'canonical_learning_record_authority'/)
   assert.match(witness, /authorityTaskBeforeApproval\.status, 'pending'/)
-  assert.match(witness, /status: 'approved'/)
+  assert.match(witness, /decision: 'approved'/)
+  assert.match(witness, /assert\.equal\(authorityTask\.status, 'approved'\)/)
   assert.match(witness, /decision: 'approved'/)
   assert.match(witness, /reviewerId: teacher\.id/)
   assert.match(witness, /authorityTask\.decision, 'approved'/)
