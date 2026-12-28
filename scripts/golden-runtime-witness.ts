@@ -464,7 +464,7 @@ let forcedCommunicationFailure: Error | null = null
 try {
   await finalizeSharedLearningMachineAfterTeacherAuthority({
     validationTaskId: authorityTask.id,
-    beforeCommunicationProjection: async () => {
+    afterCommunicationProjection: async () => {
       throw new Error('Synthetic forced communication-projection failure')
     },
   })
@@ -481,8 +481,8 @@ assert.equal(failedFinalizationRun.resumePoint, 'communication_projection')
 assert.equal(failedFinalizationRun.errorCode, 'TEACHER_AUTHORITY_FINALIZATION_FAILED')
 assert.equal(
   await prisma.classReportProjection.count({ where: { pipelineRunId: first.pipelineRunId } }),
-  0,
-  'A failure before communication publication must not create a Class Report',
+  1,
+  'The forced post-publication failure must preserve the already-published Class Report for idempotent recovery',
 )
 
 // Retry the same approved human decision after G5 is already VERIFIED. The
