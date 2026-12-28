@@ -2,6 +2,9 @@ name: Golden Runtime Witness
 
 on:
   pull_request:
+  push:
+    branches:
+      - feat/manual-learning-machine-dashboard-button
   workflow_dispatch:
 
 permissions:
