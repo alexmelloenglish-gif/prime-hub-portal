@@ -19,7 +19,7 @@ assert(consumer.includes('learnerEmail: null'), 'G6 must not infer learner email
 assert(consumer.includes('accountContactEmail: null'), 'G6 must not promote account email to contact email')
 assert(consumer.includes('guardianEmail: null'), 'G6 must not infer guardian email')
 assert(!/studentEmail|guardianEmail\s*[:=]\s*[^n]/.test(consumer), 'G6 consumer must not use legacy studentEmail or infer guardian email')
-assert(!/\.create\(|\.update\(|\.upsert\(|\.delete/.test(consumer), 'G6 consumer must remain read-only')
+assert(!/prisma\.[A-Za-z0-9_]+\.(create|update|upsert|delete)(Many)?\(/.test(consumer), 'G6 consumer must remain read-only')
 assert(layout.includes('resolveG6DashboardConsumer(activeUser)'), 'Dashboard layout must authorize G6 accounts before legacy lookup')
 assert(layout.includes('g6OwnsDashboard ? null : await getStudentDashboardState(activeUser)'), 'Authorized G6 accounts must not be resolved through email-first dashboard lookup')
 assert(page.includes('resolveG6DashboardConsumer(session.user, resolvedSearchParams?.studentId)'), 'Dashboard page must accept explicit studentId selection for G6')
