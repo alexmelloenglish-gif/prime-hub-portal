@@ -107,7 +107,7 @@ export default async function LearningMachineInboxPage({
                         </a>
                       ) : null}
 
-                      {source.state === 'not_ingested' ? (
+                      {source.state === 'not_ingested' || source.state === 'failed' ? (
                         <form action={processDriveTranscriptSource}>
                           <input type="hidden" name="sourceFileId" value={source.sourceFileId} />
                           <button
@@ -115,7 +115,7 @@ export default async function LearningMachineInboxPage({
                             className="inline-flex items-center gap-1.5 rounded-xl bg-[#263c86] px-3 py-2 text-xs font-bold text-white hover:bg-[#1f3272]"
                           >
                             <PlayCircle className="h-4 w-4" aria-hidden="true" />
-                            Process
+                            {source.state === 'failed' ? 'Retry' : 'Process'}
                           </button>
                         </form>
                       ) : source.latestRunId ? (
