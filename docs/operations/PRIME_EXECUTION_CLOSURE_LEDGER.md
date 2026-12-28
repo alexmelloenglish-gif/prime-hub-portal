@@ -1219,3 +1219,13 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Separate automation lane:** manual processing and automatic-run trigger remain with the other agent. This recovery lane does not edit those paths and must not block unfreezing the automation work once its owner-defined gates are met.
 - **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data mutations, triggers, retries, ingestion or unfreeze were performed.
 - **Counting rule:** only merged plus read-back counts. A rebase, green CI or documentation branch is not closure.
+
+## 2026-12-28 — CORREÇÃO DE ATRIBUIÇÃO: COPILOT E AGENTE DA AUTOMAÇÃO
+
+- **Não atribuir a automação manual/automatic-run ao usuário nem a GitHub Copilot:** a identidade e titularidade do agente que está tratando essa frente não foram confirmadas. O usuário informou expressamente que esse agente não é dele.
+- **GitHub Copilot:** .github/copilot-instructions.md é apenas um arquivo de instruções para quando Copilot é utilizado no repositório. Sua existência não prova que Copilot esteja ativo, executando tarefas ou seja o agente da automação.
+- **Evidência revisada no GitHub:** os commits recentes de feat/manual-learning-machine-dashboard-button (ffca0c6, 8d7b801, d686a85) aparecem na API com author/committer alexmelloenglish-gif. Esse metadado identifica a conta usada para assinar os commits, mas não identifica com segurança qual ferramenta ou operador executou o trabalho. Portanto, não prova autoria do usuário nem autoria do Copilot.
+- **Agente de revisão observado:** a review disponível na PR #227 foi publicada por chatgpt-codex-connector[bot], que é um ator distinto de copilot[bot]. Essa review não estabelece que esse bot seja o agente responsável pela automação manual.
+- **Resultado da identificação:** AGENT_IDENTITY=UNCONFIRMED; AGENT_OWNERSHIP=NOT_USER_OWNED (conforme declaração expressa do usuário); GITHUB_COPILOT_INVOLVEMENT=NOT_ESTABLISHED.
+- Não usar “o agente do usuário”, “nosso Copilot” ou “Copilot está executando” nos handoffs sem prova específica. Referir-se a ele como **agente externo de identidade técnica não confirmada**, até que os metadados do executor/integração identifiquem o ator.
+- A frente de automação manual e do gatilho automatic-run continua independente da fila de recuperação das PRs; não editar seu código em paralelo sem identificar a branch/PR e confirmar a coordenação necessária.
