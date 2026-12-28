@@ -1334,3 +1334,66 @@ A PR #109 foi reaberta após a identificação de três ativos de teste/witness 
 - Os três últimos arquivos ainda não foram portados nem equivalência integral provada. Não encerrar #109 nem descartar a branch até isso ocorrer.
 - **Fila corrigida:** 10/17 INTEGRATE já integradas; 1/17 DO NOT INTEGRATE fechada (#170); 6/17 ainda abertas (#228, #169, #111, #110, #109, #108). Total 17.
 - Próxima ação: recuperar seletivamente os três conjuntos de assertions/witness para a implementação reconciliada de #110/#111 sobre main atual; executar CI no HEAD resultante e só então reclassificar #109. Nenhuma ação Production/Neon/Firestore, migration, learner write, retry, trigger, ingestão, deployment ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi executada.
+
+
+## Estudo técnico completo — reconciliação #109 / #110 / #111 — 2026-12-28
+
+### Estado real do main versus os três ramos históricos
+
+Main de referência: `e1293eb3ab8ae85fe259e955d67ac105876d60c7`. A comparação GitHub mostra #109 (25 commits à frente / 502 atrás), #110 (38 à frente / 502 atrás) e #111 (29 à frente / 502 atrás), com merge-base histórico `c7b63aad7f16b506d5856791dd2a83ce840ece46`. Merge integral de qualquer um é inadequado.
+
+Main já contém versões próprias de `lib/learner-account-resolution.ts`, `lib/learning-machine/canonical-continuation.ts`, `lib/meet-attendance-collector.ts`, `lib/pipeline-freeze.ts`, `app/api/admin/pipeline/retry/route.ts`, `scripts/golden-runtime-witness.ts` e `scripts/pipeline-retry-state-witness.ts`. Esses caminhos devem ser reconciliados por diff funcional, não copiados por cima.
+
+Ativos novos de #110 ainda ausentes do main no read-back: `lib/teacher-authority-decision.ts`, `lib/dashboard-access-boundary.ts`, `app/api/admin/meet-healthcheck/route.ts`, `scripts/dashboard-access-boundary-self-test.mjs` e `scripts/g6-account-learner-authorization-witness.ts`, além de modificações nos arquivos existentes. Ativos novos de #111 ausentes: workflow `prime-engine-dependencies.yml`, `scripts/audit-prime-engine.mjs` e as suítes em `tests/auth`, `tests/integration` e `tests/pipeline`. Os cinco caminhos exclusivos de #109 continuam ausentes: workflow e script de audit antigos, self-test e witness de provider, witness de isolamento.
+
+### Evidência recuperada e lida — #109
+
+Artifacts do workflow 42167415975 foram baixados e seus JSONs foram lidos/parsing com sucesso:
+- Golden Runtime Witness PASS.
+- Pipeline Retry State Witness PASS: retry legado FAILED → attempt 2; shared retry concorrente preserva a mesma PipelineRun e uma única claim; COMPLETED/PROCESSING são duplicados; Transcript órfão preserva identidade.
+- Provider Fallback Witness PASS: Gemini 503 → OpenAI mock 200; esgotamento de provider produz `all_providers_failed`; nenhuma chamada externa.
+- Student Isolation Witness PASS em seis cenários: self learner; bloqueio cross-learner; responsável autorizado; responsável com vínculo revogado bloqueado; professor explicitamente autorizado; seleção obrigatória quando professor possui múltiplos learners. Sessões e identidades eram sintéticas; não houve OAuth real ou Production.
+
+Esses seis cenários de isolamento são cobertura útil que não pode desaparecer. A #111 cobre self, cross-learner, responsável autorizado/negado e ausência de relação, mas não reproduz o caso de vínculo revogado nem a ambiguidade de professor. A #109 também preserva verificações estáticas que faltam na #111: persistência de `ModelGenerationFailed`/`MODEL_PROVIDER_FAILED` e detalhe das tentativas; Meet read-only scope `meetings.space.readonly`; códigos de escopo/organizador ausente; falha fail-closed do collector. Esses asserts devem ser transportados/adaptados, não manter um segundo workflow duplicado sem necessidade.
+
+### Evidência recuperada e lida — #110
+
+Artifacts do workflow 42167503609 confirmam execução sintética completa: serviço `shared_teacher_authority_decision_service`, role persistida verificada, reviewer estudante rejeitado, evento de decisão durável, G2/G3/G4/G5 verificados, Class Report publicado, Portfolio/Learning Intelligence projections VERIFIED, PipelineRun `completed`, manifesto final presente e replay idempotente sem aumentar contagens. Limite explícito: `authenticatedTeacherSession=false`; a fixture não prova sessão Google de professor em browser nem requests HTTP autenticadas.
+
+Defeitos/gates encontrados:
+1. A rota de retry da #110 não verifica `PIPELINE_AUTOMATION_FROZEN`; a rota de main verifica. Recuperar o classificador 400/401/403/404/409/502/500 sem remover nem enfraquecer o freeze guard do main.
+2. O artefato `g6-account-learner-authorization-witness.json` da #110 foi baixado do run 42167503609 e falha `JSON.parse`: o script grava `JSON.stringify(...) + '\\n'`, acrescentando os dois caracteres literais `\\n` depois do objeto. O workflow passou porque executou o script, mas não fez parse/read-back do arquivo G6. Corrigir para newline real e adicionar validação explícita do artefato.
+3. Três review threads Codex continuam não resolvidas no HEAD #110: (a) G5 VERIFIED seguido de falha de publicação deixa o run em `failed/communication_projection`, mas a UI esconde o formulário G5 e não expõe botão de retry da finalização; (b) `Stored shared-run identity no longer matches the preserved transcript` não corresponde aos substrings do classificador e cai em 500, não 409; (c) JSON G6 inválido, confirmado pelo artifact. A função de finalização suporta o estado failed/resumePoint, mas o caminho de recuperação não está apresentado na UI quando G5 já é VERIFIED.
+4. A pré-checagem G2–G5 usa `Promise.all` de três leituras antes do bloco try/catch da finalização. Uma rejeição de leitura propaga erro antes da claim e da captura de falha. São leituras, portanto não representam escrita parcial; porém, combinadas com a ausência de ação de retry quando G5 já está VERIFIED, podem deixar o operador sem caminho de retomada visível.
+5. `checkMeetAttendanceProviderHealth` consulta `/conferenceRecords?pageSize=1` no Google Meet. Obtém token pelo `getMeetAccessToken`, que pode renovar token salvo e atualizar o registro de conta se expirado. Não altera presença/learner, mas o GET de saúde não é estritamente sem efeito: pode renovar credencial OAuth. A rota nova exige sessão admin e retorna 503 em falha; ainda falta teste específico da rota/limite temporal da chamada.
+6. A #110 teve 4/4 checks SUCCESS, inclusive Dependency Security Audit. Esse status demonstra que o relatório foi gerado; não demonstra zero advisory nem correção das vulnerabilidades.
+
+### Evidência recuperada e lida — #111
+
+No HEAD `1d331ea9...`, Golden Runtime Witness, Student Dashboard Contract e Coordination Runtime Witness passaram; a suíte `test:prime-engine` foi executada dentro do workflow. O artifact mostra Golden Runtime Witness e Pipeline Retry State Witness PASS. O artefato G6 dedicado da #110 não é criado por #111.
+
+As suítes novas são úteis, mas seus limites são:
+- `tests/auth/student-isolation.spec.ts`: banco descartável + fixtures sintéticas; testes de resolver e asserts textuais sobre guards do dashboard/audio/vocabulary/retry/machine; não executa browser/login Google nem endpoints HTTP autenticados. A montagem usa `Promise.all` para criar quatro usuários e só preenche `fixtureUserIds` depois que todos resolvem. Se uma criação falhar, as outras não são canceladas; a limpeza pode não conhecer os IDs parcialmente criados. O banco é descartável no CI, então o risco é higiene/flakiness do teste, não vazamento para Production. Trocar por criação rastreável/limpeza incremental ou `Promise.allSettled`.
+- `tests/integration/providers-health.spec.ts`: mocka `globalThis.fetch`, testa Gemini→OpenAI e falha dos quatro providers, restaura env/fetch em `finally`, e faz asserts textuais de auth/status para Gemini e cron Meet. Não é healthcheck real Google nem prova o novo endpoint admin Meet da #110.
+- `tests/pipeline/retry-legacy.spec.ts` e `retry-shared.spec.ts`: contratos/regex de implementação somados ao runtime witness de PostgreSQL descartável. Não substituem o witness comportamental; devem ser mantidos juntos.
+- `gl003-teacher-authority.spec.ts`: parte dos asserts é baseada em regex sobre witness/continuation; não prova sessão Google autenticada. O runtime finalizador da #110 deve ser incluído no witness executável combinado.
+- A auditoria exata de produção no commit #111 terminou com npm exit 1 e artifact de relatório gerado: 27 advisories (3 critical, 13 high, 10 moderate, 1 low). Não houve atualização de dependências nesse ramo.
+
+### Auditoria de dependências: distinção entre baseline histórico e main atual
+
+O relatório 27/3/13/10/1 é do lockfile antigo no baseline `c7b63aad...`, não uma medição do main de 28/12. Main atual apresenta versões diferentes para algumas dependências afetadas no relatório histórico: Next 15.5.29; next-auth 4.24.15; @vercel/oidc 4.0.8; sharp 0.35.5; postcss 8.5.23; firebase-admin 14.7.0. Isso indica que houve evolução do lockfile, mas **não** substitui `npm audit` no main atual. Não afirmar que os 27 permanecem no main nem que foram todos corrigidos sem auditoria nova no SHA atual.
+
+### Decisão de recuperação integrada
+
+- #110: **INTEGRATE seletivamente**, como fonte de implementação Teacher Authority / finalização / health route / retry contract / dashboard boundary, preservando o freeze guard e incorporando as correções de revisão antes da aceitação.
+- #111: **INTEGRATE seletivamente** como suite de regressão, especificações e gate de dependências, adaptada ao código realmente recuperado de #110 e atual main.
+- #109: **DO NOT INTEGRATE como PR inteira**, mas recuperar obrigatoriamente o conteúdo exclusivo: revogação/ambiguidade nos seis casos de G6, asserts de segurança Meet/provider e evidência de fallback. Workflow/script de audit duplicado deve ser consolidado em um único gate, não copiado em paralelo.
+- Não houve merge, write em Neon/Firestore/Production, retry de learner, execução de healthcheck real, migration, token refresh real ou alteração do freeze nesta auditoria.
+
+### Tentativas de execução interrompidas / promises
+
+Uma busca do conector que tentou ler dezenas de arquivos em paralelo foi interrompida pelo limite interno de chamadas por execução; nenhum write foi realizado nessa chamada. A leitura foi retomada em lotes menores e os arquivos/artifacts acima foram recuperados. Não encontrei nos workflows #109–#111 um log de Promise abortada como falha de CI. As questões de Promise confirmadas no código são o `Promise.all` de criação de fixtures em #111 e o `Promise.all` de pré-leituras G2–G5 em #110, com os limites descritos acima.
+
+### Fila original das 17 após a reconciliação de #109
+
+10 integradas; 2 decisões DO NOT INTEGRATE como PR inteira (#170 e #109); 5 abertas (#228, #169, #111, #110, #108). #110/#111 seguem abertas e são o próximo pacote de recuperação seletiva; PR #256 é documentação auxiliar, fora das 17.
