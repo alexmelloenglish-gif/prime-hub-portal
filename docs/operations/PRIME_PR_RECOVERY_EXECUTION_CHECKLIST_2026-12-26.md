@@ -940,3 +940,30 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - **Separate automation lane:** manual processing and automatic-run trigger remain with the other agent. This recovery lane does not edit those paths and must not block unfreezing the automation work once its owner-defined gates are met.
 - **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data mutations, triggers, retries, ingestion or unfreeze were performed.
 - **Counting rule:** only merged plus read-back counts. A rebase, green CI or documentation branch is not closure.
+
+---
+
+## 2026-12-28 — LIVE RECOVERY STATE / FULL ACTION TRACE
+
+- [x] #243 MERGED — 0627e60e14bf9d5b2a985847fd1b815bc71c8869.
+- [x] #235 MERGED — db12b716aa1da7641a869b529e954761c4111484; política normativa e AGENTS/Copilot pointers confirmados em main.
+- [x] #233 MERGED — 86fcc9f0729de7d1dbe2e9705bb5233beee22b5d.
+- [x] #232 MERGED — 8bd010082d40b40e73621dde8ecda9c9300dc3b0.
+- [x] #231 MERGED — 1665ce6e61e67c451e56af7cc9e5d1f2f7759114a244.
+- [x] #229 MERGED — 34bb5c4837462365c59746b89107c984a851ba1d; original/intermediate heads arquivados; compare 1/0; CI 4/4 no SHA exato.
+- [x] #227 MERGED — 652f96ae39066b12813c0813f9ec5f1e9f8b99f9; CI 4/4 no SHA exato.
+- [x] #223 MERGED — 26a7e0cc595273c499a9a1715d924f62688ceda4.
+- [x] #221 MERGED — 2c60f304240cc4ccbcce6bbc348c1e8e9fff6a06.
+- [x] #170 DECISION: DO NOT INTEGRATE; CLOSED/UNMERGED. Archive archive/pr170-superseded-by-current-dashboard-state-2026-12-28 preserves f2aae0ba323085199f4d0c0af9b988a96aabbb4e. GitHub close event actor is account alexmelloenglish-gif; this session did not issue the close action.
+- [ ] #228 OPEN/DRAFT; depends on #169 disposition.
+- [ ] #178 OPEN; mixed-state / published-report provenance successor.
+- [ ] #169 OPEN; Firebase Admin runtime removal to reconcile with #178.
+- [ ] #111 OPEN; Issue #58 family.
+- [ ] #110 OPEN; Issue #58 family.
+- [ ] #109 OPEN; Issue #58 family.
+- [ ] #108 OPEN/DRAFT; Issue #58 family; operational acceptance remains blocked.
+- **Total:** 9/17 merged; 1/17 final DO NOT INTEGRATE; 7/17 open.
+- **Clarification:** #17 was merged on 2026-09-12 (841a190edf4a1a6d35c2564c06ffc3100ebbe2a2), not closed as superseded on 28/12.
+- **Audit trail:** full operation trace appended to current return point and Closure Ledger: API/event reads, patch inspection, archive refs, branch/tree replication, exact-SHA CI and post-merge branch correction.
+- **Agent identity:** .github/copilot-instructions.md é texto de instrução apenas. A identidade do agente manual/automatic-run não está confirmada; metadado de commit não identifica executor ou ferramenta.
+- PIPELINE_AUTOMATION_FROZEN=true; sem Production/Neon/Firestore write, migration, learner-data change, trigger, retry, ingestion ou unfreeze.

@@ -3,7 +3,7 @@
 
 ### Estado confirmado
 - Repositório: `alexmelloenglish-gif/prime-hub-portal`.
-- HEAD `main`: `7c72df8759902bd053dce9766e0f4284d91e2b77`.
+- HEAD `main`: `db12b716aa1da7641a869b529e954761c4111484` (live GitHub read-back).
 - PR #254 merged via squash. Os três workflows obrigatórios passaram no SHA exato `b79c35f794bc43ea42d7633bb12586b63f13b146`.
 - REC-00B (ruleset 30600903) segue ativo. Exige PR + 1 aprovação; a PR #254 não tinha aprovação registrada. O GitHub aceitou o merge pela capacidade de bypass sempre habilitada para RepositoryRole/admin, autorizada explicitamente pelo proprietário. Nenhuma alteração ao ruleset.
 - Dependabot agenda updates rotineiros mensalmente, limite npm 3 e Actions 2. Cinco PRs problemáticas (#245, #248, #249, #251, #252) foram fechadas como DEFERRED; branches preservadas. #244, #246, #247, #250 e #253 continuam abertas.
@@ -68,3 +68,67 @@ Não usar categorias vagas como “parcialmente analisada”. Uma PR só sai da 
 - **Separate automation lane:** manual processing and automatic-run trigger remain with the other agent. This recovery lane does not edit those paths and must not block unfreezing the automation work once its owner-defined gates are met.
 - **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data mutations, triggers, retries, ingestion or unfreeze were performed.
 - **Counting rule:** only merged plus read-back counts. A rebase, green CI or documentation branch is not closure.
+
+## LIVE OVERRIDE — 2026-12-28 / main db12b716aa1da7641a869b529e954761c4111484
+
+- Fila original das 17: 9 MERGED (#243, #235, #233, #232, #231, #229, #227, #223, #221); 1 DO NOT INTEGRATE / CLOSED-UNMERGED (#170); 7 OPEN (#228, #178, #169, #111, #110, #109, #108).
+- PR #235 MERGED em db12b716; PR #170 CLOSED/UNMERGED por disposição superseded; PR #17 é histórico e foi MERGED em 12/09/2026.
+- Lane manual/automatic-run é independente e de identidade técnica não confirmada; não afirmar que é Copilot ou do proprietário. Não tocar nessa lane em paralelo.
+- Próxima ação: resolver #178/#169 com recuperação seletiva e, depois, a família #108–#111. #228 depende de #169.
+
+
+## 2026-12-28 — EXECUTION TRACE / CORREÇÃO LIVE DE PRs E OPERAÇÕES
+
+**Snapshot GitHub:** main = db12b716aa1da7641a869b529e954761c4111484. Contagem da fila original de 17 PRs: 9 MERGED / 1 DO NOT INTEGRATE (CLOSED/UNMERGED) / 7 OPEN. Inspeção ou rebase não contam como integração.
+
+### Disposição live da fila original
+
+| PR | Estado live | Evidência / destino |
+|---:|---|---|
+| #243 | MERGED | 0627e60e14bf9d5b2a985847fd1b815bc71c8869 — REC-03 / Actions #200–#204. |
+| #235 | MERGED | db12b716aa1da7641a869b529e954761c4111484 — política normativa, AGENTS.md, ponteiros Copilot/Claude/Gemini/Cursor e CONTRIBUTING. |
+| #233 | MERGED | 86fcc9f0729de7d1dbe2e9705bb5233beee22b5d — read-back ADR-004/freeze. |
+| #232 | MERGED | 8bd010082d40b40e73621dde8ecda9c9300dc3b0 — preservação da fonte Drive até prova durável. |
+| #231 | MERGED | 1665ce6e61e67c451e56af7cc9e5d1f2f7759114a244 — neutralidade da apresentação da jornada / PR #42. |
+| #229 | MERGED | 34bb5c4837462365c59746b89107c984a851ba1d — guard fail-closed para banco descartável nos runtime witnesses. |
+| #227 | MERGED | 652f96ae39066b12813c0813f9ec5f1e9f8b99f9 — rota da jornada vinculada a sessão autenticada e studentId canônico. |
+| #223 | MERGED | 26a7e0cc595273c499a9a1715d924f62688ceda4 — recuperação de guardrails pedagógicos / Portfolio vNext. |
+| #221 | MERGED | 2c60f304240cc4ccbcce6bbc348c1e8e9fff6a06 — reconciliação documental das PRs. |
+| #170 | CLOSED / UNMERGED — DO NOT INTEGRATE | Disposição explícita: trabalho útil de disponibilidade histórica já representado em main; estados/proveniência mais completos seguem em #178; remoção dos scripts operacionais Firestore/GCloud é rejeitada. Branch original preservada em archive/pr170-superseded-by-current-dashboard-state-2026-12-28 no SHA f2aae0ba323085199f4d0c0af9b988a96aabbb4e. |
+| #228 | OPEN / DRAFT | Aguardar decisão #169; documentação de auditoria não deve ser integrada isoladamente sem atualizar base/proveniência. |
+| #178 | OPEN | Sucessora funcional da separação Neon-current / mixed / historical e vínculo sourceRunId → relatório publicado. |
+| #169 | OPEN | Remoção do Firebase Admin runtime; sobreposição com #170/#178 precisa ser reconciliada seletivamente. |
+| #111 | OPEN | Parte da família Issue #58; dependência/retry e runtime witness. |
+| #110 | OPEN | Parte da família Issue #58; checklist operacional, não substitui gates reais. |
+| #109 | OPEN | Parte da família Issue #58; witnesses e ledger. |
+| #108 | OPEN / DRAFT | Fechamento Issue #58; itens operacionais ainda bloqueados, sem autorização implícita de Production. |
+
+### Auditoria específica de #170 — ação observada e trilha de auditoria
+
+- Estado live, eventos, comentários, reviews, branch e patch por arquivo foram consultados. O patch tinha 22 arquivos.
+- O diff foi inspecionado nos pontos de maior risco: remoção do Firebase runtime/auth-check; lib/student-data-status.ts; components/dashboard/data-availability-notice.tsx; mudanças em lib/admin-dashboard.ts e lib/student-data.ts; e exclusão dos scripts scripts/upsert-student-firestore.mjs e scripts/upsert-students-gcloud.mjs.
+- Read-back de main confirmou que o módulo de status e o aviso de disponibilidade já existem. A #178 acrescenta a distinção mixed e exige prova por relatório publicado antes de tratar uma projeção como atual. A #169 é a sucessora para a remoção do runtime Firebase.
+- A exclusão dos dois scripts de manutenção não é incorporada: são caminhos operacionais preservados. O head histórico foi preservado no archive acima.
+- GitHub timeline registra evento closed em 2026-12-28 17:18:31Z, actor alexmelloenglish-gif; o comentário de disposição também está publicado por essa conta. Isso identifica a conta registrada pelo GitHub, não prova quem operou a ferramenta ou credencial. Esta sessão não executou chamada de fechamento da #170.
+
+### Distinção #17 versus #170
+
+- PR #17 (chore security: harden legacy automation surface) está MERGED desde 2026-09-12 02:00:26Z, merge commit 841a190edf4a1a6d35c2564c06ffc3100ebbe2a2. Não foi fechada como superseded nesta execução e não integra a fila das 17 PRs atuais.
+- PR #170 é a que foi fechada em 28/12 sem merge, com disposição DO NOT INTEGRATE (superseded) descrita acima.
+
+### Trilha de execução que precisa permanecer visível
+
+1. Read-back de APIs: estado de PRs, SHA de branches, merge commits, reviews, eventos e comentários foram consultados para #17, #170, #235, #229, #227, #243, #233, #232, #231, #221, #223, #178, #169, #228 e #108–#111. A referência live de main foi confirmada em db12b716.
+2. PR #229: head original 6f7ba2c6f553c3a9ceba991a964b34db8af981c3 arquivado em archive/pr229-pre-main-rebase-2026-12-28; head intermediário 59765301148e9d146d146eeb7dca5ee27ea46c96 arquivado em archive/pr229-pre-pr227-merge-sync-2026-12-28. Sete arquivos foram reaplicados seletivamente sobre main após o merge #227; compare confirmou 1 commit ahead / 0 behind. Checks exatos no SHA 9da926d5186de94f151ae5118bee9063c789a7ca: Golden Runtime Witness, Coordination Runtime Witness, Dependency Audit Report e Student Dashboard Contract — 4/4 SUCCESS. Merge executado com expected-head SHA e resultado 34bb5c4837462365c59746b89107c984a851ba1d.
+3. PR #227: checks exatos — Dependency Audit Report, Coordination Runtime Witness, Student Dashboard Contract e Golden Runtime Witness — 4/4 SUCCESS; merge executado no head a7806d3adf1471969112580550b5af8d877f036f, resultado 652f96ae39066b12813c0813f9ec5f1e9f8b99f9.
+4. PR #235: branch docs/agent-execution-preservation-policy-2026-12-26 foi reconstruída em cima da main corrente por replicação seletiva de blobs/árvore, preservando arquivos normativos e atualizando handoff, return point, ledger, checklist e índice. GitHub registrou force-pushes dos heads e0f75d1cb562a9fd391def1507979eb2596cb4e6, d333df87352dd6dc5f3f9a3b445427f4b0cee252, a7ccab597374697de0a70d52bf2065e2109945fd, 2652d58ab162e971bb30b0b7839cd48007766357, b631a13fcf66350657588a4d5cad8041105da5d8 e d3ad3380c6287137da2843b9ad38cd7bbc219aa7. PR #235 foi mergeada às 17:17:12Z, merge commit db12b716. O evento/merge é atribuído pelo GitHub à conta alexmelloenglish-gif; esta sessão não chamou a operação de merge da #235.
+5. Correção pós-merge da #235: esta sessão avançou a branch antiga até 9c4f8e98223160b97059bcc9855c608301910708 para registrar atribuição correta do agente e do histórico. Esse commit ocorreu depois do merge da PR #235 e não está em main. Não o contar como integrado. A atualização documental corrente está sendo reaplicada em branch nova a partir de main@db12b716, para passar por PR/review sem bypass.
+6. PR #170: fechamento e decisão foram observados no evento/comentário acima; o archive foi conferido pelo ref remoto. Não houve merge. Não atribuir a ação ao Copilot sem prova: o ator do evento é a conta GitHub alexmelloenglish-gif.
+7. Política dos agentes / Copilot: AGENTS.md, .github/copilot-instructions.md e PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md agora estão em main via merge da #235. .github/copilot-instructions.md é arquivo de instruções para quando Copilot é usado; não comprova que Copilot esteja executando a lane manual/automatic-run.
+8. Lane manual / automatic-run: o branch feat/manual-learning-machine-dashboard-button tinha head observado d686a85555ab8238098c3615d89cb124d2ad7841, com commits ffca0c6174a207fc01c0e7ee41da0d49b6a45398, 8d7b801cbe12deb5cb26e25a5174b0233a7331f9 e d686a85555ab8238098c3615d89cb124d2ad7841 registrados pela API sob author/committer alexmelloenglish-gif. Metadado de commit não identifica qual agente/ferramenta realizou a operação. Identidade técnica do agente = UNCONFIRMED; titularidade = NOT_USER_OWNED, conforme declaração do proprietário; participação do GitHub Copilot = NOT_ESTABLISHED. Esta lane não foi modificada pela reconciliação das PRs.
+
+### Próxima execução e limites
+
+- Fila ainda aberta: #228, #178, #169, #111, #110, #109 e #108. Próxima unidade: concluir a reconciliação funcional #178/#169 e registrar o destino de cada arquivo exclusivo; depois fechar a família Issue #58 (#108–#111) com decisão por PR. #228 depende da disposição de #169.
+- Não abrir features novas. Não editar a lane manual/automatic-run em paralelo.
+- PIPELINE_AUTOMATION_FROZEN=true permanece. Não houve Production/Neon/Firestore write, migration, learner-data write, trigger, retry, ingestion ou unfreeze nesta reconciliação.
