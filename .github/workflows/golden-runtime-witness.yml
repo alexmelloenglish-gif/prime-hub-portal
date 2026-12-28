@@ -54,9 +54,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Execute PRIME Engine regression suite
-        run: npm run test:prime-engine
-
       - name: Validate runtime witness database guard
         run: npm run runtime-witness:db-guard:self-test
 
@@ -85,6 +82,9 @@ jobs:
 
       - name: Generate Prisma client
         run: npx prisma generate
+
+      - name: Execute PRIME Engine regression suite (disposable PostgreSQL schema is ready)
+        run: npm run test:prime-engine
 
       - name: Execute Golden runtime witness
         run: npx --yes tsx@4.20.6 ./scripts/golden-runtime-witness.ts
