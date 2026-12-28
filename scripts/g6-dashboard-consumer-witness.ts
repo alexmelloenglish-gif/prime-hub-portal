@@ -239,6 +239,7 @@ async function main() {
     const ambiguous = await resolveG6DashboardConsumer(sessionUser)
     assert.equal(ambiguous.status, 'NOT_OBSERVABLE')
     assert.equal(ambiguous.reason, 'AMBIGUOUS_RELATION')
+    assert.equal(ambiguous.choices?.length, 2)
 
     const evidence = {
       verdict: 'G6 DASHBOARD CONSUMER WITNESS PASS',
