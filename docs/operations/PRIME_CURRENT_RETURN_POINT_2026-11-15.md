@@ -2810,3 +2810,18 @@ Original 17-PR queue remains **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #2
 - #169: head `da7564849cb3360663ef6c503fecbd3508dde52b`, GitHub checks 5/5 SUCCESS, Vercel FAILURE, no Preview/alias/served SHA or maintainer review.
 
 #109 and #228 remain CLOSED / UNMERGED / DO NOT INTEGRATE with original refs preserved. Original 17-PR queue: **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #256 remains auxiliary.
+
+
+## 2026-12-28 — PR #42 current-main recovery status
+
+### PR #42 — explicit remaining work, separate from the original 17-PR queue
+
+- PR #223 merged (head eae66c7d687fab5246627a730d5f6e5343561f6f, merge 26a7e0cc595273c499a9a1715d924f62688ceda4): six historical provenance documents are now on main.
+- PR #227 merged (head a7806d3adf1471969112580550b5af8d877f036f, merge 652f96ae39066b12813c0813f9ec5f1e9f8b99f9): data-driven young-learner journey correction is in main.
+- PR #42 itself remains closed without merge; never restore its old UI/runtime snapshot or two learner JSONs wholesale.
+- **Unresolved requirement:** Portfolio = Lesson Archive + Cumulative Learning Memory. G6 currently consumes the latest VERIFIED G5 projection; this is not the cumulative Portfolio bank.
+- **Unresolved requirement:** persisted Family Awareness lifecycle (VIEWED/ACKNOWLEDGED), independent of canonical learner state.
+- #110 synthetic Golden witness now covers idempotent replay, same-approved-decision communication recovery, concurrent finalizer exclusion and stale/legacy lease reclaim. It does not close all 15 PR #42 Golden criteria.
+- Remaining deterministic witnesses: rejected-interpretation propagation; correction/version/derived projection; late-arriving lesson chronology; stale proposal reconciliation; planned-vs-completed activity; independent Teacher/Learner/Family projections; persisted awareness lifecycle; communication/canonical-state isolation; Next verification transport and audience badge language.
+- Preserve current Eduarda and Louise JSON records; no reprocessing, replacement or status promotion.
+- PR #42 recovery is a separate requirement track, not part of the original 17-PR count. Do not create a new PR while the four original PRs remain unresolved.
