@@ -547,6 +547,30 @@ const finalizationReplay = await finalizeSharedLearningMachineAfterTeacherAuthor
 assert.equal(finalizationReplay.status, 'completed')
 assert.equal(finalizationReplay.duplicate, true)
 
+// Backward-compatibility recovery: older code could leave a run finalizing
+// without a lease marker. Simulate that durable legacy row after the new
+// lease path has completed, then prove the 35-minute stale cutoff reclaims it.
+const legacyStaleUpdatedAt = new Date(Date.now() - 36 * 60 * 1000)
+await prisma.$executeRaw`
+  UPDATE "pipeline_runs"
+  SET "status" = 'finalizing',
+      "currentStage" = 'communication_projection',
+      "resumePoint" = 'communication_projection',
+      "finalManifest" = NULL,
+      "updatedAt" = ${legacyStaleUpdatedAt}
+  WHERE "id" = ${first.pipelineRunId}
+`
+const legacyStaleFinalization = await finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+})
+assert.equal(legacyStaleFinalization.status, 'completed')
+assert.equal(legacyStaleFinalization.duplicate, false)
+const legacyStaleFinalizationReplay = await finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+})
+assert.equal(legacyStaleFinalizationReplay.status, 'completed')
+assert.equal(legacyStaleFinalizationReplay.duplicate, true)
+
 const run = await prisma.pipelineRun.findUnique({
   where: { id: first.pipelineRunId },
   include: { reviewTasks: true, transcript: true },
@@ -822,6 +846,8 @@ const evidence = {
   },
   communicationRecovery: {
     staleLeaseReclaimed,
+    legacyStaleLeaseReclaimed: legacyStaleFinalization.status === 'completed' && !legacyStaleFinalization.duplicate,
+    legacyStaleLeaseReplayDuplicate: legacyStaleFinalizationReplay.duplicate,
     forcedPostPublicationFailure: Boolean(forcedCommunicationFailure),
     concurrentFinalizerReturnedDuplicate: concurrentFinalization.duplicate,
     concurrentFinalizerObservedStatus: concurrentFinalization.status,
