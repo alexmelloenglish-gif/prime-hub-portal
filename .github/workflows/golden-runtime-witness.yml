@@ -92,6 +92,12 @@ jobs:
       - name: Execute pipeline retry-state witness
         run: npx --yes tsx@4.20.6 ./scripts/pipeline-retry-state-witness.ts
 
+      - name: Execute provider fallback witness (synthetic fetch only)
+        run: npm run providers-health:witness
+
+      - name: Execute student isolation witness (disposable PostgreSQL only)
+        run: npm run student-isolation:witness
+
       - name: Upload persisted witness evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
