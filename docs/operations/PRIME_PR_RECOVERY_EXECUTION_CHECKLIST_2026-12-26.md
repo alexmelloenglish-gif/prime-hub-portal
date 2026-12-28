@@ -929,3 +929,14 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - [ ] Revisão visual autenticada do Preview (SSO Vercel) — pendente de acesso do proprietário; não bloqueou o merge por decisão explícita.
 - [ ] Aposentadoria integral do SDK Firebase: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
 - [x] `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write manual, migration ou unfreeze.
+
+
+---
+
+## 2026-12-28 — RECUPERAÇÃO DA POLÍTICA OBRIGATÓRIA DE AGENTES (#235)
+
+- **Conteúdo exclusivo recuperado:** política normativa única em `docs/operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md`; entrada universal `AGENTS.md`; ponteiros para Claude, Gemini, Cursor e GitHub Copilot; `CONTRIBUTING.md`; referência visível no README.
+- **Preservação:** PR #235 original tinha 17 commits e 12 arquivos; branch original preservada em `archive/pr235-pre-main-rebase-2026-12-28`. A recuperação reaplica os arquivos sobre main atual sem sobrescrever o ponto único, o ledger, o índice ou a checklist atualizados desde 26/12.
+- **Branch de recuperação:** `docs/recover-pr235-policy-current-main-2026-12-28`, baseada no HEAD main `00bbd10e412ad43c088464f906092231f5dae1b7`. Inclui as sete entradas/política novas e atualizações seletivas de README, índice, checklist, ponto único e ledger.
+- **Estado:** `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`; não declarar merge ou adoção global até checks do SHA final e read-back pós-merge.
+- **Critério:** conferir que todos os ponteiros direcionam à mesma política normativa, validar conteúdo de AGENTS.md e política integral, executar workflows do SHA exato e atualizar os três registros canônicos após merge.
