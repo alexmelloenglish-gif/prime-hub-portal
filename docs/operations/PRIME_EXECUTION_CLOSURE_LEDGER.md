@@ -1200,3 +1200,11 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Branches órfãs:** listagem paginada retornou mais de 200 branches; o inventário ainda não foi concluído e nenhuma branch foi excluída. Prosseguir paginação, mapear branches a PRs abertas/fechadas/merged e identificar commits exclusivos não alcançados pela main.
 - **Próxima ação obrigatória:** recuperar e reconciliar os 17 PRs nominalmente, um por vez, com diff integral, commits exclusivos, sobreposição, CI do SHA exato e decisão `INTEGRAR` ou `NÃO INTEGRAR` com justificativa. Priorizar #243, #235, #233, #232 e #231; preservar conteúdo recuperável e proveniência. Sem nova PR de feature enquanto houver estoque de recuperação não reconciliado.
 - **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; sem Production/Neon writes, migrations, learner-data writes, triggers, retries, ingestão ou unfreeze.
+
+
+## 2026-12-28 — PR #233 / ADR-004 FREEZE READ-BACK RECONCILIADO
+
+- **Current main read-back:** `00bbd10e412ad43c088464f906092231f5dae1b7`. Admin manual route returns HTTP 503 before parsing body/sourceFileId or acquiring Drive when `PIPELINE_AUTOMATION_FROZEN=true`; webhook acknowledges authenticated Pub/Sub with 204 while frozen; Drive cron and ingest return 503; `vercel.json` schedules Meet Attendance only; freeze constant remains true.
+- **Correction:** PR #233's useful delta corrects three outdated manual-route statements in ADR-004 and adds a precise read-back of the current route behavior. No operational action was executed.
+- **Preservation/rebase:** original head `c544adb4535b300b882e38c718fd5112bb0c42cc` preserved in `archive/pr233-pre-main-rebase-2026-12-28`; selective current-main recovery branch `docs/recover-pr233-freeze-readback-current-main-2026-12-28`.
+- **State:** `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`; merge not yet performed. Issue #112 Gates A/B/C remain BLOCKED / NOT STARTED. No Drive source accessed, trigger, Production/Neon write, migration, retry, ingestion or unfreeze.

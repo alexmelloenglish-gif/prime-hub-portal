@@ -51,3 +51,9 @@ Não usar categorias vagas como “parcialmente analisada”. Uma PR só sai da 
 - O handoff histórico `PRIME_AGENT_HANDOFF_2026-11-05.md` não deve ser tratado como estado vigente.
 
 **Próxima ação imediata: abrir o diff integral da PR #243 e executar sua recuperação/decisão; não iniciar nova auditoria geral.**
+
+
+### 2026-12-28 — PR #233 ADR-004 freeze read-back
+- Confirmed current main SHA `00bbd10e412ad43c088464f906092231f5dae1b7`: manual Admin route returns 503 before body/sourceFileId/Drive acquisition while frozen; webhook 204, Drive cron 503, ingest 503; `vercel.json` schedules Meet Attendance only; freeze literal true.
+- PR #233's documentation delta was selectively reapplied over current main in `docs/recover-pr233-freeze-readback-current-main-2026-12-28`; original branch preserved as `archive/pr233-pre-main-rebase-2026-12-28`.
+- State `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`. No source access or trigger; Issue #112 Gates A/B/C remain BLOCKED / NOT STARTED.
