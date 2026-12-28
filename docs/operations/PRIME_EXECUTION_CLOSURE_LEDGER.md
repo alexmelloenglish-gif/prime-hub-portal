@@ -1179,3 +1179,13 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Estado:** `MERGED` (FB-01). Merge commit `2814c9eb959ff440be0240d73af55b7622f5ee35` em 2026-12-27T02:00:38Z; head mergeado `42136364467b2d9b0320d5677a51e712302e0716` sobre a base `88110870abc1acace5168817ef879bc2b649b679`.
 - **Evidência:** gates 3/3 SUCCESS no SHA exato; Preview Vercel deployment `8872812782` status success (SSO-protected); revisão funcional do código (sem Firebase no caminho de leitura, estados current/historical/unavailable, HTTP 410 legado); read-back byte-idêntico dos 9 arquivos na `main`; workflows de push no merge commit SUCCESS.
 - **Próxima ação:** nenhuma nesta lane. Aposentadoria integral do SDK Firebase segue separada; Actions #200–#204 seguem trilha própria. Sem Production/Neon write manual ou unfreeze.
+
+
+## 2026-12-28 — DEPENDABOT GOVERNANCE / EXECUTION SUPERVISOR #2
+
+- **IDENTIFIED / IMPLEMENTED ON BRANCH:** the prior Dependabot config scheduled weekly npm and GitHub Actions version updates with limits 10 and 5. The 28/12 read-back found 10 open Dependabot PRs (#244–#253) among 27 total open PRs (17 non-Dependabot + 10 Dependabot, per session count).
+- **Proposed control:** npm version updates monthly, cap 3; GitHub Actions version updates monthly, cap 2; npm patch/minor grouped; majors remain separate. Security updates remain event-driven and grouped; GitHub documents that open-pull-requests-limit does not constrain security update PRs.
+- **Compatibility findings:** current package.json declares Node 22, Next 15.5.29, React 18.3.1, Tailwind 3.4, Recharts 2, ESLint 8 and Prisma CLI 5.22.0. Do not merge major jumps from the Dependabot batch without dedicated migration plans and exact-SHA CI. Prisma 5 → 8 is not a routine version bump.
+- **PR handling:** no Dependabot PR was merged or closed by this task. Keep security fixes distinct from routine version updates. Review #244–#253 one by one and retain a recovery path for every closed proposal.
+- **Governance boundary:** main branch ruleset REC-00B requires PR + approval; no admin bypass assumed. PIPELINE_AUTOMATION_FROZEN=true remains unchanged. No Production/Neon writes, migrations, learner-data writes, triggers, retries, ingestion, or unfreeze.
+- **Proof state:** IMPLEMENTED_ON_BRANCH; awaiting PR creation, exact-SHA workflow read-back, required approval, merge, and canonical read-back. Do not call this effective on main until merged.

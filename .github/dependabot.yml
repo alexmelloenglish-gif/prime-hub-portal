@@ -1,13 +1,15 @@
 version: 2
+
 updates:
+  # Routine npm version updates. Security updates remain event-driven.
   - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "09:00"
       timezone: America/Sao_Paulo
-    open-pull-requests-limit: 10
+    # This cap applies to version updates, not security update PRs.
+    open-pull-requests-limit: 3
     groups:
       npm-patch-and-minor:
         applies-to: version-updates
@@ -21,13 +23,14 @@ updates:
     labels:
       - dependencies
       - security
+
+  # Routine GitHub Actions updates are monthly and capped separately.
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "09:30"
       timezone: America/Sao_Paulo
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     labels:
       - dependencies

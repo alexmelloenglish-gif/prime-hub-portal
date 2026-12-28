@@ -1,5 +1,14 @@
 # PRIME Digital Hub — ponto único de retomada
 
+## 2026-12-28 — DEPENDABOT GOVERNANCE / EXECUTION SUPERVISOR #2
+
+- **Diagnóstico confirmado:** o arquivo .github/dependabot.yml anterior executava version updates semanalmente e permitia até 10 npm + 5 GitHub Actions PRs abertas. Na consulta de 28/12/2026, havia 10 PRs abertas do Dependabot (#244–#253), elevando o total geral de PRs abertas de 17 para 27 conforme a contagem comunicada na sessão.
+- **Mudança proposta nesta branch:** version updates npm e GitHub Actions passam a ser mensais; limites passam a 3 npm e 2 Actions; patch/minor npm continuam agrupadas; major updates permanecem individuais e limitadas pelo teto de version updates. Security updates permanecem explicitamente agrupadas e event-driven; a documentação do GitHub confirma que o limite configurado para version updates não se aplica às security PRs.
+- **Compatibilidade:** não autorizar atualização automática/merge de majors. Prisma 5.22.0 → 8.0.1 é uma migração coordenada, não uma atualização de rotina. React 18, Next 15, Tailwind 3, Recharts 2, ESLint 8 e Lucide 0 também exigem trilhas de migração e testes separados. Preservar as PRs abertas até classificar seus checks/diffs; nenhuma PR foi fechada ou mergeada nesta mudança.
+- **Governança:** PR obrigatória e aprovação da ruleset REC-00B mantidas. Não usar bypass administrativo implícito. PIPELINE_AUTOMATION_FROZEN=true permanece intacto; sem Production/Neon write, migration, learner-data write, trigger, retry, ingestão ou unfreeze.
+- **Próxima ação:** validar o arquivo de configuração, verificar workflows no SHA exato da PR de governança, obter a aprovação exigida pela proteção da main e então fazer read-back na main. Depois, revisar as PRs #244–#253 individualmente e encerrar apenas as que forem comprovadamente incompatíveis/obsoletas, sem perder atualizações de segurança.
+
+
 ## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
 
 - **Main base final da FB-01:** `2814c9eb959ff440be0240d73af55b7622f5ee35` (merge da PR #230 em 26/12/2026, sobre a base sincronizada `88110870abc1acace5168817ef879bc2b649b679`); PR #236 permanece integrada em `938fb17ec2be25fc769d9dcf206670abb4df7f90`. A atualização desta entrega registra o Preview, a revisão funcional e o merge com read-back (ver seção final FB-01 MERGE).
@@ -24,7 +33,7 @@
 Este snapshot prevalece sobre estados históricos mais abaixo neste documento. Os registros antigos de REC-02 que dizem OPEN/DRAFT/UNMERGED são snapshots superados pela confirmação da PR #236 merged; estados antigos da PR #230 anteriores ao head `8bfd71f` também são históricos.
 
 **Documento-base:** 15 de novembro de 2026  
-**Última atualização operacional:** 26 de dezembro de 2026
+**Última atualização operacional:** 28 de dezembro de 2026 (Dependabot governance branch pending merge)
 **Projeto:** `alexmelloenglish-gif/prime-hub-portal`
 **Branch de referência:** `main`
 **HEAD da `main` verificado no início da retomada de 21/12/2026 (baseline de entrada; não é SHA de Production):** `af99e65d29a072fd63a4ce1852c799cf9eec4c86`  
