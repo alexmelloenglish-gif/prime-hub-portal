@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : ''
     const notFound = /not found/i.test(message)
-    const conflict = /latest pipeline run changed|does not match the preserved pipeline transcript|only the latest failed pipeline run|normalized identity|teacher authority/i.test(message)
+    const conflict = /latest pipeline run changed|does not match the preserved pipeline transcript|only the latest failed pipeline run|normalized identity|shared-run identity no longer matches the preserved transcript|teacher authority/i.test(message)
     const providerFailure = /provider|gemini|model generation/i.test(message)
     const status = notFound ? 404 : conflict ? 409 : providerFailure ? 502 : 500
     const code = notFound

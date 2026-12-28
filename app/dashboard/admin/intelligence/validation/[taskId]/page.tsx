@@ -171,6 +171,7 @@ async function executeG5RuntimeProof(formData: FormData) {
 
   const result = await runG5RuntimeProof(taskId)
   let completion: Awaited<ReturnType<typeof finalizeSharedLearningMachineAfterTeacherAuthority>> | null = null
+  let completionFailed = false
   if (result.projectionStatus === 'VERIFIED') {
     const prisma = getPrismaClient()
     const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
@@ -182,7 +183,11 @@ async function executeG5RuntimeProof(formData: FormData) {
       && task.reviewerId
       && task.reviewedAt
     ) {
-      completion = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: task.id })
+      try {
+        completion = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: task.id })
+      } catch {
+        completionFailed = true
+      }
     }
   }
   const params = new URLSearchParams({
@@ -200,10 +205,41 @@ async function executeG5RuntimeProof(formData: FormData) {
     ...(completion?.status === 'completed' ? {
       learningMachineCompleted: 'true',
       pipelineRunId: completion.pipelineRunId,
+      finalization: 'completed',
     } : {}),
+    ...(completionFailed ? { finalization: 'failed' } : {}),
   })
 
   redirect(`/dashboard/admin/intelligence/validation/${taskId}?${params.toString()}`)
+}
+
+
+async function finalizeTeacherAuthority(formData: FormData) {
+  'use server'
+
+  const session = await getServerSession(authOptions)
+  const role = session?.user?.role
+  if (!session?.user || (role !== 'admin' && role !== 'teacher')) return
+
+  const taskId = String(formData.get('taskId') || '').trim()
+  if (!taskId) return
+
+  const prisma = getPrismaClient()
+  const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
+  if (
+    !task
+    || task.type !== 'canonical_learning_record_authority'
+    || task.entityType !== 'PipelineRun'
+    || task.status !== 'approved'
+    || task.decision !== 'approved'
+  ) return
+
+  try {
+    const result = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: task.id })
+    redirect(`/dashboard/admin/intelligence/validation/${taskId}?finalization=${result.status === 'completed' ? 'completed' : 'pending'}`)
+  } catch {
+    redirect(`/dashboard/admin/intelligence/validation/${taskId}?finalization=failed`)
+  }
 }
 
 async function decideValidation(formData: FormData) {
@@ -275,6 +311,9 @@ export default async function ValidationTaskPage({
   const prisma = getPrismaClient()
   const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
   if (!task) notFound()
+  const linkedPipelineRun = task.type === 'canonical_learning_record_authority' && task.entityType === 'PipelineRun'
+    ? await prisma.pipelineRun.findUnique({ where: { id: task.entityId }, select: { status: true } })
+    : null
 
   const existingCanonicalization =
     task.type === 'canonical_learning_record_authority'
@@ -585,6 +624,15 @@ export default async function ValidationTaskPage({
           <div className="text-xs font-semibold uppercase tracking-wide text-cyan-700">G5 durable witness</div>
           <h2 className="mt-1 text-xl font-bold text-slate-950">Canonical Learning Intelligence projection already verified</h2>
           <p className="mt-3 text-sm text-slate-700">Projection <span className="font-mono">{existingG5Projection.projectionId}</span> is VERIFIED for this CLR/version/target identity.</p>
+          {task.type === 'canonical_learning_record_authority' && task.status === 'approved' && linkedPipelineRun?.status !== 'completed' ? (
+            <form action={finalizeTeacherAuthority} className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <input type="hidden" name="taskId" value={task.id} />
+              <p className="text-sm leading-6 text-amber-950">G5 is verified. This action resumes the separate communication-publication boundary, reads the published Class Report back, and only then completes the shared run. It is safe to repeat after a failed publication attempt.</p>
+              <button type="submit" className="mt-3 rounded-xl bg-[#263c86] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1e2f6b]">Publish communication projection / resume finalization</button>
+            </form>
+          ) : null}
+          {proofParams.finalization === 'failed' ? <p className="mt-3 text-sm font-semibold text-rose-700">Communication publication did not complete. The run remains resumable at the communication-projection stage.</p> : null}
+          {proofParams.finalization === 'completed' ? <p className="mt-3 text-sm font-semibold text-emerald-700">Communication publication was read back and the shared run is complete.</p> : null}
         </section>
       ) : null}
 

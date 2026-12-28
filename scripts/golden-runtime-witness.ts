@@ -330,6 +330,8 @@ const [
   { runG3RuntimeProof },
   { runG4RuntimeProof },
   { runG5RuntimeProof },
+  { recordTeacherAuthorityDecision },
+  { finalizeSharedLearningMachineAfterTeacherAuthority },
 ] = await Promise.all([
   import('../lib/learning-machine/shared-runner.ts'),
   import('../lib/prisma.ts'),
@@ -338,6 +340,8 @@ const [
   import('../lib/g3-runtime-proof.ts'),
   import('../lib/g4-runtime-proof.ts'),
   import('../lib/g5-runtime-proof.ts'),
+  import('../lib/teacher-authority-decision.ts'),
+  import('../lib/pipeline/run.ts'),
 ])
 
 const prisma = getPrismaClient()
@@ -412,16 +416,32 @@ assert.ok(authorityTaskBeforeApproval.evidence && typeof authorityTaskBeforeAppr
 assert.ok(authorityTaskBeforeApproval.evidence.authorityPayloadHash)
 
 const reviewedAt = new Date(FIXED_TIME)
-const authorityTask = await prisma.validationTask.update({
-  where: { id: authorityTaskBeforeApproval.id },
-  data: {
-    status: 'approved',
-    decision: 'approved',
-    reviewerId: teacher.id,
-    reviewedAt,
-    reason: 'Golden runtime witness: explicit isolated Teacher Intelligence authority approval.',
+const authorityDecision = await recordTeacherAuthorityDecision({
+  taskId: authorityTaskBeforeApproval.id,
+  reviewerId: teacher.id,
+  decision: 'approved',
+  decidedAt: reviewedAt,
+  reason: 'Golden runtime witness: explicit isolated Teacher Intelligence authority approval.',
+})
+assert.equal(authorityDecision.idempotentReplay, false)
+const authorityReplay = await recordTeacherAuthorityDecision({
+  taskId: authorityTaskBeforeApproval.id,
+  reviewerId: teacher.id,
+  decision: 'approved',
+  decidedAt: reviewedAt,
+  reason: 'Golden runtime witness: explicit isolated Teacher Intelligence authority approval.',
+})
+assert.equal(authorityReplay.idempotentReplay, true)
+const authorityTask = authorityDecision.task
+const authorityEvents = await prisma.pipelineEvent.findMany({
+  where: {
+    pipelineRunId: first.pipelineRunId,
+    eventType: 'TeacherAuthorityDecisionRecorded',
+    aggregateId: authorityTask.id,
   },
 })
+assert.equal(authorityEvents.length, 1)
+assert.equal(authorityEvents[0].payload.authorityPayloadHash, authorityTaskBeforeApproval.evidence.authorityPayloadHash)
 assert.equal(authorityTask.reviewerId, teacher.id)
 assert.equal(authorityTask.status, 'approved')
 assert.equal(authorityTask.decision, 'approved')
@@ -440,14 +460,22 @@ assert.equal(g4.projectionStatus, 'VERIFIED')
 const g5 = await runG5RuntimeProof(authorityTask.id)
 assert.equal(g5.projectionStatus, 'VERIFIED')
 
+const finalization = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: authorityTask.id })
+assert.equal(finalization.status, 'completed')
+assert.equal(finalization.duplicate, false)
+const finalizationReplay = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: authorityTask.id })
+assert.equal(finalizationReplay.status, 'completed')
+assert.equal(finalizationReplay.duplicate, true)
+
 const run = await prisma.pipelineRun.findUnique({
   where: { id: first.pipelineRunId },
   include: { reviewTasks: true, transcript: true },
 })
 assert.ok(run)
-assert.equal(run.status, 'awaiting_teacher_authority')
-assert.equal(run.authorityStatus, 'non_authoritative')
-assert.equal(run.completedAt, null)
+assert.equal(run.status, 'completed')
+assert.equal(run.authorityStatus, 'teacher_authorized')
+assert.ok(run.completedAt)
+assert.ok(run.finalManifest)
 assert.equal(run.reviewTasks.length, 0)
 
 const canonicalRecords = await prisma.canonicalLearningRecord.findMany({
@@ -480,13 +508,13 @@ const classReports = await prisma.classReportProjection.findMany({
   where: { pipelineRunId: run.id },
 })
 assert.equal(classReports.length, 1)
-assert.equal(classReports[0].documentStatus, 'draft')
-assert.equal(classReports[0].implementationStatus, 'not_proven')
+assert.equal(classReports[0].documentStatus, 'published')
+assert.equal(classReports[0].implementationStatus, 'proven')
 
 const publicationEvents = await prisma.pipelineEvent.findMany({
   where: { pipelineRunId: run.id, eventType: 'ClassReportProjectionPublished' },
 })
-assert.equal(publicationEvents.length, 0, 'Canonical authority must not auto-publish the legacy Class Report')
+assert.equal(publicationEvents.length, 1, 'Approved Teacher Authority must publish the Class Report exactly once')
 
 // A wholly synthetic read-model baseline. The runtime witness must never
 // borrow a real learner profile or repository Firestore export.
@@ -687,12 +715,30 @@ const evidence = {
     finalManifestPresent: Boolean(run.finalManifest),
   },
   teacherAuthority: {
-    decisionPath: 'synthetic_direct_disposable_database_fixture',
+    decisionPath: 'record_teacher_authority_decision_service',
     authenticatedTeacherSession: false,
     validationTaskRef: safeRef(authorityTask.id),
+    status: authorityTask.status,
+    decision: authorityTask.decision,
     reviewerRef: safeRef(authorityTask.reviewerId),
     reviewedAt: authorityTask.reviewedAt?.toISOString(),
     approvalHash: authorityTask.evidence.authorityPayloadHash,
+  },
+  traceability: {
+    sourceRef: safeRef(SOURCE_FILE_ID),
+    pipelineRunRef: safeRef(run.id),
+    normalizedRunIdentityRef: safeRef(run.normalizedRunIdentity),
+    providerRequestRef: safeRef(generationProvenance.requestId),
+    promptArtifactRef: safeRef(generationProvenance.artifactId),
+    teacherDecisionTaskRef: safeRef(authorityTask.id),
+    canonicalRecordRef: safeRef(canonical.canonicalRecordId),
+  },
+  completion: {
+    status: finalization.status,
+    duplicateReplay: finalizationReplay.duplicate,
+    finalManifestPresent: Boolean(run.finalManifest),
+    classReportStatus: classReports[0].documentStatus,
+    classReportImplementationStatus: classReports[0].implementationStatus,
   },
   canonical: {
     canonicalRecordRef: safeRef(canonical.canonicalRecordId),
