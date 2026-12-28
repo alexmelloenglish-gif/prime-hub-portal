@@ -1208,3 +1208,14 @@ Issue #112 permanece OPEN (revisada em 27/12/2026, incluindo comentário REC-00B
 - **Correction:** PR #233's useful delta corrects three outdated manual-route statements in ADR-004 and adds a precise read-back of the current route behavior. No operational action was executed.
 - **Preservation/rebase:** original head `c544adb4535b300b882e38c718fd5112bb0c42cc` preserved in `archive/pr233-pre-main-rebase-2026-12-28`; selective current-main recovery branch `docs/recover-pr233-freeze-readback-current-main-2026-12-28`.
 - **State:** `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`; merge not yet performed. Issue #112 Gates A/B/C remain BLOCKED / NOT STARTED. No Drive source accessed, trigger, Production/Neon write, migration, retry, ingestion or unfreeze.
+
+
+## 2026-12-28 — RECOVERY UPDATE AFTER PR #227 / PR #229 REBASE
+
+- **Resolved integrations:** PRs #243, #233, #232, #231, #221, #223 and #227 are merged. PR #227 merge commit `652f96ae39066b12813c0813f9ec5f1e9f8b99f9`; exact-head CI 4/4 SUCCESS. Count: 7/17.
+- **PR #229 recovery:** old head `6f7ba2c6f553c3a9ceba991a964b34db8af981c3` preserved in archive; rebased candidate `9da926d5186de94f151ae5118bee9063c789a7ca` is one commit ahead / zero behind main@652f96a. Seven files add a fail-closed local disposable PostgreSQL guard for runtime witnesses. Exact-head CI pending/absent at read-back; not merged.
+- **PR #235:** remains open; policy, AGENTS.md and Copilot pointer are not on main yet. Current branch requires synchronization to main@652f96a and exact-head CI. Do not count documentation branch recovery as global adoption.
+- **Remaining queue:** #235, #229, #228, #178, #170, #169, #111, #110, #109, #108 (10 PRs). Next: #229 checks, #235 policy integration, Firebase/Neon overlap family #178/#169/#170, then Issue 58 family #108–#111; #228 follows #169 disposition.
+- **Separate lane:** the other agent owns manual processing and automatic-run trigger. Do not edit its implementation in parallel. Do not let the recovery queue block that automation work.
+- **Safety:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore write, migration, learner-data mutation, trigger, retry, ingestion or unfreeze performed.
+- **Closure criterion:** only merged plus main read-back counts as integrated. CI green or rebase alone is not closure.

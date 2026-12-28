@@ -929,3 +929,22 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - [ ] Revisão visual autenticada do Preview (SSO Vercel) — pendente de acesso do proprietário; não bloqueou o merge por decisão explícita.
 - [ ] Aposentadoria integral do SDK Firebase: lane separada, após substituir/aposentar `scripts/upsert-student-firestore.mjs`.
 - [x] `PIPELINE_AUTOMATION_FROZEN=true` intacto; sem Production/Neon write manual, migration ou unfreeze.
+
+
+---
+
+## 2026-12-28 — RECOVERY STATUS AFTER PR #227 / PR #229 REBASE
+
+- [x] PR #243 merged; merge commit `0627e60e14bf9d5b2a985847fd1b815bc71c8869`.
+- [x] PR #233 merged; merge commit `86fcc9f0729de7d1dbe2e9705bb5233beee22b5d`.
+- [x] PR #232 merged; merge commit `8bd010082d40b40e73621dde8ecda9c9300dc3b0`.
+- [x] PR #231 merged; merge commit `1665ce6e61e67c451e56af7cc9e81007cad90c24`.
+- [x] PR #221 merged; merge commit `2c60f304240cc4ccbcce6bbc348c1e8e9fff6a06`.
+- [x] PR #223 merged; merge commit `26a7e0cc595273c499a9a1715d924f62688ceda4`.
+- [x] PR #227 merged after exact-head CI 4/4 SUCCESS; merge commit `652f96ae39066b12813c0813f9ec5f1e9f8b99f9`. Authenticated canonical learner access and PR231-neutral presentation preserved.
+- [ ] PR #229 rebased selectively; candidate `9da926d5186de94f151ae5118bee9063c789a7ca`, seven files, 1 ahead / 0 behind. Await exact-head checks; original and intermediate heads archived.
+- [ ] PR #235 policy recovery to be synchronized to main@652f96a; exact-head checks must rerun. AGENTS.md and Copilot instructions are not yet on main.
+- [ ] Remaining PRs: #228, #178, #170, #169, #111, #110, #109, #108. Resolve overlap families before individual integration.
+- **Count:** 7/17 integrated; 10/17 remain. No PR counts as resolved on inspection/rebase/CI alone.
+- **Separate automation lane:** manual processing and automatic-run trigger remain with the other agent; no parallel edits.
+- **Safety:** `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, triggers, retries, ingestion, learner-data mutation or unfreeze.
