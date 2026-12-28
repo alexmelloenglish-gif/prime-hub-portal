@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { getPrismaClient } from '@/lib/prisma'
-import { executeCanonicalContinuation } from '@/lib/learning-machine/canonical-continuation'
+import { finalizeSharedLearningMachineAfterTeacherAuthority } from '@/lib/pipeline/run'
 import { recordTeacherAuthorityDecision } from '@/lib/teacher-authority-decision'
 import { runG2RuntimeProof } from '@/lib/g2-runtime-proof'
 import { runG3RuntimeProof } from '@/lib/g3-runtime-proof'
@@ -170,7 +170,7 @@ async function executeG5RuntimeProof(formData: FormData) {
   if (!taskId) return
 
   const result = await runG5RuntimeProof(taskId)
-  let continuation: Awaited<ReturnType<typeof executeCanonicalContinuation>> | null = null
+  let completion: Awaited<ReturnType<typeof finalizeSharedLearningMachineAfterTeacherAuthority>> | null = null
   if (result.projectionStatus === 'VERIFIED') {
     const prisma = getPrismaClient()
     const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
@@ -182,12 +182,7 @@ async function executeG5RuntimeProof(formData: FormData) {
       && task.reviewerId
       && task.reviewedAt
     ) {
-      continuation = await executeCanonicalContinuation({
-        pipelineRunId: task.entityId,
-        reviewTaskId: task.id,
-        reviewerRef: task.reviewerId,
-        decisionTimestamp: task.reviewedAt,
-      })
+      completion = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: task.id })
     }
   }
   const params = new URLSearchParams({
@@ -202,9 +197,9 @@ async function executeG5RuntimeProof(formData: FormData) {
     g5Replay: result.idempotentReplay ? 'pass' : 'fail',
     g5CompositeCount: String(result.proofCompositeCount),
     g5Mismatches: result.mismatchFields.join(','),
-    ...(continuation ? {
+    ...(completion?.status === 'completed' ? {
       learningMachineCompleted: 'true',
-      canonicalRecordId: continuation.canonicalization.canonicalRecordId,
+      pipelineRunId: completion.pipelineRunId,
     } : {}),
   })
 
