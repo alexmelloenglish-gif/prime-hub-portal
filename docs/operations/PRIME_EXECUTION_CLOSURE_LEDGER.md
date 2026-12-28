@@ -1397,3 +1397,15 @@ Uma busca do conector que tentou ler dezenas de arquivos em paralelo foi interro
 ### Fila original das 17 após a reconciliação de #109
 
 10 integradas; 2 decisões DO NOT INTEGRATE como PR inteira (#170 e #109); 5 abertas (#228, #169, #111, #110, #108). #110/#111 seguem abertas e são o próximo pacote de recuperação seletiva; PR #256 é documentação auxiliar, fora das 17.
+
+
+## Recuperação seletiva #110 sobre main atual — 2026-12-28 17:48 UTC
+
+- A branch da PR #110 foi reancorada sobre a main atual `e1293eb3ab8ae85fe259e955d67ac105876d60c7`, substituindo a base histórica obsoleta. O HEAD original `c7b2355702fce7d37026dad7c80bf4484afd8f32` continua preservado em `archive/pr110-original-2026-12-28`.
+- Novo HEAD candidato: `b8f57c260b66a5d9ea8964f982731fcc5cb89e1d`; 1 commit ahead / 0 behind; 3 arquivos, +239/-22. PR #110 continua OPEN / UNMERGED.
+- Implementado: `lib/teacher-authority-decision.ts` com revalidação do papel do revisor no banco, hash do payload exato, transição atômica pending→approved/rejected, replay idempotente e evento durável `TeacherAuthorityDecisionRecorded`.
+- A página de ValidationTask usa esse serviço para decisões de autoridade canônica. Depois de G5 VERIFIED, somente uma task canônica já aprovada pode invocar `executeCanonicalContinuation` do main atual, que valida a autoridade persistida, canonicaliza, verifica read-back, projeta Portfolio/Learning Intelligence e persiste o manifesto final.
+- A rota HTTP de retry agora valida JSON/body e retorna códigos HTTP distintos para malformed request, not found, conflict, provider failure e erro interno. O guard `PIPELINE_AUTOMATION_FROZEN` existente permanece antes da execução e não foi removido ou alterado.
+- Validação exata do novo HEAD: GitHub reportou apenas `Vercel Preview Comments` e `.github/dependabot.yml` SUCCESS. Ainda não há resultados Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract, TypeScript/build ou testes para este SHA. **Não merge-ready.**
+- Nenhuma execução de retry, gravação de dados de alunos, migration, trigger, ingestão, operação Production/Neon/Firestore, deployment ou alteração do freeze foi realizada.
+- Próximo passo: obter CI/runtime witnesses no novo HEAD; corrigir falhas se surgirem. Depois, portar os witnesses de #109 e a camada de testes da #111 contra esta implementação atual, sem substituir a main.
