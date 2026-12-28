@@ -1,6 +1,6 @@
-# PRIME — Checklist individual das 81 PRs não mergeadas
+# PRIME — Checklist individual das 77 PRs não mergeadas
 
-Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependabot). O refresh posterior incorporou #227–#229 (80 PRs) e, em seguida, a #230, elevando o inventário vivo a 81 PRs não mergeadas (66 autorais + 15 Dependabot). Consulta GitHub de 23/12/2026: 34 abertas e 47 fechadas sem merge. O caminho mantém o identificador histórico do snapshot de 77; conteúdo e contagens refletem 81. Fechada sem merge não significa conteúdo descartado: deltas úteis permanecem rastreáveis. “Analisada” só é final após diff, main, sucessoras, testes e evidências.
+Snapshot do índice oficial em 2026-12-23. A lista inclui 62 PRs autorais e 15 PRs Dependabot. Cada PR tem registro próprio. “Analisada” só será marcada após exame de diff, estado atual da main, sobreposições/sucessoras, testes e evidências disponíveis. A comparação main...head é uma fotografia de divergência e não prova isoladamente trabalho exclusivo.
 
 ## Critérios por PR
 - [ ] Objetivo e histórico examinados
@@ -23,15 +23,15 @@ Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependa
 | #37 | closed | Phase 7: G6 runtime proof instrumentation | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #39 | closed | Governance: establish PRIME system control layer and master auditor | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED |
 | #40 | closed | docs: constitutional learning journey and contextual narrative contracts | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE |
-| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_BRANCH_SELECTIVE_PRESERVATION_OPEN_FOLLOWUPS |
+| #42 | closed | Architecture: Unified Lesson & Portfolio vNext + Awareness Layer | CLOSED_BY_USER_DIRECTION | User directed to treat PR #42 recovery as done; do not reopen. |
 | #46 | closed | feat: enforce CEFR, self-correction and ObservationDebt guardrails | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #49 | closed | vNext: inventory and reprocess Cláudio primary sources | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #52 | closed | Cláudio vNext: clean recovery on current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE |
 | #53 | closed | Hotfix: keep Ítalo Next Step in mission workspace | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
 | #55 | closed | Cláudio: standalone Learning Journey Plan B | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE |
-| #59 | closed | P0: shared Learning Machine runner + durable run history | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED_BY_PR65 |
-| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED_BY_PR65 |
-| #61 | closed | Infra: Agent Coordination Bus Phase 1 | REVIEWED_FINAL_DISPOSITION | FINAL_ALREADY_COVERED_BY_PR65_WITH_PHASE2_PR64 |
+| #59 | closed | P0: shared Learning Machine runner + durable run history | REVIEWED_FINAL_DISPOSITION | absorvida pela #65; migration Production aplicada, mas 0 shared_machine runs e 0 normalizedRunIdentity |
+| #60 | closed | P0 delivery: bridge verified canonical projections into student dashboard | REVIEWED_FINAL_DISPOSITION | absorvida pela #65; bridge presente na main; não reabrir nem reaplicar branch histórica |
+| #61 | closed | Infra: Agent Coordination Bus Phase 1 | REVIEWED_FINAL_DISPOSITION | absorvida pela #65; migrations Production aplicadas; 1 ACK persistido, sem prova de wake externo/Pipedream |
 | #64 | closed | Infra: Agent Coordination Bus Phase 2 — active execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_ABSORBED_BY_65 |
 | #66 | closed | Runtime proof: Golden Learning Machine witness on disposable Postgres | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
 | #67 | closed | Runtime proof: active Agent Coordination wake + ACK witness | REVIEWED_FINAL_DISPOSITION | FINAL_NO_SEPARATE_MERGE_WITNESS_ABSORBED_BY_65 |
@@ -58,42 +58,38 @@ Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependa
 | #177 | open | security: apply Lot H dependency remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_DUPLICATE_OF_168_SUPERSEDED_BY_195 |
 | #178 | open | fix: distinguish current Neon learning data from historical snapshots | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_SELECTIVE_PRESERVE |
 | #192 | closed | fix(machine): require canonical Drive source for manual execution | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_ABSORBED_BY_206 |
-| #193 | closed | Reconcile canonical manual witness with durable one-shot authorization | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_CONSOLIDATE_WITH_222_AUTH_LIFECYCLE_GAPS |
-| #194 | closed | docs: record Neon Production reconciliation — 2026-12-21 | REVIEWED_FINAL_DISPOSITION | FINAL_SELECTIVE_PRESERVE_REPORT_IN_MAIN_NO_BRANCH_MERGE |
-| #195 | open | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
-| #196 | open | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS_RESTORE_NPM_SCRIPTS_AND_SCOPE |
-| #197 | closed | refactor: remove Firebase Admin from dashboard runtime | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_BASE_REBASE_AND_REVALIDATE |
-| #198 | closed | docs(ops): refresh canonical Machine-proof return point | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_STALE_DUPLICATE_DOC_CHECKPOINT |
-| #199 | closed | docs(ops): correct Machine and automatic-entry evidence | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_HISTORICAL_HANDOFF_APPEND_SELECTIVE_FACT |
-| #200 | closed | chore(deps): bump actions/upload-artifact from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_AFTER_REBASE_AND_EXACT_CI |
-| #201 | closed | chore(deps): bump actions/checkout from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_RESOLVED |
-| #202 | closed | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_201_AFTER_REBASE |
-| #203 | closed | chore(deps): bump actions/setup-node from 4 to 7 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_UNTIL_FAMILY_PORTFOLIO_DRIFT_AND_CONSOLIDATION |
-| #204 | closed | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | REVIEWED_FINAL_DISPOSITION | FINAL_MERGE_CANDIDATE_CONSOLIDATE_WITH_200_203_AFTER_REBASE |
-| #205 | closed | chore(deps): bump the npm-patch-and-minor group with 3 updates | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_PRISMA_CLI_AND_SECURITY_AUDIT_BLOCKERS |
-| #207 | closed | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; preservar upgrade Lucide e refazer após declarar Prisma CLI 5.22.0 e lockfile coerente; gates exact-head falharam. |
-| #208 | closed | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; lockfile remove Prisma CLI; firebase-admin 14 resolve @firebase/util com Node >=24.12, incompatível com runtime Node 22; reavaliar necessidade com #230. |
-| #209 | closed | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; lockfile remove Prisma CLI; validar getVercelOidcToken em PR nova; Node 22 é compatível com OIDC 6. |
-| #210 | closed | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; TypeScript 7.1 conflita com peer range de @typescript-eslint/parser 8.76 (<6.1) e lockfile remove Prisma CLI. |
-| #211 | closed | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; Prisma 7 exige migração coordenada de CLI/config/schema; CLI ausente, datasource ainda usa url/directUrl e não há prisma.config.ts. |
-| #212 | closed | chore(deps): bump next from 15.5.29 to 16.5.3 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; Next 16 sem migração coordenada de React 18/ESLint Next 15; Prisma CLI removido do lockfile. |
-| #213 | closed | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; tipos Node 26 não correspondem ao runtime declarado Node 22; lockfile remove Prisma CLI. |
-| #214 | closed | chore(deps): bump react-dom and @types/react-dom | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; ReactDOM/types 19 não pareiam com React/@types React 18; lockfile remove Prisma CLI. |
-| #215 | closed | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_AS_IS; tailwind-merge 3.x requer Tailwind 4, enquanto o projeto usa Tailwind 3; manter 2.6.x. |
-| #217 | closed | fix(journey): remove learner-specific content from shared projection | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_SEPARATELY; o head remove 58% fixo/CTA, mas mantém NOW IT’S YOUR TURN visível à família; preservar delta e integrar com UI data-driven + autorização persistida. |
-| #218 | closed | fix(auth): enforce persisted learner relations on journey routes | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_THIS_HEAD; preservar resolveJourneyAccess/G6 witness; faltam testes dinâmicos de rota/sessão, dependency audit tem 38 findings e a rota ainda lê perfil estático. |
-| #219 | closed | fix(db): reconcile legacy authority schema already present in Production | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_THIS_HEAD; preservar migration de checksum confirmado e quatro modelos @@ignore; rebase/revalidar após dependency remediation; nenhuma escrita Production. |
-| #220 | closed | fix(authority): make canonical teacher decisions atomic and payload-bound | REVIEWED_FINAL_DISPOSITION | FINAL_NO_MERGE_THIS_HEAD; preservar CAS/hash/transação; faltam testes DB concorrentes, escopo professor→aluno e read-back de PipelineEvent. |
-| #221 | open | docs: reconcile all unmerged PRs and preserve repository return state | PENDING | PENDING_SELECTIVE_RECONCILIATION; 175 ahead / 175 behind, 22 arquivos; inclui 18 frentes, 33 branches órfãs e duplicatas de proveniência; portar seletivamente, não mergear pacote. |
-| #222 | open | fix(safety): enforce operational freeze on ordinary manual run and retry routes | PENDING | PENDING_REBASE_AND_SAFETY_REVIEW; 6 ahead / 175 behind; três workflows SUCCESS; rotas manuais da main ainda não aplicam freeze; rebase/revalidar. |
-| #223 | open | restore: recover PRIME pedagogical and Portfolio vNext work | PENDING | PENDING_CORE_RECOVERY_CONSOLIDATION; 43 ahead / 175 behind; quatro workflows SUCCESS, mas audit tem 38 findings (15 high, 2 critical); seis documentos já estão na main; código/Cláudio ainda não. |
-| #224 | open | fix(pipeline): preserve non-lossy pedagogical extraction | PENDING | PENDING_DELTA_ADJUDICATION; 4 ahead / 175 behind; compartilha Teacher Intelligence self-test com #223; campos de contrato equivalentes, prompts diferem; preservar rótulo AI Draft e regra non-lossy. |
-| #225 | open | fix(authority): require formal assessment for CEFR transitions | PENDING | PENDING_SUBSET_CONFIRMATION; 6 ahead / 175 behind; três arquivos G2 têm blobs idênticos a #223; não fazer merge separado. |
-| #226 | open | fix(narrative): enforce ObservationDebt evidence reconciliation | PENDING | PENDING_SUBSET_CONFIRMATION; 10 ahead / 175 behind; dois módulos de domínio idênticos a #223; self-test #223 contém três assertions CEFR adicionais. |
-| #227 | open | PR #42 recovery: make young learner journey data-driven | PENDING | PENDING_AUTHORIZATION_INTEGRATION; 15 ahead / 175 behind; três workflows SUCCESS; UI data-driven, mas rota resolve por email e não prova relação persistida; combinar com lógica de #218. |
-| #228 | open | docs: record PR #169 audit and focused successor | PENDING | PENDING_DOCUMENTATION_PORT; 6 ahead / 102 behind; três documentos sobre audit #169; portar fatos únicos, não a branch inteira. |
-| #229 | open | test: execute first PR #42 runtime coverage safety slice | PENDING | PENDING_RUNTIME_WITNESS_VALIDATION; 13 ahead / 45 behind; sem Actions no head exato; Codex review sem findings; DB guard self-test local; primeira fatia, não os 15 critérios. |
-| #230 | open | refactor: reconcile Firebase dashboard isolation onto current main | PENDING | 15 ahead / 0 behind no snapshot main@acc5799; 3/3 workflows SUCCESS no head 3105b34; Preview rate-limited; remove Firebase Admin do dashboard runtime, preserva script de manutenção/dependência; ainda exige integração com relação persistida. |
+| #193 | closed_unmerged | Reconcile canonical manual witness with durable one-shot authorization | CLOSED_NO_MERGE_REBASE_REQUIRED | one-shot G6 witness passou em Postgres descartável; branch 352 behind; migration sem CHECK; fluxo HTTP não testado |
+| #194 | closed_unmerged | docs: record Neon Production reconciliation — 2026-12-21 | CLOSED_SUPERSEDED_CONTENT_IN_MAIN | arquivo integralmente incorporado à main com provenance addendum; sem delta exclusivo |
+| #195 | open_draft | fix(security): apply Lot H remediation to current main | REVIEWED_FINAL_DISPOSITION | única candidata Lot H; 0 high/critical prod, 8 moderate; 230 commits behind e Preview rate-limited; rebase + Preview + review antes do merge |
+| #196 | open_draft | feat(privacy): add bounded data inventory and retention proposal | REVIEWED_FINAL_DISPOSITION | candidata a merge após rebase/review; inventário limitado e self-test seguros; retenção permanece proposta não aprovada |
+| #197 | closed_unmerged | refactor: remove Firebase Admin from dashboard runtime | CLOSED_SUPERSEDED_BY_230 | branch original stale; sucessora limpa #230; falta provenance mixed e gate published Class Report |
+| #198 | closed_unmerged | docs(ops): refresh canonical Machine-proof return point | CLOSED_SUPERSEDED | checkpoint 21/12 substituído pela main; alegação de transcript fallback já falsa |
+| #199 | closed_unmerged | docs(ops): correct Machine and automatic-entry evidence | CLOSED_SUPERSEDED_OBSOLETE | apêndice em handoff histórico contém fallback/estado #192 falsos; ponto atual é autoridade |
+| #200 | closed_unmerged | chore(deps): bump actions/upload-artifact from 4 to 7 | CLOSED_CONSOLIDATE_200_204 | quatro workflows passaram; Preview READY; consolidar com #201–204 e pin SHA completo |
+| #201 | closed_unmerged | chore(deps): bump actions/checkout from 4 to 7 | CLOSED_NO_MERGE_PORTFOLIO_DRIFT | cinco workflows passaram; sexto falhou no drift Family Edition Gustavo; separar conteúdo do bump |
+| #202 | closed_unmerged | chore(deps): bump actions/download-artifact from 4.3.0 to 8.0.2 | CLOSED_CONSOLIDATE_200_204 | download v8.0.2 compatível; quatro workflows e Preview passam; workflow sobreposto |
+| #203 | closed_unmerged | chore(deps): bump actions/setup-node from 4 to 7 | CLOSED_CONSOLIDATE_200_204_PORTFOLIO_DRIFT | Node22 mantido; cinco workflows passam; Family Portfolio drift falha; workflow sobreposto |
+| #204 | closed_unmerged | chore(deps): bump actions/github-script from 7.1.0 to 9.0.0 | CLOSED_CONSOLIDATE_200_204 | script usa apenas require de módulos nativos; quatro workflows/Preview passam; workflow sobreposto |
+| #205 | closed_unmerged | chore(deps): bump the npm-patch-and-minor group with 3 updates | CLOSED_NO_MERGE | updates razoáveis, mas branch antiga remove Prisma CLI fora do escopo; exact-head CI/Vercel falham |
+| #207 | closed_unmerged | chore(deps): bump lucide-react from 0.344.0 to 1.94.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — lockfile remove Prisma CLI; rebase e corrigir manifest/lock + exact-head CI |
+| #208 | closed_unmerged | chore(deps): bump firebase-admin from 13.8.0 to 14.7.0 | CLOSED_NO_MERGE | NÃO MERGEAR COMO ESTÁ — Prisma CLI removido + transitive engine Node >=24.12 incompatível com Node 22; rebase/corrigir/revalidar |
+| #209 | closed_unmerged | chore(deps): bump @vercel/oidc from 3.8.4 to 6.0.5 | CLOSED_NO_MERGE | Prisma CLI removido; exact-head CI falha; API getVercelOidcToken requer teste específico em nova PR |
+| #210 | closed_unmerged | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | CLOSED_NO_MERGE | Prisma CLI removido; TS7 fora do peer range do parser; exact-head CI falha |
+| #211 | closed_unmerged | chore(deps): bump @prisma/client from 5.22.0 to 7.10.1 | CLOSED_NO_MERGE | Prisma 7 sem CLI correspondente/config migration; exact-head gates falham |
+| #212 | closed_unmerged | chore(deps): bump next from 15.5.29 to 16.5.3 | CLOSED_NO_MERGE | Next 16 major sem migração coordenada; Prisma CLI removido; exact-head CI/Vercel falham |
+| #213 | closed_unmerged | chore(deps-dev): bump @types/node from 20.19.39 to 26.6.12 | CLOSED_NO_MERGE | Node 26 types vs runtime Node 22; Prisma CLI removido; exact-head gates falham |
+| #214 | closed_unmerged | chore(deps): bump react-dom and @types/react-dom | CLOSED_NO_MERGE | React 18 mantido vs ReactDOM19 peer React19; tipos 18 vs tipos DOM19; Prisma CLI removido; CI falha |
+| #215 | closed_unmerged | chore(deps): bump tailwind-merge from 2.6.1 to 3.7.3 | CLOSED_NO_MERGE | tailwind-merge 3 requer Tailwind4; projeto permanece Tailwind3; Prisma CLI removido; CI falha |
+| #217 | closed_unmerged | fix(journey): remove learner-specific content from shared projection | CLOSED_NO_SEPARATE_MERGE | delta útil absorver na #218; prompt de autoavaliação ainda visível em publicMode; rota sem guard próprio |
+| #218 | closed_unmerged | fix(auth): enforce persisted learner relations on journey routes | CLOSED_NO_MERGE_REBASE_REQUIRED | resolver/witness G6 úteis; draft 175 behind; dynamic route tests faltam; audit 2 critical/15 high |
+| #219 | closed_unmerged | fix(db): reconcile legacy authority schema already present in Production | CLOSED_NO_MERGE_REBASE_REQUIRED | checksum/schema parity comprovados; draft 175 behind; audit 2 critical/15 high |
+| #220 | closed_unmerged | fix(authority): make canonical teacher decisions atomic and payload-bound | CLOSED_NO_MERGE_TESTS_REQUIRED | CAS bem desenhado, mas apenas self-test estrutural; falta teste transacional/concurrency e escopo teacher |
+| #221 | open_draft | docs: reconcile all unmerged PRs and preserve repository return state | REVIEWED_FINAL_DISPOSITION | manter como workspace documental; 22 arquivos, branch altamente divergente, mergeable=false; corrigir registros e portar para PR limpa |
+| #222 | open_draft | fix(safety): enforce operational freeze on ordinary manual run and retry routes | REVIEWED_FINAL_DISPOSITION | finding real; 3 workflows passam; keep open como candidata após teste de rota 503/zero side effect, rebase, Preview e review |
+| #223 | open_draft | restore: recover PRIME pedagogical and Portfolio vNext work | REVIEWED_FINAL_DISPOSITION | candidata única para #30/#42/#46/#52; 4 workflows passam; bloqueios source/attendance, CEFR mismatch, ObservationDebt e sem Preview |
+| #224 | closed_unmerged | fix(pipeline): preserve non-lossy pedagogical extraction | CLOSED_CONSOLIDATE_223 | Prompt2 AI Draft useful but self-test does not cover it; overlap contracts/prompts with #223 |
+| #225 | closed_unmerged | fix(authority): require formal assessment for CEFR transitions | CLOSED_DUPLICATE_OF_223 | canonicalization/contract/self-test blobs idênticos; workflow remove gates #223; CEFR literal mismatch e sem runtime witness |
+| #226 | closed_unmerged | fix(narrative): enforce ObservationDebt evidence reconciliation | CLOSED_DUPLICATE_OF_223 | helpers idênticos à #223; Dependency Audit falha; evidenceRefs blank e partial sem successor não bloqueados |
 
 ## Progresso verificável desta rodada
 - #1: diff de 3 arquivos e comparação main...head examinados. Ainda falta validar comportamento/testes atuais; não decidir integração.
@@ -102,9 +98,9 @@ Snapshot-base do índice oficial em 2026-12-23: 77 PRs (62 autorais + 15 Dependa
 - #20: 7 arquivos de auditoria/evidência e teste examinados; comparação main...head confirma delta documental/teste. Conteúdo preserva limites de prova dos pilotos; mapear documentos atuais antes de decidir.
 - #30: contratos e prompts de extração não-lossy examinados; comparação main...head confirma 2 arquivos no delta. Reconciliar com #223/#224.
 - #35: contratos de acesso de responsáveis/aluno, manifests e provisionamento examinados; comparação main...head confirma 9 arquivos no delta. Não executar script de provisionamento; comparar com G6 atual.
-- #42: revisão profunda obrigatória; status GitHub closed/unmerged não equivale a trabalho descartado. Não mergear branch histórica em bloco; auditar e incorporar seletivamente os contratos, evidências, código e resultados que ainda não estejam cobertos.
+- #42: encerrada por orientação expressa do usuário; não reabrir esta pendência.
 
-**Limite do progresso:** a PR #42 não recebeu decisão final; inventário inicial de 23 commits/12 arquivos concluído, análise semântica e reconciliação ainda em andamento. O fechamento da PR no GitHub em 25/09/2026 não foi uma instrução do usuário para descartar seu trabalho.
+**Limite do progresso:** as seis primeiras PRs acima tiveram diff e delta contra main examinados, mas ainda não têm certificação completa de testes/runtime nem decisão final. #42 está encerrada por orientação, não por nova auditoria técnica. As demais permanecem pendentes.
 
 - #36: diff de 8 arquivos examinados. Introduz consumidor G6 de dashboard ligado a relação de conta-aluno e projeção canônica; teste estrutural e gate de build adicionados. Comparação main...head mostra 10 commits à frente e 584 atrás, incluindo 8 caminhos no delta. Necessário validar compatibilidade com G6/authorization atual e testes no SHA.
 - #37: diff de 3 arquivos próprios examinado; acrescenta endpoint de preflight G6 somente Preview e self-test de leitura sem mutações. Comparação main...head herda #36 e mostra 13 commits à frente/584 atrás. É extensão de #36, não deve ser avaliada como entrega independente nem executada em Production.
@@ -124,7 +120,7 @@ O usuário informou que recuperou arquivos da PR #42 e criou localmente o commit
 
 Validações relatadas pelo usuário: aprovados `young-learner-journey-presentation-self-test.mjs`, `student-dashboard-contract-self-test.mjs` e `git diff --check`. Não concluídos: `canonical-dashboard-projection-self-test.mjs` (TypeScript ausente), `golden-runtime-witness-redaction-self-test.mjs` (artifact ausente) e `tsc --noEmit` (dependências ausentes e erros de ambiente). Esta é evidência reportada pelo usuário, ainda não verificada no GitHub porque o commit não foi enviado.
 
-Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é um insumo da recuperação da #42 e reforça a direção learner-neutral da #217. Não comprova sozinho runtime/Production. Comparar a implementação publicada na main com a branch histórica e com #217/#227, sem presumir equivalência total.
+Impacto na triagem: #42 permanece encerrada por orientação do usuário; o relato reduz a força da justificativa para integrar isoladamente a rota hardcoded da #55 e reforça a direção learner-neutral da #217. Não altera o status de auditoria dessas PRs nem comprova runtime/Production. A revisão de #55/#217 deve comparar esta implementação local assim que o diff estiver disponível; não presumir que o commit local esteja em main.
 
 
 ## Fechamento da auditoria profunda — primeiras 15 PRs (2026-12-23)
@@ -157,7 +153,7 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 ### Correção de precisão
 - #1, #18, #19, #30, #36, #46 e #55 declaram explicitamente supersession/DO NOT MERGE em seus próprios corpos ou estado de sucessão.
 - #39 está coberta em main; #35 e #53 foram absorvidas parcialmente; #20 e #40 exigem preservação seletiva, não merge integral; #49/#52 têm destino consolidado na #223.
-- #42 não faz parte das 15 primeiras decisões finais; permanece como revisão obrigatória separada. O fechamento GitHub da #42 foi em 25/09/2026, sem merge. O usuário NÃO pediu seu descarte; exige auditoria e incorporação seletiva do trabalho. Os commits `5dee9e0` e `50f1ced` citados na recuperação foram posteriormente publicados na main e precisam ser considerados como estado atual.
+- #42 não faz parte destas 15: continua encerrada por orientação expressa do usuário. O commit local `5dee9e0` informado pelo usuário ainda não foi enviado nem verificado remotamente.
 - Nenhuma destas análises autoriza merge, deploy, alteração de banco ou provisionamento.
 
 
@@ -168,10 +164,10 @@ Impacto na triagem: o relato da implementação `JourneyPresentationConfig` é u
 **Autoridade operacional:** `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Esta checklist registra o progresso por PR; não substitui o ponto único.
 
 ### Contagem corrigida
-- Snapshot-base: 77 PRs (62 autorais + 15 Dependabot). Inventário vivo verificado nesta atualização: **80 PRs não mergeadas** (65 autorais + 15 Dependabot), sendo 49 abertas (34 autorais + 15 Dependabot) e 31 fechadas sem merge (todas autorais).
+- 77 PRs não mergeadas no snapshot de 23/12: 62 autorais + 15 Dependabot.
 - 15 PRs com auditoria técnica profunda e decisão final: #1, #18, #19, #20, #30, #35, #36, #37, #39, #40, #46, #49, #52, #53 e #55.
-- #42: REVIEWED_FINAL_DISPOSITION; GitHub closed/unmerged; decisão técnica: não mergear branch histórica em bloco, preservar/integrar seletivamente e manter follow-ups explícitos.
-- **71/81 com decisão técnica final registrada; 10/81 aguardam revisão.** Treze PRs da fila anterior receberam disposição final no GitHub: #207–#215 e #217–#220, todas fechadas sem merge. Permanecem abertas #221–#230; a #230 foi adicionada após o snapshot de 80.
+- #42: encerrada por orientação expressa do proprietário; não reabrir. Não contar como auditoria técnica nova.
+- **45/77 com destino registrado; 32/77 aguardam auditoria profunda.** (44 com auditoria técnica profunda e decisão individual; #42 permanece encerrada por orientação, sem nova auditoria.)
 
 ### Correção de leitura do progresso
 As notas de progresso anteriores à seção “Fechamento da auditoria profunda — primeiras 15 PRs” são registros históricos das etapas intermediárias. Para essas 15 PRs, prevalecem as decisões finais e fundamentações daquela seção; não voltar a marcá-las como pendentes de decisão. A expressão “manifestos 77/77” significa apenas que os caminhos alterados foram inventariados, não que os 77 patches foram semanticamente auditados.
@@ -406,209 +402,261 @@ As PRs #59, #60, #61, #64, #66, #67, #68, #73, #75, #77, #88, #92, #96, #100, #1
 - Próxima PR da fila: **#193**.
 
 
-## Correção de governança — PR #42 (2026-12-23)
-A classificação anterior `CLOSED_BY_USER_DIRECTION` foi incorreta e é revogada. O usuário não determinou descartar nem deixar de analisar a #42. A PR está `closed/unmerged` no GitHub desde 25/09/2026, e seu próprio corpo histórico diz para não fazer merge integral da branch obsoleta; isso NÃO elimina o dever de recuperar e incorporar seletivamente o trabalho válido. A revisão semântica da #42 recebeu decisão de destino: não mergear a branch histórica inteira; preservar documentos e resultados, manter código/data atual da main e encaminhar lacunas específicas para correções/testes focalizados. Isso é decisão sobre a PR, não declaração de que todas as capacidades estão implementadas. Nenhum trabalho do usuário deve ser descartado por causa do estado fechado da PR.
+## Fechamento da auditoria profunda — PR #207 (2026-12-23)
 
-
-### PR #42 — resultado da primeira comparação semântica (ainda sem decisão final)
-- O componente atual na main usa JourneyPresentationConfig; a configuração de Gustavo está isolada na rota pública. O componente histórico com lógica fixa de Gustavo não deve ser cherry-picked.
-- #217 e #227 ainda não estão mergeadas e têm contratos de apresentação diferentes; reconciliar com o contrato atual antes de qualquer integração.
-- Eduarda: 7 attendances e 7 reports permanecem; os conceitos concept-vs-language, try-first e dashboardExperience da branch não aparecem como registros separados na main. Não descartar sem mapear equivalência.
-- Louise: B1/B2 e quatro lesson IDs permanecem; sourceDocumentIds/sourceHashes estão nos lessonRecords atuais e os gaps antigos aparecem em legacySourceGaps. Ainda mapear progress trackers e objetivos exclusivos.
-- Nenhum JSON foi alterado. A #42 continua pendente; contagem permanece 41 decisões finais / 77 e 36 pendências.
-
-- Refinamento da #42: Eduarda experienceMode substitui dashboardExperience; concept-vs-language e try-first estão semanticamente presentes em objetivo/foco/Geography/nextAction/independent-task-performance. Louise tem correspondências prováveis de trackers; historicalMemory foi remodelado como legacySourceGaps. Falta validar conteúdo e evidência por lessonId; nenhum dado foi alterado.
-
-
-## Fechamento da auditoria profunda — PRs #59–#61 (2026-12-23)
-
-| PR | Decisão final | Fundamentação |
+| PR | Decisão final | Fundamentação e evidência |
 |---:|---|---|
-| #59 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | Head final `20c7ffee7320257b138c2bd74f903fbcebba413c`, 40 commits/16 arquivos; compare com main atual: 6 ahead/533 behind e 4 paths de delta. Exact-head workflow Student Dashboard Contract SUCCESS (`36189472142`) e Preview READY (`dpl_5zTReCGgibGSsLb555GoYRZocZHW`). A main contém shared-runner, run-history, shared-run-contract, behavioral-boundary, canonical-continuation, self-test e migration `20260925013000_add_shared_learning_machine_runner_state`. PR #65 foi merged (`57e2d633f0f6b1a87a3f13fa1baec1783e47f877`) e declara preservar o estado final da #59. Não reintroduzir branch antiga. A migration Production e E2E real continuam não comprovadas. |
-| #60 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 | Head `a55657fb165989b8ca561a44acd7caf7826de246`, 4 commits/3 arquivos; compare 4 ahead/565 behind. Exact-head Student Dashboard Contract SUCCESS (`36164723293`) e Preview READY (`dpl_B1JLKDJ4cFW7qXPzDgLNaAXVAaei`). A main contém `canonical-dashboard-bridge.ts`, integração em `student-data.ts` e self-test de projeção. A #65 integrou o read bridge com #59. Não aplicar branch isolada. |
-| #61 | NÃO MERGEAR SEPARADAMENTE — ABSORVIDA PELA #65 JUNTO COM #64 | Head `66478b0f1dab001f193a33f27c5add6a85a36f81`, 13 commits/12 arquivos; compare 13 ahead/565 behind. Dois workflows exact-head SUCCESS (`36164112864`, `36164112870`) e Preview READY (`dpl_AtvXk4jt383qUTfuHL8AGVhA2GXH`). Main contém auth, contract, store, endpoints de events/ack, migration Phase 1 e self-test. A #64 Phase 2 também está fechada sem merge próprio e seu merge commit consta em #65; main contém dispatcher, claim route, active contract, dispatch core, self-test e migration Phase 2. #65 merged no commit acima. Não duplicar Phase 1/2. |
+| #207 | NÃO MERGEAR COMO ESTÁ — REBASE + CORREÇÃO DO CONTRATO PRISMA/LOCKFILE + EXACT-HEAD CI | PR aberta, não draft, head `4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f`, base registrada em `e160611fe6b453c5386793589d47990fbaf3d28a`; comparação com a main consultada nesta auditoria: 1 commit ahead / 193 behind (merge base `e7bd0732d7ea3110f28933f2a3b9963e0228eb5f)). Delta de dois arquivos: `package.json` eleva `lucide-react` de `^0.344.0` para `^1.94.0`; `package-lock.json` altera o pacote, mas também remove do lockfile o pacote CLI `prisma@5.22.0` e seus pacotes de engine, embora scripts do projeto invoquem `prisma generate` e workflows executem `npx prisma db push`. No lockfile da main consultada, a raiz ainda declara `prisma: ^5.8.0`, embora o `package.json` não declare essa dependência: há drift preexistente entre manifest e lockfile que precisa ser corrigido deliberadamente, não apagado silenciosamente. | 
 
-**Limite comum:** #65 comprova integração no repositório; não comprova migration Production, secret externo, GitHub→Pipedream→Neon real, ACK em Neon ou wake automático. Nenhuma migration Production ou ativação foi executada nesta revisão. Próxima pendência da fila: #193.
+### Evidência exact-head
+- Student Dashboard Contract — FAILURE; a etapa TypeScript falhou com erros em cascata de tipos Prisma ausentes (`Prisma.InputJsonValue`, `Prisma.JsonValue`, `Prisma.DbNull`, `PrismaClientKnownRequestError`) e parâmetros implicitamente `any`; os gates posteriores foram skipped.
+- Golden Runtime Witness — FAILURE antes dos witnesses: `npx prisma db push` não encontrou o CLI bloqueado no lock e baixou `prisma@8.0.0-rc.46`; essa versão rejeita `prisma db push` (`CLI.V7_COMMAND`).
+- Coordination Runtime Witness — mesma falha: download implícito de Prisma 8.0.0-rc.46 e comando `db push` indisponível.
+- Dependency Audit Report — FAILURE no gate de enforcement por achados high/critical; o artifact foi gerado, mas seus detalhes não foram inspecionados nesta revisão. Não atribuir esses advisories especificamente ao Lucide sem comparar o relatório/base.
+- Vercel — deployment associado reportado como ERROR; Preview não validado.
+- Reviews/threads: nenhuma review submetida e nenhum thread inline retornado. Comentário do Dependabot registra labels `dependencies` e `security` ausentes no repositório; é ruído administrativo, não causa técnica do build.
 
-- Novo achado de UI #42: EvidenceStatus na main só renderiza not-available; para teacher-validated/portfolio-confirmed retorna null e CurrentStateCard usa borda neutra. O firewall removeu labels técnicos, mas o sinal visual azul de confirmação docente precisa ser preservado em linguagem learner-friendly. Lacuna registrada na matriz; sem alteração de UI nesta rodada.
+### Decisão e próximo passo
+- O bump Lucide pode ser avaliado isoladamente, mas a PR atual não é mergeável: o lockfile remove ferramenta de build/teste necessária e os quatro workflows exact-head falham.
+- Reconciliar em branch atualizada: declarar explicitamente uma versão estável e compatível do Prisma CLI alinhada a `@prisma/client` e aos comandos existentes; regenerar lockfile a partir dos manifests consistentes; não substituir comandos por Prisma 8 RC nem migrar para novos comandos Prisma sem revisão arquitetural.
+- Rebasear sobre a main atual e repetir Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness, Dependency Audit e Preview no mesmo SHA. Separar o resultado de segurança do impacto específico do Lucide.
+- Nenhuma alteração foi feita na PR #207, na main, em Production, banco, migrations, secrets ou automação durante esta auditoria.
+
+**Próxima PR ainda pendente na sequência nominal:** #208. A auditoria global das 77 continua aberta; esta decisão é triagem da #207, não autorização de merge.
 
 
-## Decisão final da PR #42 — 2026-12-23
-**NÃO MERGEAR A BRANCH HISTÓRICA COMO PACOTE. PRESERVAR E INCORPORAR SELETIVAMENTE.** Os 23 commits/12 caminhos foram inventariados e comparados com a main e sucessoras. Os seis documentos estão preservados no diretório de proveniência; a semântica dos 17 blocos e 15 critérios está mapeada na matriz; a neutralização do componente compartilhado já está na main via JourneyPresentationConfig; os dois perfis de learner não serão sobrescritos e seus conteúdos foram mapeados para estruturas atuais. Os pontos ainda sem prova ficam como follow-ups explícitos: sinal visual azul de confirmação docente; testes executáveis faltantes do Golden Witness; lifecycle persistido de Awareness; prova de segunda configuração Family Journey; validação final da equivalência de trackers/objetivos por lessonId. O estado closed/unmerged do GitHub não foi decisão do usuário. Não houve alteração de dados, merge da branch histórica ou deploy. A #42 passa a contar como PR tecnicamente revisada com destino final, sem significar encerramento das lacunas do produto.
+## Fechamento da auditoria profunda — PR #208 (2026-12-23)
 
-
-## Fechamento da auditoria profunda — PR #193 (2026-12-23)
-
-| PR | Decisão final | Fundamentação |
+| PR | Decisão final | Fundamentação e evidência |
 |---:|---|---|
-| #193 | NÃO MERGEAR COMO ESTÁ — PRESERVAR O ONE-SHOT E CONSOLIDAR COM O FREEZE DA #222 APÓS CORREÇÕES | Head `72974f525d5cccc9a5fbd30d53ef37c78d9b3388`, 25 commits/11 arquivos, 25 ahead/298 behind main. Quatro workflows exact-head SUCCESS: Golden Runtime Witness, Agent Coordination Bus, Coordination Runtime Witness e Student Dashboard Contract. O Golden Runtime Witness executou em Postgres descartável e passou os cenários de token concorrente, replay, source errado, expiry e janela excessiva; não é witness Production. Comentário Vercel mostra Preview READY, mas não vincula explicitamente esse deployment ao SHA atual; não contar como exact-head Preview confirmado. |
+| #208 | NÃO MERGEAR COMO ESTÁ — REBASE + RESTAURAR PRISMA CLI + RESOLVER NODE ENGINE + EXACT-HEAD CI | PR aberta, não draft, head `ae22da13bc0bbf7d7cb40b200225155c2965497e`, base registrada `e160611fe6b453c5386793589d47990fbaf3d28a`; comparação com a main consultada (`6e3529ecc556c73b82e11091cd3f9fce675645e6`) = 1 ahead / 193 behind. Delta: `package.json` eleva `firebase-admin` de `^13.8.0` para `^14.7.0`; `package-lock.json` atualiza 536 entradas e remove 770, incluindo novamente o pacote CLI `prisma@5.22.0`. O projeto mantém Node `22.x`, enquanto a resolução do Firebase Admin 14.7.0 inclui `@firebase/util@1.15.4` com engine declarado `node >=24.12.0`. |
 
-### O que deve ser preservado
-- Token de alta entropia armazenado apenas como SHA-256; consumo atômico por UPDATE condicional; vínculo ao sourceFileId; expiração máxima de 15 minutos verificada no consumo; token consumido antes da aquisição Drive; endpoint exige sessão admin e rejeita cross-origin; não aceita transcript montado pelo caller.
-- A main atual ainda permite as rotas comuns de manual run/retry e ação do inbox apesar de PIPELINE_AUTOMATION_FROZEN=true. #193/#222 fecham esse bypass; o manual one-shot deve permanecer separado e só passar com autorização específica.
+### Evidência exact-head
+- npm install concluiu, mas emitiu `EBADENGINE` para `@firebase/util@1.15.4`: exigido Node >=24.12.0, runner Node v22.24.0.
+- Student Dashboard Contract — FAILURE no TypeScript, com o mesmo padrão de tipos Prisma ausentes observado em #207; os gates seguintes não foram alcançados.
+- Golden Runtime Witness e Coordination Runtime Witness — FAILURE na materialização do schema: `npx prisma` baixou implicitamente `prisma@8.0.0-rc.46` e o comando existente `prisma db push` foi rejeitado (`CLI.V7_COMMAND`).
+- Dependency Audit Report — FAILURE no gate high/critical; artifact gerado (ID `17588495855`), mas conteúdo do relatório não foi inspecionado nesta revisão. Não atribuir os advisories exclusivamente ao Firebase Admin.
+- Vercel — deployment associado reportado como ERROR; Preview não validado.
+- Reviews/threads: nenhuma review submetida e nenhum thread inline retornado. Dependabot também reporta labels `dependencies` e `security` ausentes; questão administrativa separada.
 
-### Bloqueios antes de merge
-1. A tabela não tem lifecycle de revogação: faltam revoked_at, revoked_by, motivo e evento de auditoria durável de emissão/revogação/consumo. O requisito de lifecycle completo não está satisfeito.
-2. O consumo verifica apenas authorized_by <> '' e NÃO compara authorized_by com requestedBy. A identidade que aprovou a autorização não fica vinculada à identidade admin que a consome.
-3. A migration não tem CHECK constraints para authorized_by não vazio, authorized_at não futuro ou janela <=15 min. A documentação diz que o banco rejeita esses dados; na realidade, a query de consumo os rejeita. Corrigir a afirmação/documentação e decidir se os invariantes também devem ser constraints.
-4. O token é consumido antes da leitura Drive; qualquer falha de aquisição queima a autorização e exige nova emissão. É seguro contra replay, mas deve ser explícito no procedimento de operação.
-5. A #193 contém os mesmos freeze changes de #222 nos quatro caminhos de manual/retry/UI. Não manter duas cópias concorrentes: consolidar em uma só lane, preservando o endpoint one-shot como exceção explicitamente autorizada e mantendo as rotas ordinárias bloqueadas.
+### Decisão e próximo passo
+- Além do bloqueio Prisma repetido de #207, esta PR introduz uma incompatibilidade explícita de engine transitiva com o Node 22 declarado/configurado. O warning não prova sozinho falha de runtime, mas impede aceitar o pacote sem resolver a matriz de engines.
+- Rebasear na main atual; corrigir manifest/lockfile para declarar Prisma CLI estável compatível com `@prisma/client`; avaliar Firebase Admin 14.7.0 e todas as engines transitivas contra Node 22. Não elevar Node para 24 como atalho sem decisão arquitetural e validação do ambiente Vercel.
+- Reexecutar os quatro workflows, auditoria de dependências e Preview no mesmo SHA; inspecionar o artifact de auditoria e separar vulnerabilidades herdadas das introduzidas/resolvidas pelo bump.
+- Nenhuma alteração foi feita na PR #208, na main, em Production, banco, migrations, secrets ou automação durante esta auditoria.
 
-**Destino:** manter #193 sem merge isolado; transportar a autorização one-shot para consolidação com #222 após implementar revogação/audit trail e binding de identidade. Migration continua não aplicada; nenhum token/linha foi provisionado; nenhum source foi executado; nenhuma Teacher Authority foi criada; nenhum merge/deploy/Production write ocorreu. Próxima PR: #194.
+**Próxima PR ainda pendente na sequência nominal:** #209.
 
 
-## Fechamento da auditoria profunda — PR #194 (2026-12-23)
+### Registro de encerramento operacional — PR #208
+- GitHub confirmou `state=closed`, `merged=false`, head `ae22da13bc0bbf7d7cb40b200225155c2965497e`, encerrada em 2026-12-23.
+- Comentário de auditoria publicado na conversa da PR (comment ID `7982171294`) com decisão e evidências. A atualização do Firebase Admin permanece elegível para nova PR corrigida; esta implementação específica está rejeitada.
+- Próxima PR nominal: #209. Não contar #208 como apenas parcialmente examinada: revisão e disposição concluídas.
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #194 | NÃO MERGEAR A BRANCH DOCUMENTAL — RELATÓRIO ÚNICO PRESERVADO NA MAIN | PR aberta/draft, head `bfa437fa359feae811037ab9f17e10d89575106e`, 4 commits/1 arquivo, compare 4 ahead/300 behind. Três workflows GitHub Actions no SHA exato SUCCESS (Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract); Vercel bot reportou Preview READY, sem necessidade de tratá-lo como Production. O único arquivo não existia na main e contém evidência detalhada que não estava no ponto único: 20/20 migrations finalizadas, 16/20 checksums verificados, quatro fontes históricas ausentes; 31 tabelas/424 colunas Production versus 27 modelos/373 campos Prisma; quatro tabelas físicas de autoridade sem modelos; 98/98 índices esperados presentes e 117 físicos; cinco triggers de autoridade habilitados; um candidate persisted sem review/canonicalization/projection; `transcripts.pipelineRunId` classificado como resíduo da migration expand-phase, com contraction ainda não localizada. O relatório foi copiado integralmente para `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md` na main pelo commit `7e1e84963c8f551cfc9df01daacb7e5d1753a391`, com nota de proveniência e limite temporal. A PR original não precisa ser mergeada para preservar o relatório. |
 
-**Limite:** o documento é snapshot read-only de 21/12/2026; não é nova leitura do Neon em 23/12, não fecha T1/T2, não prova teacher lifecycle/E2E e não autoriza migration/DDL. Quatro hashes, contraction e nullability drift permanecem abertos. Nenhuma escrita Production ocorreu. Próxima PR: #195.
+### Registro de encerramento operacional — PR #209
+- GitHub read-back: `closed`, `merged=false`, head `896c4dc07084a625bb52870630566a18de97c4b6`. Comentário de decisão publicado (ID `7982188831`).
+- Razão: lockfile remove Prisma CLI 5.22.0, indispensável aos comandos existentes; os quatro workflows exact-head falham, com TypeScript Prisma sem tipos e witnesses baixando Prisma 8 RC incompatível com `prisma db push`; Dependency Audit gate falha; Vercel FAILURE; branch 1 ahead/194 behind. Node >=22 do OIDC 6.x não é o bloqueio (é compatível com Node 22 do projeto). API `getVercelOidcToken` usada em `lib/drive-reconciliation.ts` requer teste explícito numa nova PR; não declarei quebra sem evidência.
+- Próxima PR nominal: #210.
 
 
-## Fechamento da auditoria profunda — PR #195 (2026-12-23)
+### Registro de encerramento operacional — PR #210
+- GitHub read-back: `closed`, `merged=false`, head `982ac623e57e9bc546c56e355c42e56d8a31f051`; comentário de decisão publicado (ID `7982202553`).
+- Fundamentação: lockfile remove Prisma CLI 5.22.0; exact-head Student Dashboard Contract falha com tipos Prisma ausentes, Golden/Coordination Runtime falham com Prisma 8 RC sem `prisma db push`, Dependency Audit falha no gate high/critical, Vercel FAILURE; além disso `@typescript-eslint/parser@8.76.0` declara peer TypeScript `<6.1.0`, incompatível com TypeScript 7.1.2. Branch 1 ahead/194 behind; sem review aprovada.
+- Reconsiderar somente como migração coordenada de toolchain, não bump isolado. Próxima PR nominal: #211.
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #195 | NÃO MERGEAR HEAD ATUAL — REBASEAR NA MAIN E REVALIDAR | Head `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`, 5 commits/2 arquivos, compare 5 ahead/185 behind main. O diff é limitado a package.json/package-lock e continua relevante: main ainda tem @vercel/oidc 3.8.4, PostCSS ^8.4.32 e nenhum override; #195 atualiza OIDC 4.0.8, PostCSS 8.5.23, Prisma CLI 5.22.0 e 12 grupos de overrides, incluindo cross-spawn, websocket-driver, fast-xml-parser/builder, protobufjs, grpc-js e Firebase/gRPC/XML/form-data. Quatro workflows exact-head SUCCESS: Dependency Audit Report (`50750441894`), Student Dashboard Contract (`50750441888`), Golden Runtime Witness (`50750441909`) e Coordination Runtime Witness (`50750441931`); npm ci PASS. O artifact audit (`17416261376`) foi baixado e conferido: 8 moderate, 0 high, 0 critical; os 8 itens são firebase-admin/Google Cloud Firestore/Storage/gaxios/google-gax/retry-request/teeny-request/uuid. O log do npm ci também imprimiu 19 moderate no install tree; o relatório de produção `npm audit --omit=dev` contém 8. Preview Vercel está rate-limited; não há Preview READY. |
 
-**Destino:** preservar a remediação como candidata, mas não integrar esse head antigo. Rebasear sobre main atual e reexecutar os quatro workflows, novo audit e Preview. Os 8 moderados permanecem concentrados na cadeia Firebase Admin/gaxios; #197 ainda mantém firebase-admin como dependência do script legado, portanto não declarar vulnerabilidades zeradas. Nenhuma dependência da main foi alterada; nenhum secret, OAuth, banco, learner ou Production foi tocado. Próxima PR: #196.
+### Registro de encerramento operacional — PR #211
+- GitHub read-back: closed, merged=false, head e53e2bab97a7bf70e64c9576bc11b6b6fe495ed6; comentário publicado (ID 7982223290).
+- Razão: bump isolado do Client 5→7 sem Prisma CLI 7 correspondente e sem prisma.config.ts; schema mantém url/directUrl no datasource; build e scripts ainda invocam prisma generate/db push/migrate/studio. Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falharam; Vercel FAILURE. Node 22 é compatível com engine declarada pelo Client 7; não é o bloqueio. Main já tem drift preexistente: package.json sem Prisma CLI explícito e lockfile antigo contendo Prisma 5.22.0.
+- Reconsiderar apenas como migração coordenada com config, CLI, Client, schema e gates exact-SHA. Próxima PR nominal: #212.
 
 
-## Fechamento da auditoria profunda — PR #196 (2026-12-23)
+### Registro de encerramento operacional — PR #212
+- GitHub read-back: closed, merged=false, head 02445a168a0f65621bb3d88c1105f274cb18127a; comentário publicado (ID 7982236508).
+- Razão: atualização Next 15→16 sem migração coordenada de React 18/eslint-config-next 15/código e config; lockfile remove Prisma CLI ainda necessário pelos scripts; quatro workflows exact-head e Vercel reportam FAILURE; branch 1 ahead/194 behind, sem review aprovada. Release body inclui correções de segurança High no Next 16.5.2, então a atualização deve ser refeita com validação, não abandonada.
+- Próxima PR nominal: #213.
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #196 | NÃO MERGEAR COMO ESTÁ — RESTAURAR NPM SCRIPTS E DETALHE DE ESCOPO; REBASEAR | Head `387b874030bf9a9a2c419f8e104270b862aaf76f`, 8 commits/4 arquivos, compare 8 ahead/189 behind main. Três workflows exact-head SUCCESS: Golden Runtime Witness (`50750493819`), Student Dashboard Contract (`50750493899`) e Coordination Runtime Witness (`50750493835`); o gate do Student Dashboard inclui o bounded privacy inventory self-test. O inventário é deliberadamente limitado a tracked files, padrões de caminho e dois padrões de conteúdo (e-mail e URLs Google Docs); saída só agrega contagens e não imprime valores/caminhos. Não é PII/DLP abrangente e não inspeciona banco, storage remoto, áudio, imagens, PDFs, Git history ou arquivos untracked. A política de retenção é proposta, sem aprovação; não executa exclusão, TTL, anonymization, migration ou job. |
 
-### Conteúdo que precisa ser preservado na consolidação
-- #196 reutiliza os scripts e política da #107; #100 contém detalhes adicionais de escopo real e critério de aceite. Não perder o aviso de que resultado negativo significa apenas que os dois padrões não foram encontrados dentro do escopo limitado.
-- **Gap confirmado:** o `package.json` da main e o head #196 não contêm os scripts `privacy:inventory` e `privacy:inventory:self-test`, embora #100/#107 os adicionem. O workflow chama `node` diretamente, então o CI passa, mas os comandos npm acordados não estão disponíveis. Reintroduzir os dois scripts npm antes de aceitar a consolidação.
-- Preservar o critério de aceite de #100: inventário local e CI, limitações explícitas/testadas, exclusão futura com dry-run/confirmação/recibo e aprovação do owner para prazos definitivos. O #107/#196 têm versão resumida; conservar a formulação mais completa de #100.
-- Os prazos (90 dias áudio, 180 dias eventos, 24 meses fontes/evidências etc.) continuam proposta, não política operacional ou aconselhamento jurídico.
+### Registro de encerramento operacional — PR #207
+- GitHub read-back: closed, merged=false, head 4a973bf7a4d1c4f67c2a6a9bc3057d006c4f4a6f; comentário publicado (ID 7982245043).
+- Decisão: rejeitar esta implementação por remoção do Prisma CLI do lockfile e falhas nos quatro gates exact-head, além de Vercel ERROR. O bump Lucide pode ser reapresentado isoladamente após manifest/lockfile coerentes e validação. Drift de Prisma CLI na main é preexistente e deve ser corrigido explicitamente.
 
-**Destino:** não mergear este head antigo (189 commits atrás). Rebasear em main, restaurar npm scripts e detalhes exclusivos de #100, rerodar CI e confirmar Preview. Nenhum dado foi apagado, anonimizado ou migrado. Próxima PR: #197.
 
+### Registro de encerramento operacional — PR #213
+- GitHub read-back: closed, merged=false, head 294ef4fb6b5d1ac64706f79c55281c0646495280; comentário publicado (ID 7982257101).
+- Razão: projeto declara Node 22.x; PR eleva @types/node à major 26 sem upgrade de runtime, arriscando tipos para APIs indisponíveis no runtime. Lockfile também remove Prisma CLI; Student Dashboard Contract, Golden Runtime, Coordination Runtime e Dependency Audit falham; Vercel FAILURE; sem review aprovada; 1 ahead/194 behind.
+- Próxima PR nominal: #214.
 
-## Fechamento da auditoria profunda — PR #197 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #197 | NÃO MERGEAR HEAD ATUAL — REBASEAR E REVALIDAR | Head `2c43edc9c7b360c816e01e9580abce8915407a74`, 17 commits/9 arquivos, compare 17 ahead/193 behind main. Três workflows exact-head SUCCESS: Coordination Runtime Witness (`50750526868`), Golden Runtime Witness (`50750526904`) e Student Dashboard Contract (`50750526855`). Vercel Preview rate-limited; nenhum Preview/Production é reivindicado. O diff é focado: remove Firestore imports/lookup da dashboard runtime, elimina shim `lib/firebase-admin.ts`, mantém diagnóstico `firestore-auth-check` como HTTP 410, adiciona `LearningDataStatus` (current/historical/unavailable), aviso learner-facing e self-test. O code search na main confirma que os únicos usos runtime de `getFirebaseFirestore`/`firebase-admin/firestore` estão em `lib/firebase-admin.ts` e `lib/student-data.ts`; o script separado `scripts/upsert-student-firestore.mjs` usa Firebase Admin para upsert e deve permanecer, assim como a dependência `firebase-admin`, enquanto esse maintenance tool existir. |
+### Registro de encerramento operacional — PR #214
+- GitHub read-back: closed, merged=false, head 77a7dfc22ddffee9dd34a99e1a46bdf8a0ba7fd9; comentário publicado (ID 7982269268).
+- Razão: ReactDOM 19.3.1 exige React ^19.3.1, mas manifest mantém React 18.3.1; @types/react-dom 19.3.0 exige @types/react ^19.3.0, mas manifest mantém tipos React 18. Lockfile também remove Prisma CLI; os quatro gates exact-head falham e Vercel não passou. Sem review aprovada; branch 1 ahead/194 behind.
+- Próxima PR nominal: #215.
 
-**Pontos de preservação:** não apagar snapshots históricos; distinguir projeção Neon atual de snapshot histórico e indisponibilidade temporária; não chamar snapshot de estado atual nem Machine proof; manter o endpoint diagnóstico estático 410; preservar o script de manutenção. O PR #169 predecessor é mais amplo e não deve ser mergeado em pacote. Rebase sobre main atual, resolver os 9 arquivos individualmente e reexecutar os três workflows + Preview no SHA final. Nenhum Firestore/Neon/Production/learner write foi executado. Próxima PR: #198.
 
+### Registro de encerramento operacional — PR #215
+- GitHub read-back: closed, merged=false, head 0802035e99c452d7b44f624373f08089d860a0be; comentário publicado (ID 7982281686).
+- Razão: tailwind-merge 3.7.3 suporta Tailwind CSS 4.0–4.3; projeto permanece em Tailwind CSS 3.4.17, para o qual o mantenedor indica tailwind-merge 2.6.0. Lockfile remove Prisma CLI; quatro gates exact-head falham e Vercel não passou. Sem review aprovada; branch 1 ahead/194 behind.
+- Próxima PR nominal: #216.
 
-## Fechamento da auditoria profunda — PR #198 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #198 | NÃO MERGEAR — CHECKPOINT DOCUMENTAL STALE/REDUNDANTE | PR aberta/draft, 2 commits/2 arquivos; compare 2 ahead/162 behind main. Três workflows exact-head SUCCESS; comentário Vercel reporta Preview READY. O patch apenas acrescenta checkpoint ao ponto de retorno e ao Documentation Audit Register, ambos já atualizados diretamente na main com fatos posteriores. O checkpoint parte de `main@e14517be69e501a5d1b774aef8427527ae2053fa`, agora obsoleto. Sua afirmação de que o endpoint manual ainda aceita `parseTranscriptPayload` sem `sourceFileId` está falsa para a main atual: `app/api/admin/learning-machine/run/route.ts` exige `sourceFileId` e não contém `parseTranscriptPayload`. O texto também não contempla as decisões #42/#59–#61/#193–#197 feitas nesta auditoria. Não criar um novo ponto concorrente nem substituir o ponto atual por uma cópia antiga. |
+### Registro de encerramento operacional — PR #205
+- GitHub read-back: closed, merged=false, head 1165a1c6c3cc322c910249c5a6bc005dd60c5df4; comentário publicado (ID 7982297724).
+- Decisão: rejeitar esta implementação, preservando os updates de sharp 0.35.6, autoprefixer 10.7.1 e postcss 8.5.35 para nova PR sobre main atual. O diff também remove Prisma CLI e lockfile; quatro gates exact-head e Vercel falham; branch 1 ahead/194 behind. Não há incompatibilidade de major comprovada nos três updates anunciados; o bloqueio é a remoção não relacionada do Prisma CLI e a base obsoleta.
+- A sequência nominal da checklist salta de #215 para #217; #216 não consta do conjunto auditado e o endpoint GitHub para #216 retorna 404. Próximo item listado: #217.
 
-**Destino:** nenhum conteúdo operacional exclusivo precisa ser copiado desta PR; as fronteiras de Issue #112, histórico versus Machine proof e gates já estão no ponto atual/audit register. Manter a PR sem merge. Nenhum código, Production, learner data ou freeze foi alterado. Próxima PR: #199.
 
+### Registro de encerramento operacional — PR #217
+- GitHub read-back: closed, merged=false, head 1dfd8c93d6569fe01ff788602e76aa480ab1be60; comentário publicado (ID 7982316999).
+- Decisão: não mergear separadamente. Preservar componente learner-neutral, Class Reports apenas publicados e remoção do progresso fictício na lane #218; corrigir prompt learner-only ainda renderizado em publicMode e incorporar autorização persistida. Os três workflows do head passaram e Preview foi publicado, mas isso não cobre autorização dinâmica; branch draft, 175 commits behind e overlap direto com #218.
+- Próxima PR nominal: #218.
 
-## Fechamento da auditoria profunda — PR #199 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #199 | NÃO MERGEAR — NÃO ATUALIZAR HANDOFF HISTÓRICO COMO PONTO CORRENTE; PRESERVAR FATO NO PONTO ÚNICO | PR aberta/draft, 1 commit/1 arquivo, compare 1 ahead/166 behind. Três workflows exact-head SUCCESS e Vercel bot reporta Preview READY. O único arquivo é `PRIME_TODO_AND_HANDOFF_2026-09-21.md`, já marcado como backlog histórico e sem autoridade de handoff. A informação nova válida foi confirmada diretamente na main: webhook Drive e cron chamam `reconcileDriveTranscripts()` quando o freeze está false; webhook reconhece o evento sem executar enquanto congelado e cron retorna 503 freeze. O manual admin route atual exige `sourceFileId` e não contém `parseTranscriptPayload`, portanto a afirmação da PR de fallback caller-supplied está obsoleta/falsa para a main atual. |
+### Registro de encerramento operacional — PR #218
+- GitHub read-back: closed, merged=false, head 4ecb8a50da430441381c81abd5250b27c8f49397; comentário publicado (ID 7982345199).
+- Preservar resolver persistido e G6 witness: os três workflows funcionais passaram, Preview Ready; witness sintético passou. A leitura estática de auth.ts e consulta read-only Neon confirmaram a relação de IDs persistidos para as duas contas do Gustavo (responsável AUTHORIZED_ACCESS; aluno LEARNER_SELF).
+- Não mergear este head: draft, 175 commits behind, sem review; faltam testes dinâmicos por rota/sessão. Dependency Audit exact-head: 38 vulnerabilidades (2 critical, 15 high, 20 moderate, 1 low), enquanto o body dizia 2 critical/12 high. Recriar sobre main após baseline de dependências remediada e executar os testes dinâmicos no mesmo SHA. Não provisionar relações nem tocar Production.
+- Próxima PR nominal: #219.
 
-**Destino:** não integrar o apêndice na handoff histórica; registrar apenas a evidência de code path no ponto único atual, sem inferir execução automática real. `PIPELINE_AUTOMATION_FROZEN=true` permanece; nenhum webhook/cron/source foi acionado. Próxima PR: #200.
 
+### Registro de encerramento operacional — PR #219
+- GitHub read-back: closed, merged=false, head 89a6cf29eda1d3fa34521641f6ba871dc93f2ad5; comentário publicado (ID 7982362435).
+- A verificação read-only em Neon Production confirmou migration aplicada, checksum exato, quatro tabelas com contagens 1/0/0/0 e candidate ainda `candidate` + `requiresReview=true`. Student Dashboard Contract self-test PASS, Agent Coordination Bus SUCCESS, Golden Runtime SUCCESS, Coordination Runtime SUCCESS, Preview DEPLOYED.
+- Não mergear este head: draft, 175 commits behind, sem review e Dependency Audit FAILURE (38 vulnerabilidades: 2 critical, 15 high, 20 moderate, 1 low). Preservar migration SQL exata e modelos `@@ignore` para PR nova sobre main após remediação/review da baseline de dependências. Nenhuma escrita Production.
+- Próxima PR nominal: #220.
 
-## Fechamento da auditoria profunda — PR #200 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #200 | CANDIDATA A MERGE APÓS REBASE E NOVA VALIDAÇÃO EXACT-HEAD | Dependabot, head `25f8a71712ca8c09ecc7792b45398f39bd1614b8`, 1 commit/3 arquivos, compare 1 ahead/169 behind. Atualiza somente `actions/upload-artifact` de v4 para v7 nos workflows Golden Runtime Witness, Coordination Runtime Witness e Dependency Audit. Quatro workflows exact-head SUCCESS: Student Dashboard Contract (`51153351349`), Golden (`51153351411`), Coordination (`51153351423`) e Dependency Audit (`51153351516`). Vercel Preview READY reportado em `HDeESkJanFpHzX2AYADDppgQVN78`. Os três workflows usam `ubuntu-latest` e mantêm o padrão de archive default; não usam `archive:false`, então o glob múltiplo do Golden continua compatível com o comportamento de arquivo ZIP. A mudança é isolada de runtime/app/learner. |
+### Registro de encerramento operacional — PR #220
+- GitHub read-back: closed, merged=false, head c07fb887393ab12aaa6cdaa9e6a5fd8d8247b8ec; comentário publicado (ID 7982380765).
+- Três workflows funcionais SUCCESS e Preview DEPLOYED. A lógica CAS/transação é promissora, mas o novo self-test é estrutural; G2 runtime proof testa canonicalizeLearningRecord, não recordTeacherAuthorityDecision. Não há testes de concorrência, replay, payload mutado, persistência do evento nem escopo de professor por aluno. Serviço checa role persistido teacher/admin, mas não atribuição/escopo. Draft, 175 commits behind, sem review.
+- Reapresentar após rebase com testes de integração em DB descartável e política explícita de escopo do professor. Nenhuma decisão de professor ou ValidationTask alterada.
+- Próxima PR da lista: verificar sequência da checklist; #221 é o branch documental que contém este próprio registro, não tratar como PR de produto.
 
-**Condição:** rebase/sync contra main atual e rerun dos quatro workflows. Por consistência de supply chain, considerar fixar também os dois `@v7` em SHA completo (o workflow de Dependency Audit já usa SHA `cf430e...`); isso é melhoria recomendada, não falha funcional comprovada. Nenhum merge foi executado nesta auditoria. Próxima PR: #201.
 
+### Registro de encerramento operacional — PR #193
+- GitHub read-back: closed, merged=false, head 72974f525d5cccc9a5fbd30d53ef37c78d9b3388; comentário publicado (ID 7982406757).
+- Golden Runtime Witness, Agent Coordination Bus, Coordination Runtime Witness e Student Dashboard Contract SUCCESS; Preview DEPLOYED. Witness descartável provou consumo único sob concorrência, replay/source incorretos/expirados/overlong rejeitados e nenhum token bruto persistido. Neon Production read-only confirmou tabela ausente; nenhuma migration/token foi aplicada.
+- Não mergear head: 352 commits behind, draft, sem review; migration não tem CHECK constraints para metadados estáticos e docs afirmam incorretamente que o DB rejeita inserts inválidos; teste de serviço não cobre rota HTTP completa. Preservar mecanismo one-shot para rebase/recomposição, reconciliando #192/#206 e freeze #222. Nenhum source executado, Production alterada ou freeze removido.
 
-## Fechamento da auditoria profunda — PR #201 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #201 | NÃO MERGEAR ATÉ RESOLVER DRIFT DO FAMILY PORTFOLIO; REBASE E RERUN | Dependabot, head `5b94fe6c0b61b721990a87bf0b347472f5ca2a63`, 1 commit/6 arquivos, compare 1 ahead/173 behind. Atualiza checkout v4→v7 em seis workflows. Cinco workflows exact-head SUCCESS: Student Dashboard Contract (`51153362877`), Golden (`51153362720`), Coordination (`51153363074`), Agent Coordination Bus (`51153363521`) e Dependency Audit (`51153363549`). Vercel Preview READY reportado. **Student Family Portfolio Supervision FAILURE** (`51153363423`): checkout v7 passou, geração passou, self-test passou; o gate `git diff --exit-code -- docs/student-portfolios/family-edition` falhou porque o generator altera o arquivo `gustavo-drummond-de-andrade-salgado-family-edition.md`. O diff inclui revisão de narrativa/forças e estados de progresso, não alteração da action checkout. É drift preexistente de conteúdo gerado que este PR expõe; não atualizar automaticamente o portfólio familiar neste bump de action. |
+### Registro de encerramento operacional — PR #194
+- GitHub read-back: closed, merged=false, head bfa437fa359feae811037ab9f17e10d89575106e; comentário publicado (ID 7982421530).
+- A PR altera apenas `docs/operations/NEON_PRODUCTION_RECONCILIATION_2026-12-21.md`. O blob da main contém integralmente todo o conteúdo do head e acrescenta provenance addendum que declara a incorporação documental sem merge da PR e sem nova leitura Neon. Nenhum delta exclusivo; branch 350 commits behind, draft, sem review. Fechada como superseded; não mergear nem reaplicar.
+- O snapshot de 21/12 continua histórico. Uma rechecagem read-only em 23/12 confirmou a migration authority e seu checksum, mas não revalida todo o inventário do documento.
 
-**Destino:** manter sem merge até o drift do Family Edition ser reconciliado por revisão própria, depois rebase e rerun dos seis workflows. A atualização checkout v7 em si passou em cinco workflows; a falha não é prova de incompatibilidade do v7. O release note do v7 inclui bloqueio de checkout inseguro de forks em pull_request_target/workflow_run; os workflows testados usam `ubuntu-latest` e os checkouts exatos passaram. Recomenda-se pin SHA completo em vez de `@v7` para supply-chain consistency. Nenhum conteúdo de learner foi alterado. Próxima PR: #202.
 
+### Fechamento da auditoria individual — PR #195
+- GitHub permanece open/draft; head `ef474e3d1c54413afd3b20e5a6c79147e0b8a8ff`, 5 commits ahead / 230 behind; sem review aprovada. Comentário de auditoria publicado (ID 7982453217).
+- Diff de 2 arquivos. `npm ci` e os quatro workflows exact-head passaram. Artifact de auditoria de produção (ID `17416261376`, digest `sha256:6f47119fd3ddecf0a7981727009984e8b16e9f8dacfe82f4544132986f132931`) confirma 8 moderate, 0 high, 0 critical; a árvore completa reportou 19 moderate incluindo dev.
+- Corrige drift package.json/package-lock do Prisma CLI ao declarar `prisma@5.22.0` em devDependencies; atualiza OIDC para 4.0.8 e PostCSS 8.5.23; aplica overrides Lot H. A API `getVercelOidcToken` permanece suportada em @vercel/oidc 4.x.
+- Vercel Preview não produzido por limite `api-deployments-free-per-day`; não é falha de build, mas Preview não validado. Não mergear este head: rebase/recomposição na main atual, lockfile reconciliado, npm ci + quatro workflows + Preview + review. Manter #195 como única candidata Lot H; não substituir por #168/#177 nem usar Firebase Admin 14.7.0 sem resolver Node 24.12.
 
-## Fechamento da auditoria profunda — PR #202 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #202 | CANDIDATA A MERGE APÓS REBASE — CONSOLIDAR COM #200/#201 NO WORKFLOW COMPARTILHADO | Dependabot, head `9b24701ca7a992445b5fc8e7ed8d10f3fa30a4bb`, 1 commit/1 arquivo, compare 1 ahead/177 behind. Atualiza `actions/download-artifact` 4.3.0→8.0.2 somente em `.github/workflows/dependency-audit-auto.yml`, pinned SHA `9000827ccba6bdab643e8b6fd33ac0654aef8333`. Quatro workflows exact-head SUCCESS (Dependency Audit `51153375511`, Coordination `51153375656`, Golden `51153376061`, Student Dashboard `51153375536`); Vercel Preview READY reportado. O workflow usa `name`/`path` padrão, baixa ZIP produzido por upload-artifact e não usa `skip-decompress`/direct download; a mudança v8 de digest mismatch default=error aumenta fail-closed. O runner é `ubuntu-latest`, compatível com Node24. |
+### Fechamento da auditoria individual — PR #196
+- GitHub permanece open/draft; head `387b874030bf9a9a2c419f8e104270b862aaf76f`, 8 commits ahead / 230 behind; comentário publicado (ID 7982466966).
+- Diff de 4 arquivos. Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness SUCCESS; Vercel Preview READY no head. O workflow atual da main foi preservado e o PR só adiciona o privacy self-test.
+- Scanner bounded: git ls-files, path categories e apenas dois padrões de conteúdo (email-like e Google Docs URLs); output apenas counts/categories, sem valores ou paths. Exclui DB, storage remoto, áudio/imagens/PDFs, untracked, Git history e conteúdo externo; não é PII/DLP abrangente.
+- Política de retenção mantém 12/24 meses, 90 dias áudio e 180 dias eventos como PROPOSTA NÃO APROVADA; nenhuma exclusão, anonimização, TTL, migration ou job. Destino: rebase + review + três gates/Preview no mesmo SHA; não operacionalizar prazos.
 
-**Consolidação necessária:** #200 atualiza upload-artifact no mesmo workflow; #201 atualiza checkout nos mesmos seis workflows e tem o Family Portfolio drift blocker. Não integrar #202 isoladamente e depois gerar conflitos. Consolidar checkout v7 + upload v7 + download v8 em uma única atualização de workflows, resolver o drift do Family Edition de #201 separadamente e rodar todos os gates no SHA final. Nenhum workflow foi alterado nesta revisão. Próxima PR: #203.
 
+### Registro de encerramento operacional — PR #197
+- GitHub read-back: closed, merged=false, head 2c43edc9c7b360c816e01e9580abce8915407a74; comentário publicado (ID 7982487726).
+- A remoção Firebase Admin/Firestore é direção correta; três workflows exact-head SUCCESS. Vercel Preview não validado por rate limit. Branch 17 ahead/230 behind, sem review; fechada como superseded pela #230, criada sobre main atual.
+- Bloqueios herdados que #230 deve corrigir: PortfolioProjection usada sem vínculo a Class Report publicado; `classReports` mistura Neon e snapshot sem proveniência por item; status sem `mixed`; falha parcial de query pode rotular estado incorretamente; self-test deve afirmar substituição da política `dashboardSourcePolicy` pelo allowlist.
+- Preservar writer de manutenção Firestore e dependência; não remover scripts, não tocar em credenciais, Firestore, Neon, Production ou freeze. #230 é candidata, ainda não aprovada; CI/Preview do head final pendentes.
 
-## Fechamento da auditoria profunda — PR #203 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #203 | NÃO MERGEAR ATÉ RESOLVER DRIFT — CONSOLIDAR COM #200–#202 | Dependabot, head `308d3bbab198a646625ef5152df00420dcd4c99b`, 1 commit/6 arquivos, compare 1 ahead/181 behind. Atualiza setup-node v4→v7 em seis workflows; v7 é ESM/Node24 e o input continua instalando Node22 para os scripts do projeto. Cinco workflows exact-head SUCCESS: Agent Coordination Bus (`51153387675`), Coordination (`51153387931`), Dependency Audit (`51153387689`), Student Dashboard (`51153387710`) e Golden (`51153387690`); Vercel Preview READY reportado. Student Family Portfolio Supervision FAILURE (`51153387824`): checkout, setup-node, install, geração e self-test passaram; o `Generated portfolio drift gate` falhou no mesmo arquivo Family Edition de Gustavo já visto em #201. Portanto, a falha não é incompatibilidade de setup-node v7. |
+### Registro de encerramento operacional — PR #198
+- GitHub read-back: closed, merged=false, head 032d208f596c68eeadabeb2f27971e8e9fa2780f; comentário publicado (ID 7982501400).
+- Os dois documentos da PR foram substituídos por versões posteriores na main. A afirmação de que a rota manual aceitava transcript fallback sem sourceFileId está obsoleta: o arquivo atual da main exige sourceFileId e não contém parseTranscriptPayload(body). Três workflows e Preview histórico passaram, mas não tornam o checkpoint atual. Fechada como superseded; não copiar nem reintroduzir snapshot.
 
-**Consolidação necessária:** #200 (upload-artifact), #202 (download-artifact), #201 (checkout) e #203 (setup-node) alteram workflows sobrepostos. Não mergear separadamente; preparar um único lote de actions com os quatro upgrades, pin de SHA completo e rebase atual. Resolver a divergência do Family Edition por revisão pedagógica própria antes de exigir os seis workflows verdes. Nenhum workflow ou conteúdo de learner foi alterado nesta revisão. Próxima PR: #204.
 
+### Registro de encerramento operacional — PR #199
+- GitHub read-back: closed, merged=false, head 3f07b7a88af9c0b3ae1ad2ffe1f5375a51c03c99; comentário publicado (ID 7982514552).
+- Apêndice 21/12 contém afirmações obsoletas: main exige sourceFileId (sem parseTranscriptPayload fallback); PR #192 está CLOSED/UNMERGED, não OPEN. A afirmação sobre webhook/cron chamar reconcile quando freeze false permanece code-path, não prova de execução; freeze true continua. Não anexar snapshot ao handoff histórico; manter fato validado no ponto único atual.
+- Três workflows e Preview histórico passaram; branch 1 ahead/195 behind, sem review. Fechada como superseded.
 
-## Fechamento da auditoria profunda — PR #204 (2026-12-23)
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #204 | CANDIDATA APÓS REBASE — CONSOLIDAR COM #200–#203 | Dependabot, head `aeee62b91cf800af3a410e1da67f7edbfb790ae2`, 1 commit/1 arquivo, compare 1 ahead/185 behind. Atualiza `actions/github-script` 7.1.0→9.0.0 no `dependency-audit-auto.yml`, pin SHA `3a2844b7e9c422d3c10d287c895573f7108da1b3`. Quatro workflows exact-head SUCCESS (Student Dashboard `51153397215`, Dependency Audit `51153397000`, Coordination `51153396996`, Golden `51153397059`); Vercel Preview READY reportado. Revisão do script atual confirma uso de `require('node:fs')`/`require('node:crypto')` e APIs injetadas `github`/`context`; não usa `require('@actions/github')`, nem redeclara `getOctokit`, portanto a breaking change v9 descrita não atinge o script atual. Runner ubuntu-latest suporta Node24. |
+## 2026-12-23 — atualização consolidada da rodada viva #217–#230
 
-**Consolidação:** #200–#204 atualizam actions em workflows sobrepostos; #201/#203 continuam bloqueados pelo Family Edition drift. Não integrar isoladamente. Consolidar upload/download/checkout/setup-node/github-script num único lote, com pins SHA completos e seis workflows verdes após resolver o drift e rebase. Nenhum workflow foi alterado nesta revisão. Próxima PR: #205.
+- Snapshot do GitHub: 152 PRs totais = 71 merged + 81 não mergeadas. As 81 não mergeadas são 66 autorais + 15 Dependabot; 34 abertas (29 autorais + 5 bot) e 47 fechadas sem merge (37 autorais + 10 bot). #217–#220 estão fechadas sem merge e continuam no universo de 81.
+- O índice de PRs foi atualizado de 77 para 81 linhas, preservando os registros históricos e acrescentando #227–#230. Head/status de #217–#223 também foram corrigidos por read-back.
+- #217/#218/#219/#220: decisões técnicas individuais registradas em comentário do owner; nenhuma foi merged. #219 preserva migration/modelos para reapresentação pós-remediação; #220 preserva CAS para integração com teste dinâmico e verificação de escopo docente; #218 preserva AccountLearnerRelation para rework de autorização; #217 não deve ser mesclada em separado.
+- #223–#226: análise por conteúdo/blob e gates concluída neste recorte. #224 não tem delta funcional/teste exclusivo encontrado após comparação de contract/prompt/self-test; #225 repete os três blobs de G2 e seu gate é coberto na #223; #226 repete os dois módulos de domínio, possui package.json semanticamente igual e self-test que é subconjunto da #223. As três assertions CEFR exclusivas da #223 foram enumeradas no Closure Ledger e no relatório de auditoria. Classificação recomendada: conteúdo subsumido em #223, sujeito a review; manter PRs abertas/Draft até decisão formal.
+- #227: 3/3 workflows success; a rota usa getStudentDashboardState por e-mail/snapshot e studentId check, não o resolvedor persistido AccountLearnerRelation. Autorização formal de responsável continua aberta.
+- #228: auditoria documental #169; 3 workflows success, mas base histórica 03fdf290... está 102 commits atrás da main atual. Registrar como documento histórico; não mergear stale branch.
+- #229: guard de banco witness positivo/negativo passou isoladamente; o workflow usa PostgreSQL efêmero local e valida o guard antes de Prisma/migrations descartáveis. Nenhum run exact-head foi retornado; CI integrado não verificado.
+- #230: nova candidata baseada na main atual acc5799..., 15 ahead/0 behind. A remoção Firebase do runtime é reaplicada sem trazer o histórico inteiro de #197; a dependência e o script de manutenção são preservados. No read-back, Coordination SUCCESS; Student Dashboard e Golden em andamento. CI exato incompleto e Preview não verificado.
+- #221 branch documental: diverged 175 ahead/175 behind de main; não integrar sem rebase/port revisável. A contagem 181 branches/33 sem PR é o último inventário completo anterior e não foi renovada nesta rodada.
+- Nenhuma escrita em main, Production, Neon ou dados de learners; nenhum merge/deploy/migration/retry/ingestion/Teacher Authority; PIPELINE_AUTOMATION_FROZEN=true. Fase 0 e Fase 1 permanecem abertas.
 
 
-## Fechamento da auditoria profunda — PR #205 (2026-12-23)
+### Registro de encerramento operacional — PR #200
+- GitHub read-back: closed, merged=false, head 25f8a71712ca8c09ecc7792b45398f39bd1614b8; comentário publicado (ID 7982527110).
+- Upload Artifact v7 é compatível com uso atual: `archive=true` default preserva ZIP e Golden glob multiplo; quatro workflows exact-head SUCCESS, Preview READY. O uso do audit report já tem SHA pin; dois `@v7` restantes devem ser pinados.
+- Fechada sem merge separado porque #201–#204 alteram workflows sobrepostos e devem ser consolidadas em um único lote após rebase/review. Nenhum deploy Production ou alteração de automação foi feita.
 
-| PR | Decisão final | Fundamentação |
-|---:|---|---|
-| #205 | NÃO MERGEAR — BLOQUEADA POR PRISMA CLI AUSENTE, TYPESCRIPT E 12 HIGH/2 CRITICAL | Dependabot, head `1165a1c6c3cc322c910249c5a6bc005dd60c5df4`, 1 commit/2 arquivos, compare 1 ahead/189 behind. Atualiza sharp 0.35.5→0.35.6, autoprefixer 10.4.16→10.7.1 e postcss 8.4.32→8.5.35. Quatro workflows exact-head FAILURE: Dependency Audit, Student Dashboard Contract, Golden Runtime Witness e Coordination Runtime Witness; Vercel Deployment ERROR. O artifact audit (`17587411572`) foi baixado e lido: 25 pacotes vulneráveis — 2 critical, 10 high, 12 moderate, 1 low. Itens críticos incluem cross-spawn e websocket-driver; high incluem @vercel/oidc, @fastify/busboy, grpc-js, fast-xml-builder, form-data, node-forge, postcss e protobufjs. |
 
-### Falhas de CI comprovadas
-- Golden/Coordination: `npx prisma` não encontrou CLI local e instalou `prisma@8.0.0-rc.46`; `prisma db push` falhou porque esse comando não existe no Prisma 8. Isso ocorre porque o lockfile regenerado remove o pacote `prisma` local; #195 adiciona o CLI pinado 5.22.0 e precisa ser consolidada antes/ao mesmo tempo.
-- Student Dashboard Contract: TypeScript falhou com múltiplos TS7006 (implicit any) em `lib/pipeline/run.ts`, `lib/student-data.ts` e `lib/teacher-intelligence.ts`, além de propriedades inexistentes em objetos `{}`. A causa raiz exata não foi isolada; não atribuir automaticamente ao bump de sharp/postcss.
-- Dependency Audit: gate bloqueou por 2 critical/10 high; não tratar a elevação de PostCSS isolada como remediação completa.
+### Registro de encerramento operacional — PR #201
+- GitHub read-back: closed, merged=false, head 5b94fe6c0b61b721990a87bf0b347472f5ca2a63; comentário publicado (ID 7982541603).
+- Cinco workflows SUCCESS e Vercel Preview READY. O sexto falhou no Generated Portfolio Drift gate: generator alterou o Family Edition de Gustavo (narrativa, evidências, níveis e próximo passo). Isso não é falha do checkout v7; é alteração pedagógica real que exige revisão separada. Não sobrescrever portfólio como side effect de dependency bump.
+- Fechada sem merge; preservar checkout v7 no lote consolidado #200/#202/#203/#204, pinado por SHA completo, após rebase e resolução independente do drift familiar.
 
-**Destino:** preservar os três bumps como úteis, mas reconstruir o lockfile junto com #195 (OIDC/security overrides e Prisma CLI 5.22.0), manter PostCSS 8.5.35, rerodar npm ci, TypeScript, runtime witnesses e audit até high/critical zero. Não integrar este lockfile atual. Nenhum banco, migration, Production ou learner foi alterado. Próxima PR: #207. A #206 já está CLOSED/MERGED no commit `047bccae41c6c46ff9380873f42e143e7cc4a942` e não integra o inventário não mergeado.
 
+### Registro de encerramento operacional — PR #202
+- GitHub read-back: closed, merged=false, head 9b24701ca7a992445b5fc8e7ed8d10f3fa30a4bb; comentário publicado (ID 7982552689).
+- Atualização download-artifact v8.0.2 por SHA completo compatível com o único caller (name/path; ZIP padrão); quatro workflows SUCCESS e Preview READY. Fechada sem merge separado porque sobrepõe `dependency-audit-auto.yml` com #200/#203/#204; consolidar actions após rebase e review. #201 permanece bloqueada por drift pedagógico independente.
 
-## Atualização do inventário vivo — 2026-12-23, após revisão consolidada
 
-- 81 PRs não mergeadas: 66 autorais + 15 Dependabot; GitHub retorna 34 abertas e 47 fechadas sem merge.
-- 71/81 decisões finais; 10/81 pendentes. A fila pendente atual é #221–#230.
-- Treze decisões finais recentes: #207–#215 e #217–#220. Todas foram encerradas sem merge. O encerramento rejeita os heads avaliados, não elimina a necessidade futura de versões corrigidas ou de portar deltas úteis.
-- #207–#215: a falha comum do lockfile remove o Prisma CLI 5.22.0 enquanto scripts/workflows continuam chamando Prisma. Há incompatibilidades adicionais por PR: Node engine do Firebase Admin 14, peer range do TypeScript 7, migração Prisma 7 incompleta, Next 16 sem alinhamento de React/ESLint, tipos Node 26 em runtime Node 22, ReactDOM 19 com React 18 e tailwind-merge 3 com Tailwind 3. Não reabrir esses heads; qualquer upgrade futuro deve ser uma PR nova com manifest/lockfile e toolchain coerentes.
-- #217–#220: decisões finais sem merge; preservar, respectivamente, o delta de apresentação familiar, o resolver de relação persistida/G6 witness, a migration/schema legado com checksum confirmado e o serviço de decisão docente CAS/hash. Cada delta exige reimplementação/integração e validação no main atual.
-- #221–#230 continuam abertas:
-  - #221 inventário documental, 175 ahead / 175 behind e 22 arquivos; não mergear como pacote. Contém 18 frentes de trabalho, 33 branches sem PR correspondente e manifestos 77/77, mas não auditoria semântica integral.
-  - #222 freeze nas rotas manuais; 6 ahead / 175 behind, três workflows SUCCESS; rebase e revalidação antes de qualquer integração.
-  - #223 linha principal de recuperação #30/#42/#46/#52; 43 ahead / 175 behind; quatro workflows SUCCESS no head, mas relatório de dependências contém 38 findings (15 high, 2 critical, 20 moderate, 1 low) e Preview não verificado.
-  - #224–#226 sobrepõem #223; consolidar campos/prompt/assertions e gates, sem merges paralelos.
-  - #227 UI de jornada data-driven; 15 ahead / 175 behind e três workflows SUCCESS; a rota usa getStudentDashboardState por email, não prova relação persistida AccountLearnerRelation.
-  - #228 documentação do audit #169; 6 ahead / 102 behind; portar fatos úteis, não a branch inteira.
-  - #229 primeira fatia de runtime-witness DB guard; 13 ahead / 45 behind, sem Actions no head exato; Codex review sem findings não substitui CI/runtime.
-  - #230 sucessora limpa da #197, baseada em main@acc5799; 15 ahead / 0 behind nesse snapshot; 3/3 workflows SUCCESS no head 3105b341688821e014526b21be19afeb7708aa43; Preview rate-limited. Remove Firebase Admin/Firestore do dashboard runtime e preserva o script de manutenção e a dependência necessária a ele.
-- #206 permanece CLOSED/MERGED em 047bccae41c6c46ff9380873f42e143e7cc4a942; não pertence ao conjunto não mergeado.
-- Nenhuma das 13 PRs fechadas foi mergeada. Nenhum merge/deploy/Production/Neon write, migration, learner-data write, ingestão, retry ou alteração do freeze foi executado nesta atualização.
-- O estado 71/81 não fecha a auditoria dos 18 workstreams nem das 33 branches órfãs; F0/F1 e a matriz requisito→main→teste→runtime permanecem abertas.
+### Registro de encerramento operacional — PR #203
+- GitHub read-back: closed, merged=false, head 308d3bbab198a646625ef5152df00420dcd4c99b; comentário publicado (ID 7982562924).
+- setup-node v7 usa runtime interno Node24, mas mantém `node-version:22` para o projeto; cinco workflows SUCCESS. Student Family Portfolio Supervision falhou no mesmo Generated Portfolio Drift da #201; Preview READY. Fechada sem merge separado para consolidar com #200/#202/#204; preservar o bump e resolver Family Edition de Gustavo independentemente.
 
 
----
+### Registro de encerramento operacional — PR #204
+- GitHub read-back: closed, merged=false, head aeee62b91cf800af3a410e1da67f7edbfb790ae2; comentário publicado (ID 7982575404).
+- O script usa require('node:fs'/'node:crypto') e context/github/core injetados; não usa require('@actions/github') nem getOctokit, portanto compatível com v9. Quatro workflows SUCCESS, Preview READY. Fechada sem merge separado para consolidar com #200/#202/#203; preservar SHA v9.0.0 e revalidar no head consolidado. #201 permanece bloqueada pelo drift Family Edition.
 
-## 2026-12-26 — OVERRIDE DE FOTOGRAFIA VIVA / RECUPERAÇÃO SEM PERDA
 
-Esta checklist mantém o nome e os registros históricos do snapshot de 23/12. Não reescrever retroativamente contagens, estados ou decisões daquele dia.
+### Revalidação individual — PRs #59, #60 e #61 (23/12/2026)
+- #65 foi read-back como CLOSED/MERGED em `57e2d633f0f6b1a87a3f13fa1baec1783e47f877`; a PR declara preservar os três deltas. As três PRs originais permanecem CLOSED/UNMERGED e não devem ser reaplicadas.
+- #59: main contém `shared-runner.ts`, `run-history.ts`, `shared-run-contract.ts`; Neon Production read-only confirma migration `20260925013000_add_shared_learning_machine_runner_state` aplicada em 30/09. `pipeline_runs` tem 24 rows, 0 `executionMode='shared_machine'`, 0 `normalizedRunIdentity` não nulos. Schema aplicado não é prova de Machine run.
+- #60: `lib/canonical-dashboard-bridge.ts` existe na main; mantém a regra de exigir Portfolio + Learning Intelligence VERIFIED para o mesmo canonicalRecordId. A presença do bridge não prova que cada aluno tenha projeção publicada.
+- #61: main contém `lib/agent-coordination/store.ts` e endpoints de events/ACK. Neon Production read-only confirma migrations Phase 1 e Phase 2 aplicadas em 30/09. Existe 1 evento `VALIDATION_REQUESTED` com ACKNOWLEDGED, dispatchAttempts=1, claimedBy=null, sem erro final. Isso prova registro/ACK persistido, não Pipedream delivery, wake externo ou Machine run.
+- Comentários finais publicados nas três PRs. Nenhuma escrita, migration, trigger, dispatch, retry ou alteração de freeze foi executada nesta auditoria.
 
-**GitHub read-back em 26/12/2026:** 155 PRs no total; 73 merged; 82 sem merge; destas, 24 OPEN (incluindo drafts) e 58 CLOSED/UNMERGED. Main SHA consultada: `dd6f47761cef904dd4c804a4f3327f4b4881e837`.
 
-As PRs #231, #232 e #233 passaram a integrar o inventário vivo. PRs merged desde a fotografia anterior, incluindo #175, #206 e #222, não pertencem ao conjunto atual de 82. A lista nominal de IDs e a decisão de preservação/ação para cada PR estão em:
+### Fechamento da auditoria individual — PR #222
+- GitHub permanece OPEN/DRAFT; head `b23794dbfa2b70600fab22cea01004470150663e`, 6 commits ahead / 175 behind; `mergeable=true`, sem review aprovada. Comentário publicado (ID 7982623198).
+- Finding confirmado na main: `PIPELINE_AUTOMATION_FROZEN=true`, mas endpoints ordinários manual/retry e Server Action não verificavam freeze; inbox mostrava Process. PR adiciona 503 no API, redirect na action e esconde botão; sourceFileId obrigatório permanece.
+- Três workflows exact-head SUCCESS; Vercel CANCELED, sem Preview. Self-test é estrutural; falta teste de rota/ação que prove 503/redirect e zero chamadas ao worker/retry/Drive. Destino: manter como candidata de segurança, não mergear head atual; rebase, teste dinâmico, Preview e review.
+- Nenhum run, retry, ingestão, migration, Production write, deploy, dado de aluno ou mudança do freeze executada.
 
-`docs/operations/PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
 
-**Regra:** esta checklist histórica permanece a prova das análises e decisões anteriores. O novo checklist não apaga nenhuma linha; acrescenta a fila de execução e os itens que surgiram depois do snapshot. Uma PR CLOSED/UNMERGED não autoriza descartar seu conteúdo. Nenhum trabalho é encerrado sem origem, delta, destino, prova e read-back.
+### Fechamento da auditoria individual — PR #223
+- GitHub permanece OPEN/DRAFT; head `1aa37e682c89df677125242aa4bbc49f16cfad61`, 43 commits ahead / 175 behind; sem review. Comentário publicado (ID 7982685991).
+- Quatro workflows exact-head SUCCESS. Vercel Preview não verificado no SHA atual (rate limit); Preview READY citado pertence a SHA anterior.
+- Recuperação de #30/#42/#46/#52 é valiosa e concentrada; manter branch como candidata única, não mergear head atual.
+- Neon read-only confirmou transcript Cláudio `cmtcalwpt000219r457hlsba9`, 93.426 chars, sourceFileId/Drive ID e identityVerified/triageStatus; pipeline run falhou Gemini 403. `effectiveAt` nulo, `recordedAt` 19/08, sem attendance metadata e sem AttendanceRecord em 17/08; data/presença precisam de prova independente. `primaryReplayIncluded` contradiz replay ainda pendente.
+- G2: package Gustavo V2 envia `CEFR A1 — progressing toward A2` contra último canonical `CEFR A1`, com `levelDecision=no_change`; comparação literal dispara formal assessment guard e rejeita payload. G2 runtime proof não testa essa regra; helper/teste permite assessmentProcess sem assessmentReference, enforcement real exige sourceReference formal_assessment. Falta também escopo de teacher→learner.
+- ObservationDebt permite TESTED_PARTIAL fechar sem successor e evidenceRefs blank; helpers não persistem. Prompt non-lossy é instrução/static test, falta fixture runtime.
+- Dependency Audit artifact ainda reporta 2 critical/15 high; scripts-only detector não é remediação. Corrigir, rebase, 4 workflows + Preview + review no mesmo SHA. Nenhum replay/canonicalization/CEFR/Production write.
 
-**Limite desta atualização:** correção de inventário e navegação documental. Não equivale a auditoria semântica integral de todos os 82 patches, nem a implementação, CI, Preview, Production/runtime, merge ou encerramento dos workstreams. O freeze `PIPELINE_AUTOMATION_FROZEN=true` permanece.
+
+### Registro de encerramento operacional — PR #224
+- GitHub read-back: closed, merged=false, head 7630199a4f73dfd3c225df75f25997b6aaf1d539; comentário publicado (ID 7982726892).
+- Diff altera contracts/prompts/self-test; não implementa novo teacher-review gate. Prompt2 permite AI Draft não autorizado, mas runPromptTwo mantém documentStatus=draft, authorityStatus=non_authoritative, implementationStatus=not_proven. Quatro workflows SUCCESS e Preview READY.
+- Self-test é idêntico ao da #223 e não testa o novo comportamento Prompt2. Fechada sem merge separado por overlap direto com #223; portar seletivamente AI Draft com teste integrado de draft/nonauthoritative e filtro published-only do learner dashboard. Draft, 44 ahead/175 behind, sem review.
+
+
+### Registro de encerramento operacional — PR #225
+- GitHub read-back: closed, merged=false, head 340a8953742b3b996d7a679bce7dea8242f46c6e; comentário publicado (ID 7982755515).
+- Os três arquivos de contrato/canonicalization/G2 self-test são idênticos aos da #223. O workflow #225 remove três gates da #223 (Teacher Intelligence, G2 canonical contract, Learning Narrative) e os substitui por um único G2 gate; cobertura menor. Fechada como duplicada.
+- O código comum tem bug: string CEFR `A1` vs `A1 — progressing toward A2` dispara transição apesar de `levelAssessment=no_change`; não há G2 runtime witness. Corrigir somente na #223 com normalização, fonte formal persistida e testes de Postgres descartável.
+
+
+### Registro de encerramento operacional — PR #226
+- GitHub read-back: closed, merged=false, head 17de07fe5c1e24ddc9261813a26f532c68be7635; comentário publicado (ID 7982776534).
+- `observation-debt.ts` e `self-correction.ts` são blobs idênticos à #223; #223 tem mais gates e mantém os testes CEFR. #226: Dependency Audit FAILURE, Preview rate-limited, draft 10 ahead/177 behind.
+- Helpers são puros/não persistidos. Corrigir em #223: evidenceRefs com strings vazias passam; TESTED_PARTIAL fecha sem successor; self-correction não prova existência do evidenceId. Fechada como duplicada; não reaplicar.
