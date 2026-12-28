@@ -47,6 +47,7 @@ test('runtime witness covers same-run identity, resume point and one concurrent 
   assert.match(witness, /const sharedRetries = \[/)
   assert.match(witness, /sharedOutcomes\.filter\(\(item\) => item\.status === 'fulfilled' && item\.value\.duplicate\)/)
   assert.match(witness, /assert\.equal\(sharedRuns\[0\]\.normalizedRunIdentity, sharedOptions\.normalizedRunIdentity\)/)
+  assert.match(witness, /assert\.equal\(sharedRuns\[0\]\.idempotencyKey, sharedOptions\.normalizedRunIdentity\)/)
   assert.match(witness, /assert\.equal\(sharedRuns\[0\]\.resumePoint, 'prompt_1'\)/)
   assert.match(runner, /retryMode: 'same_execution_resume'/)
   assert.match(behavioral, /Two concurrent retries must produce one and only one active resumer/)
