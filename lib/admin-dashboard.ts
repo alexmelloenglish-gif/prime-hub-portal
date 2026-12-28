@@ -12,6 +12,7 @@ import gustavoProfile from '@/data/students/carolvdrummond-gmail-com.firestore.j
 import { normalizeEmail } from '@/lib/student-data'
 import { isAuthorizedLearner } from '@/lib/learner-eligibility'
 import { getPrismaClient } from '@/lib/prisma'
+import { classifyAdminDataAvailability } from '@/lib/student-data-status'
 
 type AuthenticatedUser = Session['user'] | null | undefined
 
@@ -22,7 +23,9 @@ export type StudentDirectoryEntry = {
   currentLevel: string
   targetLevel: string
   attendanceRate: string
-  learningRecordStatus?: 'ready' | 'partial'
+  learningRecordStatus?: 'ready' | 'partial' | 'unavailable'
+  dataAvailability?: 'current' | 'mixed' | 'historical' | 'unavailable'
+  historicalReportCount?: number
   learningRecordLabel?: string
   canonicalReportCount?: number
   publishedReportCount?: number
@@ -79,7 +82,7 @@ function getRepositoryStudentDirectory(reason: string): StudentDirectoryEntry[] 
   console.warn(`[admin-dashboard] Using the repository student directory: ${reason}`)
   return repositoryStudentDirectory
     .filter((student) => isAuthorizedLearner(student.studentEmail))
-    .map((student) => ({ ...student, dataSource: 'repository' as const }))
+    .map((student) => ({ ...student, historicalReportCount: student.canonicalReportCount ?? 0, dataSource: 'repository' as const }))
 }
 
 async function enrichWithPipelineState(students: StudentDirectoryEntry[]) {
@@ -98,12 +101,15 @@ async function enrichWithPipelineState(students: StudentDirectoryEntry[]) {
           // The repository snapshot is historical evidence and must not inflate this value.
           publishedReportCount,
           latestPipelineStatus: latestRun?.status ?? null,
+          dataAvailability: classifyAdminDataAvailability({ databaseAvailable: true, publishedReportCount, latestPipelineStatus: latestRun?.status }),
+          learningRecordStatus: publishedReportCount > 0 ? 'ready' as const : 'partial' as const,
+          learningRecordLabel: publishedReportCount > 0 ? 'Published Neon reports available; remaining profile fields are historical' : 'No published Neon projection; historical snapshot only',
         }
       })
     )
   } catch (error) {
     console.warn('[admin-dashboard] Pipeline status unavailable', { errorName: error instanceof Error ? error.name : 'UnknownError' })
-    return students.map((student) => ({ ...student, publishedReportCount: undefined }))
+    return students.map((student) => ({ ...student, publishedReportCount: undefined, latestPipelineStatus: null, dataAvailability: 'unavailable' as const, learningRecordStatus: 'unavailable' as const, learningRecordLabel: 'Neon status unavailable; historical snapshot retained' }))
   }
 }
 
