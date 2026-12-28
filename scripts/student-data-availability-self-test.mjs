@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { buildLearningDataStatus } from '../lib/student-data-status.ts'
+import { buildLearningDataStatus, classifyAdminDataAvailability, isPortfolioProjectionBackedByPublishedReport } from '../lib/student-data-status.ts'
 
 assert.deepEqual(
   buildLearningDataStatus({ repositoryFound: true, databaseAvailable: false, hasCurrentProjection: false }),
@@ -18,3 +18,12 @@ assert.deepEqual(
   { source: 'none', availability: 'unavailable', asOf: null, reason: 'no_authorized_profile' }
 )
 console.log('student-data-availability-self-test: all assertions passed')
+
+const mixed = buildLearningDataStatus({ repositoryFound: true, databaseAvailable: true, hasCurrentProjection: true, asOf: '2026-11-10T00:00:00.000Z' })
+assert.deepEqual(mixed, { source: 'mixed', availability: 'mixed', asOf: '2026-11-10T00:00:00.000Z' })
+assert.equal(classifyAdminDataAvailability({ databaseAvailable: false, publishedReportCount: 10 }), 'unavailable')
+assert.equal(classifyAdminDataAvailability({ databaseAvailable: true, publishedReportCount: 0 }), 'historical')
+assert.equal(classifyAdminDataAvailability({ databaseAvailable: true, publishedReportCount: 1 }), 'mixed')
+assert.equal(isPortfolioProjectionBackedByPublishedReport('run-published', new Set(['run-published'])), true)
+assert.equal(isPortfolioProjectionBackedByPublishedReport('run-draft', new Set(['run-published'])), false)
+assert.equal(isPortfolioProjectionBackedByPublishedReport(undefined, new Set(['run-published'])), false)
