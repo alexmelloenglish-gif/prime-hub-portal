@@ -829,6 +829,8 @@ const evidence = {
   teacherAuthority: {
     decisionPath: 'record_teacher_authority_decision_service',
     authenticatedTeacherSession: false,
+    reviewerRole: teacher.role,
+    authorityScope: 'lesson_canonicalization',
     validationTaskRef: safeRef(authorityTask.id),
     status: authorityTask.status,
     decision: authorityTask.decision,
