@@ -301,47 +301,12 @@ async function resolveReviewer(reviewerRef: string) {
 
 async function assertPersistedPublicationAuthority(input: {
   pipelineRunId: string
-  reviewTaskId?: string
-  validationTaskId?: string
+  reviewTaskId: string
   reviewerId: string
   decisionTimestamp: Date
   authorityPayloadHash: string
 }) {
   const prisma = getPrismaClient()
-  if (input.validationTaskId) {
-    const task = await prisma.validationTask.findUnique({ where: { id: input.validationTaskId } })
-    if (
-      !task
-      || task.entityType !== 'PipelineRun'
-      || task.entityId !== input.pipelineRunId
-      || task.type !== 'canonical_learning_record_authority'
-      || task.status !== 'approved'
-      || task.decision !== 'approved'
-      || !task.reviewerId
-      || !task.reviewedAt
-    ) {
-      throw new Error('Shared runner Teacher Authority decision is not durably approved')
-    }
-    const persistedReviewer = await resolveReviewer(task.reviewerId)
-    const persistedHash = canonicalAuthorityDraftHash(
-      JSON.parse(JSON.stringify(task.suggestedValue)) as CanonicalAuthorityDraft,
-    )
-    assertTeacherAuthorityBinding(
-      {
-        reviewerId: input.reviewerId,
-        decisionTimestamp: input.decisionTimestamp,
-        authorityPayloadHash: input.authorityPayloadHash,
-      },
-      {
-        reviewerId: persistedReviewer.id,
-        decisionTimestamp: task.reviewedAt,
-        authorityPayloadHash: persistedHash,
-      },
-    )
-    return
-  }
-
-  if (!input.reviewTaskId) throw new Error('Shared runner Teacher Authority task is missing')
   const task = await prisma.reviewTask.findUnique({ where: { id: input.reviewTaskId } })
   if (
     !task
@@ -382,13 +347,13 @@ async function assertPersistedPublicationAuthority(input: {
 
 async function loadCanonicalizationResult(input: {
   pipelineRunId: string
-  authorityTaskId: string
+  reviewTaskId: string
 }) {
   const prisma = getPrismaClient()
   const record = await prisma.canonicalLearningRecord.findFirst({
     where: {
       pipelineRunId: input.pipelineRunId,
-      teacherDecisionId: input.authorityTaskId,
+      teacherDecisionId: input.reviewTaskId,
     },
     orderBy: { canonicalVersion: 'desc' },
     include: { canonicalizationProvenance: true },
@@ -414,13 +379,13 @@ function jsonStringArray(value: Prisma.JsonValue) {
 
 async function loadVerificationResult(input: {
   canonicalRecordId: string
-  authorityTaskId: string
+  reviewTaskId: string
 }) {
   const prisma = getPrismaClient()
   const verification = await prisma.canonicalLearningRecordVerification.findFirst({
     where: {
       expectedCanonicalRecordId: input.canonicalRecordId,
-      expectedTeacherDecisionId: input.authorityTaskId,
+      expectedTeacherDecisionId: input.reviewTaskId,
       verificationStatus: 'PASS',
     },
     orderBy: { verifiedAt: 'desc' },
@@ -478,15 +443,12 @@ async function loadProjectionResults(canonicalRecordId: string) {
 
 export async function executeCanonicalContinuation(input: {
   pipelineRunId: string
-  reviewTaskId?: string
-  validationTaskId?: string
+  reviewTaskId: string
   reviewerRef: string
   decisionTimestamp: Date
   communicationProjection?: () => Promise<Record<string, unknown> | void>
 }) {
   const prisma = getPrismaClient()
-  const authorityTaskId = input.validationTaskId || input.reviewTaskId
-  if (!authorityTaskId) throw new Error('Shared runner Teacher Authority task is missing')
   const run = await prisma.pipelineRun.findUnique({
     where: { id: input.pipelineRunId },
     select: {
@@ -517,7 +479,6 @@ export async function executeCanonicalContinuation(input: {
   await assertPersistedPublicationAuthority({
     pipelineRunId: input.pipelineRunId,
     reviewTaskId: input.reviewTaskId,
-    validationTaskId: input.validationTaskId,
     reviewerId: reviewer.id,
     decisionTimestamp: input.decisionTimestamp,
     authorityPayloadHash,
@@ -525,8 +486,8 @@ export async function executeCanonicalContinuation(input: {
 
   const command: CanonicalizationCommand = {
     ...draft,
-    authoritySourceType: input.validationTaskId ? 'validation_task' : 'review_task',
-    teacherDecisionId: authorityTaskId,
+    authoritySourceType: 'review_task',
+    teacherDecisionId: input.reviewTaskId,
     reviewerId: reviewer.id,
     reviewerRole: reviewer.role,
     decisionTimestamp: input.decisionTimestamp.toISOString(),
@@ -552,7 +513,7 @@ export async function executeCanonicalContinuation(input: {
         status: 'canonicalizing',
         resumePoint: 'canonicalization',
         payload: {
-          teacherDecisionId: authorityTaskId,
+          teacherDecisionId: input.reviewTaskId,
           authorityPayloadHash,
         },
       })
@@ -572,7 +533,7 @@ export async function executeCanonicalContinuation(input: {
     },
     load: () => loadCanonicalizationResult({
       pipelineRunId: input.pipelineRunId,
-      authorityTaskId,
+      reviewTaskId: input.reviewTaskId,
     }),
   })
 
@@ -611,7 +572,7 @@ export async function executeCanonicalContinuation(input: {
     },
     load: () => loadVerificationResult({
       canonicalRecordId: canonicalization.canonicalRecordId,
-      authorityTaskId,
+      reviewTaskId: input.reviewTaskId,
     }),
   })
 
@@ -688,9 +649,7 @@ export async function executeCanonicalContinuation(input: {
     lessonId: run.lessonId,
     triggerOrigins,
     teacherAuthority: {
-      reviewTaskId: input.reviewTaskId || null,
-      validationTaskId: input.validationTaskId || null,
-      teacherDecisionId: authorityTaskId,
+      reviewTaskId: input.reviewTaskId,
       reviewerId: reviewer.id,
       reviewerRole: reviewer.role,
       decisionTimestamp: input.decisionTimestamp.toISOString(),
@@ -734,7 +693,6 @@ export async function executeCanonicalContinuation(input: {
     manifest,
     status: 'completed',
     completed: true,
-    authorityStatus: 'teacher_authorized',
   })
 
   await checkpointLearningMachine({
