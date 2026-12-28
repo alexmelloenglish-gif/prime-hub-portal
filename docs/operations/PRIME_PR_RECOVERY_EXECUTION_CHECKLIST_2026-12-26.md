@@ -949,7 +949,7 @@ Desenhos não escolhidos: Opção B (estrita, sem bypass e aplicada a administra
 - [x] #235 MERGED — db12b716aa1da7641a869b529e954761c4111484; política normativa e AGENTS/Copilot pointers confirmados em main.
 - [x] #233 MERGED — 86fcc9f0729de7d1dbe2e9705bb5233beee22b5d.
 - [x] #232 MERGED — 8bd010082d40b40e73621dde8ecda9c9300dc3b0.
-- [x] #231 MERGED — 1665ce6e61e67c451e56af7cc9e5d1f2f7759114a244.
+- [x] #231 MERGED — 1665ce6e61e67c451e56af7cc9e1f2f7759114a244.
 - [x] #229 MERGED — 34bb5c4837462365c59746b89107c984a851ba1d; original/intermediate heads arquivados; compare 1/0; CI 4/4 no SHA exato.
 - [x] #227 MERGED — 652f96ae39066b12813c0813f9ec5f1e9f8b99f9; CI 4/4 no SHA exato.
 - [x] #223 MERGED — 26a7e0cc595273c499a9a1715d924f62688ceda4.

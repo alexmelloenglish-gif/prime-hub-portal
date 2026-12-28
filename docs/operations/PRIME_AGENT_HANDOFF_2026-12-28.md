@@ -89,7 +89,7 @@ Não usar categorias vagas como “parcialmente analisada”. Uma PR só sai da 
 | #235 | MERGED | db12b716aa1da7641a869b529e954761c4111484 — política normativa, AGENTS.md, ponteiros Copilot/Claude/Gemini/Cursor e CONTRIBUTING. |
 | #233 | MERGED | 86fcc9f0729de7d1dbe2e9705bb5233beee22b5d — read-back ADR-004/freeze. |
 | #232 | MERGED | 8bd010082d40b40e73621dde8ecda9c9300dc3b0 — preservação da fonte Drive até prova durável. |
-| #231 | MERGED | 1665ce6e61e67c451e56af7cc9e5d1f2f7759114a244 — neutralidade da apresentação da jornada / PR #42. |
+| #231 | MERGED | 1665ce6e61e67c451e56af7cc9e1f2f7759114a244 — neutralidade da apresentação da jornada / PR #42. |
 | #229 | MERGED | 34bb5c4837462365c59746b89107c984a851ba1d — guard fail-closed para banco descartável nos runtime witnesses. |
 | #227 | MERGED | 652f96ae39066b12813c0813f9ec5f1e9f8b99f9 — rota da jornada vinculada a sessão autenticada e studentId canônico. |
 | #223 | MERGED | 26a7e0cc595273c499a9a1715d924f62688ceda4 — recuperação de guardrails pedagógicos / Portfolio vNext. |
