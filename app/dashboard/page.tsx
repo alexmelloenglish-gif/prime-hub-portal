@@ -101,7 +101,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   if (!isAdminUser(session.user)) {
     const g6 = await resolveG6DashboardConsumer(session.user, resolvedSearchParams?.studentId)
-    if (g6.status === 'VERIFIED' || g6.accountLearnerResolution.status !== 'ABSENT') {
+    if (g6.status === 'VERIFIED' || g6.accountLearnerResolution.status !== 'ABSENT' || resolvedSearchParams?.studentId) {
       return <G6LearningIntelligenceView result={g6} />
     }
   }
