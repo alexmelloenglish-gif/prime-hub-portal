@@ -914,9 +914,6 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
   }
 
   const finalizationLease = createTeacherAuthorityFinalizationLease()
-  const observedManifestFilter = run.finalManifest === null
-    ? { equals: Prisma.DbNull }
-    : { equals: run.finalManifest as Prisma.InputJsonValue }
   const claim = await prisma.pipelineRun.updateMany({
     where: {
       id: run.id,
@@ -925,7 +922,8 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
         ? 'finalizing'
         : { in: ['awaiting_teacher_authority', 'failed'] },
       resumePoint: { in: ['awaiting_teacher_authority', 'communication_projection'] },
-      finalManifest: observedManifestFilter,
+      // @updatedAt is the atomic compare-and-set version for both ordinary
+      // claims and stale-lease reclaimers; no JSON-null filter is needed.
       updatedAt: run.updatedAt,
     },
     data: {
@@ -985,6 +983,15 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
       || publishedReport.implementationStatus !== 'proven'
     ) {
       throw new Error('Class Report publication read-back failed after Teacher Authority')
+    }
+
+    const activeLeaseState = await prisma.pipelineRun.findUniqueOrThrow({
+      where: { id: run.id },
+      select: { status: true, finalManifest: true },
+    })
+    const activeLease = readTeacherAuthorityFinalizationLease(activeLeaseState.finalManifest)
+    if (activeLeaseState.status !== 'finalizing' || activeLease?.token !== finalizationLease.token) {
+      throw new Error('Teacher Authority finalization lease was lost before manifest persistence')
     }
 
     const triggerOrigins = await listLearningMachineTriggerOrigins(run.id)
@@ -1102,24 +1109,32 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Shared Teacher Authority finalization failed'
-    // Only the holder of this exact lease may mark the run failed. If a
-    // stale lease was already reclaimed, this worker must not overwrite it.
-    await prisma.pipelineRun.updateMany({
-      where: {
-        id: run.id,
-        status: 'finalizing',
-        finalManifest: { equals: finalizationLease as Prisma.InputJsonValue },
-      },
-      data: {
-        status: 'failed',
-        currentStage: 'communication_projection',
-        resumePoint: 'communication_projection',
-        finalManifest: Prisma.DbNull,
-        errorCode: 'TEACHER_AUTHORITY_FINALIZATION_FAILED',
-        errorMessage: message,
-        completedAt: null,
-      },
+    // Only the holder of this exact lease may mark the run failed. Read the
+    // current token, then compare-and-set against updatedAt so a concurrent
+    // reclaimer cannot be overwritten between the read and update.
+    const current = await prisma.pipelineRun.findUnique({
+      where: { id: run.id },
+      select: { status: true, finalManifest: true, updatedAt: true },
     })
+    const currentLease = readTeacherAuthorityFinalizationLease(current?.finalManifest)
+    if (current?.status === 'finalizing' && currentLease?.token === finalizationLease.token) {
+      await prisma.pipelineRun.updateMany({
+        where: {
+          id: run.id,
+          status: 'finalizing',
+          updatedAt: current.updatedAt,
+        },
+        data: {
+          status: 'failed',
+          currentStage: 'communication_projection',
+          resumePoint: 'communication_projection',
+          finalManifest: Prisma.DbNull,
+          errorCode: 'TEACHER_AUTHORITY_FINALIZATION_FAILED',
+          errorMessage: message,
+          completedAt: null,
+        },
+      })
+    }
     throw error
   }
 }
