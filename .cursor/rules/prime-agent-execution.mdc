@@ -1,0 +1,8 @@
+---
+description: PRIME mandatory repository execution, preservation, and safety rules
+alwaysApply: true
+---
+
+Before any task, read the root AGENTS.md and follow its mandatory reading order.
+
+The sole normative rules are in docs/operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md. Preserve all useful work and provenance; use an isolated branch; verify checks against the exact HEAD; update the single return point, Closure Ledger, checklist, and index when applicable; perform read-back after every publication. Never infer merge or Production authorization from green CI, preview, deployment, or conversational approval outside its stated scope.
