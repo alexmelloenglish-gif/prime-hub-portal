@@ -1347,3 +1347,60 @@ Nenhum merge, deploy bem-sucedido, Production/Neon/Firestore write, migration de
 ### Próxima execução
 
 Prosseguir com as pendências remanescentes #110, começando pelo witness ponta a ponta de Teacher Authority e recuperação da projeção de comunicação. Não fazer merge enquanto Vercel Preview e os gates de autoridade/finalização estiverem pendentes. Atualizar este ponto único, Ledger, Handoff, checklist e corpo da PR #256 com o próximo SHA e resultados exatos.
+
+
+## 2026-12-28 — Teacher Authority communication recovery (PR #110)
+
+**Execution branch:** `ops/issue58-closure-checklist-execution-2026-11-06`  
+**PR #110:** OPEN / UNMERGED / no merge authorization  
+**Exact HEAD:** `51814674892dfb4bcdd43c87b7dd1b5e8f325cd9`  
+**Base main:** `e1293eb3ab8ae85fe259e955d67ac105876d60c7`  
+**Compare:** 36 commits ahead / 0 behind; 25 changed files.  
+**Auxiliary documentation PR:** #256 remains OPEN and is not part of the original 17-PR recovery count.
+
+### Implementation and exact-head evidence
+
+- Added a disposable-runtime-only `afterCommunicationProjection` fault-injection seam to `finalizeSharedLearningMachineAfterTeacherAuthority`. It runs only when an internal caller explicitly supplies the optional callback; the production server action does not supply it.
+- Extended `scripts/golden-runtime-witness.ts` to persist the Class Report and portfolio communication side effects, hold the first finalizer, prove a concurrent finalizer sees `finalizing` and returns `duplicate`, then force a failure after publication.
+- The witness verifies the failed run is `failed` at `resumePoint=communication_projection`, the already-published Class Report remains present exactly once, the same approved Teacher Authority decision can resume finalization, the run reaches `completed`, and a further replay is idempotent.
+- The exact artifact `golden-runtime-witness`, GitHub Actions artifact ID `18078400882`, records:
+  - `forcedPostPublicationFailure=true`
+  - `concurrentFinalizerReturnedDuplicate=true`, observed status `finalizing`
+  - failed run status `failed`, resume point `communication_projection`
+  - preserved published Class Report count `1`
+  - recovery status `completed`
+  - idempotent replay `true`
+  - final publication event count `1`
+- Artifact SHA-256: `1206b95eaf0a93bdc3c523e9d14007d05a2cfbc593a1e16ae09d9e7d7196464c`.
+- All writes were synthetic disposable PostgreSQL fixtures; `productionTouched=false`; no external provider was contacted.
+
+### Exact-head CI — 4/4 SUCCESS
+
+All four GitHub Actions workflows completed successfully on `51814674892dfb4bcdd43c87b7dd1b5e8f325cd9`:
+
+- Student Dashboard Contract #52360971882 — SUCCESS, including TypeScript and Next build.
+- Golden Runtime Witness #52360971934 — SUCCESS.
+- Coordination Runtime Witness #52360971798 — SUCCESS.
+- Dependency Audit Report #52360971967 — SUCCESS.
+
+### Corrected gate inventory
+
+The following two items were previously listed as outstanding but are already present in the exact source and were read back:
+
+- G5 VERIFIED validation page already exposes `Publish communication projection / resume finalization` for an approved Teacher Authority task while the linked run is not completed.
+- Retry route already classifies `Stored shared-run identity no longer matches the preserved transcript` as HTTP 409.
+
+### Remaining blockers / not verified
+
+1. **Stale `finalizing` after process death:** still OPEN. The conditional claim is now runtime-tested against concurrent callers, but there is no durable lease token, expiry or heartbeat. A time-only reclaim could allow a slow live finalizer and a second finalizer to overlap. Do not add unsafe reclaim or a schema migration without explicit authorization and a complete concurrency design.
+2. **Vercel:** exact-head status is FAILURE, description `Deployment rate limited — retry in 24 hours`, target `upgradeToPro=build-rate-limit`. No Preview deployment, alias or served runtime SHA is verified. Do not spend another build attempt before the limit clears.
+3. **G6 longitudinal scope:** current consumer reads the latest VERIFIED G5 projection; aggregation across multiple canonical lesson records is not demonstrated.
+4. **Real Production relation/session:** real account-to-learner relation, real learner record, authenticated Production browser session and live rollout remain NOT VERIFIED.
+
+### Safety and disposition
+
+No merge, successful Vercel deployment, Production/Neon/Firestore write, Production migration, real learner mutation, OAuth reauthorization, real retry, trigger, ingestion, dependency remediation, or change to `PIPELINE_AUTOMATION_FROZEN` was performed. Original branches and refs remain preserved. The original 17-PR queue is unchanged; #256 is auxiliary documentation only.
+
+### Next execution
+
+Continue with a durable stale-finalization lease design without time-only reclaim, then determine whether G6 needs longitudinal aggregation. Keep #110 OPEN / UNMERGED. Do not create a new PR or feature front. Re-read this point, the Ledger, Handoff and checklist before the next action.
