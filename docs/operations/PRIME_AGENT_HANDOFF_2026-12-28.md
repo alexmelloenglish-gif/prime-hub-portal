@@ -751,3 +751,36 @@ The stronger Teacher Authority redaction assertions are now confirmed in **#110*
 - #109 and #228 remain CLOSED / UNMERGED / DO NOT INTEGRATE, with original refs preserved.
 
 Original 17-PR queue remains **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #256 remains auxiliary.
+
+
+## 2026-12-28 — exact-head refresh for #108 and #111
+
+### PR #108 — latest exact-head result
+
+- Current head `39b69e72d5e337656a1f864bde972e0313c9990f`; compare 11 ahead / 0 behind; 10 files.
+- Exact-head GitHub Actions **5/5 SUCCESS**:
+  - Student Dashboard Contract #52366632280
+  - Golden Runtime Witness #52366632362
+  - Coordination Runtime Witness #52366632420
+  - Agent Coordination Bus #52366632364
+  - Dependency Audit Report #52366632305
+- Exact-head Vercel status **FAILURE** due deployment rate limit. No Preview URL, alias, served SHA or authenticated runtime read-back. Keep #108 OPEN / DRAFT / UNMERGED; prior Vercel SUCCESS on superseded SHA `5f6247a` does not carry forward.
+
+### PR #111 — latest exact-head result
+
+- Current head `ea11f70c327288c3b0c1e4cbff85c023b18c43bd`; compare 2 ahead / 0 behind; 7 files.
+- Exact-head GitHub Actions **5/5 SUCCESS**:
+  - Dependency Audit Report #52366813015
+  - Student Dashboard Contract #52366813040
+  - Golden Runtime Witness #52366813050
+  - Coordination Runtime Witness #52366813043
+  - PRIME Engine Dependency Audit #52366812996
+- Production-only audit artifact #18079059394 (SHA-256 `faa0c769d34ace1bfa795a7c089d64bb95e0f603dc2bb4393a11e14324da4df3`) downloaded/read back: `npm audit --omit=dev`, npm exit code 0, **0 production advisories**. The Dependency Ledger now records this exact result; historical 27-advisory result remains historical.
+- Vercel exact-head status **FAILURE** due deployment rate limit; no Preview/served SHA. Keep #111 OPEN pending owner review/deployment gate.
+
+### Remaining two original open PRs
+
+- #110: head `9568d98188836502db3e4562f49d70fa6f553a88`, GitHub Actions 4/4 SUCCESS; Golden artifact #18079012441 read back confirms teacher role/scope, redaction pass, stale + legacy lease reclaim, concurrent exclusion, post-publication recovery and idempotent replay. Vercel/Production runtime remain unverified.
+- #169: head `da7564849cb3360663ef6c503fecbd3508dde52b`, GitHub checks 5/5 SUCCESS, Vercel FAILURE, no Preview/alias/served SHA or maintainer review.
+
+#109 and #228 remain CLOSED / UNMERGED / DO NOT INTEGRATE with original refs preserved. Original 17-PR queue: **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #256 remains auxiliary.
