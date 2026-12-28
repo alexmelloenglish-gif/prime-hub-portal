@@ -460,6 +460,33 @@ assert.equal(g4.projectionStatus, 'VERIFIED')
 const g5 = await runG5RuntimeProof(authorityTask.id)
 assert.equal(g5.projectionStatus, 'VERIFIED')
 
+let forcedCommunicationFailure: Error | null = null
+try {
+  await finalizeSharedLearningMachineAfterTeacherAuthority({
+    validationTaskId: authorityTask.id,
+    beforeCommunicationProjection: async () => {
+      throw new Error('Synthetic forced communication-projection failure')
+    },
+  })
+} catch (error) {
+  forcedCommunicationFailure = error instanceof Error ? error : new Error(String(error))
+}
+assert.match(forcedCommunicationFailure?.message ?? '', /Synthetic forced communication-projection failure/)
+
+const failedFinalizationRun = await prisma.pipelineRun.findUniqueOrThrow({
+  where: { id: first.pipelineRunId },
+})
+assert.equal(failedFinalizationRun.status, 'failed')
+assert.equal(failedFinalizationRun.resumePoint, 'communication_projection')
+assert.equal(failedFinalizationRun.errorCode, 'TEACHER_AUTHORITY_FINALIZATION_FAILED')
+assert.equal(
+  await prisma.classReportProjection.count({ where: { pipelineRunId: first.pipelineRunId } }),
+  0,
+  'A failure before communication publication must not create a Class Report',
+)
+
+// Retry the same approved human decision after G5 is already VERIFIED. The
+// finalizer must reclaim the failed communication boundary and publish once.
 const finalization = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: authorityTask.id })
 assert.equal(finalization.status, 'completed')
 assert.equal(finalization.duplicate, false)
