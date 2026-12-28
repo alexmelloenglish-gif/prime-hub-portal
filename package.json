@@ -41,7 +41,8 @@
     "status-color:self-test": "node scripts/status-color-contract-self-test.mjs",
     "model-provider:self-test": "node scripts/model-provider-pool-self-test.mjs",
     "privacy:inventory": "node scripts/privacy-inventory.mjs",
-    "privacy:inventory:self-test": "node scripts/privacy-inventory-self-test.mjs"
+    "privacy:inventory:self-test": "node scripts/privacy-inventory-self-test.mjs",
+    "runtime-witness:db-guard:self-test": "node scripts/runtime-witness-database-guard-self-test.mjs"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",
