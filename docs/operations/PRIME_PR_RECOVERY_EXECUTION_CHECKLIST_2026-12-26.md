@@ -1619,3 +1619,29 @@ Original 17-PR queue remains **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #2
 - #169: head `da7564849cb3360663ef6c503fecbd3508dde52b`, GitHub checks 5/5 SUCCESS, Vercel FAILURE, no Preview/alias/served SHA or maintainer review.
 
 #109 and #228 remain CLOSED / UNMERGED / DO NOT INTEGRATE with original refs preserved. Original 17-PR queue: **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #256 remains auxiliary.
+
+
+## 2026-12-28 — exact-head refresh #108/#111
+
+### PR #108 — selective recovery verified
+
+- Exact head `39b69e72d5e337656a1f864bde972e0313c9990f`; 11 ahead / 0 behind; 10 files; OPEN / DRAFT / UNMERGED.
+- Broad umbrella DO NOT INTEGRATE. Active branch retains only Gustavo check-in account/learner relation guard and token-protected provider-health endpoint, plus minimal type export, env documentation and tests. Uncalled ValidationTask overload and manifest authorityStatus extension were removed.
+- Provider health: Gemini default model aligned, 5-second abort timeout, stable sanitized error codes, unconfigured providers excluded from pool health calculation. Synthetic runtime test covers healthy/degraded/unhealthy/not_configured, timeout, sanitization and credential redaction.
+- Exact-head GitHub Actions **5/5 SUCCESS**: Student Dashboard #52366632280 (provider health runtime PASS, check-in access test, TypeScript, Next build), Golden #52366632362, Coordination #52366632420, Agent Coordination #52366632364, Dependency Audit #52366632305.
+- Vercel status FAILURE: daily deployment limit. No Preview/served SHA. Real Gustavo/guardian Production relation NOT VERIFIED; route correctly denies until an authorized relation exists. No relation/learner/Production write.
+ 
+### PR #111 — exact-head validation refreshed
+
+- Exact head `ea11f70c327288c3b0c1e4cbff85c023b18c43bd`; 2 ahead / 0 behind; 7 files; OPEN / UNMERGED.
+- Exact-head workflows **5/5 SUCCESS**: #52366813015, #52366813040, #52366813050, #52366813043, #52366812996.
+- Production-only npm audit artifact #18079059394; SHA-256 `faa0c769d34ace1bfa795a7c089d64bb95e0f603dc2bb4393a11e14324da4df3`; npm exit 0; **0 advisories**. The earlier 27-advisory result belongs to stale historical head only.
+- Vercel status FAILURE due deployment rate limit; no Preview/served SHA.
+
+### Current original queue
+
+- #110: `9568d98188836502db3e4562f49d70fa6f553a88`, 4/4 SUCCESS, Golden artifact #18079012441 confirms teacher authority redaction and lease recovery; Vercel/Production runtime not verified.
+- #169: `da7564849cb3360663ef6c503fecbd3508dde52b`, 5/5 GitHub check-runs SUCCESS; Vercel FAILURE, empty Preview URL, no served SHA or maintainer review.
+- #109, #170, #228: CLOSED / DO NOT INTEGRATE. Original refs preserved.
+- Queue remains 10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN (#108, #110, #111, #169). #256 is auxiliary, not part of 17.
+- No merge, deployment, Production writes/migrations, learner mutation, relation creation, real retry, trigger, ingestion or change to `PIPELINE_AUTOMATION_FROZEN`.
