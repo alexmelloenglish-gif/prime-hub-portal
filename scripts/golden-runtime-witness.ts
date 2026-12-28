@@ -460,14 +460,36 @@ assert.equal(g4.projectionStatus, 'VERIFIED')
 const g5 = await runG5RuntimeProof(authorityTask.id)
 assert.equal(g5.projectionStatus, 'VERIFIED')
 
+let releaseCommunicationProjection!: () => void
+let markCommunicationProjectionStarted!: () => void
+const communicationProjectionStarted = new Promise<void>((resolve) => {
+  markCommunicationProjectionStarted = resolve
+})
+const communicationProjectionRelease = new Promise<void>((resolve) => {
+  releaseCommunicationProjection = resolve
+})
+const firstFinalizationAttempt = finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+  afterCommunicationProjection: async () => {
+    markCommunicationProjectionStarted()
+    await communicationProjectionRelease
+    throw new Error('Synthetic forced communication-projection failure')
+  },
+})
+await communicationProjectionStarted
+
+// While the first finalizer owns the conditional claim, a concurrent caller
+// must observe finalizing and return duplicate without publishing a second time.
+const concurrentFinalization = await finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+})
+assert.equal(concurrentFinalization.status, 'finalizing')
+assert.equal(concurrentFinalization.duplicate, true)
+releaseCommunicationProjection()
+
 let forcedCommunicationFailure: Error | null = null
 try {
-  await finalizeSharedLearningMachineAfterTeacherAuthority({
-    validationTaskId: authorityTask.id,
-    afterCommunicationProjection: async () => {
-      throw new Error('Synthetic forced communication-projection failure')
-    },
-  })
+  await firstFinalizationAttempt
 } catch (error) {
   forcedCommunicationFailure = error instanceof Error ? error : new Error(String(error))
 }
@@ -479,8 +501,11 @@ const failedFinalizationRun = await prisma.pipelineRun.findUniqueOrThrow({
 assert.equal(failedFinalizationRun.status, 'failed')
 assert.equal(failedFinalizationRun.resumePoint, 'communication_projection')
 assert.equal(failedFinalizationRun.errorCode, 'TEACHER_AUTHORITY_FINALIZATION_FAILED')
+const publishedClassReportCountAfterFailure = await prisma.classReportProjection.count({
+  where: { pipelineRunId: first.pipelineRunId },
+})
 assert.equal(
-  await prisma.classReportProjection.count({ where: { pipelineRunId: first.pipelineRunId } }),
+  publishedClassReportCountAfterFailure,
   1,
   'The forced post-publication failure must preserve the already-published Class Report for idempotent recovery',
 )
@@ -766,6 +791,17 @@ const evidence = {
     finalManifestPresent: Boolean(run.finalManifest),
     classReportStatus: classReports[0].documentStatus,
     classReportImplementationStatus: classReports[0].implementationStatus,
+  },
+  communicationRecovery: {
+    forcedPostPublicationFailure: Boolean(forcedCommunicationFailure),
+    concurrentFinalizerReturnedDuplicate: concurrentFinalization.duplicate,
+    concurrentFinalizerObservedStatus: concurrentFinalization.status,
+    failedRunStatus: failedFinalizationRun.status,
+    failedRunResumePoint: failedFinalizationRun.resumePoint,
+    publishedClassReportPreservedCount: publishedClassReportCountAfterFailure,
+    recoveryStatus: finalization.status,
+    idempotentReplay: finalizationReplay.duplicate,
+    finalPublicationEventCount: publicationEvents.length,
   },
   canonical: {
     canonicalRecordRef: safeRef(canonical.canonicalRecordId),
