@@ -1277,3 +1277,73 @@ No HEAD #110 `380cc89e9ed6cf9fb6e7032b729d5c310e1c6941`:
 - Nenhum merge de #109/#110/#111, deploy, write Production/Neon/Firestore, learner-data mutation, migration de Production, retry real, trigger, ingestão, OAuth reauthorization ou mudança de `PIPELINE_AUTOMATION_FROZEN` foi executado nesta atualização.
 - O PostgreSQL observado no job é serviço descartável do GitHub Actions. Não é Production.
 - Próxima execução única: corrigir a ordem do workflow e os testes 9/16 na branch ativa #110; rodar o workflow completo no novo SHA; só então confirmar se o witness G6 executa. Em paralelo, não marcar G6 como aceito até implementar e provar o consumidor/dashboard projection e a cadeia de linhagem definida nos contratos G6. Atualizar novamente os quatro documentos e o corpo da PR #256 com o SHA e resultados exatos após cada avanço verificável.
+
+
+## 2026-12-28 — READ-BACK DE EXECUÇÃO #110 / IMPLEMENTAÇÃO DO CONSUMIDOR G6 (checkpoint mais recente)
+
+Este checkpoint **substitui os estados anteriores que descreviam #110 em `380cc89` como Golden FAIL e G6 consumer não implementado**. O resultado de falha anterior permanece no histórico como diagnóstico; não representa o estado do HEAD atual.
+
+### Estado remoto exato
+
+- PR #110: **OPEN / UNMERGED**, branch `ops/issue58-closure-checklist-execution-2026-11-06`, HEAD `f4dd68ca43a74f2e72e0a5ea2f35b2fa37b46fa5`.
+- Base main: `e1293eb3ab8ae85fe259e955d67ac105876d60c7`; compare: **31 commits ahead / 0 behind**.
+- Corpo da PR #110 atualizado com escopo, CI exato, G6 consumer, limites de aceitação e bloqueio Vercel.
+- #109 permanece OPEN/UNMERGED na HEAD histórica `f5cf950b3433e346bd8e5f5f5c6f4742bdc09b2f`; #111 permanece OPEN/UNMERGED na HEAD histórica `1d331ea9db3d14790575ec95df74bffaedadd63a`. Refs históricas preservadas.
+- Fila original das 17 permanece: 10 integradas (#243, #235, #233, #232, #231, #229, #227, #223, #221, #178), 1 DO NOT INTEGRATE (#170), 6 abertas (#228, #169, #111, #110, #109, #108). PR #256 é auxiliar e não conta nas 17.
+
+### CI no HEAD exato #110 — 4/4 SUCCESS
+
+- Student Dashboard Contract: SUCCESS — run `52357130630`, inclui TypeScript gate, G6 authority gate e Next build.
+- Golden Runtime Witness: SUCCESS — run `52357130528`.
+- Coordination Runtime Witness: SUCCESS — run `52357130656`.
+- Dependency Audit Report: SUCCESS — run `52357130637`.
+- O Golden workflow executou com sucesso: guard do PostgreSQL descartável, baseline, migrations integradas, verificação de migrations, Prisma generate, `test:prime-engine`, Golden runtime, redaction, retry-state, provider fallback, student isolation, G6 account-to-learner e G6 dashboard consumer witness; artifact foi carregado.
+- O erro antigo `public.users does not exist` foi corrigido ao executar a suíte DB-backed somente depois do schema/migrations. As assertions 9 e 16 foram corrigidas para verificar decisão/status e estado persistido, em vez de contratos/regex obsoletos. Os witnesses TS passaram a usar `tsx` para resolver aliases `@/*`.
+
+### G6 — implementação entregue no código e witness sintético aprovado
+
+Arquivos principais no branch #110:
+- `lib/g6-dashboard-consumer.ts`: consumer read-only; account session → `AccountLearnerRelation` explícita → `studentId` → G5 VERIFIED → verificação de canonical/G3/hash → consumer hash determinístico.
+- `components/dashboard/g6-learning-intelligence-view.tsx`: renderização da projeção, com lineage não visível no DOM.
+- `app/dashboard/layout.tsx` e `app/dashboard/page.tsx`: contas com vínculo G6 não usam lookup por email; seleção explícita via `studentId`; pedido explícito não autorizado falha fechado.
+- `scripts/g6-dashboard-consumer-self-test.mjs`: structural/privacy/read-only gate incluído no build.
+- `scripts/g6-dashboard-consumer-witness.ts`: witness PostgreSQL descartável incluído no Golden Runtime Witness.
+
+Resultado literal do artifact no run Golden `52357130528`:
+- `G6 DASHBOARD CONSUMER WITNESS PASS`.
+- Account → learner: `AUTHORIZED`.
+- Verified G5 read: PASS; canonical + G3 lineage: PASS; G5 projection hash: PASS; G6 consumer hash gerado; deterministic replay: PASS.
+- learnerEmail / accountContactEmail / guardianEmail: `NOT_OBSERVABLE`.
+- Cross-learner: `ABSENT`; múltiplos vínculos sem seleção: `NOT_OBSERVABLE`.
+- O witness também assertou duas opções explícitas de perfil quando existem dois vínculos.
+- PostgreSQL usado exclusivamente no serviço descartável do GitHub Actions; somente fixtures sintéticas, removidas em `finally`; `productionTouched=false`; nenhum provider externo contactado.
+
+### Limites de aceite G6 — não promover CI sintético a Production
+
+- O consumer G6 é produzido deterministicamente em memória e é **read-only**; não foi criada tabela G6 nem migration. O consumer hash liga a conta/relação, CLR, G3 e G5.
+- A implementação atual seleciona o **G5 VERIFIED mais recente** para o learner; agregação longitudinal de múltiplos G5 em uma timeline cumulativa ainda não foi demonstrada.
+- Contas sem relação G6 continuam no caminho de compatibilidade legado já existente; isto não é cutover global. Para contas com relação G6, o dashboard usa o consumer G6 e não cai no lookup email-first.
+- Nenhuma relação real de aluno/responsável/professor foi criada ou lida em Production. Nenhum login OAuth/browser real, rota autenticada de Production ou learner witness real foi executado. Portanto: **G6 code-level consumer + CI witness = PASS; Production rollout / real account relation = NOT VERIFIED**.
+- Não afirmar que G6 está globalmente aceito/concluído. O rollout depende de relações explícitas autorizadas e evidência real, sob autorização separada.
+
+### Vercel — bloqueio externo no HEAD atual
+
+- Combined commit status do SHA `f4dd68c...`: Vercel **FAILURE**, target informa `api-deployments-free-per-day` / `upgradeToPro=build-rate-limit`.
+- Não há Preview deployment, alias ou served runtime SHA verificado neste HEAD. Os quatro workflows GitHub SUCCESS não equivalem a deploy Vercel.
+
+### Pendências remanescentes #110
+
+1. Witness ponta a ponta da ação real Teacher Authority → finalizer → Class Report `published/proven` read-back → manifest → replay idempotente → falha/recuperação de comunicação.
+2. CTA/ação de retomar publicação quando G5 já está VERIFIED.
+3. Recuperação segura de claim preso em `finalizing`, com lease/expiração sem finalizadores concorrentes.
+4. Classificar `Stored shared-run identity no longer matches the preserved transcript` como HTTP 409.
+5. Confirmar se o requisito de timeline cumulativa demanda agregar mais de um G5 VERIFIED no G6 consumer.
+6. Preview/Production served SHA e rollout real permanecem NOT VERIFIED.
+
+### Segurança
+
+Nenhum merge, deploy bem-sucedido, Production/Neon/Firestore write, migration de Production, learner/attendance/projection mutation, OAuth reauthorization, retry real, trigger, ingestion, dependency remediation ou mudança de `PIPELINE_AUTOMATION_FROZEN` foi executado. Nenhum dado de learner real foi criado/modificado. Todas as escritas do witness foram fixtures sintéticas no PostgreSQL descartável e limpas no `finally`.
+
+### Próxima execução
+
+Prosseguir com as pendências remanescentes #110, começando pelo witness ponta a ponta de Teacher Authority e recuperação da projeção de comunicação. Não fazer merge enquanto Vercel Preview e os gates de autoridade/finalização estiverem pendentes. Atualizar este ponto único, Ledger, Handoff, checklist e corpo da PR #256 com o próximo SHA e resultados exatos.
