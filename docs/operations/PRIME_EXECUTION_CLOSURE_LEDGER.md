@@ -1872,3 +1872,25 @@ The stronger Teacher Authority redaction assertions are now confirmed in **#110*
 ### Original 17-PR queue
 
 **10 INTEGRATED + 3 DO NOT INTEGRATE (#170, #109, #228) + 4 OPEN (#108, #110, #111, #169).** #256 is auxiliary and excluded from the 17. No merge or Production operation was performed in this checkpoint.
+
+
+## 2026-12-28 — current blockers on #108 and #169
+
+### PR #108 — concurrent head supersedes previous success
+
+- Previous head `5f6247a30f5bf7e39a70f659849cce58fb6ca461` had 5/5 GitHub checks and Vercel SUCCESS (`Deployment has completed`). This evidence is historical and does not apply to the active head.
+- The branch moved concurrently to `6b5f9c40b397a1e015542f7026c2f953c9266d09`; no exact-head workflow run was listed at read-back.
+- Vercel status for the new SHA is FAILURE due deployment rate limit. Do not carry forward the old 5/5 or Vercel success. Preserve the concurrent branch update; revalidate after it stabilizes.
+
+### PR #169 — exact-head hold
+
+- Head remains `da7564849cb3360663ef6c503fecbd3508dde52b`; 1 ahead / 0 behind, one UI file, GitHub checks 5/5 SUCCESS.
+- Exact-head Vercel status is FAILURE (deployment `2DgHcCbJuk7eiSYZF6GCay5UdWps`); no Preview URL, alias or served SHA. No maintainer review recorded. Keep OPEN / UNMERGED.
+
+### Other original open PRs unchanged
+
+- #110: `9568d98188836502db3e4562f49d70fa6f553a88`, GitHub Actions 4/4 SUCCESS; Golden artifact #18079012441 confirms Teacher Authority role/scope redaction and stale/legacy finalizer lease recovery. Vercel/Production runtime remain unverified.
+- #111: `cb3a4da4c61581d2c2b9ea514adf0434803a0b70`, GitHub Actions 5/5 SUCCESS; production-only dependency audit 0 advisories. Vercel/Preview remains unverified.
+- #109 and #228 remain CLOSED / UNMERGED / DO NOT INTEGRATE, with original refs preserved.
+
+Original 17-PR queue remains **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #256 remains auxiliary.
