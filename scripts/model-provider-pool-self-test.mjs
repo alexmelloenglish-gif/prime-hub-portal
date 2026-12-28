@@ -9,6 +9,8 @@ const qualityGate = readFileSync('lib/pipeline/quality-gate.ts', 'utf8')
 const run = readFileSync('lib/pipeline/run.ts', 'utf8')
 const teacher = readFileSync('lib/teacher-intelligence.ts', 'utf8')
 const env = readFileSync('.env.example', 'utf8')
+const providerHealth = readFileSync('lib/pipeline/provider-health.ts', 'utf8')
+const providerHealthRoute = readFileSync('app/api/health/providers/route.ts', 'utf8')
 
 assert.match(provider, /PRIME_MODEL_PROVIDER_ORDER/, 'Provider order must be configurable')
 assert.match(geminiHealthcheck, /process\.env\.PRIME_GEMINI_MODEL\s*\|\|\s*process\.env\.PRIME_PIPELINE_MODEL\s*\|\|\s*DEFAULT_MODEL/, 'Gemini healthcheck must use the same model precedence as the production provider')
@@ -42,5 +44,14 @@ assert.match(env, /PRIME_MODEL_PROVIDER_ORDER="gemini,openai,perplexity,meta"/, 
 assert.match(env, /OPENAI_API_KEY=/, 'OpenAI resource slot must be documented')
 assert.match(env, /PERPLEXITY_API_KEY=/, 'Perplexity resource slot must be documented')
 assert.match(env, /PRIME_META_API_KEY=/, 'Meta-compatible resource slot must be documented')
+
+assert.match(providerHealth, /PRIME_PIPELINE_MODEL\\s*\\|\\|\\s*'gemini-3\\.7-flash'/, 'Provider health must use the same Gemini default model as generation')
+assert.match(providerHealth, /AbortSignal\\.timeout\\(5_000\\)/, 'Provider health probes must have a bounded timeout')
+assert.match(providerHealth, /errorCode: error instanceof Error && error\\.name === 'TimeoutError' \\? 'timeout' : 'network_error'/, 'Provider health errors must be stable and must not expose raw internal error messages')
+assert.match(providerHealth, /unhealthyCount === 0[\\s\\S]*'healthy'/, 'Unconfigured provider slots must not make an otherwise healthy configured pool degraded')
+assert.match(providerHealthRoute, /process\\.env\\.PRIME_HEALTH_TOKEN/, 'Provider health route must require its independent secret')
+assert.match(providerHealthRoute, /x-prime-health-token/, 'Provider health route must authenticate the caller before probing')
+assert.match(providerHealthRoute, /PROVIDER_HEALTH_UNAUTHORIZED[\\s\\S]*status: 401/, 'Invalid health token must fail closed')
+assert.match(providerHealthRoute, /PROVIDER_HEALTH_MISCONFIGURED[\\s\\S]*status: 503/, 'Missing health token must not expose provider status')
 
 console.log('Model provider pool static contract self-test: PASS')
