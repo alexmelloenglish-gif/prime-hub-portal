@@ -1840,3 +1840,35 @@ Proceed with the next named historical PR in the original recovery queue; keep t
 2. Keep #111 as the clean documentation/audit lane; review/merge only after owner review and the deployment gate is resolved or explicitly waived.
 3. Keep #108 and #169 open as selective candidates; do not claim Preview or Production acceptance.
 4. No new PR, blind merge, dependency upgrade, historical-ref deletion, Production/Neon/Firestore write, learner-data mutation, or `PIPELINE_AUTOMATION_FROZEN` change.
+
+
+## 2026-12-28 — #110 finalizer lease and redaction proof
+
+### PR #110 — finalizer lease and redaction recovery
+
+- Exact head: `9568d98188836502db3e4562f49d70fa6f553a88`.
+- GitHub Actions: **4/4 SUCCESS**:
+  - Student Dashboard Contract #52365670329
+  - Golden Runtime Witness #52365670306
+  - Dependency Audit Report #52365670379
+  - Coordination Runtime Witness #52365670299
+- Golden artifact #18079012441, SHA-256 `3f3e7847fcf35dbc20fc927c0eb27a53e678b0a0b790e70d7f9982fe62de94a4`, downloaded and read back.
+- Recovered redaction assertions: Teacher Authority `status=approved`, `decision=approved`, `reviewerRole=teacher`, `authorityScope=lesson_canonicalization`, 64-character approval hash. Redaction self-test passed.
+- Lease witness confirms `staleLeaseReclaimed=true`, `legacyStaleLeaseReclaimed=true`, concurrent finalizer duplicate while status `finalizing`, forced post-publication failure at `communication_projection`, Class Report preserved exactly once, recovery completed, idempotent replay true, publication event count 1.
+- Synthetic disposable PostgreSQL only; `productionTouched=false`; no external provider contacted. Real Production account relation/session and rollout remain NOT VERIFIED.
+- Vercel Preview/served SHA remains unverified due deployment rate limit. Keep #110 OPEN / UNMERGED.
+
+### Correction to #109 asset destination
+
+The stronger Teacher Authority redaction assertions are now confirmed in **#110**, not #111. The four Issue 58 governance/specification documents, dependency-audit workflow and audit script are in **#111**. This corrects the earlier interim assignment note. #109 remains CLOSED / DO NOT INTEGRATE separately; its original head is preserved.
+
+### PR #111 — final state at this checkpoint
+
+- Head `cb3a4da4c61581d2c2b9ea514adf0434803a0b70`; 1 ahead / 0 behind current main; 7 files.
+- Exact-head GitHub Actions **5/5 SUCCESS**.
+- Production-only `npm audit --omit=dev`: **0 advisories**; artifact #18079536490 read back.
+- Vercel Preview/served SHA remains unverified due deployment rate limit. Keep #111 OPEN / UNMERGED pending owner review and deployment gate.
+
+### Original 17-PR queue
+
+**10 INTEGRATED + 3 DO NOT INTEGRATE (#170, #109, #228) + 4 OPEN (#108, #110, #111, #169).** #256 is auxiliary and excluded from the 17. No merge or Production operation was performed in this checkpoint.
