@@ -68,7 +68,9 @@ function asRecord(value: unknown): Record<string, unknown> {
 }
 
 const TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND = 'prime_teacher_authority_finalization_lease_v1'
-const TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS = 20 * 60 * 1000
+// Vercel's longest supported Node function window is 30 minutes; wait 35
+// minutes before reclaim so a slow but live invocation cannot overlap a retry.
+const TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS = 35 * 60 * 1000
 
 function createTeacherAuthorityFinalizationLease() {
   const acquiredAt = new Date()
