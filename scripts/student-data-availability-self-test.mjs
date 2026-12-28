@@ -11,7 +11,7 @@ assert.deepEqual(
 )
 assert.deepEqual(
   buildLearningDataStatus({ repositoryFound: true, databaseAvailable: true, hasCurrentProjection: true, asOf: '2026-11-10T00:00:00.000Z' }),
-  { source: 'neon', availability: 'current', asOf: '2026-11-10T00:00:00.000Z' }
+  { source: 'mixed', availability: 'mixed', asOf: '2026-11-10T00:00:00.000Z' }
 )
 assert.deepEqual(
   buildLearningDataStatus({ repositoryFound: false, databaseAvailable: false, hasCurrentProjection: false }),
