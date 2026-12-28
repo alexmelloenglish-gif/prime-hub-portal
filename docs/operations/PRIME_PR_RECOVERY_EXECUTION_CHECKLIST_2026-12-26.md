@@ -1149,3 +1149,86 @@ O artifact do run exato `52351076590` foi baixado e seu JSON lido:
 - Decisão técnica: #110 permanece **INTEGRATE seletivamente / NOT MERGE-READY** até compatibilidade ValidationTask/evento, callback de comunicação, recuperação após falha G5, classificador 409, testemunha G6 válida e runtime witness da finalização real. #111 continua sendo a camada de regressão/dependency gate, com cobertura #109 exclusiva preservada/portada.
 - Um comentário técnico detalhado foi registrado na conversa da PR #110 (GitHub comment ID `8159116173`) para que o agente que trabalha na branch possa corrigir os dois contratos e os gates adicionais.
 - Nenhuma alteração em Production, Neon, Firestore, learner state, migrations, retries, triggers, ingestion, deployment ou `PIPELINE_AUTOMATION_FROZEN`; nenhum merge foi executado.
+
+
+## Read-back técnico final — recuperação Issue #58 (#109 / #110 / #111) — 2026-12-28
+
+### Estado remoto no último checkpoint
+
+- Main: `e1293eb3ab8ae85fe259e955d67ac105876d60c7`.
+- #110 HEAD: `ef6505a8842db7a1e05a0adf589e73fadf15ad6f`; 4 commits ahead / 0 behind; 16 arquivos alterados (+1.303 / -26). PR OPEN / unmerged.
+- #109 OPEN / unmerged; cabeça histórica `f5cf950b3433e346bd8e5f5f5c6f4742bdc09b2f` preservada em `archive/pr109-superseded-by-pr111-2026-12-28`.
+- #111 OPEN / unmerged; cabeça histórica `1d331ea9db3d14790575ec95df74bffaedadd63a` preservada em `archive/pr111-original-2026-12-28`.
+- PR #256 continua auxiliar de documentação e fora da fila original das 17.
+
+### Recuperação comprovada de conteúdo #109 → #110
+
+Os três arquivos de teste/witness antes exclusivos de #109 foram portados para a branch atual #110; os blobs foram comparados e são idênticos aos originais:
+- `scripts/providers-health-self-test.mjs` — SHA `a8fdad292a55b71c771634169c84d0e92ec3800b`.
+- `scripts/providers-health-witness.ts` — SHA `71a5de7e736e7450831e871df78b5da5af61cfca`.
+- `scripts/student-isolation-witness.ts` — SHA `3b90da2f149b42c374597ad6e5096263efabf997`.
+
+O witness G6 recuperado usa fixtures sintéticas em PostgreSQL descartável, cria usuários serialmente, rastreia IDs imediatamente e limpa em `finally`. Seus seis cenários: learner A→A autorizado; A→B negado; responsável autorizado; vínculo revogado negado; professor OTHER_AUTHORIZED; professor com múltiplos learners sem seleção explícita = NOT_OBSERVABLE. O provider witness usa fetch interceptado; prova Gemini 503 → OpenAI mock 200 e esgotamento com `all_providers_failed`; não contacta provider externo. O self-test também valida escopo Meet read-only, separação entre escopo OAuth do aluno e do organizador, ausência de exposição de API key, persistência `MODEL_PROVIDER_FAILED` e detalhes de tentativas.
+
+Os dois ativos de auditoria históricos #109 (`prime-dependency-audit.yml` e `prime-dependency-audit.mjs`) foram considerados substituídos pelo gate mais completo de #111; não foram simplesmente esquecidos. A PR #109 fica aberta até a equivalência/transferência final dos três witnesses e revisão da descrição. Nenhum ativo original foi apagado.
+
+### Correção da continuação Teacher Authority na #110
+
+O commit `ef6505a...` substituiu a chamada anterior que passava o ID de uma `ValidationTask` como `reviewTaskId` para `executeCanonicalContinuation`. Agora a página chama `finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId })`.
+
+O finalizador novo:
+1. exige uma ValidationTask canônica aprovada ligada a PipelineRun;
+2. revalida reviewer teacher/admin no banco, `TeacherAuthorityDecisionRecorded`, payload hash e decisão aprovada;
+3. exige G2 committed e G3/G4/G5 VERIFIED para o mesmo canonical record;
+4. adquire claim condicional para a fase `communication_projection`;
+5. chama `publishAfterReview` usando a autoridade de ValidationTask;
+6. lê o Class Report de volta e exige `published/proven`;
+7. só então persiste final manifest, status completed e `TeacherAuthorityDecisionConsumed`.
+
+Isso corrige o mismatch ValidationTask/ReviewTask e repõe o callback/publicação de comunicação que a chamada anterior não fornecia.
+
+### CI exato da #110 — HEAD ef6505a
+
+- Student Dashboard Contract: **SUCCESS**.
+- Coordination Runtime Witness: **SUCCESS**.
+- Read-only production dependency audit: **SUCCESS**.
+- Vercel Preview Comments: SUCCESS somente; não existe deployment Preview vinculado confirmado para esse commit.
+- Golden Runtime Witness: **FAILURE** em `npm run test:prime-engine`, antes de materializar schema/migrations.
+
+Causa reproduzida no log do job `161922112306` / run `52352101454`:
+- quatro subtestes de `tests/auth/student-isolation.spec.ts` falham no before hook: `public.users` não existe, pois o workflow executa a suíte antes de `prisma db push`, migrations e `prisma generate`;
+- teste 16 em `tests/pipeline/retry-shared.spec.ts` falha porque exige uma regex de texto-fonte `sharedRuns[0].normalizedRunIdentity, sharedOptions.normalizedRunIdentity` que não existe no witness atual; assertion obsoleta, não evidência de falha da lógica de retry;
+- provider fallback/exhaustion (testes 5–7), GL-003 static specs (8–10), retry legado (11–13) e primeiros testes shared retry (14–15) passam;
+- por causa do fail inicial, os passos posteriores de migrations, Golden runtime, retry PostgreSQL e student isolation witness não são executados.
+
+A correção de workflow requerida é separar testes sem DB dos DB-backed ou mover `test:prime-engine` para depois do baseline/migrations/Prisma generate. Corrigir a assertion 16 para validar resultado/witness persistido, não um trecho interno de código que pode mudar.
+
+### Auditoria de dependências atual versus histórica
+
+Artifact atual da auditoria do SHA `ef6505a...`: `18073766569`. Foi baixado, descompactado e lido. `npm audit --omit=dev` contém `vulnerabilities: {}`, total **0 advisories de produção** em 268 dependências de produção (0 critical/high/moderate/low). O `npm ci` imprimiu 6 moderate advisories no install completo; isso não contradiz o relatório `--omit=dev`, mas também não autoriza dizer que todo o grafo de desenvolvimento está limpo.
+
+O resultado histórico de #111 — 27 advisories (3 critical, 13 high, 10 moderate, 1 low) — é do lockfile/base histórico `c7b63aad...`, não deve ser repetido como achado do lockfile atual. Nenhuma versão de dependência foi alterada neste pacote e nenhuma remediação foi executada; a melhora observada deriva do grafo/lockfile atualizado na base atual.
+
+### Pendências funcionais apesar da correção do finalizador
+
+1. **Retomada visível após G5:** o formulário G5 só aparece enquanto `existingG5Projection.projectionStatus !== 'VERIFIED'`. Se comunicação falhar depois de G5 VERIFIED, o estado fica `failed/communication_projection`, mas, ao recarregar, a UI só mostra o resumo G5 VERIFIED e não oferece botão de retomada do finalizador.
+2. **Claim stranded:** o finalizador devolve duplicate se o PipelineRun está `finalizing`. Se o processo morrer depois de adquirir claim e antes de manifestar ou cair no catch, o registro pode ficar preso nesse estado. Precisa lease/expiração/reentrada segura sem permitir dois finalizadores simultâneos.
+3. **Retry HTTP 409:** o classificador ainda não reconhece a mensagem literal `Stored shared-run identity no longer matches the preserved transcript`; permanece risco de retornar 500 em vez de 409.
+4. **G6 spec fixture:** `tests/auth/student-isolation.spec.ts` ainda cria quatro usuários via `Promise.all` e só grava os IDs de cleanup após todas as promessas resolverem. Corrigir para criação serial/rastreável ou `Promise.allSettled` com cleanup incremental. A testemunha standalone recuperada já tem abordagem serial segura.
+5. **Wit­ness de finalização real:** os testes atuais não demonstram ainda o caminho de UI/server action completo usando `recordTeacherAuthorityDecision` + finalizador + publicação + Class Report read-back + manifesto, replay idempotente e falha de comunicação retomável.
+
+### Promises e efeitos parciais
+
+- O fail de G6 aconteceu porque o banco ainda não tinha schema, não por Promise abortada. A stack aponta explicitamente para `prisma.user.create` em `before()`.
+- `Promise.all` de quatro criações no spec pode não cancelar as criações irmãs depois da primeira rejeição; como IDs só são guardados depois de resolução coletiva, há risco de fixture parcial sem cleanup conhecido. O DB é descartável no CI; não há evidência de vazamento em Production.
+- O novo finalizador usa `Promise.all` apenas para três leituras G2/G3/G4/G5, não para writes. Se uma leitura falha, a etapa para antes da claim; não há write parcial nessa parte.
+- A função histórica `executeCanonicalContinuation` usa projeções paralelas de Portfolio e Learning Intelligence; se uma gravação resolver e a outra rejeitar, `Promise.all` não cancela a primeira. As operações são idempotentes por projection identity, mas witness de falha parcial + retry/read-back deve ser exigido antes de confiar em reexecução. O novo finalizador específico não usa essa escrita paralela.
+- Não foi encontrado no log de CI dos workflows #109–#111 incidente real de Promise abortada em Production; os pontos acima são riscos de concorrência/limpeza identificados no código.
+
+### Decisão corrente e fila
+
+- #110: **INTEGRATE seletivamente / NÃO MERGE-READY**. Finalizador corrigido e código útil preservado, mas Golden Runtime Witness falha por ordem incorreta da suíte + assertion stale; faltam CTA de retomada, recuperação de claim stranded, 409 correto e witness ponta a ponta.
+- #111: **INTEGRATE seletivamente** como camada de regressão/spec/gate; manter aberto até compatibilizar cobertura com implementação e corrigir o workflow.
+- #109: não integrar como PR inteira; seus três testes/witnesses exclusivos foram copiados para #110 com blobs idênticos; dois arquivos de audit são superseded pela #111. Manter aberto até read-back/CI provar cobertura equivalente e então fechar com disposição documentada.
+- Estoque original de 17: **10 integradas**, **1 DO NOT INTEGRATE fechada (#170)**, **6 abertas (#228, #169, #111, #110, #109, #108)**. #256 é auxiliar e fica fora da fila.
+- Nenhum merge, deploy, Production/Neon/Firestore write, migration, retry real de learner, trigger, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi realizado.
