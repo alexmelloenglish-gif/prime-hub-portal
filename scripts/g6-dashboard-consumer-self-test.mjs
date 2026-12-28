@@ -23,6 +23,7 @@ assert(!/prisma\.[A-Za-z0-9_]+\.(create|update|upsert|delete)(Many)?\(/.test(con
 assert(layout.includes('resolveG6DashboardConsumer(activeUser)'), 'Dashboard layout must authorize G6 accounts before legacy lookup')
 assert(layout.includes('g6OwnsDashboard ? null : await getStudentDashboardState(activeUser)'), 'Authorized G6 accounts must not be resolved through email-first dashboard lookup')
 assert(page.includes('resolveG6DashboardConsumer(session.user, resolvedSearchParams?.studentId)'), 'Dashboard page must accept explicit studentId selection for G6')
+assert(page.includes('|| resolvedSearchParams?.studentId'), 'Dashboard page must fail closed for explicitly requested unauthorized learner ids')
 assert(page.includes('<G6LearningIntelligenceView result={g6} />'), 'Dashboard page must render the verified G6 consumer')
 assert(view.includes('data-g6-consumer-hash={projection.consumerProjectionHash}'), 'Rendered G6 view must retain consumer hash lineage')
 assert(view.includes('data-g6-upstream-projection-id={projection.upstream.projectionId}'), 'Rendered G6 view must retain upstream projection lineage')
