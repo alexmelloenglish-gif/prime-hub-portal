@@ -2423,3 +2423,48 @@ O resultado histórico de #111 — 27 advisories (3 critical, 13 high, 10 modera
 - #109: não integrar como PR inteira; seus três testes/witnesses exclusivos foram copiados para #110 com blobs idênticos; dois arquivos de audit são superseded pela #111. Manter aberto até read-back/CI provar cobertura equivalente e então fechar com disposição documentada.
 - Estoque original de 17: **10 integradas**, **1 DO NOT INTEGRATE fechada (#170)**, **6 abertas (#228, #169, #111, #110, #109, #108)**. #256 é auxiliar e fica fora da fila.
 - Nenhum merge, deploy, Production/Neon/Firestore write, migration, retry real de learner, trigger, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi realizado.
+
+
+## 2026-12-28 — READ-BACK FINAL G6 / ISSUE #58 / PRs #109–#111 (fonte de estado mais recente)
+
+Este bloco é o checkpoint operacional mais recente destes quatro documentos e **prevalece sobre qualquer snapshot anterior que cite #110 em `ef6505a`, `b8f57c2`, ou marque a testemunha G6 como pendente de port**. A atualização é documental e não declara G6 concluído.
+
+### Estado remoto confirmado no GitHub
+
+- PR #110: **OPEN / UNMERGED**, branch `ops/issue58-closure-checklist-execution-2026-11-06`, HEAD exato `380cc89e9ed6cf9fb6e7032b729d5c310e1c6941`. A PR informa 6 commits ahead / 0 behind no checkpoint atual; sua descrição ainda contém alguns campos históricos e não substitui este read-back.
+- PR #109: **OPEN / UNMERGED**, HEAD original `f5cf950b3433e346bd8e5f5f5c6f4742bdc09b2f`; ref original preservada em `archive/pr109-superseded-by-pr111-2026-12-28`.
+- PR #111: **OPEN / UNMERGED**, HEAD original `1d331ea9db3d14790575ec95df74bffaedadd63a`; ref original preservada em `archive/pr111-original-2026-12-28`.
+- PR #108: **OPEN / DRAFT / UNMERGED**, HEAD `5f6247a30f5bf7e39a70f659849cce58fb6ca461`.
+- PR #169: **OPEN / UNMERGED**, HEAD `da7564849cb3360663ef6c503fecbd3508dde52b`.
+- PR #178: **MERGED**, merge commit `e1293eb3ab8ae85fe259e955d67ac105876d60c7`.
+- PR #228: **OPEN / DRAFT / UNMERGED**, HEAD `8d2bcfe3a650c01face470411776d7bbb1efffed`.
+- Fila original de 17 PRs: **10 integradas** (#243, #235, #233, #232, #231, #229, #227, #223, #221, #178); **1 fechada sem merge / DO NOT INTEGRATE** (#170); **6 abertas** (#228, #169, #111, #110, #109, #108). PR #256 é documentação auxiliar e não entra nessa contagem.
+- Main de referência para esta reconciliação: `e1293eb3ab8ae85fe259e955d67ac105876d60c7`. Não inferir SHA de Production a partir desse SHA Git.
+
+### G6 — resultado exato, sem promoção indevida de status
+
+**G6 segue OPEN / NOT COMPLETE / NOT ACCEPTED.** A implementação/testemunha parcial de autorização conta como recuperação de componentes, não como entrega G6 ponta a ponta.
+
+No HEAD #110 `380cc89e9ed6cf9fb6e7032b729d5c310e1c6941`:
+- Existe `scripts/g6-account-learner-authorization-witness.ts`, com fixture sintética em PostgreSQL descartável, cobrindo vínculo próprio autorizado, tentativa de acesso a outro learner negada e múltiplos vínculos sem seleção explícita como `NOT_OBSERVABLE / AMBIGUOUS_RELATION`; a escrita do artifact inclui newline real e leitura/parse de volta.
+- O witness de isolamento recuperado cobre seis cenários: learner self; cross-learner denied; guardian autorizado; guardian revogado negado; teacher `OTHER_AUTHORIZED`; teacher com múltiplos learners sem seleção explícita.
+- O teste estático/resolver G6 no Student Dashboard Contract passou no SHA exato; isso não comprova execução do witness PostgreSQL standalone nem a projeção consumida pelo dashboard.
+- GitHub Actions no SHA exato `380cc89...`: Student Dashboard Contract **SUCCESS** (run `52352693590`); Coordination Runtime Witness **SUCCESS** (run `52352693709`); Dependency Audit Report **SUCCESS** (run `52352693488`); Golden Runtime Witness **FAILURE** (run `52352693370`).
+- Job Golden `161924151015`: `npm run test:prime-engine` falhou com **10/16 testes PASS e 6/16 FAIL**. Quatro testes de isolamento falharam porque `public.users` não existia: a suíte DB-backed executa antes da criação do schema descartável. O teste 9 de Teacher Authority falhou por assertion incompatível com a forma atual do artefato/contrato. O teste 16 de retry compartilhado falhou por regex de código-fonte obsoleta. Os passos posteriores de baseline/migrations, Golden runtime, retry-state, provider, student-isolation e **G6 authorization witness foram SKIPPED**. Portanto, não houve resultado de execução G6 standalone nesse run.
+- A correção de workflow ainda necessária é separar os testes sem DB dos DB-backed ou executar os DB-backed após baseline, migrations e Prisma generate; corrigir as assertions 9 e 16 por comportamento/artefato, não por regex frágil.
+- A leitura de `app/dashboard/layout.tsx` no checkpoint anterior ainda mostrava lookup primário baseado em `activeUser.email` / `studentEmail`; o consumidor não foi demonstrado como migrado para a cadeia autorizada account → relation → `studentId` → `canonicalRecordId` → G5 VERIFIED projection → G6 consumer projection → render/read-back.
+- Permanecem critérios de aceite: consumo real da relação autorizada sem fallback por e-mail; seleção explícita em relações múltiplas; preservação da linhagem/hash/version do G5; projeção G6 persistida/consumida e read-back/render; idempotência quando aplicável; testes de acesso A→A/A→B e guardian em rota autenticada; witness Gustavo-only quando autorizado; nenhuma reconstrução de autoridade por legado.
+- **Conclusão G6:** componente de resolução + witness foram recuperados no branch candidato; o workflow ainda não executou o witness; o dashboard consumer projection não está comprovado. G6 permanece aberto e não merge-ready.
+
+### Issue #58 — decisão de recuperação por PR
+
+- **#110 — INTEGRATE seletivamente / NOT MERGE-READY.** É a camada de implementação atual (Teacher Authority persistida, finalizador após aprovação, retry API hardening, recuperação seletiva dos witnesses #109/#111 e G6 authorization witness). Não integrar a PR inteira enquanto Golden falhar. Pendências de aceite incluem ordem do workflow e assertions, CTA para retomar publicação quando G5 já está VERIFIED, recuperação segura de claim preso em `finalizing`, classificação HTTP 409 para `Stored shared-run identity no longer matches the preserved transcript`, e witness ponta a ponta da ação real Teacher Authority → finalizador → publicação → Class Report `published/proven` read-back → manifesto → replay idempotente → falha/recuperação.
+- **#111 — INTEGRATE seletivamente / NOT MERGE-READY.** Camada complementar de regressão, witnesses e dependency governance. Não é substituta da implementação #110 e não deve ser mergeada integralmente a partir de sua base histórica. O audit histórico da #111 reportou 27 advisories (3 critical, 13 high, 10 moderate, 1 low) no lockfile/base daquela branch; isso não deve ser apresentado como resultado atual da main. Nenhuma atualização/remediação de dependências foi feita nesta entrega.
+- **#109 — NÃO INTEGRAR COMO PR INTEIRA; manter OPEN até fechamento de proveniência/equivalência.** Dois ativos de auditoria foram considerados superseded pelo gate/report mais forte de #111. Os três assets exclusivos de teste/witness foram portados byte-idênticos para a branch #110 conforme comparação de blob: `scripts/providers-health-self-test.mjs` SHA `a8fdad292a55b71c771634169c84d0e92ec3800b`; `scripts/providers-health-witness.ts` SHA `71a5de7e736e7450831e871df78b5da5af61cfca`; `scripts/student-isolation-witness.ts` SHA `3b90da2f149b42c374597ad6e5096263efabf997`. A PR continua aberta até CI/read-back comprovar cobertura equivalente no branch atual e a descrição/disposição ser reconciliada.
+- As branches históricas #109/#110/#111 permanecem preservadas; não executar merge/cherry-pick wholesale. Não encerrar #109 apenas porque a PR inteira foi classificada como não integrável.
+
+### Segurança, não-ação e próxima execução
+
+- Nenhum merge de #109/#110/#111, deploy, write Production/Neon/Firestore, learner-data mutation, migration de Production, retry real, trigger, ingestão, OAuth reauthorization ou mudança de `PIPELINE_AUTOMATION_FROZEN` foi executado nesta atualização.
+- O PostgreSQL observado no job é serviço descartável do GitHub Actions. Não é Production.
+- Próxima execução única: corrigir a ordem do workflow e os testes 9/16 na branch ativa #110; rodar o workflow completo no novo SHA; só então confirmar se o witness G6 executa. Em paralelo, não marcar G6 como aceito até implementar e provar o consumidor/dashboard projection e a cadeia de linhagem definida nos contratos G6. Atualizar novamente os quatro documentos e o corpo da PR #256 com o SHA e resultados exatos após cada avanço verificável.
