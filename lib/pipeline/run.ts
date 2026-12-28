@@ -920,7 +920,7 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     // millisecond precision and is not, by itself, a unique lease version.
     if (run.finalManifest === null) {
       claimCount = await prisma.$executeRaw`
-        UPDATE "PipelineRun"
+        UPDATE "pipeline_runs"
         SET "status" = 'finalizing',
             "currentStage" = 'communication_projection',
             "resumePoint" = 'communication_projection',
@@ -938,7 +938,7 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
       `
     } else {
       claimCount = await prisma.$executeRaw`
-        UPDATE "PipelineRun"
+        UPDATE "pipeline_runs"
         SET "status" = 'finalizing',
             "currentStage" = 'communication_projection',
             "resumePoint" = 'communication_projection',
@@ -1153,7 +1153,7 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     // equality includes the unique token, so a stale worker cannot overwrite
     // a newer claimant even if both updates occur within the same millisecond.
     await prisma.$executeRaw`
-      UPDATE "PipelineRun"
+      UPDATE "pipeline_runs"
       SET "status" = 'failed',
           "currentStage" = 'communication_projection',
           "resumePoint" = 'communication_projection',
