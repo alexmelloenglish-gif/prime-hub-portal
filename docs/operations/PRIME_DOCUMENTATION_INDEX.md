@@ -4,18 +4,20 @@
 **Status:** ÍNDICE OPERACIONAL / primeira reconciliação  
 **Repositório:** `alexmelloenglish-gif/prime-hub-portal`
 
-> **Regra absoluta:** todo agente começa por `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`. Este índice organiza a navegação; não substitui o ponto único e não declara implementação, runtime ou gates concluídos.
+> **Regra absoluta:** todo agente carrega `AGENTS.md`, lê o ponto único `PRIME_CURRENT_RETURN_POINT_2026-11-15.md` e a política normativa `PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md`. Este índice organiza a navegação; não substitui o ponto único nem a política.
 
 ## 1. Ordem obrigatória de leitura
 
-1. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — única porta de entrada e fonte resumida do estado corrente, bloqueios e próxima ação.
-2. [Documentation Audit Register](PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md) — fila documental única, cobertura D1–D3 e controle anti-retrabalho.
-3. Este índice — localização, função e precedência dos documentos; não substitui o ponto único nem a fila.
-4. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — critérios de prova, evidências e encerramento.
-5. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
-6. ADR-004 e demais ADRs aplicáveis — contratos arquiteturais, autoridade e limites de integração.
-7. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governança etc.
-8. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
+1. `AGENTS.md` — entrada obrigatória para todos os agentes; os arquivos-ponte específicos apontam para ele.
+2. [Ponto único de retomada](PRIME_CURRENT_RETURN_POINT_2026-11-15.md) — única porta de entrada e fonte resumida do estado corrente, bloqueios e próxima ação.
+3. [Política obrigatória de execução, preservação e coordenação](PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md) — fonte normativa única para todos os agentes.
+4. [Documentation Audit Register](PRIME_DOCUMENTATION_AUDIT_REGISTER_2026-12-21.md) — fila documental única, cobertura D1–D3 e controle anti-retrabalho.
+5. Este índice — localização, função e precedência dos documentos; não substitui o ponto único nem a fila.
+6. [Execution Closure Ledger](PRIME_EXECUTION_CLOSURE_LEDGER.md) — critérios de prova, evidências e encerramento.
+7. [Issue #112](https://github.com/alexmelloenglish-gif/prime-hub-portal/issues/112) — aceitação operacional e Gates A/B/C; OPEN, sem autorização implícita.
+8. ADR-004 e demais ADRs aplicáveis — contratos arquiteturais, autoridade e limites de integração.
+9. Documento especializado da frente — Neon, infraestrutura, runtime, produto, governança etc.
+10. Handoff histórico somente para contexto e proveniência; nunca como ponto de retomada concorrente.
 ## 2. Documentos de coordenação e operações
 
 | Documento | Papel / regra |
