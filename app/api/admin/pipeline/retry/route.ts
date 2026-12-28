@@ -27,18 +27,32 @@ export async function POST(request: Request) {
     return NextResponse.json(pipelineFreezePayload('admin-pipeline-retry'), { status: 503 })
   }
 
+  let body: unknown
   try {
-    const body = await request.json() as Record<string, unknown>
-    const sourceFileId = typeof body.sourceFileId === 'string' ? body.sourceFileId.trim() : ''
-    const expectedPipelineRunId =
-      typeof body.pipelineRunId === 'string' ? body.pipelineRunId.trim() : ''
-    if (!expectedPipelineRunId) {
-      return NextResponse.json(
-        { error: 'pipelineRunId is required' },
-        { status: 400 },
-      )
-    }
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'invalid_json' }, { status: 400 })
+  }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ error: 'invalid_request_body' }, { status: 400 })
+  }
+
+  const requestBody = body as Record<string, unknown>
+  const expectedPipelineRunId = typeof requestBody.pipelineRunId === 'string'
+    ? requestBody.pipelineRunId.trim()
+    : ''
+  const sourceFileId = typeof requestBody.sourceFileId === 'string'
+    ? requestBody.sourceFileId.trim()
+    : ''
+  if (!expectedPipelineRunId) {
+    return NextResponse.json({ error: 'pipelineRunId is required' }, { status: 400 })
+  }
+  if (requestBody.sourceFileId !== undefined && typeof requestBody.sourceFileId !== 'string') {
+    return NextResponse.json({ error: 'sourceFileId must be a string' }, { status: 400 })
+  }
+
+  try {
     const result = await retryFailedPipelineRun({
       sourceFileId: sourceFileId || undefined,
       expectedPipelineRunId,
@@ -46,8 +60,23 @@ export async function POST(request: Request) {
     })
     return NextResponse.json(result)
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Pipeline retry failed'
-    console.error(JSON.stringify({ event: 'pipeline_retry_failed', errorName: error instanceof Error ? error.name : 'UnknownError' }))
-    return NextResponse.json({ error: message.includes('not found') ? 'pipeline_run_not_found' : 'pipeline_retry_failed' }, { status: 500 })
+    const message = error instanceof Error ? error.message : ''
+    const notFound = /not found/i.test(message)
+    const conflict = /latest pipeline run changed|does not match the preserved pipeline transcript|only the latest failed pipeline run|normalized identity|teacher authority/i.test(message)
+    const providerFailure = /provider|gemini|model generation/i.test(message)
+    const status = notFound ? 404 : conflict ? 409 : providerFailure ? 502 : 500
+    const code = notFound
+      ? 'pipeline_run_not_found'
+      : conflict
+        ? 'pipeline_retry_conflict'
+        : providerFailure
+          ? 'pipeline_provider_unavailable'
+          : 'pipeline_retry_failed'
+    console.error(JSON.stringify({
+      event: 'pipeline_retry_failed',
+      errorName: error instanceof Error ? error.name : 'UnknownError',
+      code,
+    }))
+    return NextResponse.json({ error: code }, { status })
   }
 }

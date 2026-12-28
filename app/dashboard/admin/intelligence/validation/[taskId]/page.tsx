@@ -3,6 +3,8 @@ import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { getPrismaClient } from '@/lib/prisma'
+import { executeCanonicalContinuation } from '@/lib/learning-machine/canonical-continuation'
+import { recordTeacherAuthorityDecision } from '@/lib/teacher-authority-decision'
 import { runG2RuntimeProof } from '@/lib/g2-runtime-proof'
 import { runG3RuntimeProof } from '@/lib/g3-runtime-proof'
 import { runG4RuntimeProof } from '@/lib/g4-runtime-proof'
@@ -168,6 +170,26 @@ async function executeG5RuntimeProof(formData: FormData) {
   if (!taskId) return
 
   const result = await runG5RuntimeProof(taskId)
+  let continuation: Awaited<ReturnType<typeof executeCanonicalContinuation>> | null = null
+  if (result.projectionStatus === 'VERIFIED') {
+    const prisma = getPrismaClient()
+    const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
+    if (
+      task?.type === 'canonical_learning_record_authority'
+      && task.entityType === 'PipelineRun'
+      && task.status === 'approved'
+      && task.decision === 'approved'
+      && task.reviewerId
+      && task.reviewedAt
+    ) {
+      continuation = await executeCanonicalContinuation({
+        pipelineRunId: task.entityId,
+        reviewTaskId: task.id,
+        reviewerRef: task.reviewerId,
+        decisionTimestamp: task.reviewedAt,
+      })
+    }
+  }
   const params = new URLSearchParams({
     g5Proof: result.projectionStatus === 'VERIFIED' ? 'pass' : 'fail',
     g5ProjectionId: result.projectionId,
@@ -180,6 +202,10 @@ async function executeG5RuntimeProof(formData: FormData) {
     g5Replay: result.idempotentReplay ? 'pass' : 'fail',
     g5CompositeCount: String(result.proofCompositeCount),
     g5Mismatches: result.mismatchFields.join(','),
+    ...(continuation ? {
+      learningMachineCompleted: 'true',
+      canonicalRecordId: continuation.canonicalization.canonicalRecordId,
+    } : {}),
   })
 
   redirect(`/dashboard/admin/intelligence/validation/${taskId}?${params.toString()}`)
@@ -200,16 +226,27 @@ async function decideValidation(formData: FormData) {
   const task = await prisma.validationTask.findUnique({ where: { id: taskId } })
   if (!task) return
 
-  await prisma.validationTask.update({
-    where: { id: taskId },
-    data: {
-      status: decision,
-      decision,
+  const reason = String(formData.get('reason') || '').trim()
+  if (task.type === 'canonical_learning_record_authority') {
+    if (!session.user.id) return
+    await recordTeacherAuthorityDecision({
+      taskId,
       reviewerId: session.user.id,
-      reviewedAt: new Date(),
-      reason: String(formData.get('reason') || '').trim() || null,
-    },
-  })
+      decision: decision as 'approved' | 'rejected',
+      reason,
+    })
+  } else {
+    await prisma.validationTask.update({
+      where: { id: taskId },
+      data: {
+        status: decision,
+        decision,
+        reviewerId: session.user.id,
+        reviewedAt: new Date(),
+        reason: reason || null,
+      },
+    })
+  }
 
   if (task.type === 'attendance_reconciliation' && decision === 'approved') {
     await prisma.attendanceRecord.update({
