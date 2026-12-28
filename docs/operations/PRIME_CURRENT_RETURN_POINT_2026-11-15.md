@@ -10,6 +10,15 @@
 - **Inventário de branches:** a listagem de branches excedeu 100 resultados e ainda não foi concluída em todas as páginas. Branches órfãs e commits não alcançados permanecem uma frente explícita; não excluir branches ou refs históricas durante a recuperação.
 - **Limites inalterados:** `PIPELINE_AUTOMATION_FROZEN=true` permanece; nenhuma escrita Production/Neon, migration, learner-data write, trigger, retry, ingestão ou unfreeze foi autorizada/executada nesta entrega.
 - **Próxima execução:** recuperar conteúdo dos 17 PRs acima, começando pelo #243, sem criar novas PRs de feature antes de concluir a reconciliação do estoque. Registrar cada decisão e cada integração neste ponto único, no Closure Ledger e no handoff vigente.
+
+## 2026-12-28 — RECUPERAÇÃO PR #235 / POLÍTICA OBRIGATÓRIA DE AGENTES
+
+- **Lacuna confirmada na main anterior:** não existiam `AGENTS.md`, `CONTRIBUTING.md` nem arquivos-ponte para Claude, Gemini, Cursor e Copilot; a política de preservação estava somente em checklists.
+- **Conteúdo recuperado da PR #235:** `docs/operations/PRIME_AGENT_EXECUTION_AND_PRESERVATION_POLICY.md` (fonte normativa única), `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/prime-agent-execution.mdc`, `CONTRIBUTING.md` e referência no README. A política estabelece preservação de todos os deltas/proveniência, branch isolada, coordenação, CI por SHA exato, distinção entre aprovação humana/review/autorização de merge e guardrails Production.
+- **Rebase seletivo:** PR #235 tinha 17 commits e 12 arquivos, baseada em `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`, e estava 101 commits atrás da main atual. A branch original foi preservada em `archive/pr235-pre-main-rebase-2026-12-28`; o conteúdo foi reaplicado sobre `main@00bbd10e412ad43c088464f906092231f5dae1b7` na branch `docs/recover-pr235-policy-current-main-2026-12-28`, mantendo a documentação corrente da main.
+- **Estado:** `RECOVERED_ON_CURRENT_MAIN_BRANCH / CI_PENDING`. A política ainda não está efetiva na main até a PR #235 ser atualizada, validada e integrada. Não tratar a política como já adotada por todos os agentes.
+- **Próxima ação:** validar o SHA final, revisar os arquivos-ponte, executar os workflows e integrar a PR #235 quando os gates estiverem verdes. Atualizar este ponto, o Closure Ledger, índice e checklist após o read-back.
+
 ## Estado operacional corrente — 26/12/2026 (prioridade de leitura)
 
 - **Main base final da FB-01:** `2814c9eb959ff440be0240d73af55b7622f5ee35` (merge da PR #230 em 26/12/2026, sobre a base sincronizada `88110870abc1acace5168817ef879bc2b649b679`); PR #236 permanece integrada em `938fb17ec2be25fc769d9dcf206670abb4df7f90`. A atualização desta entrega registra o Preview, a revisão funcional e o merge com read-back (ver seção final FB-01 MERGE).
