@@ -569,3 +569,61 @@ No merge, successful Vercel deployment, Production/Neon/Firestore write, Product
 ### Next execution
 
 Continue with a durable stale-finalization lease design without time-only reclaim, then determine whether G6 needs longitudinal aggregation. Keep #110 OPEN / UNMERGED. Do not create a new PR or feature front. Re-read this point, the Ledger, Handoff and checklist before the next action.
+
+
+## 2026-12-28 — Finalizer lease recovery validated (PR #110)
+
+**PR #110:** OPEN / UNMERGED — no merge authorization.  
+**Branch:** `ops/issue58-closure-checklist-execution-2026-11-06`  
+**Exact HEAD:** `532b09d88c5fb4e2247139252323b57a5fd097cc`  
+**Base main:** `e1293eb3ab8ae85fe259e955d67ac105876d60c7`  
+**Compare:** 44 commits ahead / 0 behind; 25 changed files.
+
+### Teacher Authority recovery and stale-finalization lease
+
+- The finalizer uses a durable lease marker in the existing `PipelineRun.finalManifest` JSON field; no schema migration was added.
+- Lease expiry is **35 minutes**, five minutes beyond Vercel's documented maximum 30-minute extended Node.js function duration: https://vercel.com/docs/functions/configuring-functions/duration
+- New claims use the run status and observed `updatedAt`. Stale JSONB lease reclaim uses PostgreSQL JSONB exact-marker/token compare-and-set plus the observed `updatedAt`. Legacy stale rows with `finalManifest IS NULL` require the null predicate and exact observed timestamp. This avoids relying on millisecond-only version comparison.
+- Failure cleanup updates only the exact JSONB lease marker owned by that worker. Before completed-manifest persistence, the finalizer verifies that the active token still belongs to it.
+- The successful path writes the `TeacherAuthorityDecisionConsumed` event before the completed-manifest transaction, leaving the completed manifest as the final durable write.
+- The G5 VERIFIED page's `Publish communication projection / resume finalization` action already exists. The retry API already maps `Stored shared-run identity no longer matches the preserved transcript` to HTTP 409; both were confirmed by exact-source read-back.
+
+### Exact-head CI — 4/4 SUCCESS
+
+All four workflows passed on `532b09d88c5fb4e2247139252323b57a5fd097cc`:
+
+- Student Dashboard Contract #52363551096 — SUCCESS (TypeScript + Next build).
+- Golden Runtime Witness #52363551006 — SUCCESS.
+- Coordination Runtime Witness #52363551016 — SUCCESS.
+- Dependency Audit Report #52363551027 — SUCCESS.
+
+Golden artifact ID `18077578327`, SHA-256 `7ce50843825efe0bc6a1eaca88465398d4bc421b22e3eb294b64aa560c29aea1`, records:
+
+- expired new lease reclaimed = `true`;
+- legacy stale `finalizing` row with `finalManifest=NULL` reclaimed = `true`;
+- legacy replay duplicate = `true`;
+- forced failure after communication publication = `true`;
+- concurrent finalizer returned duplicate while first held `finalizing` = `true`;
+- failed run returned to `resumePoint=communication_projection`;
+- published Class Report preserved exactly once;
+- recovery completed; idempotent replay = `true`; final publication event count = `1`.
+
+All evidence uses synthetic disposable PostgreSQL. Artifact states `productionTouched=false`; no external provider was contacted.
+
+### G6 and Portfolio scope clarification
+
+- The frozen G6 acceptance contract defines a single-record consumer vertical slice from a VERIFIED G5 projection; it does not require the G6 dashboard consumer itself to aggregate multiple G5 rows.
+- The 21 December Unified Lesson & Portfolio Contract separately freezes the complete Portfolio as the confirmed lesson archive plus cumulative learning memory. The dashboard/G6 consumer summary must not replace that complete Portfolio.
+- Therefore, do not add multi-G5 aggregation to G6 without a separate scope decision. Cumulative Portfolio banks and the historical PR #42 requirement remain a distinct implementation-reconciliation obligation, not an invented G6 blocker.
+
+### Remaining verification boundaries
+
+1. **Vercel Preview / served SHA:** NOT VERIFIED. Exact-head Vercel status is FAILURE: `Deployment rate limited — retry in 24 hours` (`upgradeToPro=build-rate-limit`). No Preview deployment, alias or served runtime SHA is verified. No further Vercel build attempt before the limit clears.
+2. **Real Production account relation/session:** NOT VERIFIED. No Production relation was created; no real learner record, authenticated Production browser session or live rollout was tested. G6 migration remains unapplied.
+3. **PR #110 disposition:** remains OPEN / UNMERGED. No merge, migration, Production/Neon/Firestore write, learner mutation, real retry, trigger, ingestion or `PIPELINE_AUTOMATION_FROZEN` change was performed.
+
+The original 17-PR queue is unchanged; PR #256 is auxiliary documentation and is not counted in the 17. Original branches and refs remain preserved.
+
+### Next execution
+
+Proceed with the next named historical PR in the original recovery queue; keep the Vercel Preview/served-SHA gate blocked until the rate limit clears. Re-read this Return Point, Closure Ledger, Handoff and Recovery Checklist before the next action.
