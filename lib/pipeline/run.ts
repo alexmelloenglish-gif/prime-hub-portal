@@ -914,29 +914,69 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
   }
 
   const finalizationLease = createTeacherAuthorityFinalizationLease()
-  const claim = await prisma.pipelineRun.updateMany({
-    where: {
-      id: run.id,
-      executionMode: SHARED_LEARNING_MACHINE_EXECUTION_MODE,
-      status: run.status === 'finalizing'
-        ? 'finalizing'
-        : { in: ['awaiting_teacher_authority', 'failed'] },
-      resumePoint: { in: ['awaiting_teacher_authority', 'communication_projection'] },
-      // @updatedAt is the atomic compare-and-set version for both ordinary
-      // claims and stale-lease reclaimers; no JSON-null filter is needed.
-      updatedAt: run.updatedAt,
-    },
-    data: {
-      status: 'finalizing',
-      currentStage: 'communication_projection',
-      resumePoint: 'communication_projection',
-      finalManifest: finalizationLease,
-      errorCode: null,
-      errorMessage: null,
-      completedAt: null,
-    },
-  })
-  if (claim.count !== 1) {
+  let claimCount = 0
+  if (run.status === 'finalizing') {
+    // Stale-lease reclaim needs an exact JSONB compare-and-set: updatedAt has
+    // millisecond precision and is not, by itself, a unique lease version.
+    if (run.finalManifest === null) {
+      claimCount = await prisma.$executeRaw`
+        UPDATE "PipelineRun"
+        SET "status" = 'finalizing',
+            "currentStage" = 'communication_projection',
+            "resumePoint" = 'communication_projection',
+            "finalManifest" = ${JSON.stringify(finalizationLease)}::jsonb,
+            "errorCode" = NULL,
+            "errorMessage" = NULL,
+            "completedAt" = NULL,
+            "updatedAt" = CURRENT_TIMESTAMP
+        WHERE "id" = ${run.id}
+          AND "executionMode" = ${SHARED_LEARNING_MACHINE_EXECUTION_MODE}
+          AND "status" = 'finalizing'
+          AND "resumePoint" IN ('awaiting_teacher_authority', 'communication_projection')
+          AND "updatedAt" = ${run.updatedAt}
+          AND "finalManifest" IS NULL
+      `
+    } else {
+      claimCount = await prisma.$executeRaw`
+        UPDATE "PipelineRun"
+        SET "status" = 'finalizing',
+            "currentStage" = 'communication_projection',
+            "resumePoint" = 'communication_projection',
+            "finalManifest" = ${JSON.stringify(finalizationLease)}::jsonb,
+            "errorCode" = NULL,
+            "errorMessage" = NULL,
+            "completedAt" = NULL,
+            "updatedAt" = CURRENT_TIMESTAMP
+        WHERE "id" = ${run.id}
+          AND "executionMode" = ${SHARED_LEARNING_MACHINE_EXECUTION_MODE}
+          AND "status" = 'finalizing'
+          AND "resumePoint" IN ('awaiting_teacher_authority', 'communication_projection')
+          AND "updatedAt" = ${run.updatedAt}
+          AND "finalManifest" = ${JSON.stringify(run.finalManifest)}::jsonb
+      `
+    }
+  } else {
+    const claim = await prisma.pipelineRun.updateMany({
+      where: {
+        id: run.id,
+        executionMode: SHARED_LEARNING_MACHINE_EXECUTION_MODE,
+        status: { in: ['awaiting_teacher_authority', 'failed'] },
+        resumePoint: { in: ['awaiting_teacher_authority', 'communication_projection'] },
+        updatedAt: run.updatedAt,
+      },
+      data: {
+        status: 'finalizing',
+        currentStage: 'communication_projection',
+        resumePoint: 'communication_projection',
+        finalManifest: finalizationLease,
+        errorCode: null,
+        errorMessage: null,
+        completedAt: null,
+      },
+    })
+    claimCount = claim.count
+  }
+  if (claimCount !== 1) {
     const current = await prisma.pipelineRun.findUniqueOrThrow({ where: { id: run.id } })
     return {
       pipelineRunId: current.id,
@@ -1109,32 +1149,23 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Shared Teacher Authority finalization failed'
-    // Only the holder of this exact lease may mark the run failed. Read the
-    // current token, then compare-and-set against updatedAt so a concurrent
-    // reclaimer cannot be overwritten between the read and update.
-    const current = await prisma.pipelineRun.findUnique({
-      where: { id: run.id },
-      select: { status: true, finalManifest: true, updatedAt: true },
-    })
-    const currentLease = readTeacherAuthorityFinalizationLease(current?.finalManifest)
-    if (current?.status === 'finalizing' && currentLease?.token === finalizationLease.token) {
-      await prisma.pipelineRun.updateMany({
-        where: {
-          id: run.id,
-          status: 'finalizing',
-          updatedAt: current.updatedAt,
-        },
-        data: {
-          status: 'failed',
-          currentStage: 'communication_projection',
-          resumePoint: 'communication_projection',
-          finalManifest: Prisma.DbNull,
-          errorCode: 'TEACHER_AUTHORITY_FINALIZATION_FAILED',
-          errorMessage: message,
-          completedAt: null,
-        },
-      })
-    }
+    // Only the holder of this exact lease may mark the run failed. JSONB
+    // equality includes the unique token, so a stale worker cannot overwrite
+    // a newer claimant even if both updates occur within the same millisecond.
+    await prisma.$executeRaw`
+      UPDATE "PipelineRun"
+      SET "status" = 'failed',
+          "currentStage" = 'communication_projection',
+          "resumePoint" = 'communication_projection',
+          "finalManifest" = NULL,
+          "errorCode" = 'TEACHER_AUTHORITY_FINALIZATION_FAILED',
+          "errorMessage" = ${message},
+          "completedAt" = NULL,
+          "updatedAt" = CURRENT_TIMESTAMP
+      WHERE "id" = ${run.id}
+        AND "status" = 'finalizing'
+        AND "finalManifest" = ${JSON.stringify(finalizationLease)}::jsonb
+    `
     throw error
   }
 }
