@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { redirect } from 'next/navigation'
-import gustavoProfile from '@/data/students/carolvdrummond-gmail-com.firestore.json'
 import {
   YoungLearnerJourneyDashboard,
   type JourneyPresentationConfig,
 } from '@/components/dashboard/young-learner-journey-dashboard'
-import { parseStudentDocument } from '@/lib/student-data'
+import { getStudentDashboardState } from '@/lib/student-data'
 import { authOptions } from '@/lib/auth'
+
+const GUSTAVO_STUDENT_ID = 'stu_4c4da6c04ac4'
 
 export const metadata: Metadata = {
   title: 'Gustavo • My English Journey | Prime Digital Hub',
@@ -37,11 +38,10 @@ export default async function GustavoFamilyJourneyPage() {
     redirect('/login?callbackUrl=%2Fjourney%2Fgustavo-5-lessons-7q4m9')
   }
 
-  const student = parseStudentDocument(
-    gustavoProfile as unknown as Record<string, unknown>,
-    gustavoProfile.studentEmail,
-    gustavoProfile.studentName
-  )
+  const studentState = await getStudentDashboardState(session.user)
+  if (!studentState.hasAccess || !studentState.student || studentState.student.studentId !== GUSTAVO_STUDENT_ID) {
+    redirect('/pending-access')
+  }
 
-  return <YoungLearnerJourneyDashboard student={student} publicMode presentation={gustavoJourneyPresentation} />
+  return <YoungLearnerJourneyDashboard student={studentState.student} publicMode presentation={gustavoJourneyPresentation} />
 }
