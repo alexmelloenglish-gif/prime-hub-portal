@@ -40,7 +40,14 @@ export function G6LearningIntelligenceView({ result }: { result: G6DashboardCons
       data-g6-consumer-status={projection.status}
       data-g6-consumer-hash={projection.consumerProjectionHash}
       data-g6-relation-id={projection.accountLearnerRelation.relationId}
+      data-g6-relation-type={projection.accountLearnerRelation.relationType}
+      data-g6-relation-source-type={projection.accountLearnerRelation.sourceType}
+      data-g6-relation-source-reference={projection.accountLearnerRelation.sourceReference}
       data-g6-canonical-record-id={projection.canonical.canonicalRecordId}
+      data-g6-teacher-decision-id={projection.canonical.teacherDecisionId}
+      data-g6-authority-scope={projection.canonical.authorityScope}
+      data-g6-g3-verification-id={projection.upstream.g3VerificationId}
+      data-g6-upstream-verified-at={projection.upstream.verifiedAt}
       data-g6-canonical-version={projection.canonical.canonicalVersion}
       data-g6-canonical-hash={projection.canonical.canonicalHash}
       data-g6-upstream-projection-id={projection.upstream.projectionId}
@@ -100,6 +107,15 @@ export function G6LearningIntelligenceView({ result }: { result: G6DashboardCons
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      {payload.learningSignals.length || payload.validatedEvidence.length ? (
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">LEARNING PATTERNS</p>
+          <h2 className="mt-1 text-xl font-bold text-[#0a235c]">What we noticed</h2>
+          {payload.learningSignals.length ? <ul className="mt-4 space-y-2">{payload.learningSignals.map((item, index) => <li key={index} className="text-sm leading-7 text-slate-700">{item}</li>)}</ul> : null}
+          {payload.validatedEvidence.length ? <ul className="mt-3 space-y-2">{payload.validatedEvidence.map((item, index) => <li key={index} className="text-sm leading-7 text-slate-600">{item}</li>)}</ul> : null}
         </section>
       ) : null}
 
