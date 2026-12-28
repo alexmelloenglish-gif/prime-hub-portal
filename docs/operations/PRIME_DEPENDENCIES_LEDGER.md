@@ -83,3 +83,20 @@ The first CI-only \`npm audit --omit=dev\` measured **27 affected production pac
 **Decision:** OPEN — no advisory has been accepted or marked fixed. The CI audit workflow failed intentionally because the production dependency tree is not clean, and successfully uploaded the detailed JSON/Markdown artifact. Several available fixes require major versions (including next-auth, @vercel/oidc, firebase-admin and sharp); those require separate compatibility, build and regression work before lockfile changes are accepted.
 
 The audit utility now also embeds the workflow's exact \`GITHUB_SHA\` in each generated report. The report embeds the exact checked-out SHA (`git rev-parse HEAD`), not the GitHub pull-request merge ref.
+
+
+## 2026-12-28 — exact-head production audit read-back
+
+**Tested commit:** `cb3a4da4c61581d2c2b9ea514adf0434803a0b70`  
+**Workflow:** PRIME Engine Dependency Audit #52364976340 — SUCCESS  
+**Artifact:** `prime-engine-production-dependency-audit` #18079536490  
+**Artifact SHA-256:** `3ccbc854097b151ee5da57e332008a81c6308ba6c3bb7e73a720a3afe838d8e0`
+
+- Command: `npm audit --omit=dev --json`
+- Scope: production dependencies only.
+- npm exit code: `0`.
+- Result: **0 total advisories** — 0 critical, 0 high, 0 moderate, 0 low.
+- JSON and Markdown artifacts agree; both identify the exact tested commit.
+- No package version, lockfile, dependency override or migration was changed.
+- This current result supersedes the historical 27-advisory snapshot recorded for the November 2026 branch. The older result remains preserved as historical evidence and is not a current finding.
+- No Production runtime, learner data, Neon/Firestore state or automation setting was modified by this read-only audit.
