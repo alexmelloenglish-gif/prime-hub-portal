@@ -1798,3 +1798,45 @@ Proceed with the next named historical PR in the original recovery queue; keep t
 4. No new PRs, blind merges, historical-ref deletion, dependency updates, Production/Neon/Firestore writes, learner-data mutations or changes to `PIPELINE_AUTOMATION_FROZEN`.
 
 **Counting:** #170, #109 and #228 are DO NOT INTEGRATE; #109 and #228 were just closed. They are not counted as integrations. The 17-PR queue is 10 integrated + 3 DO NOT INTEGRATE + 4 OPEN.
+
+
+## 2026-12-28 — PR #111 current-main recovery and exact-head CI
+
+### PR #111 — selective current-main recovery
+
+- Original branch head `1d331ea9db3d14790575ec95df74bffaedadd63a` preserved at `archive/pr111-original-2026-12-28`.
+- Active branch rebuilt from current main with force-with-lease; new head `cb3a4da4c61581d2c2b9ea514adf0434803a0b70`.
+- Compare: **1 commit ahead / 0 behind**; 7 changed files.
+- Scope now limited to Issue 58 closure criteria/specification, production dependency ledger/audit, audit workflow/script, and a historical append-only ledger record. The regression specs and Golden workflow invocation are assigned to #110; no duplicate test suite is proposed here.
+- Exact-head GitHub Actions: **5/5 SUCCESS**:
+  - PRIME Engine Dependency Audit #52364976340
+  - Dependency Audit Report #52364976338
+  - Coordination Runtime Witness #52364976341
+  - Golden Runtime Witness #52364976465
+  - Student Dashboard Contract #52364976302
+- Production dependency audit artifact #18079536490, SHA-256 `3ccbc854097b151ee5da57e332008a81c6308ba6c3bb7e73a720a3afe838d8e0`, was downloaded and read back. It records `npm audit --omit=dev`, npm exit code 0, **0 total production advisories** (0 critical/high/moderate/low). No dependency or lockfile version was changed.
+- Vercel exact-head status remains FAILURE due deployment rate limit; no Preview/served SHA verified. Keep #111 OPEN pending owner review and deployment gate.
+
+### PR #110 — active implementation lane
+
+- Current observed head `106d325304ea078e17d1466751057c30b09c08a1`.
+- Exact-head GitHub Actions **4/4 SUCCESS**:
+  - Student Dashboard Contract #52364777138
+  - Golden Runtime Witness #52364777142
+  - Dependency Audit Report #52364777236
+  - Coordination Runtime Witness #52364777244
+- The branch had been updated by the active implementation agent. Do not overwrite it without a fresh head/blob read-back. Vercel Preview/served SHA remains unverified; no merge or Production action is claimed.
+
+### Original 17-PR queue — current count
+
+- **10 INTEGRATED**
+- **3 DO NOT INTEGRATE:** #170, #109, #228 (the latter two closed without merge in this recovery)
+- **4 OPEN:** #108, #110, #111, #169
+- Auxiliary #256 remains outside the original 17.
+
+### Next execution
+
+1. Preserve the current #110 head and exact-head CI evidence; continue only after its active branch stabilizes.
+2. Keep #111 as the clean documentation/audit lane; review/merge only after owner review and the deployment gate is resolved or explicitly waived.
+3. Keep #108 and #169 open as selective candidates; do not claim Preview or Production acceptance.
+4. No new PR, blind merge, dependency upgrade, historical-ref deletion, Production/Neon/Firestore write, learner-data mutation, or `PIPELINE_AUTOMATION_FROZEN` change.
