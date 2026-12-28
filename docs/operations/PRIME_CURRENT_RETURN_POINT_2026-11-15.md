@@ -2653,3 +2653,31 @@ The original 17-PR queue is unchanged; PR #256 is auxiliary documentation and is
 ### Next execution
 
 Proceed with the next named historical PR in the original recovery queue; keep the Vercel Preview/served-SHA gate blocked until the rate limit clears. Re-read this Return Point, Closure Ledger, Handoff and Recovery Checklist before the next action.
+
+
+## 2026-12-28 — 17-PR recovery delta: #109 and #228 closed
+
+**Queue reconciliation:** original 17-PR recovery queue = **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. Auxiliary PR #256 is excluded from the 17.
+
+### Newly closed, preserved, not merged
+
+- **#109 — DO NOT INTEGRATE separately; CLOSED / UNMERGED.** Original head `f5cf950b3433e346bd8e5f5f5c6f4742bdc09b2f` remains preserved at `archive/pr109-superseded-by-pr111-2026-12-28`. Its three formerly unique test/witness files were verified byte-identical on #110 head `ffd9e4dae1daa00b269ecf8ded88d71d05276687`: provider-health self-test, provider-health witness and student-isolation witness. Shared workflow/runtime/retry paths are represented in #110/#111. Its Issue 58 documentation and stronger redaction assertions remain assigned to #111's recovery lane; its older dependency-audit workflow/report is superseded by #111's consolidated audit. This does **not** claim #111's unique files have merged to main.
+- **#228 — DO NOT INTEGRATE; CLOSED / UNMERGED.** Original head `8d2bcfe3a650c01face470411776d7bbb1efffed` remains preserved on `docs/reconcile-pr169-disposition-2026-12-23`. Its three documentation paths already exist on current main with newer blobs and subsequent reconciliation. Current main's audit/index/checklist records #228 as historical documentation on a stale base (6 ahead / 241 behind). Functional successor #230 is already merged.
+
+### Remaining original queue — 4 OPEN
+
+| PR | Current disposition | Evidence / blocker |
+|---:|---|---|
+| #108 | OPEN / DRAFT — selective implementation candidate | 1 ahead / 0 behind main; 6 files; historical exact-head GitHub checks 5/5 SUCCESS. Vercel deployment was rate-limited; no Preview/served SHA or operational acceptance verified. |
+| #110 | OPEN — active Issue 58 implementation lane | Latest observed head `532b09d88c5fb4e2247139252323b57a5fd097cc`; branch changed concurrently. Do not overwrite another agent's work. |
+| #111 | OPEN / RECOVERY REQUIRED — do not merge wholesale | Original head `1d331ea9db3d14790575ec95df74bffaedadd63a`; 29 ahead / 502 behind its historical base relation to current main. Three runtime workflows passed; dependency audit failed with 27 production advisories (3 critical, 13 high, 10 moderate, 1 low). Seven unique docs/audit assets still require selective current-main recovery. |
+| #169 | OPEN — selective one-file UI correction; hold | 1 ahead / 0 behind; 1 file; exact-head GitHub checks 5/5 SUCCESS. Vercel status is FAILURE; no Preview deployment or maintainer review verified. |
+
+### Next execution
+
+1. Recover #111's unique files without overwriting the active #110 branch: `.github/workflows/prime-engine-dependencies.yml`, four Issue 58 documents, `scripts/audit-prime-engine.mjs`, and the stronger `scripts/golden-runtime-witness-redaction-self-test.mjs`. Reconcile against current main before porting.
+2. Resume #110 only after its active branch update stabilizes.
+3. Keep #108 and #169 open behind their Vercel/acceptance gates; do not spend another deployment attempt while the account limit is active.
+4. No new PRs, blind merges, historical-ref deletion, dependency updates, Production/Neon/Firestore writes, learner-data mutations or changes to `PIPELINE_AUTOMATION_FROZEN`.
+
+**Counting:** #170, #109 and #228 are DO NOT INTEGRATE; #109 and #228 were just closed. They are not counted as integrations. The 17-PR queue is 10 integrated + 3 DO NOT INTEGRATE + 4 OPEN.
