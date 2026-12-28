@@ -460,6 +460,24 @@ assert.equal(g4.projectionStatus, 'VERIFIED')
 const g5 = await runG5RuntimeProof(authorityTask.id)
 assert.equal(g5.projectionStatus, 'VERIFIED')
 
+const expiredLeaseMarker = {
+  kind: 'prime_teacher_authority_finalization_lease_v1',
+  token: 'synthetic-expired-finalization-lease',
+  acquiredAt: '2026-11-06T03:00:00.000Z',
+  expiresAt: '2026-11-06T03:10:00.000Z',
+}
+await prisma.pipelineRun.update({
+  where: { id: first.pipelineRunId },
+  data: {
+    status: 'finalizing',
+    currentStage: 'communication_projection',
+    resumePoint: 'communication_projection',
+    finalManifest: expiredLeaseMarker,
+    completedAt: null,
+  },
+})
+
+let staleLeaseReclaimed = false
 let releaseCommunicationProjection!: () => void
 let markCommunicationProjectionStarted!: () => void
 const communicationProjectionStarted = new Promise<void>((resolve) => {
@@ -471,6 +489,16 @@ const communicationProjectionRelease = new Promise<void>((resolve) => {
 const firstFinalizationAttempt = finalizeSharedLearningMachineAfterTeacherAuthority({
   validationTaskId: authorityTask.id,
   afterCommunicationProjection: async () => {
+    const activeLeaseRun = await prisma.pipelineRun.findUniqueOrThrow({
+      where: { id: first.pipelineRunId },
+    })
+    const activeLease = activeLeaseRun.finalManifest as Record<string, unknown> | null
+    staleLeaseReclaimed = Boolean(
+      activeLease
+      && activeLease.kind === 'prime_teacher_authority_finalization_lease_v1'
+      && activeLease.token !== expiredLeaseMarker.token,
+    )
+    assert.equal(staleLeaseReclaimed, true, 'An expired finalization lease must be atomically reclaimed before publication.')
     markCommunicationProjectionStarted()
     await communicationProjectionRelease
     throw new Error('Synthetic forced communication-projection failure')
@@ -793,6 +821,7 @@ const evidence = {
     classReportImplementationStatus: classReports[0].implementationStatus,
   },
   communicationRecovery: {
+    staleLeaseReclaimed,
     forcedPostPublicationFailure: Boolean(forcedCommunicationFailure),
     concurrentFinalizerReturnedDuplicate: concurrentFinalization.duplicate,
     concurrentFinalizerObservedStatus: concurrentFinalization.status,
