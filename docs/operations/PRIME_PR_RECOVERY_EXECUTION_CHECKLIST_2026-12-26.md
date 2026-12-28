@@ -1013,3 +1013,16 @@ Este bloco registra apenas alterações confirmadas por estado remoto do GitHub,
 - Estoque original de 17 após fechar #109: **10 INTEGRATE já integradas**, **2 DO NOT INTEGRATE como PR inteira** (#170 e #109), **5 ainda abertas** (#228, #169, #111, #110, #108). A decisão de #109 não autoriza apagar sua branch arquivada nem seus cinco ativos exclusivos.
 - Nenhum merge foi realizado em #109/#110/#111. Nenhuma ação em Production/Neon/Firestore, migration, learner write, trigger, retry, ingestão ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi executada.
 - Próxima execução: recuperação seletiva conjunta #110 + #111 sobre main atual; importar e comparar os cinco ativos exclusivos de #109 contra os substitutos antes de encerrar sua reconciliação. Não criar nova PR de recuperação antes de reconciliar o estoque existente.
+
+
+## Correção de estado #109 — 2026-12-28 17:43 UTC
+
+A PR #109 foi reaberta após a identificação de três ativos de teste/witness parcialmente exclusivos. A classificação anterior como fechada/DO NOT INTEGRATE estava prematura. Estado atual: **OPEN / UNMERGED / RECOVERY INCOMPLETE**; HEAD original `f5cf950b3433e346bd8e5f5f5c6f4742bdc09b2f` preservado em `archive/pr109-superseded-by-pr111-2026-12-28`.
+
+- Os dois ativos de auditoria de dependências (#109 workflow + script) são funcionalmente superados por #111: workflow #111 verifica checkout SHA exato, agenda execução e publica JSON+Markdown; script #111 registra commit/exit code e gera relatório legível e estruturado. A auditoria histórica continua reportando 27 advisories; nenhuma correção de vulnerabilidade é afirmada.
+- `scripts/providers-health-self-test.mjs`: cobertura adicional pendente para escopo Meet read-only, separação de scopes do login, proteção de API key, provider skip/failure e persistência de falha na pipeline.
+- `scripts/providers-health-witness.ts`: cobertura adicional pendente para artifact próprio, generationStatus e provenance das tentativas.
+- `scripts/student-isolation-witness.ts`: cobertura adicional pendente para teacher OTHER_AUTHORIZED, seleção ambígua, relação guardian revogada e assertions de dashboard/rotas.
+- Os três últimos arquivos ainda não foram portados nem equivalência integral provada. Não encerrar #109 nem descartar a branch até isso ocorrer.
+- **Fila corrigida:** 10/17 INTEGRATE já integradas; 1/17 DO NOT INTEGRATE fechada (#170); 6/17 ainda abertas (#228, #169, #111, #110, #109, #108). Total 17.
+- Próxima ação: recuperar seletivamente os três conjuntos de assertions/witness para a implementação reconciliada de #110/#111 sobre main atual; executar CI no HEAD resultante e só então reclassificar #109. Nenhuma ação Production/Neon/Firestore, migration, learner write, retry, trigger, ingestão, deployment ou alteração de `PIPELINE_AUTOMATION_FROZEN` foi executada.
