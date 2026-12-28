@@ -38,6 +38,8 @@ assert.match(source.sidebar, /\/dashboard\/admin\/intelligence/, 'Teacher Intell
 assert.match(source.home, /\/dashboard\/admin\/intelligence\/machine/, 'Teacher Intelligence must expose the Learning Machine inbox')
 assert.match(source.machineInbox, /Real transcript sources waiting for PRIME/, 'Machine inbox must present real Drive sources as the processing entry point')
 assert.match(source.machineInbox, /form action=\{processDriveTranscriptSource\}/, 'Machine inbox must expose a real Process action rather than pasted transcript assembly')
+assert.match(source.machineInbox, /source\.state === 'not_ingested' \|\| source\.state === 'failed'/, 'Machine inbox must expose a retry action for failed manual sources')
+assert.match(source.machineInbox, /source\.state === 'failed' \? 'Retry' : 'Process'/, 'Failed manual sources must be visibly labelled Retry')
 assert.match(source.machineAction, /prepareDriveTranscriptPayload/, 'Manual Process must acquire the canonical Drive source through the shared source adapter')
 assert.match(source.machineAction, /executeSharedLearningMachine/, 'Manual Process must invoke the shared Learning Machine')
 assert.match(source.machineAction, /triggerOrigin: 'manual'/, 'Manual Process must differ from automation only by trigger origin')
