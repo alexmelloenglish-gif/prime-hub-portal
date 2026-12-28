@@ -67,7 +67,7 @@
     "@types/react-dom": "^18.2.18",
     "autoprefixer": "^10.4.16",
     "eslint": "^8.56.0",
-    "eslint-config-next": "^15.0.0",
+    "eslint-config-next": "^16.5.3",
     "postcss": "8.5.23",
     "typescript": "^5.3.3",
     "prisma": "5.22.0"
