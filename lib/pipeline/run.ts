@@ -761,7 +761,7 @@ async function publishAfterReview(
 export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: {
   validationTaskId: string
   /** Test-only fault injection for the disposable runtime witness. */
-  beforeCommunicationProjection?: () => Promise<void>
+  afterCommunicationProjection?: () => Promise<void>
 }): Promise<AdminPipelineRetryResult> {
   const prisma = getPrismaClient()
   const validationTaskId = input.validationTaskId.trim()
@@ -907,10 +907,7 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
   const normalizedInput = rebuildInput(run, run.transcript)
   try {
     // The optional hook is used only by the disposable runtime witness to
-    // prove that a failed communication publication remains safely resumable.
-    if (input.beforeCommunicationProjection) {
-      await input.beforeCommunicationProjection()
-    }
+    // simulate a process failure after communication side effects have persisted.
     const products = await publishAfterReview(
       run.id,
       normalizedInput,
@@ -924,6 +921,9 @@ export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: 
         authorityTaskType: 'validation_task',
       },
     )
+    if (input.afterCommunicationProjection) {
+      await input.afterCommunicationProjection()
+    }
 
     const publishedReport = await prisma.classReportProjection.findUnique({
       where: {
