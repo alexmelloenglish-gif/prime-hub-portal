@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "teacher-intelligence:self-test": "node scripts/teacher-intelligence-self-test.mjs && node scripts/pipeline-attempts-self-test.mjs",
-    "student-dashboard:self-test": "node --experimental-strip-types scripts/student-facing-language-policy-self-test.mjs && node scripts/student-dashboard-contract-self-test.mjs && node scripts/drive-source-preservation-self-test.mjs && node scripts/canonical-dashboard-projection-self-test.mjs && node scripts/canonical-student-consistency-audit.mjs && node scripts/student-dashboard-contract-regression-self-test.mjs",
+    "student-dashboard:self-test": "node --experimental-strip-types scripts/student-facing-language-policy-self-test.mjs && node scripts/student-dashboard-contract-self-test.mjs && node scripts/drive-source-preservation-self-test.mjs && node scripts/canonical-dashboard-projection-self-test.mjs && node scripts/canonical-student-consistency-audit.mjs && node scripts/student-dashboard-contract-regression-self-test.mjs && node scripts/young-learner-journey-presentation-self-test.mjs && node scripts/young-learner-journey-access-self-test.mjs",
     "portfolio:truth-audit": "node scripts/portfolio-class-report-truth-audit.mjs",
     "verify:student-dashboard": "npm run student-dashboard:self-test && npm run canonical:validate:strict",
     "eligibility:self-test": "node scripts/eligibility-boundary-self-test.mjs",
@@ -31,7 +31,7 @@
     "canonical-learning-intelligence:g5:self-test": "node scripts/canonical-independent-learning-intelligence-g5-self-test.mjs",
     "g6:account-learner:self-test": "node scripts/g6-account-learner-relation-self-test.mjs && npm run young-learner-access:self-test",
     "db:migrate:deploy": "prisma migrate deploy",
-    "learning-narrative:self-test": "node --experimental-strip-types scripts/learning-narrative-machine-self-test.mjs && npm run pedagogical-semantics:self-test && npm run lesson-observability:self-test && npm run lesson-digest:self-test",
+    "learning-narrative:self-test": "node --experimental-strip-types scripts/learning-narrative-machine-self-test.mjs && npm run pedagogical-semantics:self-test && npm run lesson-observability:self-test && npm run lesson-digest:self-test && node scripts/pedagogical-guardrails-self-test.mjs",
     "pedagogical-semantics:self-test": "node --experimental-strip-types scripts/pedagogical-processing-semantics-self-test.mjs",
     "lesson-observability:self-test": "node --experimental-strip-types scripts/lesson-observability-self-test.mjs",
     "lesson-digest:self-test": "node --experimental-strip-types scripts/lesson-digest-self-test.mjs",
