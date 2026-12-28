@@ -18,6 +18,9 @@ const files = {
   lessonTrace: 'app/dashboard/admin/intelligence/lessons/[runId]/page.tsx',
   machineInbox: 'app/dashboard/admin/intelligence/machine/page.tsx',
   machineAction: 'app/dashboard/admin/intelligence/machine/actions.ts',
+  manualApi: 'app/api/admin/learning-machine/run/route.ts',
+  automaticIngest: 'app/api/pipeline/ingest/route.ts',
+  freeze: 'lib/pipeline-freeze.ts',
   machineSource: 'lib/drive-reconciliation.ts',
   home: 'app/dashboard/admin/intelligence/page.tsx',
   actions: 'app/dashboard/admin/intelligence/actions/page.tsx',
@@ -39,6 +42,15 @@ assert.match(source.machineAction, /prepareDriveTranscriptPayload/, 'Manual Proc
 assert.match(source.machineAction, /executeSharedLearningMachine/, 'Manual Process must invoke the shared Learning Machine')
 assert.match(source.machineAction, /triggerOrigin: 'manual'/, 'Manual Process must differ from automation only by trigger origin')
 assert.match(source.machineAction, /isAdminUser\(session\.user\)/, 'Manual Process must require administrator authority')
+assert.doesNotMatch(source.machineInbox, /PIPELINE_AUTOMATION_FROZEN/, 'Manual Process button visibility must not depend on the automatic-ingestion freeze')
+assert.doesNotMatch(source.machineAction, /PIPELINE_AUTOMATION_FROZEN/, 'Admin manual action must not be blocked by the automatic-ingestion freeze')
+assert.match(source.manualApi, /rejectCrossOriginMutation/, 'Manual API route must reject cross-origin mutations')
+assert.match(source.manualApi, /isAdminUser\(session\.user\)/, 'Manual API route must require administrator authority')
+assert.match(source.manualApi, /triggerOrigin: 'manual'/, 'Manual API route must identify the manual trigger origin')
+assert.doesNotMatch(source.manualApi, /PIPELINE_AUTOMATION_FROZEN/, 'Manual API route must remain independent of the automatic-ingestion freeze')
+assert.match(source.automaticIngest, /PIPELINE_AUTOMATION_FROZEN/, 'Automatic ingest must remain protected by the global freeze')
+assert.match(source.automaticIngest, /triggerOrigin: 'automatic'/, 'Automatic ingest must use the same shared Machine with automatic trigger origin')
+assert.match(source.freeze, /PIPELINE_AUTOMATION_FROZEN = true/, 'Automatic ingestion freeze must remain enabled')
 assert.match(source.machineSource, /listDriveTranscriptSourceQueue/, 'Machine inbox must enumerate canonical Drive intake sources')
 assert.match(source.machineSource, /sourceFileId: \{ in: selected\.map/, 'Drive intake queue must reconcile sources against persisted transcript lineage')
 assert.match(source.sidebar, /const menuItems = isAdmin/, 'Admin navigation must depend on admin authority, not learner-preview state')
