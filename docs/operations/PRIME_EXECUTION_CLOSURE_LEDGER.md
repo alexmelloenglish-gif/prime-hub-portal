@@ -1409,3 +1409,51 @@ Uma busca do conector que tentou ler dezenas de arquivos em paralelo foi interro
 - Validação exata do novo HEAD: GitHub reportou apenas `Vercel Preview Comments` e `.github/dependabot.yml` SUCCESS. Ainda não há resultados Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract, TypeScript/build ou testes para este SHA. **Não merge-ready.**
 - Nenhuma execução de retry, gravação de dados de alunos, migration, trigger, ingestão, operação Production/Neon/Firestore, deployment ou alteração do freeze foi realizada.
 - Próximo passo: obter CI/runtime witnesses no novo HEAD; corrigir falhas se surgirem. Depois, portar os witnesses de #109 e a camada de testes da #111 contra esta implementação atual, sem substituir a main.
+
+
+## Correção de evidência — #110 HEAD b8f57c2 / read-back final — 2026-12-28 17:50 UTC
+
+Este registro **corrige/complementa** a seção anterior de recuperação #110. A branch mudou e os checks terminaram; não se deve repetir o estado pendente de CI descrito no checkpoint 17:48.
+
+### Estado exato atual
+- #110 HEAD: `b8f57c260b66a5d9ea8964f982731fcc5cb89e1d`; base/main `e1293eb3ab8ae85fe259e955d67ac105876d60c7`; 1 commit ahead / 0 behind; 3 arquivos (+239/-22): rota retry, página ValidationTask e `lib/teacher-authority-decision.ts`.
+- Checks atuais no SHA exato: **5/5 SUCCESS** — Golden Runtime Witness, Coordination Runtime Witness, Student Dashboard Contract, Vercel Preview Comments e Dependabot config.
+- Isso não torna #110 merge-ready: os witnesses verdes não exercitam a ação de servidor que foi alterada no commit.
+
+### Falha funcional da nova chamada Teacher Authority → canonical continuation
+
+O novo `app/dashboard/admin/intelligence/validation/[taskId]/page.tsx` carrega uma `ValidationTask` aprovada e chama `executeCanonicalContinuation`, passando `task.id` no campo `reviewTaskId`.
+
+No `main` atual, `executeCanonicalContinuation` chama `assertPersistedPublicationAuthority`, que procura `prisma.reviewTask.findUnique({id: reviewTaskId})` e exige evento `PublicationReviewApproved`. O novo serviço `recordTeacherAuthorityDecision` persiste uma `ValidationTask` e evento `TeacherAuthorityDecisionRecorded`. O contrato de leitura e o contrato de gravação não coincidem. A chamada com o ID da ValidationTask falha na revalidação de autoridade antes da continuação; o ID não pode ser tratado como ReviewTask. A correção precisa aceitar explicitamente ValidationTask + evento + hash + reviewer, mantendo o caminho ReviewTask legado separado.
+
+### Falha independente: callback de publicação ausente
+
+O novo G5 action chama `executeCanonicalContinuation` **sem** `communicationProjection`. A assinatura torna esse callback opcional; a implementação só executa a etapa quando callback existe, mas persiste manifesto `completed` e checkpoint `completed` depois mesmo quando ela foi ignorada. Assim, mesmo após corrigir o mismatch de autoridade, essa chamada pode declarar a Machine concluída sem publicar o Class Report/Portfolio communication projection. Deve ser exigido um callback válido; o status completed só pode ser persistido depois da publicação e read-back `published/proven`. Ausência/falha do callback deve manter estado recuperável, nunca sucesso falso.
+
+### Evidência concreta do novo Golden Runtime Witness — artifact 18073572289
+
+O artifact do run exato `52351076590` foi baixado e seu JSON lido:
+- Golden Runtime Witness PASS; G2/G3/G4/G5 read-back/projections estão PASS/VERIFIED.
+- PipelineRun permanece `awaiting_teacher_authority`, `resumePoint=awaiting_teacher_authority`, `authorityStatus=non_authoritative`, `completedAt=null`, `finalManifestPresent=false`.
+- Class Report permanece `draft`; `legacyPublicationCount=0`.
+- `authenticatedTeacherSession=false`; provider é mock/in-process, sem chamada externa.
+- O script `scripts/golden-runtime-witness.ts` faz update direto da ValidationTask para approved e executa G2–G5; **não chama** `recordTeacherAuthorityDecision` e **não chama** a ação `executeCanonicalContinuation` da UI. Portanto os cinco checks verdes não validam o serviço adicionado nem a nova ponte UI → continuação → publicação.
+
+### Itens ainda pendentes no HEAD seletivo
+- O classificador retry continua sem o texto exato `Stored shared-run identity no longer matches the preserved transcript`; os padrões atuais incluem `normalized identity`, mas não `shared-run identity`. Essa divergência permanece classificada como 500, não 409.
+- `scripts/g6-account-learner-authorization-witness.ts` não foi portado para a branch seletiva #110; permanece só no snapshot da branch original arquivada. A versão antiga grava JSON acrescido dos caracteres literais `\\n` e seu artifact falha `JSON.parse`. Portar a testemunha com newline real e teste de parse/read-back.
+- Os três Codex review threads históricos seguem não resolvidos/outdated; não foram marcados resolved. A nova implementação não fecha esses achados.
+- A UI não oferece uma ação de retomada dedicada quando G5 já está VERIFIED e a etapa de comunicação falha; a seção existente mostra estado G5 verificado, mas não um botão para repetir a publicação.
+
+### Promises e execução parcial
+- `executeCanonicalContinuation` usa `Promise.all` para projetar Portfolio e Learning Intelligence em duas operações distintas. `Promise.all` não cancela a operação irmã quando uma rejeita; uma projeção pode ter persistido enquanto a outra falha. As funções são idempotentes por projectionKey e a retomada a partir de `canonical_projections` pode reler/reexecutar, mas o witness precisa provar explicitamente: falha de uma projeção, estado persistido de ambas, retry e conclusão sem duplicar.
+- `recordTeacherAuthorityDecision` usa `Promise.all` apenas para ler reviewer + ValidationTask dentro de uma transação antes do update; não é o mesmo risco de duas escritas independentes.
+- `tests/auth/student-isolation.spec.ts` ainda cria usuários sintéticos com `Promise.all` e só atribui IDs de cleanup depois de todas as promessas resolverem. Se uma falha, outras podem concluir sem os IDs entrarem no cleanup; ambiente é Postgres descartável do CI, não Production. Recomenda-se criação rastreável/cleanup incremental ou `Promise.allSettled`.
+- Não há log nos workflows #109–#111 de uma Promise abortada como falha de CI; esses pontos são riscos de concorrência/recuperabilidade identificados no código, não incidentes já observados em Production.
+
+### Estoque e decisão corrigidos
+- A contagem anterior que classificou #109 como encerrada deve ser lida como avaliação de **não integrar a PR inteira**, não como estado remoto fechado. O GitHub confirma #109 **OPEN**, aguardando port dos três assets de teste/witness exclusivos. Não fechá-la enquanto essa recuperação não estiver concluída.
+- Fila atual das 17: **10 integradas**, **1 DO NOT INTEGRATE já fechada sem merge (#170)** e **6 abertas (#228, #169, #111, #110, #109, #108)**. #109 fica aberta para rastrear recuperação dos assets; #256 continua fora das 17.
+- Decisão técnica: #110 permanece **INTEGRATE seletivamente / NOT MERGE-READY** até compatibilidade ValidationTask/evento, callback de comunicação, recuperação após falha G5, classificador 409, testemunha G6 válida e runtime witness da finalização real. #111 continua sendo a camada de regressão/dependency gate, com cobertura #109 exclusiva preservada/portada.
+- Um comentário técnico detalhado foi registrado na conversa da PR #110 (GitHub comment ID `8159116173`) para que o agente que trabalha na branch possa corrigir os dois contratos e os gates adicionais.
+- Nenhuma alteração em Production, Neon, Firestore, learner state, migrations, retries, triggers, ingestion, deployment ou `PIPELINE_AUTOMATION_FROZEN`; nenhum merge foi executado.
