@@ -45,7 +45,8 @@
     "runtime-witness:db-guard:self-test": "node scripts/runtime-witness-database-guard-self-test.mjs",
     "providers-health:self-test": "node scripts/providers-health-self-test.mjs",
     "providers-health:witness": "node --experimental-strip-types scripts/providers-health-witness.ts",
-    "student-isolation:witness": "node --experimental-strip-types scripts/student-isolation-witness.ts"
+    "student-isolation:witness": "node --experimental-strip-types scripts/student-isolation-witness.ts",
+    "test:prime-engine": "npx --yes tsx@4.20.6 --test tests/pipeline/*.spec.ts tests/auth/*.spec.ts tests/integration/*.spec.ts"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",

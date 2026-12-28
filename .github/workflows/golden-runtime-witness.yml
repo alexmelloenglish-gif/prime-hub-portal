@@ -54,6 +54,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Execute PRIME Engine regression suite
+        run: npm run test:prime-engine
+
       - name: Validate runtime witness database guard
         run: npm run runtime-witness:db-guard:self-test
 
