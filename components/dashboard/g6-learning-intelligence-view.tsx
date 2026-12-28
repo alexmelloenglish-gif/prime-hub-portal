@@ -29,7 +29,9 @@ export function G6LearningIntelligenceView({ result }: { result: G6DashboardCons
     }
     const message = result.reason === 'AMBIGUOUS_RELATION'
       ? 'We could not confirm which learner profile this account is allowed to access. Please contact PRIME to confirm the correct profile.'
-      : result.reason === 'VERIFIED_G5_PROJECTION_NOT_FOUND'
+      : result.reason === 'G5_CANONICAL_OR_G3_LINEAGE_MISMATCH' || result.reason === 'G5_PROJECTION_HASH_MISMATCH'
+        ? 'We could not verify the source of this learning update, so it has been withheld until PRIME can review it.'
+        : result.reason === 'VERIFIED_G5_PROJECTION_NOT_FOUND'
         ? 'Your learning record is not available for this account yet. No unverified learning information has been shown.'
         : result.reason === 'G6_CONSUMER_SOURCE_UNAVAILABLE'
           ? 'We could not verify your learning record right now. Please try again later.'
