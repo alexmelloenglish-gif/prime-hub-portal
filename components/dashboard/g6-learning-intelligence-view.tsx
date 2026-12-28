@@ -9,6 +9,24 @@ function dateLabel(value: string) {
 
 export function G6LearningIntelligenceView({ result }: { result: G6DashboardConsumerResult }) {
   if (result.status !== 'VERIFIED') {
+    if (result.choices?.length) {
+      return (
+        <main className="mx-auto max-w-4xl space-y-5 py-8">
+          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+            <p className="text-sm font-semibold text-blue-700">PRIME Learning Journey</p>
+            <h1 className="mt-2 text-2xl font-bold text-[#0a235c]">Choose a learner profile</h1>
+            <p className="mt-4 text-sm leading-7 text-slate-700">This account has access to more than one learner. Select the profile you want to view.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {result.choices.map((choice, index) => (
+                <a key={choice.studentId} href={'/dashboard?studentId=' + encodeURIComponent(choice.studentId)} className="rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-[#0a235c] hover:bg-blue-100">
+                  Open learner profile {index + 1}
+                </a>
+              ))}
+            </div>
+          </section>
+        </main>
+      )
+    }
     const message = result.reason === 'AMBIGUOUS_RELATION'
       ? 'We could not confirm which learner profile this account is allowed to access. Please contact PRIME to confirm the correct profile.'
       : result.reason === 'VERIFIED_G5_PROJECTION_NOT_FOUND'
