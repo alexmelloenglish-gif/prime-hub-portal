@@ -14,3 +14,22 @@ export function pipelineFreezePayload(trigger: string) {
     trigger,
   }
 }
+
+export const MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE = 'MANUAL_LEARNING_MACHINE_PREVIEW_ONLY'
+
+export const MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_REASON =
+  'Manual Learning Machine execution is restricted to the isolated Vercel Preview environment. Production manual execution is blocked while automatic ingestion remains frozen.'
+
+export function isManualLearningMachineAllowedInCurrentEnvironment() {
+  return process.env.VERCEL_ENV === 'preview'
+}
+
+export function manualLearningMachinePreviewOnlyPayload(trigger: string) {
+  return {
+    ok: false,
+    frozen: PIPELINE_AUTOMATION_FROZEN,
+    code: MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE,
+    error: MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_REASON,
+    trigger,
+  }
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft, ExternalLink, PlayCircle, RefreshCcw } from 'lucide-react'
 import { listDriveTranscriptSourceQueue } from '@/lib/drive-reconciliation'
+import { isManualLearningMachineAllowedInCurrentEnvironment } from '@/lib/pipeline-freeze'
 import { processDriveTranscriptSource } from './actions'
 
 function formatDate(value: string | null) {
@@ -36,6 +37,7 @@ export default async function LearningMachineInboxPage({
 }) {
   const { error } = await searchParams
   const sources = await listDriveTranscriptSourceQueue(40)
+  const manualProcessingAllowed = isManualLearningMachineAllowedInCurrentEnvironment()
 
   return (
     <section className="space-y-5">
@@ -53,8 +55,13 @@ export default async function LearningMachineInboxPage({
           Select a canonical Drive source and run it manually through PRIME. Manual and automatic triggers use the same source-to-Machine processing contract; only the trigger origin differs.
         </p>
         <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-          Automatic Drive ingestion remains frozen. Administrator-initiated manual processing is available here and does not activate webhook, cron, or automatic ingest triggers. Teacher Authority remains a human decision.
+          Automatic Drive ingestion remains frozen. Administrator-initiated manual processing is restricted to the isolated Preview environment and does not activate webhook, cron, or automatic ingest triggers. Teacher Authority remains a human decision.
         </div>
+        {!manualProcessingAllowed ? (
+          <div className="mt-4 rounded-2xl border border-slate-300 bg-slate-100 p-4 text-sm leading-6 text-slate-800">
+            Manual processing is disabled in this environment. It is available only in the isolated Preview environment; Production execution remains blocked while automatic ingestion is frozen.
+          </div>
+        ) : null}
       </header>
 
       {error ? (
@@ -107,7 +114,7 @@ export default async function LearningMachineInboxPage({
                         </a>
                       ) : null}
 
-                      {source.state === 'not_ingested' || source.state === 'failed' ? (
+                      {manualProcessingAllowed && (source.state === 'not_ingested' || source.state === 'failed') ? (
                         <form action={processDriveTranscriptSource}>
                           <input type="hidden" name="sourceFileId" value={source.sourceFileId} />
                           <button

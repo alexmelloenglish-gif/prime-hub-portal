@@ -6,11 +6,20 @@ import { authOptions } from '@/lib/auth'
 import { prepareDriveTranscriptPayload } from '@/lib/drive-reconciliation'
 import { executeSharedLearningMachine } from '@/lib/learning-machine/shared-runner'
 import { isAdminUser } from '@/lib/student-data'
+import {
+  MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE,
+  isManualLearningMachineAllowedInCurrentEnvironment,
+} from '@/lib/pipeline-freeze'
 
 export async function processDriveTranscriptSource(formData: FormData) {
   const session = await getServerSession(authOptions)
   if (!session?.user || !isAdminUser(session.user)) {
     redirect('/dashboard/admin/intelligence/machine?error=Administrator%20access%20required')
+  }
+
+  if (!isManualLearningMachineAllowedInCurrentEnvironment()) {
+    console.warn(JSON.stringify({ event: 'manual_drive_processing_blocked', code: MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE }))
+    redirect(`/dashboard/admin/intelligence/machine?error=${encodeURIComponent(MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE)}`)
   }
 
   const sourceFileId = String(formData.get('sourceFileId') || '').trim()

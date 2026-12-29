@@ -5,6 +5,11 @@ import { executeSharedLearningMachine } from '@/lib/learning-machine/shared-runn
 import { prepareDriveTranscriptPayload } from '@/lib/drive-reconciliation'
 import { isAdminUser } from '@/lib/student-data'
 import { rejectCrossOriginMutation } from '@/lib/request-security'
+import {
+  MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE,
+  isManualLearningMachineAllowedInCurrentEnvironment,
+  manualLearningMachinePreviewOnlyPayload,
+} from '@/lib/pipeline-freeze'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -20,6 +25,11 @@ export async function POST(request: Request) {
   }
   if (!isAdminUser(session.user)) {
     return NextResponse.json({ error: 'Administrator access required' }, { status: 403 })
+  }
+
+  if (!isManualLearningMachineAllowedInCurrentEnvironment()) {
+    console.warn(JSON.stringify({ event: 'admin_learning_machine_blocked', code: MANUAL_LEARNING_MACHINE_PREVIEW_ONLY_CODE }))
+    return NextResponse.json(manualLearningMachinePreviewOnlyPayload('manual_api'), { status: 403 })
   }
 
   try {

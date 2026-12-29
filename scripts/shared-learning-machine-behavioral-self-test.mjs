@@ -341,16 +341,16 @@ assert.doesNotMatch(
 )
 assert.match(
   manualRoute,
-  /PIPELINE_AUTOMATION_FROZEN/,
-  'Ordinary admin API execution must preserve the operational freeze',
+  /isManualLearningMachineAllowedInCurrentEnvironment/,
+  'Ordinary admin API execution must be restricted to the isolated Preview environment',
 )
 assert.match(
   manualAction,
-  /PIPELINE_AUTOMATION_FROZEN/,
-  'The ordinary Learning Machine server action must preserve the operational freeze',
+  /isManualLearningMachineAllowedInCurrentEnvironment/,
+  'The ordinary Learning Machine server action must be restricted to the isolated Preview environment',
 )
-assert.match(machinePage, /PIPELINE_AUTOMATION_FROZEN/, 'The admin inbox must display the operational freeze')
-assert.match(machinePage, /source\.state === 'not_ingested' && !PIPELINE_AUTOMATION_FROZEN/, 'The admin inbox must hide ordinary process controls while frozen')
+assert.match(machinePage, /isManualLearningMachineAllowedInCurrentEnvironment/, 'The admin inbox must reflect the Preview-only manual execution restriction')
+assert.match(machinePage, /manualProcessingAllowed && \(source\.state === 'not_ingested' \|\| source\.state === 'failed'\)/, 'The admin inbox must hide ordinary process controls outside Preview')
 assert.match(
   manualRoute,
   /prepareDriveTranscriptPayload\(sourceFileId/,
