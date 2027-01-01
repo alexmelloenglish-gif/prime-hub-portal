@@ -215,6 +215,27 @@ async function main() {
     assert.equal(first.projection.accountContactEmail, null)
     assert.equal(first.projection.guardianEmail, null)
 
+    await prisma.canonicalLearningRecordVerification.update({
+      where: { id: g3VerificationId },
+      data: { expectedCanonicalVersion: 2 },
+    })
+    const mismatchedG3Version = await resolveG6DashboardConsumer(sessionUser)
+    assert.equal(mismatchedG3Version.status, 'NOT_OBSERVABLE')
+    assert.equal(mismatchedG3Version.reason, 'G5_CANONICAL_OR_G3_LINEAGE_MISMATCH')
+
+    await prisma.canonicalLearningRecordVerification.update({
+      where: { id: g3VerificationId },
+      data: { expectedCanonicalVersion: 1, expectedCanonicalHash: 'mismatched-canonical-hash' },
+    })
+    const mismatchedG3Hash = await resolveG6DashboardConsumer(sessionUser)
+    assert.equal(mismatchedG3Hash.status, 'NOT_OBSERVABLE')
+    assert.equal(mismatchedG3Hash.reason, 'G5_CANONICAL_OR_G3_LINEAGE_MISMATCH')
+
+    await prisma.canonicalLearningRecordVerification.update({
+      where: { id: g3VerificationId },
+      data: { expectedCanonicalVersion: 1, expectedCanonicalHash: canonicalHash },
+    })
+
     const replay = await resolveG6DashboardConsumer(sessionUser)
     assert.equal(replay.status, 'VERIFIED')
     if (replay.status !== 'VERIFIED') throw new Error('G6 consumer deterministic replay did not verify')
@@ -250,6 +271,8 @@ async function main() {
       accountToLearner: 'AUTHORIZED',
       verifiedG5Read: 'PASS',
       canonicalAndG3Lineage: 'PASS',
+      g3ExpectedVersionBinding: 'PASS',
+      g3ExpectedHashBinding: 'PASS',
       g5ProjectionHash: 'PASS',
       consumerProjectionHash: 'PASS',
       deterministicReplay: 'PASS',

@@ -13,6 +13,8 @@ assert(consumer.includes('resolveAuthorizedLearnerRelation'), 'G6 consumer must 
 assert(consumer.includes("projectionStatus: 'VERIFIED'"), 'G6 consumer must read VERIFIED G5 only')
 assert(consumer.includes('canonicalLearningRecord.findUnique'), 'G6 consumer must read canonical lineage')
 assert(consumer.includes('canonicalLearningRecordVerification.findUnique'), 'G6 consumer must re-check G3 lineage')
+assert(consumer.includes('g3.expectedCanonicalVersion !== canonical.canonicalVersion'), 'G6 consumer must bind G3 expected version to the exact canonical version')
+assert(consumer.includes('g3.expectedCanonicalHash !== canonical.canonicalHash'), 'G6 consumer must bind G3 expected hash to the exact canonical hash')
 assert(consumer.includes('expectedG5Hash !== upstream.projectionHash'), 'G6 consumer must verify the upstream G5 hash')
 assert(consumer.includes('consumerProjectionHash'), 'G6 consumer must hash the consumer envelope')
 assert(consumer.includes('learnerEmail: null'), 'G6 must not infer learner email')

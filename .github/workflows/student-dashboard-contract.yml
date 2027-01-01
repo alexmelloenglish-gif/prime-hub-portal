@@ -59,7 +59,7 @@ jobs:
         run: npm run providers-health:self-test
 
       - name: G6 authority gate
-        run: npm run g6:account-learner:self-test
+        run: npm run g6:account-learner:self-test && npm run g6:dashboard-consumer:self-test
 
       - name: Shared Learning Machine gate
         run: npm run shared-learning-machine:self-test

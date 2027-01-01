@@ -266,7 +266,13 @@ export async function resolveG6DashboardConsumer(
       }),
       prisma.canonicalLearningRecordVerification.findUnique({
         where: { id: upstream.g3VerificationId },
-        select: { id: true, expectedCanonicalRecordId: true, verificationStatus: true },
+        select: {
+          id: true,
+          expectedCanonicalRecordId: true,
+          expectedCanonicalVersion: true,
+          expectedCanonicalHash: true,
+          verificationStatus: true,
+        },
       }),
     ])
 
@@ -280,7 +286,9 @@ export async function resolveG6DashboardConsumer(
       canonical.authorityScope !== upstream.authorityScope ||
       !g3 ||
       g3.verificationStatus !== 'PASS' ||
-      g3.expectedCanonicalRecordId !== canonical.canonicalRecordId
+      g3.expectedCanonicalRecordId !== canonical.canonicalRecordId ||
+      g3.expectedCanonicalVersion !== canonical.canonicalVersion ||
+      g3.expectedCanonicalHash !== canonical.canonicalHash
     ) {
       return unresolved(accountLearnerResolution, 'G5_CANONICAL_OR_G3_LINEAGE_MISMATCH')
     }
