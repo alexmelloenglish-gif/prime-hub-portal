@@ -279,3 +279,10 @@ No new PR is created by this appendix. The historical PR #42 remains a source of
 - PR #232's `lib/drive-reconciliation.ts` preservation delta is already present byte-for-byte in current main (blob `528e169a22f5720ba2f833a9009476a706982d0e`); classify the corresponding recovery branch ABSORBED, not pending.
 - PR #169 was selectively rebased on current main; exact head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, one commit ahead / zero behind, two files. Its exact-head checks were three IN_PROGRESS and one Vercel Preview Comments SUCCESS at checkpoint; no human review or merge.
 - Preserve learner-specific candidate artifacts. The 2026-12-23 PR42 status branch is historical and requires semantic comparison before adoption.
+
+
+
+
+## 2027-01-01 — Issue 58 recovery branch synchronization
+- #108, #110 and #111 were selectively rebased onto current main; original heads are archived. New heads: #108 `d2ca5032fc989a4f6e202e1357a9793f6f93ae60`, #110 `0ffc2f8945bade4f9b35d7114b810ebee0b0de29`, #111 `7581d86a94b5d4af7323846e84fe667445e48c2a`. Each is one commit ahead / zero behind and retains its original changed-file set.
+- Exact-head Actions were still in progress/queued at checkpoint; no CI or review status from the previous heads is carried forward. These PRs remain open/unmerged.
