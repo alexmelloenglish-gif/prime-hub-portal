@@ -32,11 +32,11 @@ const expected = {
 }
 
 for (const [state, family] of Object.entries(expected)) {
-  const pattern = new RegExp(state + String.raw`:[\\s\\S]*?light:\\s*'[^']*` + family)
+  const pattern = new RegExp(state + String.raw`:[\s\S]*?light:\s*'[^']*` + family)
   assert.match(statusContract, pattern, `${state} must use the canonical ${family} family`)
 }
 
-const confirmedBlock = statusContract.match(/TEACHER_CONFIRMED:[\\s\\S]*?},/)?.[0] || ''
+const confirmedBlock = statusContract.match(/TEACHER_CONFIRMED:[\s\S]*?},/)?.[0] || ''
 assert.ok(confirmedBlock.includes('blue-'), 'Teacher Confirmed must be blue')
 assert.ok(!confirmedBlock.includes('emerald-') && !confirmedBlock.includes('green-'), 'Teacher Confirmed must never be green/emerald')
 
