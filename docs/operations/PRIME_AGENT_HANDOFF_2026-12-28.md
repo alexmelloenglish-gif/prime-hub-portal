@@ -965,3 +965,26 @@ The automated review re-ran on #169/#108 after targeted corrections; the three n
 
 ### Final mission count
 10 original open PRs reconciled: **5 CLOSED / DEFERRED / NO MERGE + 5 OPEN / RECOVERED ON CURRENT MAIN-BASED BRANCHES / REVIEW PENDING**. No PR merged; no bypass used. The owner must approve/review before merge; #108 additionally remains DRAFT and requires Preview/operational acceptance.
+
+
+## 2027-01-01 — OWNER-AUTHORIZED BYPASS AND MERGE READ-BACK
+
+**Live main after two integrations:** `9214faf5102d639799ff9978b67e24b7336ba51e`.
+
+### Explicit authorization and scope
+On 2027-01-01, the repository owner explicitly authorized bypass of the REC-00B required-review gate **only for PRs #169, #111 and #256**. The repository ruleset `Protect main (REC-00B)` remains active and unchanged; its one-approval requirement was not edited or disabled. The available bypass permission was exercised only within the owner's stated three-PR scope. No bypass authorization is inferred for #108 or #110.
+
+### Merges completed
+- **PR #169 — MERGED (squash).** Source head: `2a3b688a4a1e50ef1b79ff863c0471fdd2050b6c`. Merge commit: `65a0a408b69940235f3330477bcccb3dfb4d58e6`. Exact-head Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract and Vercel status were SUCCESS. The attendance-label review thread was resolved before merge.
+- **PR #111 — MERGED (squash).** Source head: `4b3f2af5847da096e2a22ab18fce96076f354553`. Merge commit: `9214faf5102d639799ff9978b67e24b7336ba51e`. Exact-head Student Dashboard Contract, Coordination Runtime Witness, PRIME Engine Dependency Audit, Dependency Audit Report, Golden Runtime Witness and Vercel status were SUCCESS. The production-only `npm audit --omit=dev` returned zero advisories; the full dev-inclusive install still had 7 advisories (6 moderate, 1 high), so the entire dependency tree is not described as clean.
+
+Both merge responses returned `merged: true`; subsequent GitHub pull-request read-back showed #169 and #111 CLOSED / MERGED with the merge SHAs above. Current `main` was read back as `9214faf5102d639799ff9978b67e24b7336ba51e`.
+
+### Remaining mission state
+- **#256:** remains OPEN / UNMERGED while this appendix synchronizes the Return Point, Handoff, Closure Ledger and Recovery Checklist. Its exact-head checks and deployment state must be re-read after these documentation commits. Owner authorization for its bypass remains in scope.
+- **#108:** OPEN / DRAFT; not authorized for bypass. Latest Codex review left a P1 operational-documentation finding and a P2 OpenAI configured-model validation finding unresolved. Do not merge until both are resolved, the PR is ready for review, and its exact-head checks are revalidated.
+- **#110:** OPEN / UNMERGED; not authorized for bypass. Its Vercel deployment status was FAILURE at the latest read-back. Do not merge until deployment is repaired and exact-head validation is repeated.
+- **#244, #246, #247, #250 and #253:** remain CLOSED / DEFERRED / NOT MERGED, with preserved branches/archives; no package changes from these PRs were integrated by this mission.
+
+### Safety and operational boundary
+`PIPELINE_AUTOMATION_FROZEN=true`. These merges did not authorize Production/Neon/Firestore writes, migrations, learner-data writes, Drive operations, ingestion, triggers, retries, deployment promotion or unfreeze. REC-00B remains active. The bypass is an owner-authorized review-gate exception for the named PRs, not a general policy change.
