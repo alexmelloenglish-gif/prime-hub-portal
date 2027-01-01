@@ -130,3 +130,10 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 - Original 17-PR queue: 10 merged, 3 closed/unmerged with no-whole-PR integration dispositions, 4 open, based on individual live GitHub reads.
 - The checkpoint records #232 exact-blob absorption, #169 selective rebase and exact-head CI-in-progress state, plus the first batch of unreferenced branch dispositions.
 - This does not close documentation audit D1–D3 and does not replace the specialized PR42 matrix or Audit Register.
+
+
+
+
+## 2027-01-01 — Issue 58 branch synchronization
+- #108, #110 and #111 have been selectively rebased onto current main with original heads archived. Their exact new SHAs, changed-file counts and exact-head CI-in-progress state are recorded in the Return Point, Closure Ledger, Handoff and Recovery Checklist.
+- Rebase is not integration. All three PRs remain open/unmerged pending exact-head CI, artifact review and human approval.
