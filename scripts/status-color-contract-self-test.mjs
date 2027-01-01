@@ -40,7 +40,7 @@ const confirmedBlock = statusContract.match(/TEACHER_CONFIRMED:[\s\S]*?},/)?.[0]
 assert.ok(confirmedBlock.includes('blue-'), 'Teacher Confirmed must be blue')
 assert.ok(!confirmedBlock.includes('emerald-') && !confirmedBlock.includes('green-'), 'Teacher Confirmed must never be green/emerald')
 
-const editedConfirmedBlock = statusContract.match(/TEACHER_EDITED_CONFIRMED:[\\s\\S]*?},/)?.[0] || ''
+const editedConfirmedBlock = statusContract.match(/TEACHER_EDITED_CONFIRMED:[\s\S]*?},/)?.[0] || ''
 assert.ok(editedConfirmedBlock.includes('blue-'), 'Teacher Edited & Confirmed must remain blue')
 
 // Teacher Authority is still represented by the canonical contract and in teacher-facing
