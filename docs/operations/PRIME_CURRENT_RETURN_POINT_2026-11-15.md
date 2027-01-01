@@ -3077,3 +3077,15 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - The three canonical documents (this Return Point, Agent Handoff, and Execution Closure Ledger) are synchronized with this read-back. The subsequent documentation-only commits created by this synchronization require their own fresh CI read-back; results from the parent SHA are not transferable.
 - Still not complete: full historical recovery/reconciliation of the 58 closed-without-merge PRs; complete named 77-PR checklist and evidence-backed per-PR INTEGRATE / DO NOT INTEGRATE decisions; PR #42 provenance/content recovery and disposition; verification of orphan branches and lost work; PR #108 operational acceptance evidence; successful Vercel deployment validation. No broad historical closure is claimed.
 - Safety boundary unchanged: `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data changes, deployment promotion, retries, triggers, or unfreeze authorized/performed by this read-back.
+
+## 2027-01-01 — execução REC-02: remoção coordenada do Firebase Admin
+
+- **Nova lane criada a partir da main atual:** `recovery/rec-02-remove-firebase-admin-2027-01-01`, base `dc456cea4406748bc894d91d251b727fc76f2e00`.
+- **Implementação publicada:** commit `2bbda408c7f7038b9d6a9ac7d33a1c25c999b03f`.
+- **PR nova:** #257 — `REC-02: retire Firebase Admin integration`; aberta como Draft em `https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/257`.
+- **Remoção executada:** dependência `firebase-admin` e sua árvore exclusiva do lockfile; script writer `scripts/upsert-student-firestore.mjs`; variáveis Firebase da configuração corrente; referências de mock/cleanup nos testes.
+- **Preservado:** snapshots históricos `data/students/*.firestore.json`, rota diagnóstica estática `410`, `@vercel/oidc` e `google-auth-library` para Drive/Docs via WIF.
+- **Validação local:** `npm ci --ignore-scripts`, Prisma generate, TypeScript, self-tests de dashboard/canônico/teacher/eligibility e `npm run build` passaram. O build apresentou somente warnings preexistentes de lint/imagem.
+- **Auditoria de produção:** `npm audit --omit=dev` reportou `0 info, 0 low, 0 moderate, 0 high, 0 critical`; `npm ls firebase-admin @google-cloud/firestore --all` retornou árvore vazia.
+- **Limites:** nenhum `npm audit fix --force`, upgrade major automático, write em Production/Neon/Firebase, alteração de dados de aluno ou unfreeze foi realizado.
+- **Próxima ação:** aguardar os checks da PR #257 no SHA documental final e revisar o resultado; não fazer merge automático. A PR #237 permanece uma lane fechada/divergente e não foi reutilizada.
