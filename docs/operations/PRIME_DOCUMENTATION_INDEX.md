@@ -144,3 +144,11 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 ## 2027-01-01 — PR #170 delta map
 - See the 22-path itemized disposition appended to `PRIME_EXECUTION_CLOSURE_LEDGER.md` and mirrored in `PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
 - Whole PR #170 remains DO NOT INTEGRATE. Dashboard runtime removal is already in #230; mixed availability semantics supersede its UI changes; its README/WIF scope clarifications are selectively recovered in #256; manual writers and current dependencies remain preserved.
+
+
+## 2027-01-01 — 10-open-PR recovery mission closure
+- The active Return Point, Closure Ledger, Agent Handoff and Recovery Checklist now hold the final ten-PR disposition, exact heads, CI evidence, review blockers and safety boundaries.
+- Mission-entry 10 open PRs: 5 closed/deferred without merge (#244, #246, #247, #250, #253); 5 remain open (#169, #108, #110, #111, #256).
+- #170's 22 changed paths have a complete per-file map in the Closure Ledger and active checklist.
+- #111's production-only audit recorded zero advisories on the tested code; the newest ledger-only head needs fresh checks.
+- The work does not grant merge/bypass authority, prove Vercel deployment/runtime, or close the broader D1–D3 documentation audit.
