@@ -516,3 +516,11 @@ This register remains the documentation-audit queue; the new checklist is the PR
 - #169 old head archived at `archive/pr169-pre-main-sync-2027-01-01`; new head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, parent current main `0229da14dba9764a6bc1edd7224ef2e9b16157b6`, 1 ahead / 0 behind, two files. Exact-head checks: three IN_PROGRESS, Vercel Preview Comments SUCCESS; no human review and no merge.
 - Current branch crosswalk and evidence are recorded in the 2027-01-01 sections of the Return Point, Closure Ledger, Handoff and Recovery Checklist. D1–D3 documentation-audit statuses are not closed by this recovery work.
 - No branch deletion, bypass, Production/Neon write, migration, learner-data write, trigger, retry, ingestion or unfreeze.
+
+
+
+### 2027-01-01 — selective rebase of Issue 58 PRs
+- #111 rebased from `ea11f70c327288c3b0c1e4cbff85c023b18c43bd` to `7581d86a94b5d4af7323846e84fe667445e48c2a`, 7 files, 1 ahead / 0 behind; old head archived at `archive/pr111-pre-main-sync-2027-01-01`.
+- #110 rebased from `9568d98188836502db3e4562f49d70fa6f553a88` to `0ffc2f8945bade4f9b35d7114b810ebee0b0de29`, 26 files, 1 ahead / 0 behind; old head archived at `archive/pr110-pre-main-sync-2027-01-01`.
+- #108 rebased from `39b69e72d5e337656a1f864bde972e0313c9990f` to `d2ca5032fc989a4f6e202e1357a9793f6f93ae60`, 10 files, 1 ahead / 0 behind; old head archived at `archive/pr108-pre-main-sync-2027-01-01`.
+- At checkpoint, all new exact-head GitHub Actions workflows were in progress/queued; Vercel Preview Comments was SUCCESS for each. No old-SHA result reused, no review/merge/bypass. All three remain open.
