@@ -40,7 +40,7 @@ export default async function TeacherStudentsPage() {
                 <div className="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-300/5 p-3">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-amber-100/80">{student.dataAvailability === 'mixed' ? 'Mixed learning record' : student.dataAvailability === 'unavailable' ? 'Neon unavailable' : student.dataAvailability === 'current' ? 'Neon-current record' : 'Historical snapshot'}</p>
                   <p className="mt-1 text-sm font-semibold text-white">{student.dataAvailability === 'mixed' ? 'Published Neon reports exist; other profile fields remain historical.' : student.dataAvailability === 'unavailable' ? 'Current learning state could not be verified; historical snapshot retained.' : student.dataAvailability === 'current' ? 'Current learning data is published in Neon.' : 'Retained profile; current learning state is not verified here.'}</p>
-                  <p className="mt-1 text-xs text-prime-cream/55">{student.historicalReportCount ?? 0} historical report{(student.historicalReportCount ?? 0) === 1 ? '' : 's'} · {student.publishedReportCount === undefined ? 'Neon unavailable' : student.publishedReportCount + ' published in Neon'} · {student.attendanceRate}</p>
+                  <p className="mt-1 text-xs text-prime-cream/55">{student.historicalReportCount ?? 0} historical report{(student.historicalReportCount ?? 0) === 1 ? '' : 's'} · {student.publishedReportCount === undefined ? 'Neon unavailable' : student.publishedReportCount + ' published in Neon'} · Attendance: {student.attendanceRate}</p>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-prime-cream/55">
