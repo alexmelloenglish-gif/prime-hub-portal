@@ -1000,3 +1000,12 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Revisão humana:** ainda será necessária para a decisão de integração, mas não é o único bloqueio atual e não pode ser tratada como o próximo/único passo até resolver ou aceitar explicitamente o bloqueio do audit.
 - **Próxima ação:** concluir os checks da #236, revisar os quatro findings high residuais da #237 por advisory/caminho/consumidor e registrar decisão separada para lanes major de `@vercel/oidc`, `firebase-admin` e Next/PostCSS.
 - `npm audit fix --force` continua proibido; `PIPELINE_AUTOMATION_FROZEN=true` permanece preservado.
+
+### 2027-01-01 — REC-02 manifest merged; lane transitiva permanece aberta
+
+- **PR #236:** `MERGED` via `938fb17ec2be25fc769d9dcf206670abb4df7f90`; o commit está incorporado em `main`, cujo HEAD passou a ser esse merge commit. A PR #236 não deve mais ser descrita como OPEN/DRAFT/UNMERGED.
+- **Escopo merged:** `package.json`, `package-lock.json` e os registros/checklist documentais da REC-02 foram incorporados. A validação técnica anterior tinha 6 SUCCESS, 1 SKIPPED, 0 FAILURE e 0 PENDING.
+- **PR #237:** continua `OPEN / DRAFT / UNMERGED`, HEAD `b13b26dd8aa1b12cb2a621f935558f5cc8ed1673`; é a lane de overrides transitivos e não foi incorporada pela #236.
+- **Estado do Ledger:** REC-02 manifest/toolchain `MERGED`; remediação transitiva `IMPLEMENTED / CI_PARTIAL / BLOCKED_BY_RESIDUAL_HIGH_FINDINGS`; não declarar REC-02 global `CLOSED` enquanto a lane #237 e os advisories residuais não tiverem decisão e prova próprias.
+- **Próxima ação:** reconciliar a #237 com a main pós-merge, reexecutar/levar read-back dos gates no novo base e decidir os findings restantes por advisory, consumidor e compatibilidade. Revisão humana continua necessária para a lane transitiva; não é substituto para o bloqueio técnico do audit.
+- `npm audit fix --force` permanece proibido; nenhum Production write, Neon, migration, DDL, learner-data write ou unfreeze foi realizado.

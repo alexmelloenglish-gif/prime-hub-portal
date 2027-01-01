@@ -1989,3 +1989,13 @@ Novo read-back após o último commit documental confirma que o HEAD `d499396ff1
 O resultado consolidado foi **6 SUCCESS, 1 SKIPPED, 0 FAILURE e 0 PENDING**. Portanto, a validação técnica da PR #236 está concluída. A PR continua `OPEN / DRAFT / UNMERGED`, sem merge commit, e o `mergeStateStatus` ainda foi reportado como `UNSTABLE`.
 
 O que permanece é revisão humana, retirada do Draft se aprovada e decisão explícita de merge. Isso não encerra a remediação transitiva da PR #237: ela continua separada, com bloqueio do Dependency Audit por findings high residuais. `main` permanece em `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1`; nenhuma alteração de Production, Neon, banco, dados de aluno ou `PIPELINE_AUTOMATION_FROZEN` foi realizada.
+
+## 2027-01-01 — read-back pós-merge da PR #236
+
+- **PR #236:** `MERGED` em 26/12/2026, via merge commit `938fb17ec2be25fc769d9dcf206670abb4df7f90`.
+- **Main após o merge:** `938fb17ec2be25fc769d9dcf206670abb4df7f90`, pai do baseline `bb809a2650f2f39f364058b2fc8cbb751d6eb2f1` e do HEAD da PR #236 `d499396ff1bbb43cd11014a212ce0e04a5b54056`.
+- **Arquivos incorporados pela #236:** `package.json`, `package-lock.json`, `PRIME_CURRENT_RETURN_POINT_2026-11-15.md`, `PRIME_EXECUTION_CLOSURE_LEDGER.md` e `PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+- **Limite:** o merge confirma a integração da correção/manifest e da documentação da REC-02, mas não encerra a remediação transitiva de vulnerabilidades da PR #237.
+- **PR #237:** continua `OPEN / DRAFT / UNMERGED`, HEAD `b13b26dd8aa1b12cb2a621f935558f5cc8ed1673`; segue como lane separada para overrides transitivos e decisão sobre findings high residuais. O merge da #236 não é merge da #237.
+- **Estado operacional:** REC-02 manifest/toolchain `MERGED`; REC-02 transitiva `IMPLEMENTED / CI_PARTIAL / BLOCKED_BY_RESIDUAL_HIGH_FINDINGS`.
+- **Próxima ação:** rebasear ou atualizar a avaliação da PR #237 sobre a `main` pós-merge, reler seus checks no novo base e revisar advisory por advisory antes de qualquer integração. Não aplicar `npm audit fix --force`, não fazer upgrades major em lote e manter `PIPELINE_AUTOMATION_FROZEN=true`.
