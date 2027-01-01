@@ -302,6 +302,44 @@ export async function runPromptTwo(input: PromptTwoInput): Promise<ClassReportOu
   const referencedExcerpts = referencedCandidates
     .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).excerpt) : undefined))
     .filter((item): item is string => Boolean(item))
+  // The model also nests substantive draft content under
+  // ai_draft_validation_required.presentation_proposals[].content_draft and
+  // unverified_evidence_snippets[] ({candidate_id, quote, source_reference}).
+  // Map those onto summary/evidenceHighlights/sourceEvidenceIds so the
+  // (unchanged) quality gate can verify real, traceable content instead of
+  // the placeholder fallback.
+  const presentationProposals = Array.isArray(draft.presentation_proposals) ? draft.presentation_proposals : []
+  const proposalDraftText = presentationProposals
+    .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).content_draft) : undefined))
+    .filter((item): item is string => Boolean(item))
+    .join(' ')
+  const evidenceSnippets = Array.isArray(draft.unverified_evidence_snippets) ? draft.unverified_evidence_snippets : []
+  const snippetIds = evidenceSnippets
+    .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).candidate_id) : undefined))
+    .filter((item): item is string => Boolean(item))
+  const snippetQuotes = evidenceSnippets
+    .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).quote) : undefined))
+    .filter((item): item is string => Boolean(item))
+  const snippetRefs = evidenceSnippets
+    .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).source_reference) : undefined))
+    .filter((item): item is string => Boolean(item))
+  const metaRefs = Array.isArray(meta.source_references)
+    ? meta.source_references
+      .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).reference_id) : undefined))
+      .filter((item): item is string => Boolean(item))
+    : []
+  const isPlaceholderText = (value: string | undefined): boolean =>
+    !value || /class report pending authorized source records/i.test(value)
+  const modelSummary = asString(raw.summary)
+  const summaryText = !isPlaceholderText(modelSummary)
+    ? (modelSummary as string)
+    : proposalDraftText || asString(studentDraft.content) || (modelSummary as string) || fallback.summary
+  const modelMarkdown = asString(raw.markdown)
+  const markdownText = !isPlaceholderText(modelMarkdown)
+    ? (modelMarkdown as string)
+    : proposalDraftText
+      ? [`# Class Report — ${context.class_date || 'Lesson'}`, '', '## Lesson Summary', `- ${proposalDraftText}`, ...(snippetQuotes.length ? ['', '## Evidence Highlights', ...snippetQuotes.map((quote) => `- ${quote}`)] : []), '', '## Action Steps', '- Review the authorized lesson content and practice the supplied examples.'].join('\n')
+      : (modelMarkdown as string) || fallback.markdown
   const metaGeneratedAt = asString(meta.generated_at)
   const parsedGeneratedAt = metaGeneratedAt && !Number.isNaN(Date.parse(metaGeneratedAt)) ? metaGeneratedAt : undefined
   const normalized: ClassReportOutput = {
@@ -315,19 +353,37 @@ export async function runPromptTwo(input: PromptTwoInput): Promise<ClassReportOu
       : parsedGeneratedAt || fallback.generatedAt,
     promptVersion: 'prompt-2.v2.0',
     projectionVersion: asString(raw.projectionVersion) || asString(meta.projection_version) || fallback.projectionVersion,
-    sourceReferences: asStringArray(raw.sourceReferences) || asStringArray(meta.source_references) || fallback.sourceReferences,
+    sourceReferences: asStringArray(raw.sourceReferences)?.length
+      ? (asStringArray(raw.sourceReferences) as string[])
+      : snippetRefs.length
+        ? snippetRefs
+        : metaRefs.length
+          ? metaRefs
+          : fallback.sourceReferences,
     title: asString(raw.title) || fallback.title,
-    markdown: asString(raw.markdown) || asString(studentDraft.content) || fallback.markdown,
-    summary: asString(raw.summary) || asString(studentDraft.content) || fallback.summary,
+    markdown: markdownText,
+    summary: summaryText,
     evidenceHighlights:
-      asStringArray(raw.evidenceHighlights)?.length ? (asStringArray(raw.evidenceHighlights) as string[]) : referencedExcerpts.length ? referencedExcerpts : fallback.evidenceHighlights,
+      asStringArray(raw.evidenceHighlights)?.length
+        ? (asStringArray(raw.evidenceHighlights) as string[])
+        : referencedExcerpts.length
+          ? referencedExcerpts
+          : snippetQuotes.length
+            ? snippetQuotes
+            : fallback.evidenceHighlights,
     grammarFocus: asStringArray(raw.grammarFocus) || fallback.grammarFocus,
     vocabulary: asStringArray(raw.vocabulary) || fallback.vocabulary,
     corrections: Array.isArray(raw.corrections) ? (raw.corrections as ClassReportOutput['corrections']) : fallback.corrections,
     teacherInsight: typeof raw.teacherInsight === 'string' || raw.teacherInsight === null ? (raw.teacherInsight as string | null) : fallback.teacherInsight,
     teacherInsightStatus: (raw.teacherInsightStatus as ClassReportOutput['teacherInsightStatus']) || fallback.teacherInsightStatus,
     sourceEvidenceIds:
-      asStringArray(raw.sourceEvidenceIds)?.length ? (asStringArray(raw.sourceEvidenceIds) as string[]) : referencedIds.length ? referencedIds : fallback.sourceEvidenceIds,
+      asStringArray(raw.sourceEvidenceIds)?.length
+        ? (asStringArray(raw.sourceEvidenceIds) as string[])
+        : referencedIds.length
+          ? referencedIds
+          : snippetIds.length
+            ? snippetIds
+            : fallback.sourceEvidenceIds,
     generationStatus: generated.generationStatus,
     generationProvenance: generated.generationProvenance,
   }
