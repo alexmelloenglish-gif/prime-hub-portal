@@ -51,3 +51,11 @@ Não usar categorias vagas como “parcialmente analisada”. Uma PR só sai da 
 - O handoff histórico `PRIME_AGENT_HANDOFF_2026-11-05.md` não deve ser tratado como estado vigente.
 
 **Próxima ação imediata: abrir o diff integral da PR #243 e executar sua recuperação/decisão; não iniciar nova auditoria geral.**
+
+## 2027-01-01 — EM-01 / ATUALIZAÇÃO DA LANE DO BOTÃO MANUAL (PREVIEW)
+
+- **Deployment Preview validado:** `dpl_2rhJbGkd4DAvYpqWdYGg6kQzRo7L` READY no commit `55ba4d519803a8cee5d854421f9912bf61c5a580`, alias estável `prime-hub-portal-git-feat-man-59c4e7-prime-digital-hun-dasboard.vercel.app`. Build PASS; runtime recente sem erros.
+- **OAuth do Preview:** cliente separado “Prime Digital Hub Preview” no projeto `prime-digital-hub`; somente envs Preview da branch atualizadas; cliente existente e Production preservados. Login Google testado até `/dashboard/admin` sem `redirect_uri_mismatch`; falta o testemunho técnico formal da sessão/callback.
+- **Inspeção estática do Process concluída sem escritas:** botão → server action/API manual → Drive readonly + triagem → runner compartilhado → `processLessonTranscript` → Prompts 1–4 → `awaiting_teacher_authority` + `ValidationTask`. Guard Preview-only e freeze global comprovados em código; publicação automática legada inalcançável pelo botão.
+- **Pendentes da lane:** comprovar destino efetivo do Neon do Preview, role `admin` efetiva no banco do Preview, execução observada com fonte sintética do Drive e persistência no Preview. Não usar a aula real do Gustavo. Triagem pendente: Node 22.24.0 vs `@firebase/util` 24.12+ e `npm audit` (8 vulnerabilidades, 1 alta).
+- **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; sem Process/Retry/ingestão/cron/webhook executados, sem escrita no Neon, sem alteração em Production. Registro completo no Closure Ledger (EM-01, 2027-01-01) e no ponto único de retomada.
