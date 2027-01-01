@@ -2251,3 +2251,33 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - The three canonical documents (this Return Point, Agent Handoff, and Execution Closure Ledger) are synchronized with this read-back. The subsequent documentation-only commits created by this synchronization require their own fresh CI read-back; results from the parent SHA are not transferable.
 - Still not complete: full historical recovery/reconciliation of the 58 closed-without-merge PRs; complete named 77-PR checklist and evidence-backed per-PR INTEGRATE / DO NOT INTEGRATE decisions; PR #42 provenance/content recovery and disposition; verification of orphan branches and lost work; PR #108 operational acceptance evidence; successful Vercel deployment validation. No broad historical closure is claimed.
 - Safety boundary unchanged: `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data changes, deployment promotion, retries, triggers, or unfreeze authorized/performed by this read-back.
+
+
+### 2027-01-01 — Manual Learning Machine candidate / PR incorporation reconciliation
+
+**Lane:** Manual Learning Machine dashboard action  
+**Feature branch:** `feat/manual-learning-machine-dashboard-button`  
+**Main read-back:** `dc456cea4406748bc894d91d251b727fc76f2e00`  
+**Merge base:** `00bbd10e412ad43c088464f906092231f5dae1b7`  
+**Compare:** diverged; 51 ahead / 26 behind. Exact feature branch HEAD not established; historical `bbf44a6` is not current-head proof.
+
+| Deliverable / invariant | Main | Candidate branch | Evidence / disposition |
+|---|---|---|---|
+| Admin Manual Process button visible during automatic freeze | FAIL | Preview only | Main page hides Process/Retry when frozen. Candidate enables only when `VERCEL_ENV=preview`. Not Production-ready. |
+| Admin auth / cross-origin | Present on API | Present | Candidate retains admin session and API cross-origin checks. |
+| Canonical Drive preparation | Main route exists but freeze blocks before acquisition | Reuses `prepareDriveTranscriptPayload` | Same canonical source adapter; no second adapter evidenced. |
+| Shared Learning Machine runner | Main automatic/manual route references same shared runner | Reuses `executeSharedLearningMachine` | Manual origin in candidate; automatic origin in ingest route. |
+| Manual bypass limited to automatic-ingestion freeze | FAIL | FAIL / contract mismatch | Candidate substitutes Preview-only environment gate; Production manual action remains blocked. |
+| Automatic ingestion remains frozen | PASS | PASS | `PIPELINE_AUTOMATION_FROZEN=true`; ingest route returns 503 before runner. |
+| Persisted real run + Teacher Authority dashboard witness | NOT VERIFIED | NOT VERIFIED | No live source read, run IDs, stage artifacts, gate result or ValidationTask evidence. |
+| Exact-head focused tests / TS / build | NOT VERIFIED | NOT VERIFIED | Current candidate HEAD not established; historical bbf44a6 has no workflow runs. |
+
+**Candidate changed-path inventory (20):** `.github/workflows/golden-runtime-witness.yml`; `app/api/admin/learning-machine/run/route.ts`; `app/dashboard/admin/intelligence/machine/actions.ts`; `app/dashboard/admin/intelligence/machine/page.tsx`; `data/test-fixtures/synthetic-student-fixture.json`; three operations documents; `em01-process-checkpoint.md`; `fixtures/synthetic/em01-synthetic-transcript.txt`; `lib/drive-reconciliation.ts`; `lib/pipeline-freeze.ts`; `lib/pipeline/prompts.ts`; `lib/pipeline/retry-eligibility.ts`; `lib/pipeline/run.ts`; `lib/synthetic-fixture.ts`; `package.json`; three self-test scripts. This inventory must be reconciled path-by-path; no blanket merge decision.
+
+**PR incorporation:** The named 10-PR mission is 5 MERGED (#169, #111, #256, #110, #108) and 5 CLOSED / UNMERGED / DEFERRED (#244, #246, #247, #250, #253). #244's lockfile candidate invalidated the Golden DB guard on rebase; #246 Google Auth, #247 Recharts, #250 Lucide and #253 Vercel OIDC are major migrations deferred to dedicated compatibility work. This count does not establish repository-wide PR closure or completion of the 58 closed-without-merge provenance recovery.
+
+**PR #193:** CLOSED; one-shot authorization proposal not copied. No additional runner, source adapter, queue, provider or token infrastructure is approved by this ledger entry.
+
+**Operational boundary:** Issue #112 remains authoritative. Automatic freeze remains true. No merge, deployment, migration, secret/token provisioning, Production/Neon/Firestore write, learner-data write, live Drive read or Machine trigger occurred. No PR was created by this reconciliation.
+
+**Disposition:** PENDING — preserve candidate branch; do not rebase/merge blindly. Next action is 20-path semantic reconciliation, then exact current HEAD read-back and focused self-test + TypeScript + build on that SHA.
