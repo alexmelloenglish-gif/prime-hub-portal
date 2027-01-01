@@ -1,4 +1,26 @@
 # PRIME DIGITAL HUB — HANDOFF VIGENTE
+
+## 2027-01-01 — HANDOFF LIVE / 10-PR RECOVERY
+
+- Current main: `0229da14dba9764a6bc1edd7224ef2e9b16157b6`.
+- Initial 10 open PRs: #244, #246, #247, #250, #253, #169, #111, #110, #108 and #256.
+- **Closed/deferred without merge:** #244, #246, #247, #250 and #253. Original refs and the invalid #244 rebase attempt are preserved; no package changes from those PRs reached main.
+- **Open:** #169, #108, #111, #110 and #256.
+- #169 exact head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`: 4/4 exact-head checks SUCCESS, two-file UI correction, no human review.
+- #108 exact head `d2ca5032fc989a4f6e202e1357a9793f6f93ae60`: five Actions workflows SUCCESS + Vercel Preview Comments SUCCESS; still DRAFT. The older 28 Dec entry for head `5f6247a` and rate-limited deployment is historical and superseded by this exact-head CI result; no Preview deployment/served SHA or operational acceptance is proven.
+- #111 exact head `97bcf5e4d8307e58861f744d2f9b213b3f5d42ea`: five exact-head Actions workflows SUCCESS; `npm audit --omit=dev` reports zero production advisories after the `@grpc/grpc-js 1.14.6` correction. Full install advisories include dev dependencies and are not a production finding.
+- #110 exact head `d087879ccb39488dc5d7b91b42d329439ed5572d`: new exact-head checks for Golden Runtime, Coordination Runtime and Student Dashboard are in progress after event-backfill and redirect correctness fixes. No old-head CI transferred; no approval or merge.
+- #256 documentation PR remains auxiliary and open; review findings on the single return point and per-file #170 delta map are being corrected on its existing branch.
+- Only merge after complete exact-head checks, resolved review findings, human approval and applicable owner authorization. No bypass used.
+
+### Immediate next actions
+1. Re-read #110 latest checks and review after the new commits; address only findings confirmed against current code.
+2. Verify #111 final audit artifact and update the dependency ledger with exact SHA/run evidence.
+3. Reconcile the #170 22-file disposition map and the #108 stale check-status text in #256; re-run documentation checks and automated review.
+4. Obtain human review on #169 and #108. Their CI passes are not equivalent to runtime acceptance or Production proof.
+
+### Safety
+`PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data writes, Drive operations, triggers, retries, ingestion, deployment or unfreeze. REC-00B unchanged; no admin bypass.
 ## 2026-12-28 — Execution Supervisor #2
 
 ### Estado confirmado
@@ -141,7 +163,7 @@ Este bloco registra apenas alterações confirmadas por estado remoto do GitHub,
 
 1. **PR #178 — integrada.** Fechada como merged em 2026-12-28 17:23:29 UTC. Merge commit e novo main: e1293eb3ab8ae85fe259e955d67ac105876d60c7. O commit registra 7 arquivos e consolida estado mixed, distinção de campos históricos versus relatórios Neon publicados e guarda de proveniência que só aceita projeção de Portfolio vinculada a relatório publicado. Não permanece na fila aberta.
 2. **PR #169 — escopo reduzido e preservação do original.** Comentário de disposição publicado às 17:24:45 UTC; branch original 090f8e514d50060b9755dec4f490491fdd68e127 preservada em archive/pr169-pre-selective-recovery-2026-12-28. Branch ativa arch/remove-firebase-admin-v2 tem head da7564849cb3360663ef6c503fecbd3508dde52b; compare com main e1293eb3ab8ae85fe259e955d67ac105876d60c7 = 1 ahead / 0 behind, um arquivo alterado. Escopo atual: correção da lista Teacher Students para diferenciar current/mixed/historical/unavailable, contagem de relatórios históricos versus publicados no Neon e linguagem que não presume que um pacote antigo seja estado atual. PR permanece OPEN; CI do exact head ainda é gate de merge.
-3. **PR #108 — branch histórica arquivada e branch ativa sincronizada seletivamente.** Head original 06bd1f39ff0b7e9213c93af4e87452b6d81ac8e4 preservado em archive/pr108-pre-current-main-recovery-2026-12-28. Branch ativa chore/issue-58-prime-engine-closure foi reconstruída sobre main e1293eb3ab8ae85fe259e955d67ac105876d60c7; compare = 1 ahead / 0 behind. Novo head 5f6247a30f5bf7e39a70f659849cce58fb6ca461, com seis arquivos de implementação: health endpoint de providers protegido por token; autorização de learner no check-in Gustavo; continuação canônica validando Teacher Authority persistida por ValidationTask; persistência de authorityStatus no manifest; export de ProviderId e módulo provider-health. PR permanece OPEN / DRAFT; não foi mergeada. Exact-head CI ainda deve ser verificado. O corpo descritivo da PR ainda contém SHAs/divergência históricos e precisa ser atualizado antes da conclusão.
+3. **PR #108 — branch histórica arquivada e branch ativa sincronizada seletivamente.** Head original 06bd1f39ff0b7e9213c93af4e87452b6d81ac8e4 preservado em archive/pr108-pre-current-main-recovery-2026-12-28. Branch ativa chore/issue-58-prime-engine-closure foi reconstruída sobre main e1293eb3ab8ae85fe259e955d67ac105876d60c7; compare = 1 ahead / 0 behind. Novo head 5f6247a30f5bf7e39a70f659849cce58fb6ca461, com seis arquivos de implementação: health endpoint de providers protegido por token; autorização de learner no check-in Gustavo; continuação canônica validando Teacher Authority persistida por ValidationTask; persistência de authorityStatus no manifest; export de ProviderId e módulo provider-health. PR permanece OPEN / DRAFT; não foi mergeada. Snapshot histórico superseded: o head atual de #108 (`d2ca5032fc989a4f6e202e1357a9793f6f93ae60`) passou cinco workflows Actions e Vercel Preview Comments; não equivale a deploy/Preview ou aceitação operacional. O corpo descritivo da PR ainda contém SHAs/divergência históricos e precisa ser atualizado antes da conclusão.
 4. **PR #170 — não integrar.** Fechada sem merge às 17:18:31 UTC, com comentário de disposição DO NOT INTEGRATE (superseded); branch original preservada em archive/pr170-superseded-by-current-dashboard-state-2026-12-28. O comentário de disposição foi publicado pela conta GitHub alexmelloenglish-gif; isso não prova quem operou a credencial.
 5. **PR #17 versus #170.** #17 é histórica e já estava MERGED desde 2026-09-12 (merge 841a190edf4a1a6d35c2564c06ffc3100ebbe2a2). A PR fechada como superseded em 28/12 é #170, não #17.
 6. **PR #256 — registro documental em revisão, não incorporado à main.** Branch docs/ops-live-reconciliation-2026-12-28, head 0a0fec281b45a3bce11947a031242b74f6bcd4e9, dois commits, cinco arquivos documentais. Compare com main após #178: 2 commits ahead / 1 behind; a divergência é a integração posterior de #178. Exact-head GitHub Actions observados: Golden Runtime Witness, Coordination Runtime Witness e Student Dashboard Contract = 3/3 SUCCESS. Vercel Preview ainda aparecia BUILDING/PENDING. Codex review foi concluída com findings e unresolved findings; portanto, a PR não está pronta para merge. Este adendo será validado por nova revisão e read-back.
