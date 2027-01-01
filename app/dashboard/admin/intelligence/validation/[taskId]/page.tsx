@@ -234,12 +234,18 @@ async function finalizeTeacherAuthority(formData: FormData) {
     || task.decision !== 'approved'
   ) return
 
+  let result: Awaited<ReturnType<typeof finalizeSharedLearningMachineAfterTeacherAuthority>> | null = null
   try {
-    const result = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: task.id })
-    redirect(`/dashboard/admin/intelligence/validation/${taskId}?finalization=${result.status === 'completed' ? 'completed' : 'pending'}`)
+    result = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: task.id })
   } catch {
-    redirect(`/dashboard/admin/intelligence/validation/${taskId}?finalization=failed`)
+    // Keep the explicit finalization action available; the failed run remains
+    // resumable at communication_projection and can be retried safely.
   }
+
+  // Next.js redirect() throws its control-flow exception. Keep it outside the
+  // try/catch so a successful redirect is never misreported as a failed publish.
+  const outcome = result?.status === 'completed' ? 'completed' : result ? 'pending' : 'failed'
+  redirect(`/dashboard/admin/intelligence/validation/${taskId}?finalization=${outcome}`)
 }
 
 async function decideValidation(formData: FormData) {
