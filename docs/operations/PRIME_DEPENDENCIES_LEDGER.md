@@ -100,3 +100,28 @@ The audit utility now also embeds the workflow's exact \`GITHUB_SHA\` in each ge
 - No package version, lockfile, dependency override or migration was changed.
 - This current result supersedes the historical 27-advisory snapshot recorded for the November 2026 branch. The older result remains preserved as historical evidence and is not a current finding.
 - No Production runtime, learner data, Neon/Firestore state or automation setting was modified by this read-only audit.
+
+
+## 2027-01-01 — PR #111 current-main production audit closure
+
+**Exact tested code SHA before this ledger-only append:** `97bcf5e4d8307e58861f744d2f9b213b3f5d42ea`  
+**Base main:** `0229da14dba9764a6bc1edd7224ef2e9b16157b6`  
+**Workflow:** PRIME Engine Dependency Audit run `53103465711` — SUCCESS  
+**Artifact:** `prime-engine-production-dependency-audit`, ID `18387052454`, SHA-256 `ff89c1392021d892d9197d6db4b1a489bd4eec6eb979b55d7011543ea6949d1c`.
+
+### Initial finding and remediation
+- The first exact-main rebased candidate (`7581d86a94b5d4af7323846e84fe667445e48c2a`) failed the production-only audit with two LOW advisories: `@grpc/grpc-js` GHSA-f596-whhp-79r4 and `google-gax` transitively affected by the same package range.
+- The failing package range included `@grpc/grpc-js@1.14.5`; the fix was available without a major migration. The branch was updated to `@grpc/grpc-js@1.14.6` in the existing override and lockfile, retaining current main's other package/lockfile state.
+- This is a targeted security fix inside the existing #111 recovery branch, not an automatic npm audit fix workflow and not a main-branch dependency write.
+
+### Final exact-head result
+- `npm audit --omit=dev --json`: exit code 0; **0 production advisories** (0 critical, 0 high, 0 moderate, 0 low).
+- `PRIME Engine Dependency Audit`: SUCCESS.
+- `Dependency Audit Report`: SUCCESS.
+- `audit-production-dependencies`: SUCCESS.
+- `Read-only production dependency audit`: SUCCESS.
+- The same exact-head GitHub run also completed Golden Runtime Witness, Coordination Runtime Witness and Student Dashboard Contract successfully; Vercel Preview Comments succeeded. No Preview deployment/served SHA is claimed by that Vercel comment check.
+- `npm ci` emitted 7 vulnerabilities across the full install (6 moderate, 1 high), which includes development dependencies. This must not be reported as a production dependency finding or as a clean full dependency tree; the production-only `--omit=dev` result is zero.
+- No migration, Production/Neon write, deployment, learner-data mutation or unfreeze was performed.
+
+**Status boundary:** the production dependency audit portion of REC-02/#111 is CI_VERIFIED on the code SHA above. The later ledger commit changes the PR head and therefore requires its own exact-head checks before this PR can be considered fully CI_VERIFIED. Human review and merge remain pending; no bypass used.
