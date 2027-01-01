@@ -277,8 +277,62 @@ export async function runPromptTwo(input: PromptTwoInput): Promise<ClassReportOu
     PROMPT_TWO_CONTRACT,
     fallback,
   )
-  return {
+  // Defensive normalization: the model sometimes returns a nested
+  // report_metadata / ai_draft_validation_required shape instead of the
+  // flat camelCase ClassReportOutput contract. Map aliases back onto the
+  // contract (without weakening the quality gate downstream) so required
+  // persistence fields (generatedAt, promptVersion, ...) are present.
+  const raw = generated as unknown as Record<string, unknown>
+  const meta = (raw.report_metadata && typeof raw.report_metadata === 'object' && !Array.isArray(raw.report_metadata)
+    ? raw.report_metadata
+    : {}) as Record<string, unknown>
+  const draft = (raw.ai_draft_validation_required && typeof raw.ai_draft_validation_required === 'object' && !Array.isArray(raw.ai_draft_validation_required)
+    ? raw.ai_draft_validation_required
+    : {}) as Record<string, unknown>
+  const studentDraft = (draft.student_presentation_draft && typeof draft.student_presentation_draft === 'object' && !Array.isArray(draft.student_presentation_draft)
+    ? draft.student_presentation_draft
+    : {}) as Record<string, unknown>
+  const asString = (value: unknown): string | undefined => (typeof value === 'string' && value.length ? value : undefined)
+  const asStringArray = (value: unknown): string[] | undefined =>
+    Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : undefined
+  const referencedCandidates = Array.isArray(draft.evidence_candidates_referenced) ? draft.evidence_candidates_referenced : []
+  const referencedIds = referencedCandidates
+    .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).candidate_id) : undefined))
+    .filter((item): item is string => Boolean(item))
+  const referencedExcerpts = referencedCandidates
+    .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).excerpt) : undefined))
+    .filter((item): item is string => Boolean(item))
+  const metaGeneratedAt = asString(meta.generated_at)
+  const parsedGeneratedAt = metaGeneratedAt && !Number.isNaN(Date.parse(metaGeneratedAt)) ? metaGeneratedAt : undefined
+  const normalized: ClassReportOutput = {
+    ...fallback,
     ...generated,
+    reportId: asString(raw.reportId) || asString(meta.report_id) || fallback.reportId,
+    lessonId: asString(raw.lessonId) || asString(meta.lesson_id) || fallback.lessonId,
+    studentId: asString(raw.studentId) || asString(meta.student_id) || fallback.studentId,
+    generatedAt: asString(raw.generatedAt) && !Number.isNaN(Date.parse(asString(raw.generatedAt) as string))
+      ? (asString(raw.generatedAt) as string)
+      : parsedGeneratedAt || fallback.generatedAt,
+    promptVersion: 'prompt-2.v2.0',
+    projectionVersion: asString(raw.projectionVersion) || asString(meta.projection_version) || fallback.projectionVersion,
+    sourceReferences: asStringArray(raw.sourceReferences) || asStringArray(meta.source_references) || fallback.sourceReferences,
+    title: asString(raw.title) || fallback.title,
+    markdown: asString(raw.markdown) || asString(studentDraft.content) || fallback.markdown,
+    summary: asString(raw.summary) || asString(studentDraft.content) || fallback.summary,
+    evidenceHighlights:
+      asStringArray(raw.evidenceHighlights)?.length ? (asStringArray(raw.evidenceHighlights) as string[]) : referencedExcerpts.length ? referencedExcerpts : fallback.evidenceHighlights,
+    grammarFocus: asStringArray(raw.grammarFocus) || fallback.grammarFocus,
+    vocabulary: asStringArray(raw.vocabulary) || fallback.vocabulary,
+    corrections: Array.isArray(raw.corrections) ? (raw.corrections as ClassReportOutput['corrections']) : fallback.corrections,
+    teacherInsight: typeof raw.teacherInsight === 'string' || raw.teacherInsight === null ? (raw.teacherInsight as string | null) : fallback.teacherInsight,
+    teacherInsightStatus: (raw.teacherInsightStatus as ClassReportOutput['teacherInsightStatus']) || fallback.teacherInsightStatus,
+    sourceEvidenceIds:
+      asStringArray(raw.sourceEvidenceIds)?.length ? (asStringArray(raw.sourceEvidenceIds) as string[]) : referencedIds.length ? referencedIds : fallback.sourceEvidenceIds,
+    generationStatus: generated.generationStatus,
+    generationProvenance: generated.generationProvenance,
+  }
+  return {
+    ...normalized,
     authorityStatus: 'non_authoritative',
     documentStatus: 'draft',
     contentStatus: hasValidatedContent ? 'validated' : 'draft',
