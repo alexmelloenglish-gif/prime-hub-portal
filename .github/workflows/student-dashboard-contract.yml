@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Coordination dispatch observability contract gate
+        run: node scripts/coordination-dispatch-observability-self-test.mjs
+
       - name: TypeScript gate
         run: npx tsc --noEmit
 
