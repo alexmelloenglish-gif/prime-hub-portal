@@ -3009,3 +3009,31 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 
 ### Final safety boundary
 `PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data mutations, Drive processing, ingestion, triggers, retries, deployment promotion or unfreeze were performed or authorized by these merges. No bypass authorization extends to #108 or #110.
+
+
+## 2027-01-01 — PR #108 provider-health closure correction
+
+- Scope: /api/health/providers is a protected, read-only diagnostic endpoint. It requires the independent PRIME_HEALTH_TOKEN; missing configuration returns 503 and invalid token returns 401. No token was generated, committed, or configured by this work.
+- OpenAI model correctness: the health probe now uses the same configured/default model as generation (PRIME_OPENAI_MODEL or gpt-5.6) and verifies that exact model ID is present in the authenticated /models catalog. A 2xx catalog response without the selected model is unhealthy with stable model_not_available; malformed catalogs fail closed. This avoids reporting the OpenAI provider healthy solely because the API key can list models.
+- Synthetic verification: scripts/provider-health-self-test.ts now covers a matching model catalog and a 2xx catalog that omits the configured model. Run with npm run model-provider:self-test; all fetches are injected synthetic responses and do not contact external providers.
+- Operational status: no provider credentials were read into logs or changed; no secret was created; no Production request, data write, deployment, or unfreeze occurred. Vercel Preview remains NOT VERIFIED for this repository/commit. This entry records code and test intent; it is not a claim of passing CI until the exact new SHA completes its workflows.
+
+
+## 2027-01-01 — PR #110 merged; PR #108 re-anchored
+
+- PR #110 was merged by squash after rebase to current main, exact-head CI 5/5 SUCCESS, 8/8 review threads resolved, clean mergeability and owner authorization. Merge commit: e55ad5128cc4caf72a0b3cc3e52b22be5b1853c5. Its preserved pre-rebase head is archive/pr110-pre-main-merge-rebase-2027-01-01.
+- PR #108 was then reconstructed on top of that merge commit to preserve both PRs' Student Dashboard workflow gates and package scripts. Its original pre-PR110-rebase head is preserved at archive/pr108-pre-pr110-merge-rebase-2027-01-01. The main-branch @grpc/grpc-js 1.14.6 override is retained.
+- PR #108 now includes the protected provider-health endpoint, exact OpenAI model-catalog validation, Gustavo learner-self relation guard, synthetic regression tests and operational documentation. Final exact-head CI is pending; do not carry forward checks from earlier SHAs.
+- No Vercel Preview is available: the Vercel connector reports no project linked to this repository/commit. Real Production learner relation/session remains NOT VERIFIED. No Production/Neon/Firestore writes, migration, learner mutation, deployment promotion or unfreeze occurred.
+
+
+## 2027-01-01 — PR #108 exact-head execution read-back (supersedes prior pending-CI note)
+
+- Live main: `e55ad5128cc4caf72a0b3cc3e52b22be5b1853c5`. PR #108 is OPEN / READY FOR REVIEW / UNMERGED (not draft); branch `chore/issue-58-prime-engine-closure`; exact reviewed head before this documentation synchronization: `52d0268be83a629e9d7f32e6395454526e135b25`; compare: 2 commits ahead / 0 behind, 14 changed files, mergeable.
+- Exact-head GitHub Actions on `52d0268be83a629e9d7f32e6395454526e135b25`: 6 checks SUCCESS (Read-only production dependency audit, audit-production-dependencies, Coordination Runtime Witness, Agent Coordination Bus, Golden Runtime Witness, Student Dashboard Contract); the conditional “Upsert high/critical dependency issues” job was SKIPPED. Do not describe this as 7/7 success.
+- Exact-head Vercel status: FAILURE due to deployment rate limit (“retry in 24 hours”); no Preview URL, deployment detail, alias, or served SHA is verified. This is an infrastructure/build-quota failure, not evidence of an application test failure.
+- Automated Codex review was explicitly requested for exact HEAD `52d0268be83a629e9d7f32e6395454526e135b25` in PR comment `8276689740`; its response is pending. Four earlier review threads exist; findings from superseded heads must not be silently treated as fresh-head approval.
+- The current exact-head diff contains the provider-health endpoint, OpenAI configured-model catalog validation, Gustavo LEARNER_SELF-only self-perception guard, synthetic tests, and synchronized updates to this Return Point, Handoff, Closure Ledger and Recovery Checklist.
+- No human APPROVED review is recorded. REC-00B remains active; no bypass was used or authorized for #108. Do not merge until the required human approval is recorded and the final exact-head checks are re-read. Owner authorization to validate/merge is not an approval event and does not itself bypass the ruleset.
+- Operational acceptance remains separate: real authenticated learner/guardian session, Production relation verification, GL-003, Gustavo historical-source witness and any live provider/Meet evidence remain NOT VERIFIED. `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, learner-data changes, migrations, Drive operations, deployment promotion, triggers, retries or unfreeze.
+- This synchronization changes the PR branch head. The above CI and Vercel results apply only to `52d0268be83a629e9d7f32e6395454526e135b25`; all required checks must rerun on the new documentation commit before merge consideration.
