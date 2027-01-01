@@ -2211,3 +2211,38 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - No human APPROVED review is recorded. REC-00B remains active; no bypass was used or authorized for #108. Do not merge until the required human approval is recorded and the final exact-head checks are re-read. Owner authorization to validate/merge is not an approval event and does not itself bypass the ruleset.
 - Operational acceptance remains separate: real authenticated learner/guardian session, Production relation verification, GL-003, Gustavo historical-source witness and any live provider/Meet evidence remain NOT VERIFIED. `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, learner-data changes, migrations, Drive operations, deployment promotion, triggers, retries or unfreeze.
 - This synchronization changes the PR branch head. The above CI and Vercel results apply only to `52d0268be83a629e9d7f32e6395454526e135b25`; all required checks must rerun on the new documentation commit before merge consideration.
+
+
+## 2027-01-01 — FINAL ISSUE 58 RECOVERY MERGE READ-BACK
+
+### Completed integrations in the five-PR recovery lane
+
+All five selected PRs are now closed and merged on the repository's `main` branch:
+
+| PR | Result | Merge commit | GitHub merged_at (UTC) |
+|---|---|---|---|
+| #169 | MERGED | `65a0a408b69940235f3330477bcccb3dfb4d58e6` | 2027-01-01 07:22:27 |
+| #111 | MERGED | `9214faf5102d639799ff9978b67e24b7336ba51e` | 2027-01-01 07:22:42 |
+| #256 | MERGED | `76c768b901109e0e1c8edf38ae0d7ebcb511e132` | 2027-01-01 07:27:31 |
+| #110 | MERGED | `e55ad5128cc4caf72a0b3cc3e52b22be5b1853c5` | 2027-01-01 08:05:47 |
+| #108 | MERGED (squash) | `8cf4ec819a7f15fb31c418271e01364f9ee733d6` | 2027-01-01 08:19:29 |
+
+**Current main read-back at this checkpoint:** `8cf4ec819a7f15fb31c418271e01364f9ee733d6`.
+
+### PR #108 final candidate and validation boundary
+
+- Final source head integrated: `d8d0eaa00e5701714272fd817eb3172552450c77`; base was current main `e55ad5128cc4caf72a0b3cc3e52b22be5b1853c5`; compare was 6 commits ahead / 0 behind, 14 changed files.
+- Exact-head PR checks completed successfully: Student Dashboard Contract, Golden Runtime Witness, Coordination Runtime Witness, Agent Coordination Bus, PRIME Engine Dependency Audit and Dependency Audit Report. The conditional high/critical issue-upsert job was SKIPPED.
+- Review threads: 0 unresolved at final read-back. The review list contained no `APPROVED` review. No reviewer identity or approval is fabricated in this record; the merge reflects the repository owner's explicit instruction to execute the merge.
+- Vercel status was FAILURE due the `build-rate-limit` / deployment quota. No Preview deployment URL, served SHA or authenticated runtime verification is claimed. The GitHub merge API accepted the squash merge under the owner's explicit instruction; this does not convert the Vercel failure into a pass.
+- The six PR-head CI workflows above are not the same as the post-merge push workflows. At the first post-merge read-back on merge commit `8cf4ec819a7f15fb31c418271e01364f9ee733d6`, Student Dashboard Contract/build were IN_PROGRESS and production dependency audit jobs were QUEUED. Re-read those runs before marking post-merge CI closed.
+- The provider-health implementation now checks that the configured OpenAI model exists in the authenticated model catalog; a 2xx list response without the selected model returns `unhealthy/model_not_available`. The synthetic self-test covers that mismatch. The protected endpoint remains inactive until a separate `PRIME_HEALTH_TOKEN` is configured; no token was generated or configured here.
+- The Gustavo check-in route requires the exact canonical learner relation with `relationType === 'LEARNER_SELF'` before recording learner self-perception. A responsible-adult `AUTHORIZED_ACCESS` relation cannot write the learner's self-report.
+
+### Superseding older status text
+
+Earlier entries in this document set that state PR #108 or PR #110 as OPEN/UNMERGED, or say they must not be merged, are historical checkpoints. This section is the current post-merge status and supersedes those earlier snapshots.
+
+### Safety boundary
+
+`PIPELINE_AUTOMATION_FROZEN=true` remains in force. No Production/Neon/Firestore writes, migrations, learner-data changes, Drive processing, ingestion, trigger, retry, deployment promotion, secret creation, OAuth reauthorization or unfreeze was performed. Real learner/guardian Production acceptance, GL-003, the Gustavo historical-source witness and authenticated Preview/served-runtime verification remain NOT VERIFIED. Do not equate merged source code or synthetic CI witnesses with operational acceptance.
