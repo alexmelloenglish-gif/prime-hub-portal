@@ -857,3 +857,22 @@ Original 17-PR queue remains **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #2
 
 ### Guardrails
 `PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data writes, Drive operations, triggers, retries, ingestion, deployment or unfreeze. REC-00B unchanged; no bypass used.
+
+
+
+## 2027-01-01 — SELECTIVE REBASE OF ISSUE 58 PRS
+
+Current main `0229da14dba9764a6bc1edd7224ef2e9b16157b6` changed only the operations Return Point after the original Issue 58 branch base `e1293eb3ab8ae85fe259e955d67ac105876d60c7`. The three Issue 58 branches had no overlap with that main-only file delta, so each was selectively rebased without changing its patch content. Original heads were archived before ref updates.
+
+| PR | Archived original head | New exact head | Files | Compare | Exact-head checks at checkpoint |
+|---|---|---|---:|---|---|
+| #111 | `ea11f70c327288c3b0c1e4cbff85c023b18c43bd` | `7581d86a94b5d4af7323846e84fe667445e48c2a` | 7 | 1 ahead / 0 behind | 5 Actions checks in progress; Vercel Preview Comments SUCCESS |
+| #110 | `9568d98188836502db3e4562f49d70fa6f553a88` | `0ffc2f8945bade4f9b35d7114b810ebee0b0de29` | 26 | 1 ahead / 0 behind | 4 Actions checks in progress/queued; Vercel Preview Comments SUCCESS |
+| #108 | `39b69e72d5e337656a1f864bde972e0313c9990f` | `d2ca5032fc989a4f6e202e1357a9793f6f93ae60` | 10 | 1 ahead / 0 behind | 5 Actions checks in progress; Vercel Preview Comments SUCCESS |
+
+Archive refs:
+- #111: `archive/pr111-pre-main-sync-2027-01-01`
+- #110: `archive/pr110-pre-main-sync-2027-01-01`
+- #108: `archive/pr108-pre-main-sync-2027-01-01`
+
+These are rebases, not integrations. No old-SHA CI was reused. All three PRs remain OPEN / UNMERGED; no human approval or merge was recorded. Wait for every new exact-head check to complete, inspect artifacts/annotations, and obtain the required human review. No bypass.
