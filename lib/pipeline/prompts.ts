@@ -304,11 +304,16 @@ export async function runPromptTwo(input: PromptTwoInput): Promise<ClassReportOu
     .filter((item): item is string => Boolean(item))
   // The model also nests substantive draft content under
   // ai_draft_validation_required.presentation_proposals[].content_draft and
+  // ai_draft_validation_required.presentation_candidates[].content_draft (alias drift
+  // observed in the 06:37Z cycle) and
   // unverified_evidence_snippets[] ({candidate_id, quote, source_reference}).
   // Map those onto summary/evidenceHighlights/sourceEvidenceIds so the
   // (unchanged) quality gate can verify real, traceable content instead of
   // the placeholder fallback.
-  const presentationProposals = Array.isArray(draft.presentation_proposals) ? draft.presentation_proposals : []
+  const presentationProposals = [
+    ...(Array.isArray(draft.presentation_proposals) ? draft.presentation_proposals : []),
+    ...(Array.isArray(draft.presentation_candidates) ? draft.presentation_candidates : []),
+  ]
   const proposalDraftText = presentationProposals
     .map((item) => (item && typeof item === 'object' ? asString((item as Record<string, unknown>).content_draft) : undefined))
     .filter((item): item is string => Boolean(item))
