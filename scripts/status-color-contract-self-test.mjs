@@ -58,6 +58,7 @@ assert.match(insights, /TEACHER_CONFIRMED/)
 // imply that a stored package is a fresh confirmation of the learner's current state.
 assert.match(students, /Teacher-authorized package on file/)
 assert.doesNotMatch(students, /Teacher confirmed/)
+assert.match(students, /Attendance:/, 'The admin learner directory must label the attendance value explicitly')
 assert.match(validation, /Teacher-confirmed learners/)
 assert.match(validation, /text-blue-700/)
 
