@@ -29,7 +29,7 @@ function providerOrder(): ProviderId[] {
   return [...new Set(configured)]
 }
 
-function providerEndpoint(provider: ProviderId): { url: string; init: RequestInit } | null {
+function providerEndpoint(provider: ProviderId): { url: string; init: RequestInit; expectedModel?: string } | null {
   if (provider === 'gemini') {
     const apiKey = process.env.GOOGLE_AI_STUDIO_API_KEY
     const model = process.env.PRIME_GEMINI_MODEL || process.env.PRIME_PIPELINE_MODEL || 'gemini-3.7-flash'
@@ -47,6 +47,7 @@ function providerEndpoint(provider: ProviderId): { url: string; init: RequestIni
     return {
       url: `${baseUrl}/models`,
       init: { method: 'GET', headers: { Authorization: `Bearer ${apiKey}` }, cache: 'no-store' },
+      expectedModel: process.env.PRIME_OPENAI_MODEL || 'gpt-5.6',
     }
   }
 
@@ -95,14 +96,25 @@ async function checkProvider(
     })
     const latencyMs = Date.now() - startedAt
 
-    return {
-      provider,
-      status: response.ok ? 'healthy' : 'unhealthy',
-      httpStatus: response.status,
-      latencyMs,
-      errorCode: response.ok ? undefined : `http_${response.status}`,
-      checkedAt,
+    if (!response.ok) {
+      return { provider, status: 'unhealthy', httpStatus: response.status, latencyMs, errorCode: `http_${response.status}`, checkedAt }
     }
+
+    if (endpoint.expectedModel) {
+      let modelAvailable = false
+      try {
+        const payload = await response.json() as { data?: Array<{ id?: unknown }> }
+        modelAvailable = Array.isArray(payload.data)
+          && payload.data.some((item) => item && item.id === endpoint.expectedModel)
+      } catch {
+        modelAvailable = false
+      }
+      if (!modelAvailable) {
+        return { provider, status: 'unhealthy', httpStatus: response.status, latencyMs, errorCode: 'model_not_available', checkedAt }
+      }
+    }
+
+    return { provider, status: 'healthy', httpStatus: response.status, latencyMs, checkedAt }
   } catch (error) {
     return {
       provider,
