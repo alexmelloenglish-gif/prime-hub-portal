@@ -20,8 +20,15 @@ const INGEST_URL = process.env.PRIME_PIPELINE_INGEST_URL?.trim() || 'https://www
 const PROJECT_NUMBER = '567332591101'
 const VERCEL_TEAM_SLUG = 'prime-digital-hun-dasboard'
 const VERCEL_PROJECT_SLUG = 'prime-hub-portal'
-const WIF_POOL_ID = 'vercel-prod'
-const WIF_PROVIDER_ID = 'vercel'
+// WIF pool/provider for the Drive service account. Defaults preserve the
+// production federation exactly; Preview overrides via DRIVE_WIF_* envs
+// (target preview only) to use the dedicated preview provider.
+function resolveWifIdentifier(value: string | undefined, fallback: string): string {
+  const normalized = value?.trim().toLowerCase() || ''
+  return /^[a-z][a-z0-9-]{2,62}$/.test(normalized) ? normalized : fallback
+}
+const WIF_POOL_ID = resolveWifIdentifier(process.env.DRIVE_WIF_POOL_ID, 'vercel-prod')
+const WIF_PROVIDER_ID = resolveWifIdentifier(process.env.DRIVE_WIF_PROVIDER_ID, 'vercel')
 const DRIVE_SERVICE_ACCOUNT = 'prime-drive-pipeline-worker@prime-hub-portal.iam.gserviceaccount.com'
 const GOOGLE_DOC_MIME = 'application/vnd.google-apps.document'
 const GOOGLE_FOLDER_MIME = 'application/vnd.google-apps.folder'
