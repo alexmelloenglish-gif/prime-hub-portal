@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { assertRuntimeWitnessEnvironment } from './runtime-witness-database-guard.mjs'
 // Read-only G6 consumer proof over synthetic rows in GitHub Actions disposable PostgreSQL.
 // Fixture writes are confined to the disposable CI database and are removed in finally.
 import assert from 'node:assert/strict'
@@ -25,6 +26,7 @@ function hashEnvelope(value) {
 }
 
 async function main() {
+  assertRuntimeWitnessEnvironment(process.env)
   const prisma = getPrismaClient()
   const nonce = randomUUID().replace(/-/g, '')
   const learnerId = 'stu_g6_consumer_' + nonce

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { assertRuntimeWitnessEnvironment } from './runtime-witness-database-guard.mjs'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { getPrismaClient } from '../lib/prisma.ts'
@@ -8,6 +9,7 @@ import {
 } from '../lib/learner-account-resolution.ts'
 
 async function main() {
+  assertRuntimeWitnessEnvironment(process.env)
   const prisma = getPrismaClient()
   const nonce = randomUUID()
   const account = await prisma.user.create({

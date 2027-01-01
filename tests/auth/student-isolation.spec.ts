@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs'
 import { after, before, test } from 'node:test'
 import { resolveAuthorizedLearnerRelation } from '../../lib/learner-account-resolution.ts'
 import { getPrismaClient } from '../../lib/prisma.ts'
+import { assertRuntimeWitnessEnvironment } from '../../scripts/runtime-witness-database-guard.mjs'
 
+assertRuntimeWitnessEnvironment(process.env)
 const prisma = getPrismaClient()
 const suffix = randomUUID().replace(/-/g, '')
 const learnerA = `synthetic-learner-a-${suffix}`

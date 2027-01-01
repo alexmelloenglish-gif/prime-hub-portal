@@ -1,4 +1,5 @@
 // Synthetic, disposable-Postgres witness for session-to-learner authorization.
+import { assertRuntimeWitnessEnvironment } from './runtime-witness-database-guard.mjs'
 // No OAuth calls, real learner identifiers, or Production databases are used.
 import assert from 'node:assert/strict'
 import { createHash, randomUUID } from 'node:crypto'
@@ -11,6 +12,7 @@ function ref(value: string) {
 }
 
 async function main() {
+  assertRuntimeWitnessEnvironment(process.env)
   const prisma = getPrismaClient()
   const nonce = randomUUID().replace(/-/g, '').slice(0, 16)
   const createdUserIds: string[] = []

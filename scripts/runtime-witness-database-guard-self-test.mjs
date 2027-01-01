@@ -67,3 +67,37 @@ assert.throws(
 )
 
 console.log('Runtime witness database guard self-test: PASS — only the exact disposable local PostgreSQL target is accepted.')
+
+// Every directly executable synthetic database witness must guard before Prisma access.
+const guardedWitnesses = [
+  'scripts/g6-account-learner-authorization-witness.ts',
+  'scripts/student-isolation-witness.ts',
+  'scripts/g6-dashboard-consumer-witness.ts',
+]
+for (const path of guardedWitnesses) {
+  const source = (await import('node:fs')).readFileSync(path, 'utf8')
+  const guard = source.indexOf('assertRuntimeWitnessEnvironment(process.env)')
+  const prisma = source.indexOf('getPrismaClient()')
+  assert.ok(guard >= 0 && prisma > guard, path + ' must guard before creating a Prisma client')
+  assert.ok(source.includes("from './runtime-witness-database-guard.mjs'"), path + ' must import the shared database guard')
+}
+
+const authIsolationSpec = (await import('node:fs')).readFileSync('tests/auth/student-isolation.spec.ts', 'utf8')
+const authGuard = authIsolationSpec.indexOf('assertRuntimeWitnessEnvironment(process.env)')
+const authPrisma = authIsolationSpec.indexOf('const prisma = getPrismaClient()')
+assert.ok(authGuard >= 0 && authPrisma > authGuard, 'Auth isolation DB fixture must guard before module-scoped Prisma access')
+assert.ok(authIsolationSpec.includes("from '../../scripts/runtime-witness-database-guard.mjs'"), 'Auth isolation DB fixture must import the shared guard')
+
+const packageJson = JSON.parse((await import('node:fs')).readFileSync('package.json', 'utf8'))
+for (const scriptName of [
+  'test:prime-engine',
+  'student-isolation:witness',
+  'g6:account-learner:witness',
+  'g6:dashboard-consumer:witness',
+]) {
+  assert.ok(
+    packageJson.scripts[scriptName]?.startsWith('node scripts/runtime-witness-database-guard.mjs && '),
+    scriptName + ' must preflight the exact disposable DATABASE_URL before launching',
+  )
+}
+
