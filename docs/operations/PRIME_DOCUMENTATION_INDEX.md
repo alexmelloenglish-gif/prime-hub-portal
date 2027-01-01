@@ -121,3 +121,54 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 - Ler depois do ponto único, Audit Register, índice e Closure Ledger; usar como checklist executável para a fila de PRs. Não substitui esses controles e não autoriza merge/deploy/Production/Neon writes, migrations, triggers, retries ou unfreeze.
 - `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` permanece como snapshot/predecessor histórico. O novo checklist é a fotografia viva e a fila de execução atual; não renomear nem apagar o documento histórico.
 - Cada PR/delta só pode avançar quando o destino do seu conteúdo estiver explicitado por PR/commit/path/blob/teste. CLOSED/UNMERGED nunca é motivo suficiente para descartar o patch.
+
+
+
+
+## 2027-01-01 — live PR recovery execution references
+- Current Return Point, Closure Ledger, Agent Handoff and Recovery Checklist contain the 2027-01-01 execution checkpoint.
+- Original 17-PR queue: 10 merged, 3 closed/unmerged with no-whole-PR integration dispositions, 4 open, based on individual live GitHub reads.
+- The checkpoint records #232 exact-blob absorption, #169 selective rebase and exact-head CI-in-progress state, plus the first batch of unreferenced branch dispositions.
+- This does not close documentation audit D1–D3 and does not replace the specialized PR42 matrix or Audit Register.
+
+
+
+
+## 2027-01-01 — Issue 58 branch synchronization
+- #108, #110 and #111 have been selectively rebased onto current main with original heads archived. Their exact new SHAs, changed-file counts and exact-head CI-in-progress state are recorded in the Return Point, Closure Ledger, Handoff and Recovery Checklist.
+- Rebase is not integration. All three PRs remain open/unmerged pending exact-head CI, artifact review and human approval.
+
+
+
+
+## 2027-01-01 — PR #170 delta map
+- See the 22-path itemized disposition appended to `PRIME_EXECUTION_CLOSURE_LEDGER.md` and mirrored in `PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+- Whole PR #170 remains DO NOT INTEGRATE. Dashboard runtime removal is already in #230; mixed availability semantics supersede its UI changes; its README/WIF scope clarifications are selectively recovered in #256; manual writers and current dependencies remain preserved.
+
+
+## 2027-01-01 — 10-open-PR recovery mission closure
+- The active Return Point, Closure Ledger, Agent Handoff and Recovery Checklist now hold the final ten-PR disposition, exact heads, CI evidence, review blockers and safety boundaries.
+- Mission-entry 10 open PRs: 5 closed/deferred without merge (#244, #246, #247, #250, #253); 5 remain open (#169, #108, #110, #111, #256).
+- #170's 22 changed paths have a complete per-file map in the Closure Ledger and active checklist.
+- #111's production-only audit recorded zero advisories on the tested code; the newest ledger-only head needs fresh checks.
+- The work does not grant merge/bypass authority, prove Vercel deployment/runtime, or close the broader D1–D3 documentation audit.
+
+
+
+## 2027-01-01 — POST-REVIEW FINAL DELTA UPDATE
+
+**Current main remains:** `0229da14dba9764a6bc1edd7224ef2e9b16157b6`.
+
+### Exact-head updates superseding earlier rows above
+- **#169:** latest head `2a3b688a4a1e50ef1b79ff863c0471fdd2050b6c`, 3 ahead / 0 behind, 2 files; exact-head Coordination Runtime Witness, Golden Runtime Witness, Student Dashboard Contract and Vercel Preview Comments **4/4 SUCCESS**. Latest Codex finding required an explicit `Attendance:` label; code and self-test fixed, review thread replied/resolved. No unresolved review threads. Human approval/merge pending.
+- **#108:** latest head `0340f5322aacdf7f4bdd9d0d03e7ce4c6c844644`, 5 ahead / 0 behind, 10 files; exact-head Read-only Production Dependency Audit, Coordination Runtime Witness, Agent Coordination Bus, Golden Runtime Witness, Student Dashboard Contract and Vercel Preview Comments **6/6 SUCCESS** (Upsert high/critical issue job skipped by condition). New Codex findings fixed: self-perception write now requires `relationType === 'LEARNER_SELF'`, and Perplexity/Meta health returns `not_configured` until required generation model is present. Both findings answered/resolved; no unresolved threads. PR remains DRAFT pending human/operational acceptance.
+- **#111:** latest head `4b3f2af5847da096e2a22ab18fce96076f354553`, 4 ahead / 0 behind, 8 files; exact-head Golden Runtime, Coordination Runtime, Student Dashboard Contract, Dependency Audit Report, PRIME Engine Dependency Audit and read-only audit **all SUCCESS**. Production-only `npm audit --omit=dev` exit code 0, zero advisories. Latest workflow run `53104606570`, artifact `18388055272`, digest `sha256:c495bdc1d959bde16abfdeebd9860345eeda8bca615f9948f0bb916e8cf355ef`. Full `npm ci` still reports 7 dev-inclusive advisories (6 moderate, 1 high); do not call the full install tree clean. Human review pending.
+- **#110:** latest head remains `d087879ccb39488dc5d7b91b42d329439ed5572d`, 3 ahead / 0 behind, 26 files; Golden Runtime, Coordination Runtime, Student Dashboard Contract and Dependency Audit Report **4/4 SUCCESS**. Eight review threads answered/resolved. No human approval; automated Codex review setup reported an infrastructure error on retry. No Vercel Preview deployment/served SHA.
+- **#256:** latest checked docs head `d382ba5a15963463f0530ab98476c9941384dca9`, 24 ahead / 0 behind, 10 docs files; Golden Runtime, Coordination Runtime, Student Dashboard Contract and Vercel Preview Comments **4/4 SUCCESS**. Six Codex documentation threads replied/resolved; Return Point, Handoff, Closure Ledger, Checklist, Index and Audit Register synchronized. This file is on the same live PR branch; this final delta itself will produce a new branch head and must be rechecked.
+- **#244/#246/#247/#250/#253:** remain CLOSED / DEFERRED without merge, original heads preserved, no updates on main.
+
+### Review boundary
+The automated review re-ran on #169/#108 after targeted corrections; the three newly surfaced findings were fixed and the threads resolved. #110's earlier eight findings are resolved; its Codex review setup failed on retry. No human submitted approval is recorded for any of the five open PRs. The Vercel connector reports no Vercel project linked to these repository commits; Vercel Preview Comments is not proof of a deployed Preview or served SHA.
+
+### Final mission count
+10 original open PRs reconciled: **5 CLOSED / DEFERRED / NO MERGE + 5 OPEN / RECOVERED ON CURRENT MAIN-BASED BRANCHES / REVIEW PENDING**. No PR merged; no bypass used. The owner must approve/review before merge; #108 additionally remains DRAFT and requires Preview/operational acceptance.

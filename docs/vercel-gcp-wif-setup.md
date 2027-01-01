@@ -1,4 +1,4 @@
-# Vercel OIDC → Google Workload Identity Federation → Firebase Admin
+# Vercel OIDC → Google Workload Identity Federation — historical Firebase Admin notes
 
 **Project:** `prime-hub-portal`  
 **Project number:** `567332591101`  
@@ -6,7 +6,7 @@
 **Vercel project:** `prime-hub-portal`  
 **Production domain:** `https://www.primedigitalhub.com.br`
 
-This is the production repair path for Firebase Admin. It removes the requirement for a persistent `FIREBASE_PRIVATE_KEY`. Do not create or paste a private key for this path.
+**Scope correction (2027-01-01):** this document preserves the former Firebase Admin dashboard setup for historical reference. The PRIME dashboard no longer imports Firebase Admin or reads Firestore at runtime; it uses authorized repository snapshots and Neon/PostgreSQL projections. The Vercel OIDC → Google Workload Identity Federation path remains relevant to the separate Google Drive/Docs pipeline. Do not apply the Firebase-specific Firestore grants or delete WIF resources used by Drive/Docs reconciliation. Never create or paste a Firebase private key.
 
 ## 1. Google Cloud prerequisites
 

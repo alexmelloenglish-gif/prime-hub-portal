@@ -49,9 +49,9 @@ Notes:
 
 - `DATABASE_URL` is the primary Prisma connection string.
 - `DATABASE_URL_UNPOOLED` is recommended for direct schema operations on hosted PostgreSQL providers.
-- `FIREBASE_*` variables are used by the server-side Firestore integration that unlocks personalized student dashboards by Google email.
-- If both database variables are blank, authentication still starts with Google and the dashboard falls back to mock data.
-- If Firebase is not configured yet, the main dashboard still renders in preview mode so the UI can be approved before the Firestore collection is populated.
+- `FIREBASE_*` variables are retained for historical/manual maintenance paths only. The student dashboard does not use Firebase Admin or query Firestore at runtime.
+- The dashboard uses authorized repository snapshots and published Neon/PostgreSQL projections. If Neon is unavailable, a preserved snapshot is labeled historical/unavailable; it is not presented as current data or mock success.
+- Firestore configuration is not required for dashboard access. Do not infer a current learner state from a historical repository snapshot.
 
 ## Local development
 
@@ -76,9 +76,9 @@ For production, add:
 - `https://primedigitalhub.com.br`
 - `https://primedigitalhub.com.br/api/auth/callback/google`
 
-## Firestore student collection
+## Historical Firestore student collection — not dashboard runtime
 
-The personalized dashboard reads from a Firestore collection named `students` by default.
+Historical reference only: the dashboard no longer reads the `students` Firestore collection. The following schema and seeding examples describe the former storage design and must not be used as current dashboard setup or as authorization to write/delete Firestore data.
 
 Recommended document strategy:
 
