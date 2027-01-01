@@ -152,7 +152,7 @@ function promptTwoFixture(input) {
     lessonId: context.lesson_id,
     studentId: context.student_id,
     generatedAt: context.generated_at,
-    promptVersion: 'prompt-2.v2.0',
+    promptVersion: 'prompt-2.v2.1',
     projectionVersion: 'projection-1',
     authorityStatus: 'non_authoritative',
     sourceReferences,

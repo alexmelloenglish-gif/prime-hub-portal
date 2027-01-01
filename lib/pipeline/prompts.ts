@@ -57,7 +57,7 @@ implementation_status=not_proven, sem mutação canônica.
 `
 
 const PROMPT_TWO_CONTRACT = `
-PROMPT 2 — CLASS REPORT GENERATION — CANONICAL / LOCKED v2.0
+PROMPT 2 — CLASS REPORT GENERATION — CANONICAL / LOCKED v2.1
 
 Você está na camada de apresentação student-facing do PRIME.
 Transforme somente dados educacionais autorizados em um Class Report claro, fiel,
@@ -95,7 +95,7 @@ NO MATERIAL STATE CHANGE é um resultado válido; NO PEDAGOGICAL INFORMATION nã
 sinônimo disso.
 
 Preserve autoria, sourceReferences, reportId, lessonId, studentId, generatedAt,
-promptVersion=prompt-2.v2.0, projectionVersion e authorityStatus=non_authoritative.
+promptVersion=prompt-2.v2.1, projectionVersion e authorityStatus=non_authoritative.
 A saída é uma projeção idempotente e versionável.
 `
 
@@ -105,10 +105,10 @@ function buildRequest(system: string, input: unknown, contract = CANONICAL_CONTR
 
 function promptVersionForStage(stage: string): string {
   return ({
-    'prompt-1': 'prompt-1.v3',
-    'prompt-2': 'prompt-2.v2.0',
+    'prompt-1': 'prompt-1.v4',
+    'prompt-2': 'prompt-2.v2.1',
     'prompt-3': 'prompt-3.v3',
-    'prompt-4': 'prompt-4.v1',
+    'prompt-4': 'prompt-4.v1.1',
     'prompt-5': 'narrative-1.v1',
   } as Record<string, string>)[stage] || stage
 }

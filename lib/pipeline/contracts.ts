@@ -241,7 +241,7 @@ export type ClassReportOutput = {
   lessonId: string
   studentId: string
   generatedAt: string
-  promptVersion: 'prompt-2.v2.0'
+  promptVersion: 'prompt-2.v2.1'
   projectionVersion: string
   authorityStatus: 'non_authoritative'
   sourceReferences: string[]
