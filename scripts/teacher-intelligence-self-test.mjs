@@ -125,7 +125,7 @@ assert.match(source.pipelinePrompts, /PEDAGOGICAL COMPLETENESS — NON-LOSSY EXT
 assert.match(source.pipelinePrompts, /NO SILENT EMPTY PEDAGOGICAL OUTPUT/, 'Prompt 1 must justify empty output when usable source material exists')
 assert.match(source.pipelinePrompts, /Speaker attribution não confiável permanece não atribuída/, 'Prompt 1 must not attribute uncertain teacher/speaker content to the learner')
 assert.match(source.pipelinePrompts, /NO MATERIAL STATE CHANGE é um resultado válido/, 'Prompt 2 must preserve rich evidence without inventing state changes')
-assert.match(source.pipelinePrompts, /proposal_only\\/non_authoritative/, 'Coaching may use proposals only as non-authoritative internal context')
+assert.ok(source.pipelinePrompts.includes('proposal_only/non_authoritative'), 'Coaching may use proposals only as non-authoritative internal context')
 assert.match(source.pipelinePrompts, /implementation_status=not_proven/, 'Extraction must remain explicitly non-authoritative and unproven')
 
 console.log('Teacher Intelligence static regression self-test: PASS')
