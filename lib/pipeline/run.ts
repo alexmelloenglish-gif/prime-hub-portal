@@ -236,6 +236,7 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
       const candidateKey =
         asOptionalString(raw.evidence_candidate_id) ||
         asOptionalString(raw.candidate_id) ||
+        asOptionalString((raw as { evidence_id?: unknown }).evidence_id) ||
         `evidence-candidate-${index + 1}`
       const category =
         asOptionalString(raw.evidence_type) ||
@@ -248,8 +249,12 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
         const value: unknown = raw.source_span
         if (typeof value === 'string') return value
         if (value && typeof value === 'object') {
-          const span = value as { speaker?: unknown; excerpt?: unknown; text?: unknown }
-          const parts = [asOptionalString(span.speaker), asOptionalString(span.excerpt) || asOptionalString(span.text)].filter(Boolean)
+          const span = value as { speaker?: unknown; excerpt?: unknown; text?: unknown; start_text?: unknown; end_text?: unknown }
+          const spanText =
+            asOptionalString(span.excerpt) ||
+            asOptionalString(span.text) ||
+            [asOptionalString(span.start_text), asOptionalString(span.end_text)].filter(Boolean).join(' ')
+          const parts = [asOptionalString(span.speaker), spanText].filter(Boolean)
           return parts.length ? parts.join(': ') : JSON.stringify(value)
         }
         return undefined
@@ -1275,6 +1280,49 @@ export async function processLessonTranscript(
         })
       }
       promptOne = await runPromptOne(normalizedInput, transcript.id)
+      // Normalize model alias drift in the saved artifact itself so the
+      // quality gate (which intentionally stays strict) can trace candidates:
+      // source_span object -> string, provenance {source_type, extraction_method}
+      // -> {origin, source_reference}, and evidence_id -> evidence_candidate_id.
+      promptOne = {
+        ...promptOne,
+        evidence_candidates: (promptOne.evidence_candidates || []).map((candidate, index) => {
+          const raw = candidate as EvidenceCandidateOutput & { evidence_id?: unknown; candidate_id?: unknown }
+          const spanValue: unknown = raw.source_span
+          const sourceSpanText = (() => {
+            if (typeof spanValue === 'string') return spanValue
+            if (spanValue && typeof spanValue === 'object') {
+              const span = spanValue as { speaker?: unknown; excerpt?: unknown; text?: unknown; start_text?: unknown; end_text?: unknown }
+              const text =
+                asOptionalString(span.excerpt) ||
+                asOptionalString(span.text) ||
+                [asOptionalString(span.start_text), asOptionalString(span.end_text)].filter(Boolean).join(' ')
+              const parts = [asOptionalString(span.speaker), text].filter(Boolean)
+              return parts.length ? parts.join(': ') : JSON.stringify(spanValue)
+            }
+            return spanValue
+          })()
+          const prov = (raw.provenance || {}) as { origin?: unknown; source_reference?: unknown; source_type?: unknown; extraction_method?: unknown }
+          return {
+            ...raw,
+            evidence_candidate_id:
+              asOptionalString(raw.evidence_candidate_id) ||
+              asOptionalString(raw.candidate_id) ||
+              asOptionalString(raw.evidence_id) ||
+              `evidence-candidate-${index + 1}`,
+            source_span: sourceSpanText as EvidenceCandidateOutput['source_span'],
+            provenance: {
+              ...raw.provenance,
+              origin: asOptionalString(prov.origin) || asOptionalString(prov.source_type) || 'transcript',
+              source_reference:
+                asOptionalString(prov.source_reference) ||
+                asOptionalString(raw.source_transcript_id) ||
+                asOptionalString(prov.extraction_method) ||
+                'prompt_1',
+            },
+          }
+        }),
+      }
       await prisma.pipelineRun.update({
         where: { id: run.id },
         data: {
