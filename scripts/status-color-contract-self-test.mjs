@@ -54,7 +54,11 @@ assert.match(studentPrimitives, /Not available/)
 assert.match(intelligenceBadge, /PedagogicalAuthorityStatus/)
 assert.match(insights, /Teacher confirmed/)
 assert.match(insights, /TEACHER_CONFIRMED/)
-assert.match(students, /Teacher confirmed/)
+// The admin Students page deliberately uses provenance-safe wording; it must not
+// imply that a stored package is a fresh confirmation of the learner's current state.
+assert.match(students, /Teacher-authorized package on file/)
+assert.doesNotMatch(students, /Teacher confirmed/)
+assert.match(students, /Attendance:/, 'The admin learner directory must label the attendance value explicitly')
 assert.match(validation, /Teacher-confirmed learners/)
 assert.match(validation, /text-blue-700/)
 
