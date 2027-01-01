@@ -25,6 +25,7 @@ import {
 import type {
   CoachingGuidanceOutput,
   ClassReportOutput,
+  EvidenceCandidateOutput,
   LessonTranscriptInput,
   PipelineResult,
   PortfolioPatchOutput,
@@ -217,9 +218,22 @@ async function persistQualityGateRejection(runId: string, stage: string, assessm
 async function persistPromptOne(runId: string, transcriptId: string, promptOne: PromptOneOutput): Promise<number> {
   const prisma = getPrismaClient()
   return prisma.$transaction(async (tx) => {
-    for (const candidate of promptOne.evidence_candidates) {
+    // The model may emit `candidate_id` instead of the canonical
+    // `evidence_candidate_id` (observed in the EM-01 synthetic run, where all
+    // four candidates carried only `candidate_id`). Derive the key defensively
+    // so the upsert never receives `candidateKey: undefined`; fall back to a
+    // stable index-based key when the model provides neither field.
+    const normalizedCandidates = promptOne.evidence_candidates.map((candidate, index) => {
+      const raw = candidate as EvidenceCandidateOutput & { candidate_id?: unknown }
+      const candidateKey =
+        asOptionalString(raw.evidence_candidate_id) ||
+        asOptionalString(raw.candidate_id) ||
+        `evidence-candidate-${index + 1}`
+      return { candidate, candidateKey }
+    })
+    for (const { candidate, candidateKey } of normalizedCandidates) {
       await tx.evidenceCandidate.upsert({
-        where: { pipelineRunId_candidateKey: { pipelineRunId: runId, candidateKey: candidate.evidence_candidate_id } },
+        where: { pipelineRunId_candidateKey: { pipelineRunId: runId, candidateKey } },
         update: {
           sourceSpan: candidate.source_span,
           observation: candidate.content,
@@ -230,7 +244,7 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
         create: {
           pipelineRunId: runId,
           transcriptId,
-          candidateKey: candidate.evidence_candidate_id,
+          candidateKey,
           sourceSpan: candidate.source_span,
           observation: candidate.content,
           category: candidate.evidence_type,
