@@ -1086,3 +1086,17 @@ This handoff is subordinate to the single current return point. It records the l
 - No exact-head test evidence for the current candidate; historical bbf44a6 had no workflow runs. No Production deployment, live Drive read, migration, secret provisioning, learner write or Machine trigger occurred.
 - PR incorporation: named 10-PR mission = 5 merged (#169/#111/#256/#110/#108), 5 deferred unmerged (#244/#246/#247/#250/#253). Do not generalize this to repository-wide queue closure. Preserve closed PR deltas and assign ABSORBED / RECOVERED / DO NOT INTEGRATE / DUPLICATE-SUPERSEDED / PENDING with path/commit/test evidence.
 - Next action: reconcile all 20 changed paths against current main file-by-file, preserve provenance and isolate the manual dashboard contract; then establish exact branch HEAD and run focused self-test, TypeScript and build. No new PR while the no-new-PR rule remains. Issue #112 still governs operational release; no Production action is authorized by this handoff.
+
+
+## 2027-01-01 — Deferred dependency PR implementation handoff
+
+The five closed-unmerged PRs #244/#246/#247/#250/#253 were individually inspected. No dependency update was applied: connector-only GitHub editing cannot safely regenerate the npm lockfile or execute the required compatibility suite, and the historical Dependabot lockfiles are based on stale main commits.
+
+Disposition:
+- #244 sharp 0.35.5→0.35.6 and autoprefixer ^10.4.16→^10.7.1: lowest-risk patch/minor; fresh lockfile + Golden DB guard required.
+- #246 google-auth-library 10.6.2→11.4.1: major; auth/Drive/Firestore consumer audit and integration tests required.
+- #247 recharts ^2.10.3→^3.11.3: major; chart API/render migration and visual regression required.
+- #250 lucide-react ^0.344.0→^1.96.0: major; icon API/import audit and UI regression required.
+- #253 @vercel/oidc 4.0.8→6.0.8: major; migrate verifyVercelOidcToken import to @vercel/oidc-verify if used, audit all OIDC consumers, test under Node 22.
+
+No PR, package/lockfile mutation, merge or deployment. Do not copy old lockfiles wholesale. Execute each dependency family independently, beginning with #244 once a real npm install/lock regeneration and tests can run.
