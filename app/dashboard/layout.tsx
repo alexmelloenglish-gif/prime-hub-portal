@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { Sidebar } from '@/components/layout/sidebar'
 import { Topbar } from '@/components/layout/topbar'
 import { authOptions } from '@/lib/auth'
+import { resolveG6DashboardConsumer } from '@/lib/g6-dashboard-consumer'
 import { getStudentDashboardState, isAdminUser } from '@/lib/student-data'
 import { isAuthorizedLearner } from '@/lib/learner-eligibility'
 import { resolveStudentProfileAsset } from '@/lib/canonical-dashboard'
@@ -35,26 +36,28 @@ export default async function DashboardLayout({
   }
 
   const adminUser = isAdminUser(activeUser)
-  const studentState = await getStudentDashboardState(activeUser)
-  const activeStudentEmail = studentState.student?.studentEmail ?? activeUser.email
-  const eligibleLearner = isAuthorizedLearner(activeStudentEmail)
+  const g6 = adminUser ? null : await resolveG6DashboardConsumer(activeUser)
+  const g6OwnsDashboard = Boolean(g6 && g6.accountLearnerResolution.status !== 'ABSENT')
+  const studentState = g6OwnsDashboard ? null : await getStudentDashboardState(activeUser)
+  const activeStudentEmail = studentState?.student?.studentEmail ?? activeUser.email
+  const eligibleLearner = g6OwnsDashboard || isAuthorizedLearner(activeStudentEmail)
 
   if (!adminUser && !eligibleLearner && process.env.NODE_ENV !== 'development') {
     redirect('/pending-access')
   }
 
-  if (!studentState.hasAccess && !adminUser && process.env.NODE_ENV !== 'development') {
+  if (!studentState?.hasAccess && !adminUser && !g6OwnsDashboard && process.env.NODE_ENV !== 'development') {
     redirect('/pending-access')
   }
 
   const topbarUser = {
-    name: studentState.student?.studentName ?? activeUser.name,
+    name: studentState?.student?.studentName ?? activeUser.name,
     // Learner/responsible-account sessions display the authenticated account identity.
     // Admin preview may continue to display the target learner's legacy/profile email.
     email: adminUser
-      ? (studentState.student?.studentEmail ?? activeUser.email)
+      ? (studentState?.student?.studentEmail ?? activeUser.email)
       : activeUser.email,
-    image: resolveStudentProfileAsset(studentState.student?.studentId, activeUser.image),
+    image: resolveStudentProfileAsset(studentState?.student?.studentId, activeUser.image),
   }
 
   return (
@@ -62,7 +65,7 @@ export default async function DashboardLayout({
       <Sidebar isAdmin={adminUser} />
       <div className="min-h-dvh md:ml-64">
         <Topbar user={topbarUser} />
-        <main className="min-w-0 p-4 pb-24 md:p-5 md:pb-8">{studentState.student ? <DataAvailabilityNotice status={studentState.dataStatus} /> : null}{children}</main>
+        <main className="min-w-0 p-4 pb-24 md:p-5 md:pb-8">{studentState?.student ? <DataAvailabilityNotice status={studentState.dataStatus} /> : null}{children}</main>
       </div>
     </div>
   )

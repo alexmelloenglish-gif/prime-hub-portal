@@ -83,6 +83,9 @@ jobs:
       - name: Generate Prisma client
         run: npx prisma generate
 
+      - name: Execute PRIME Engine regression suite (disposable PostgreSQL schema is ready)
+        run: npm run test:prime-engine
+
       - name: Execute Golden runtime witness
         run: npx --yes tsx@4.20.6 ./scripts/golden-runtime-witness.ts
 
@@ -91,6 +94,18 @@ jobs:
 
       - name: Execute pipeline retry-state witness
         run: npx --yes tsx@4.20.6 ./scripts/pipeline-retry-state-witness.ts
+
+      - name: Execute provider fallback witness (synthetic fetch only)
+        run: npm run providers-health:witness
+
+      - name: Execute student isolation witness (disposable PostgreSQL only)
+        run: npm run student-isolation:witness
+
+      - name: Execute G6 account-to-learner authorization witness (disposable PostgreSQL only)
+        run: npm run g6:account-learner:witness
+
+      - name: Execute G6 dashboard consumer projection witness (disposable PostgreSQL only)
+        run: npm run g6:dashboard-consumer:witness
 
       - name: Upload persisted witness evidence
         if: always()
