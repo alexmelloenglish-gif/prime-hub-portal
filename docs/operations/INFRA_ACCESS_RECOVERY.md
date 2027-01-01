@@ -1,5 +1,7 @@
 # PRIME infrastructure access recovery
 
+> **HISTORICAL / SUPERSEDED FOR FIREBASE (2027-01-01).** This note contains former Firebase environment bindings and recovery assumptions. The current dashboard runtime no longer uses Firebase Admin/Firestore. Do not treat the `FIREBASE_*` keys below as current required Vercel configuration, and do not execute Firestore read/write or credential procedures based on this document. The separate Google Drive/Docs WIF path remains; do not delete shared WIF resources. Use the latest PRIME_CURRENT_RETURN_POINT and Issue #112 for current operational state and authorization.
+
 Status: canonical operational recovery note  
 Date: 2026-10-10  
 Latest Neon checkpoint: [NEON_ACCESS_RECOVERY_2026-12-21.md](./NEON_ACCESS_RECOVERY_2026-12-21.md) — OPEN; Console UI visibility was reported by the owner, but automated Neon management access is not yet restored.

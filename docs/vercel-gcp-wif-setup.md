@@ -6,7 +6,9 @@
 **Vercel project:** `prime-hub-portal`  
 **Production domain:** `https://www.primedigitalhub.com.br`
 
-**Scope correction (2027-01-01):** this document preserves the former Firebase Admin dashboard setup for historical reference. The PRIME dashboard no longer imports Firebase Admin or reads Firestore at runtime; it uses authorized repository snapshots and Neon/PostgreSQL projections. The Vercel OIDC → Google Workload Identity Federation path remains relevant to the separate Google Drive/Docs pipeline. Do not apply the Firebase-specific Firestore grants or delete WIF resources used by Drive/Docs reconciliation. Never create or paste a Firebase private key.
+**Scope correction (2027-01-01):** this document preserves the former Firebase Admin dashboard setup for historical reference only. The PRIME dashboard no longer imports Firebase Admin or reads Firestore at runtime; it uses authorized repository snapshots and Neon/PostgreSQL projections. The Vercel OIDC → Google Workload Identity Federation path remains relevant to the separate Google Drive/Docs pipeline.
+
+> **HISTORICAL — DO NOT EXECUTE THE FIREBASE-SPECIFIC PROCEDURES BELOW.** Sections 1–10 describe the retired Firebase/Firestore dashboard integration, including the old `prime-dashboard-reader` identity, `roles/datastore.viewer`, `FIREBASE_*` variables, Firestore diagnostic URLs, and old deployment/validation steps. They are retained solely for provenance and are not current setup instructions or authorization to change Google Cloud, Vercel, Firebase, Firestore, credentials, or Production. Do not create Firebase credentials, grant Firestore roles, run the old deployment commands, or delete shared WIF resources. For the still-active Drive/Docs WIF contract, use the current PRIME return point and its explicitly authorized Google Workspace instructions.
 
 ## 1. Google Cloud prerequisites
 

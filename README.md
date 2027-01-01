@@ -34,11 +34,6 @@ Copy `.env.example` to `.env.local` and fill in:
 ```env
 DATABASE_URL=
 DATABASE_URL_UNPOOLED=
-FIREBASE_PROJECT_ID=
-FIREBASE_CLIENT_EMAIL=
-FIREBASE_PRIVATE_KEY=
-FIREBASE_STORAGE_BUCKET=
-FIREBASE_STUDENT_COLLECTION=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 NEXTAUTH_SECRET=
@@ -49,9 +44,8 @@ Notes:
 
 - `DATABASE_URL` is the primary Prisma connection string.
 - `DATABASE_URL_UNPOOLED` is recommended for direct schema operations on hosted PostgreSQL providers.
-- `FIREBASE_*` variables are retained for historical/manual maintenance paths only. The student dashboard does not use Firebase Admin or query Firestore at runtime.
 - The dashboard uses authorized repository snapshots and published Neon/PostgreSQL projections. If Neon is unavailable, a preserved snapshot is labeled historical/unavailable; it is not presented as current data or mock success.
-- Firestore configuration is not required for dashboard access. Do not infer a current learner state from a historical repository snapshot.
+- Firestore is retired from the application runtime. Do not infer a current learner state from a historical repository snapshot.
 
 ## Local development
 
@@ -76,50 +70,9 @@ For production, add:
 - `https://primedigitalhub.com.br`
 - `https://primedigitalhub.com.br/api/auth/callback/google`
 
-## Historical Firestore student collection — not dashboard runtime
+## Historical Firestore data
 
-Historical reference only: the dashboard no longer reads the `students` Firestore collection. The following schema and seeding examples describe the former storage design and must not be used as current dashboard setup or as authorization to write/delete Firestore data.
-
-Recommended document strategy:
-
-- collection: `students`
-- document id: normalized email such as `rafael-copolino-gmail-com`
-- required top-level fields:
-  - `studentEmail`
-  - `studentName`
-  - `currentLevel`
-  - `targetLevel`
-  - `focus`
-  - `attendanceRate`
-  - `attendanceLabel`
-- structured arrays:
-  - `manageSpace`
-  - `progressTracker`
-  - `attendanceOverview`
-  - `goals`
-  - `vocabularyBank`
-  - `teacherFeedback`
-- object:
-  - `grammarOverview`
-
-You can also place the same shape inside a `dashboard` field; the server accepts either format.
-
-### Firebase setup checklist
-
-1. Create a new Firebase project in the shared Prime account.
-2. Enable Firestore in production mode.
-3. Create a service account in `Project settings` -> `Service accounts`.
-4. Copy the following values into `.env.local` and Vercel:
-   - `FIREBASE_PROJECT_ID`
-   - `FIREBASE_CLIENT_EMAIL`
-   - `FIREBASE_PRIVATE_KEY`
-   - `FIREBASE_STORAGE_BUCKET`
-   - `FIREBASE_STUDENT_COLLECTION`
-5. Seed Rafael's record with:
-
-```bash
-npm run firestore:seed:rafael
-```
+Historical `data/students/*.firestore.json` files are retained as repository snapshots and fixtures only. The application does not read or write Firestore, and Firebase Admin setup or seeding instructions are intentionally retired.
 
 ## Vercel deployment
 

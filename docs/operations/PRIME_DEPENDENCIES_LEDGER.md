@@ -12,7 +12,6 @@
 | react, react-dom | Rendering/runtime | Keep versions aligned; production audit + build |
 | @prisma/client | Database access for pipeline, Teacher Authority and account relations | Prisma generate + disposable-Postgres migrations/witness |
 | next-auth, @next-auth/prisma-adapter | Google sign-in/session and persisted role resolution | Auth contract tests; never treat a redirect as authenticated acceptance |
-| firebase-admin | Firebase/Firestore server access | No credentials in tests; staging credential health only |
 | google-auth-library | Google OAuth/API client used by Meet/Drive integrations | OAuth scope/token checks in controlled staging |
 | @vercel/oidc | Vercel workload identity token integration | Verify Preview/Production trust boundaries |
 | sharp | Server image processing | Production audit + deployment build |
@@ -142,3 +141,12 @@ The audit utility now also embeds the workflow's exact \`GITHUB_SHA\` in each ge
 - No migration, Production/Neon write, deployment, learner-data write or pipeline unfreeze occurred.
 
 **Status boundary:** PR #111's exact head at the time of this entry is CI_VERIFIED for its defined GitHub Actions and production-only dependency gate. This appended ledger entry itself creates a newer commit and therefore invalidates this SHA's checks for the new head; re-run all required exact-head workflows before final CI closure. Human review and merge remain pending.
+
+
+## 2027-01-01 — REC-02 Firebase Admin retirement (PR #257)
+
+- `firebase-admin` is removed from the current application dependency manifest and lockfile on the REC-02 candidate branch.
+- The legacy writer `scripts/upsert-student-firestore.mjs` is retired; historical `data/students/*.firestore.json` snapshots remain repository fixtures only.
+- `@vercel/oidc` and `google-auth-library` remain because the separate Google Drive/Docs Workload Identity Federation flow still uses them.
+- The historical November audit table above is immutable historical evidence and must not be interpreted as the current dependency tree. REC-02 exact-head CI and deployment evidence are recorded in the PR and Issue #58; no Production deployment or data mutation is implied.
+- PR #257 remains Draft pending independent review and human merge approval. Its six GitHub Actions checks passed on head `832b102c87f79b89625ecee18dd91974fbbb21e7`; Vercel deployment was rate-limited by `api-deployments-free-per-day` and is not verified.

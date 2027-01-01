@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { access, readFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 
 const root = new URL('../', import.meta.url)
 const italo = JSON.parse(await readFile(new URL('data/students/italo-pires-gmail-com.firestore.json', root), 'utf8'))
@@ -189,8 +189,6 @@ assert.ok(!studentDataSource.includes('firebase-admin/firestore'))
 assert.ok(!studentDataSource.includes('@/lib/firebase-admin'))
 assert.ok(!studentDataSource.includes('getFirebaseFirestore'))
 assert.ok(!studentDataSource.includes('isFirebaseConfigured'))
-const firebaseAdapterExists = await access(new URL('lib/firebase-admin.ts', root)).then(() => true, () => false)
-assert.equal(firebaseAdapterExists, false, 'Disabled Firebase Admin adapter must be removed')
 const firestoreDiagnosticRoute = await readFile(new URL('app/api/admin/firestore-auth-check/route.ts', root), 'utf8')
 assert.ok(firestoreDiagnosticRoute.includes('FIRESTORE_RUNTIME_FROZEN'))
 assert.ok(firestoreDiagnosticRoute.includes('status: 410'))

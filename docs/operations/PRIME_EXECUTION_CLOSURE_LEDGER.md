@@ -2251,3 +2251,14 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - The three canonical documents (this Return Point, Agent Handoff, and Execution Closure Ledger) are synchronized with this read-back. The subsequent documentation-only commits created by this synchronization require their own fresh CI read-back; results from the parent SHA are not transferable.
 - Still not complete: full historical recovery/reconciliation of the 58 closed-without-merge PRs; complete named 77-PR checklist and evidence-backed per-PR INTEGRATE / DO NOT INTEGRATE decisions; PR #42 provenance/content recovery and disposition; verification of orphan branches and lost work; PR #108 operational acceptance evidence; successful Vercel deployment validation. No broad historical closure is claimed.
 - Safety boundary unchanged: `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data changes, deployment promotion, retries, triggers, or unfreeze authorized/performed by this read-back.
+
+## 2027-01-01 — REC-02 executada: Firebase Admin aposentado em nova lane
+
+- **Base:** nova branch `recovery/rec-02-remove-firebase-admin-2027-01-01` criada diretamente de `main` em `dc456cea4406748bc894d91d251b727fc76f2e00`.
+- **Commit de implementação:** `2bbda408c7f7038b9d6a9ac7d33a1c25c999b03f`.
+- **PR:** #257, Draft, `https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/257`.
+- **Alterações:** removidos `firebase-admin`, sua árvore exclusiva do lockfile e `scripts/upsert-student-firestore.mjs`; removidas variáveis Firebase da configuração/documentação corrente; testes ajustados para o runtime sem SDK.
+- **Preservação:** snapshots históricos `.firestore.json` e rota diagnóstica estática `410`; `@vercel/oidc` continua ativo para o fluxo Drive/Docs/WIF.
+- **Evidência local:** instalação limpa, Prisma generate, TypeScript, self-tests e build passaram; auditoria de produção ficou em zero findings (`0 info / 0 low / 0 moderate / 0 high / 0 critical`); árvore `firebase-admin` vazia.
+- **Estado:** implementação concluída localmente e publicada; CI remoto da PR #257 ainda precisa ser lido no SHA final após este registro documental. Não declarar merged nem REC-02 global fechada antes dos checks e revisão humana.
+- **Segurança:** `PIPELINE_AUTOMATION_FROZEN=true`; nenhum write em Production, Neon, Firebase ou dados de aluno; `npm audit fix --force` não utilizado.
