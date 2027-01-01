@@ -271,3 +271,11 @@ Próximo passo delimitado: manter a evidência sintética já adicionada em #110
 5. Preserve the two current learner JSONs and their teacher-approved authority boundaries.
 
 No new PR is created by this appendix. The historical PR #42 remains a source of requirements and provenance; remaining implementation must be recovered selectively from current main after the current four-PR queue is stabilized.
+
+
+
+
+## 2027-01-01 — live recovery crosswalk addendum
+- PR #232's `lib/drive-reconciliation.ts` preservation delta is already present byte-for-byte in current main (blob `528e169a22f5720ba2f833a9009476a706982d0e`); classify the corresponding recovery branch ABSORBED, not pending.
+- PR #169 was selectively rebased on current main; exact head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, one commit ahead / zero behind, two files. Its exact-head checks were three IN_PROGRESS and one Vercel Preview Comments SUCCESS at checkpoint; no human review or merge.
+- Preserve learner-specific candidate artifacts. The 2026-12-23 PR42 status branch is historical and requires semantic comparison before adoption.
