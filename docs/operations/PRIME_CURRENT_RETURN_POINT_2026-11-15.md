@@ -2086,3 +2086,14 @@ Registro formal da entrega executada por esta sessão de agente, conforme a regr
 - **Triagem:** Node do build `22.24.0` versus `@firebase/util@1.15.4` exigindo `>=24.12.0`; `npm audit` com 8 vulnerabilidades, incluindo 1 alta.
 - **Limites:** nenhuma execução de Process/Retry/ingestão/cron/webhook, nenhuma escrita no Neon, nenhuma alteração em Production ou no cliente OAuth existente. A aula real do Gustavo não foi usada.
 - **Próxima ação da lane:** comprovar o destino do `DATABASE_URL` do Preview e a role admin no banco do Preview sem expor valores; somente então autorizar a primeira execução com a fonte sintética do Drive e verificar a persistência. Detalhe completo no Closure Ledger, entrada EM-01 de 2027-01-01.
+
+
+## 2027-01-01 — EM-01 / CONFINAMENTO DO PREVIEW PROVADO (NEON ISOLADO + ROLE ADMIN)
+
+**Atualização da lane EM-01; a prioridade global dos 17 PRs permanece para os demais agentes.**
+
+- **Destino efetivo do Preview PROVADO:** o store Vercel `prime-hub-preview-isolated` (`store_7m4PNdeLQ7iRKJAN`) está conectado ao projeto apenas em `preview`, com `externalResourceId = proud-butterfly-58812359`, e sincroniza `DATABASE_URL`/`NEON_PROJECT_ID` desse recurso. Production resolve para o projeto distinto `holy-block-04720208`. Nenhum dado de Production foi lido.
+- **Conteúdo do banco isolado:** branch única `main` (`br-soft-violet-bl2nozxp`), `init_source: parent-data`; ~33,8 MB são estrutura. Todas as 27 tabelas têm 0 linhas, exceto `users` com 1 linha. Não há transcript, run, validation task ou sessão de aluno. O banco está apropriado para o primeiro teste.
+- **Role admin PROVADA:** `alexandre@primedigitalhub.com.br` é a única linha de `users` no banco isolado, com `role='admin'`. O Preview não depende de `ADMIN_PREVIEW_EMAILS` para essa conta.
+- **Ressalva:** `GOOGLE_AI_STUDIO_API_KEY` é compartilhada entre Preview e Production (cota/provedor externo comuns); o isolamento provado é de banco e escrita.
+- **Gates:** isolamento do Neon PASS; banco de teste PASS; role admin PASS. Execução observada do Process e persistência seguem pendentes — nenhum Process foi executado. Próxima ação: primeiro Process somente com fonte sintética do Drive, com leitura de retorno no banco isolado. Freeze intacto.

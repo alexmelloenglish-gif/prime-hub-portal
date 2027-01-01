@@ -59,3 +59,11 @@ Não usar categorias vagas como “parcialmente analisada”. Uma PR só sai da 
 - **Inspeção estática do Process concluída sem escritas:** botão → server action/API manual → Drive readonly + triagem → runner compartilhado → `processLessonTranscript` → Prompts 1–4 → `awaiting_teacher_authority` + `ValidationTask`. Guard Preview-only e freeze global comprovados em código; publicação automática legada inalcançável pelo botão.
 - **Pendentes da lane:** comprovar destino efetivo do Neon do Preview, role `admin` efetiva no banco do Preview, execução observada com fonte sintética do Drive e persistência no Preview. Não usar a aula real do Gustavo. Triagem pendente: Node 22.24.0 vs `@firebase/util` 24.12+ e `npm audit` (8 vulnerabilidades, 1 alta).
 - **Guardrails:** `PIPELINE_AUTOMATION_FROZEN=true`; sem Process/Retry/ingestão/cron/webhook executados, sem escrita no Neon, sem alteração em Production. Registro completo no Closure Ledger (EM-01, 2027-01-01) e no ponto único de retomada.
+
+## 2027-01-01 — EM-01 / PROVA DE CONFINAMENTO DO PREVIEW (NEON + ADMIN)
+
+- **Destino provado:** store Vercel `prime-hub-preview-isolated` conectado só em preview, `externalResourceId=proud-butterfly-58812359`, sincronizando `DATABASE_URL`/`NEON_PROJECT_ID`. Production usa `holy-block-04720208`. Nenhum dado de Production foi lido.
+- **Banco isolado apropriado:** branch `main` única, origem `parent-data`; 27 tabelas, todas com 0 linhas exceto `users=1`. Sem transcripts, runs ou validation tasks de aluno.
+- **Admin provado:** `alexandre@primedigitalhub.com.br` com `role='admin'` no banco isolado.
+- **Ressalva:** chave do provedor de modelo compartilhada entre Preview e Production.
+- **Próxima ação da lane:** primeiro Process apenas com fonte sintética do Drive + read-back no banco isolado. Freeze intacto; nenhum Process executado até aqui.
