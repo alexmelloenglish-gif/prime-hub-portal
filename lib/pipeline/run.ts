@@ -1,3 +1,4 @@
+import { createHash, randomUUID } from 'node:crypto'
 import { Prisma } from '@prisma/client'
 import { getPrismaClient } from '@/lib/prisma'
 import { ModelGenerationError, runPromptFour, runPromptOne, runPromptThree, runPromptTwo } from './prompts'
@@ -11,6 +12,8 @@ import {
 } from '@/lib/learning-machine/shared-run-contract'
 import {
   checkpointLearningMachine,
+  listLearningMachineTriggerOrigins,
+  persistLearningMachineManifest,
   recordLearningMachineTrigger,
 } from '@/lib/learning-machine/run-history'
 import {
@@ -62,6 +65,31 @@ function safeArray(value: unknown): string[] {
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
+}
+
+const TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND = 'prime_teacher_authority_finalization_lease_v1'
+// Vercel's longest supported Node function window is 30 minutes; wait 35
+// minutes before reclaim so a slow but live invocation cannot overlap a retry.
+const TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS = 35 * 60 * 1000
+
+function createTeacherAuthorityFinalizationLease() {
+  const acquiredAt = new Date()
+  return {
+    kind: TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND,
+    token: randomUUID(),
+    acquiredAt: acquiredAt.toISOString(),
+    expiresAt: new Date(acquiredAt.getTime() + TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS).toISOString(),
+  }
+}
+
+function readTeacherAuthorityFinalizationLease(value: unknown) {
+  const record = asRecord(value)
+  if (record.kind !== TEACHER_AUTHORITY_FINALIZATION_LEASE_KIND) return null
+  const token = asOptionalString(record.token)
+  const expiresAt = asOptionalString(record.expiresAt)
+  const expiresAtMs = expiresAt ? Date.parse(expiresAt) : Number.NaN
+  if (!token || !Number.isFinite(expiresAtMs)) return null
+  return { token, expiresAtMs }
 }
 
 function asOptionalString(value: unknown): string | undefined {
@@ -582,6 +610,7 @@ async function publishAfterReview(
     finalizeRun?: boolean
     finalizeReviewTask?: boolean
     authorityStatus?: string
+    authorityTaskType?: 'review_task' | 'validation_task'
   },
 ): Promise<{
   report: ClassReportOutput
@@ -717,7 +746,9 @@ async function publishAfterReview(
         aggregateId: projection.reportId,
         payload: {
           reviewerId,
-          reviewTaskId,
+          ...(options?.authorityTaskType === 'validation_task'
+            ? { validationTaskId: reviewTaskId, authorityTaskType: 'validation_task' }
+            : { reviewTaskId, authorityTaskType: 'review_task' }),
           documentStatus: 'published',
           reason: reason || null,
           autoPublished: !isHumanReview,
@@ -730,7 +761,9 @@ async function publishAfterReview(
         aggregateId: normalizedInput.studentEmail,
         payload: {
           reviewerId,
-          reviewTaskId,
+          ...(options?.authorityTaskType === 'validation_task'
+            ? { validationTaskId: reviewTaskId, authorityTaskType: 'validation_task' }
+            : { reviewTaskId, authorityTaskType: 'review_task' }),
           patchId: publishedPatch.patch_id,
           operationKey: publishedPatch.operation_key,
           applyStatus: portfolioApply.status,
@@ -746,6 +779,394 @@ async function publishAfterReview(
     coaching: coachingProjection?.content as CoachingGuidanceOutput | undefined,
     portfolioApplyStatus: portfolioApply.status,
     portfolioVersion: portfolioApply.version,
+  }
+}
+
+
+export async function finalizeSharedLearningMachineAfterTeacherAuthority(input: {
+  validationTaskId: string
+  /** Test-only fault injection for the disposable runtime witness. */
+  afterCommunicationProjection?: () => Promise<void>
+}): Promise<AdminPipelineRetryResult> {
+  const prisma = getPrismaClient()
+  const validationTaskId = input.validationTaskId.trim()
+  if (!validationTaskId) throw new Error('validationTaskId is required')
+
+  const task = await prisma.validationTask.findUnique({ where: { id: validationTaskId } })
+  if (
+    !task
+    || task.type !== 'canonical_learning_record_authority'
+    || task.entityType !== 'PipelineRun'
+    || task.status !== 'approved'
+    || task.decision !== 'approved'
+    || !task.reviewerId
+    || !task.reviewedAt
+  ) {
+    throw new Error('An approved PipelineRun canonical Teacher Authority task is required')
+  }
+
+  const run = await prisma.pipelineRun.findUnique({
+    where: { id: task.entityId },
+    include: { transcript: true },
+  })
+  if (!run?.transcript || run.executionMode !== SHARED_LEARNING_MACHINE_EXECUTION_MODE) {
+    throw new Error('Teacher Authority task is not linked to a Shared Learning Machine run')
+  }
+
+  if (run.status === 'completed' && run.finalManifest) {
+    return {
+      pipelineRunId: run.id,
+      status: 'completed',
+      duplicate: true,
+      validationTaskId: task.id,
+    }
+  }
+
+  const existingLease = readTeacherAuthorityFinalizationLease(run.finalManifest)
+  const now = Date.now()
+  const expiredLease = Boolean(existingLease && existingLease.expiresAtMs <= now)
+  // Backward compatibility: older finalizers claimed status=finalizing without
+  // a lease marker. Reclaim only after the same conservative TTL, and compare
+  // updatedAt in the atomic claim so concurrent reclaimers cannot both win.
+  const expiredLegacyClaim = run.status === 'finalizing'
+    && run.finalManifest === null
+    && run.updatedAt.getTime() <= now - TEACHER_AUTHORITY_FINALIZATION_LEASE_TTL_MS
+
+  if (
+    run.status !== 'awaiting_teacher_authority'
+    && !(run.status === 'failed' && run.resumePoint === 'communication_projection')
+    && !(run.status === 'finalizing' && (expiredLease || expiredLegacyClaim))
+  ) {
+    if (run.status === 'finalizing') {
+      return {
+        pipelineRunId: run.id,
+        status: run.status,
+        duplicate: true,
+        validationTaskId: task.id,
+      }
+    }
+    throw new Error('Shared run is not at the approved Teacher Authority completion boundary')
+  }
+
+  const reviewer = await prisma.user.findUnique({
+    where: { id: task.reviewerId },
+    select: { id: true, role: true },
+  })
+  if (!reviewer || !['admin', 'teacher'].includes(reviewer.role)) {
+    throw new Error('Persisted Teacher Authority reviewer is not an authorized teacher or administrator')
+  }
+
+  const evidence = asRecord(task.evidence)
+  const authorityPayloadHash = asOptionalString(evidence.authorityPayloadHash)
+  const authorityEvent = await prisma.pipelineEvent.findFirst({
+    where: {
+      pipelineRunId: run.id,
+      eventType: 'TeacherAuthorityDecisionRecorded',
+      aggregateId: task.id,
+    },
+    orderBy: { createdAt: 'desc' },
+  })
+  const authorityEventPayload = asRecord(authorityEvent?.payload)
+  if (
+    !authorityPayloadHash
+    || authorityEventPayload.authorityPayloadHash !== authorityPayloadHash
+    || authorityEventPayload.reviewerId !== reviewer.id
+    || authorityEventPayload.decision !== 'approved'
+  ) {
+    throw new Error('Persisted Teacher Authority event does not bind the approved reviewer and exact payload')
+  }
+
+  const canonicalization = await prisma.canonicalizationProvenance.findFirst({
+    where: { teacherDecisionId: task.id },
+    include: { canonicalRecord: true },
+  })
+  if (!canonicalization || canonicalization.transactionStatus !== 'committed') {
+    throw new Error('G2 canonicalization is not committed for the approved Teacher Authority task')
+  }
+  const canonicalRecordId = canonicalization.canonicalRecordId
+  const [verification, portfolioProjection, learningIntelligenceProjection] = await Promise.all([
+    prisma.canonicalLearningRecordVerification.findFirst({
+      where: {
+        expectedCanonicalRecordId: canonicalRecordId,
+        verificationStatus: 'PASS',
+      },
+      orderBy: { verifiedAt: 'desc' },
+    }),
+    prisma.canonicalLearningRecordProjection.findFirst({
+      where: {
+        canonicalRecordId,
+        targetType: 'portfolio',
+        projectionStatus: 'VERIFIED',
+      },
+      orderBy: { createdAt: 'desc' },
+    }),
+    prisma.canonicalLearningIntelligenceProjection.findFirst({
+      where: {
+        canonicalRecordId,
+        targetType: 'learning_intelligence',
+        projectionStatus: 'VERIFIED',
+      },
+      orderBy: { createdAt: 'desc' },
+    }),
+  ])
+  if (!verification || !portfolioProjection || !learningIntelligenceProjection) {
+    throw new Error('G2–G5 canonical gates must all be verified before Shared Machine completion')
+  }
+
+  const finalizationLease = createTeacherAuthorityFinalizationLease()
+  let claimCount = 0
+  if (run.status === 'finalizing') {
+    // Stale-lease reclaim needs an exact JSONB compare-and-set: updatedAt has
+    // millisecond precision and is not, by itself, a unique lease version.
+    if (run.finalManifest === null) {
+      claimCount = await prisma.$executeRaw`
+        UPDATE "pipeline_runs"
+        SET "status" = 'finalizing',
+            "currentStage" = 'communication_projection',
+            "resumePoint" = 'communication_projection',
+            "finalManifest" = ${JSON.stringify(finalizationLease)}::jsonb,
+            "errorCode" = NULL,
+            "errorMessage" = NULL,
+            "completedAt" = NULL,
+            "updatedAt" = CURRENT_TIMESTAMP
+        WHERE "id" = ${run.id}
+          AND "executionMode" = ${SHARED_LEARNING_MACHINE_EXECUTION_MODE}
+          AND "status" = 'finalizing'
+          AND "resumePoint" IN ('awaiting_teacher_authority', 'communication_projection')
+          AND "updatedAt" = ${run.updatedAt}
+          AND "finalManifest" IS NULL
+      `
+    } else {
+      claimCount = await prisma.$executeRaw`
+        UPDATE "pipeline_runs"
+        SET "status" = 'finalizing',
+            "currentStage" = 'communication_projection',
+            "resumePoint" = 'communication_projection',
+            "finalManifest" = ${JSON.stringify(finalizationLease)}::jsonb,
+            "errorCode" = NULL,
+            "errorMessage" = NULL,
+            "completedAt" = NULL,
+            "updatedAt" = CURRENT_TIMESTAMP
+        WHERE "id" = ${run.id}
+          AND "executionMode" = ${SHARED_LEARNING_MACHINE_EXECUTION_MODE}
+          AND "status" = 'finalizing'
+          AND "resumePoint" IN ('awaiting_teacher_authority', 'communication_projection')
+          AND "updatedAt" = ${run.updatedAt}
+          AND "finalManifest" = ${JSON.stringify(run.finalManifest)}::jsonb
+      `
+    }
+  } else {
+    const claim = await prisma.pipelineRun.updateMany({
+      where: {
+        id: run.id,
+        executionMode: SHARED_LEARNING_MACHINE_EXECUTION_MODE,
+        status: { in: ['awaiting_teacher_authority', 'failed'] },
+        resumePoint: { in: ['awaiting_teacher_authority', 'communication_projection'] },
+        updatedAt: run.updatedAt,
+      },
+      data: {
+        status: 'finalizing',
+        currentStage: 'communication_projection',
+        resumePoint: 'communication_projection',
+        finalManifest: finalizationLease,
+        errorCode: null,
+        errorMessage: null,
+        completedAt: null,
+      },
+    })
+    claimCount = claim.count
+  }
+  if (claimCount !== 1) {
+    const current = await prisma.pipelineRun.findUniqueOrThrow({ where: { id: run.id } })
+    return {
+      pipelineRunId: current.id,
+      status: current.status,
+      duplicate: true,
+      validationTaskId: task.id,
+      errorCode: current.errorCode || undefined,
+    }
+  }
+
+  const normalizedInput = rebuildInput(run, run.transcript)
+  try {
+    // The optional hook is used only by the disposable runtime witness to
+    // simulate a process failure after communication side effects have persisted.
+    const products = await publishAfterReview(
+      run.id,
+      normalizedInput,
+      task.id,
+      reviewer.id,
+      task.reason ?? undefined,
+      {
+        finalizeRun: false,
+        finalizeReviewTask: false,
+        authorityStatus: 'teacher_authorized',
+        authorityTaskType: 'validation_task',
+      },
+    )
+    if (input.afterCommunicationProjection) {
+      await input.afterCommunicationProjection()
+    }
+
+    const publishedReport = await prisma.classReportProjection.findUnique({
+      where: {
+        studentEmail_lessonId: {
+          studentEmail: normalizedInput.studentEmail,
+          lessonId: normalizedInput.lessonId,
+        },
+      },
+      select: { reportId: true, documentStatus: true, implementationStatus: true },
+    })
+    if (
+      !publishedReport
+      || publishedReport.documentStatus !== 'published'
+      || publishedReport.implementationStatus !== 'proven'
+    ) {
+      throw new Error('Class Report publication read-back failed after Teacher Authority')
+    }
+
+    const activeLeaseState = await prisma.pipelineRun.findUniqueOrThrow({
+      where: { id: run.id },
+      select: { status: true, finalManifest: true },
+    })
+    const activeLease = readTeacherAuthorityFinalizationLease(activeLeaseState.finalManifest)
+    if (activeLeaseState.status !== 'finalizing' || activeLease?.token !== finalizationLease.token) {
+      throw new Error('Teacher Authority finalization lease was lost before manifest persistence')
+    }
+
+    const triggerOrigins = await listLearningMachineTriggerOrigins(run.id)
+    const promptOne = asRecord(run.promptOneArtifact)
+    const generationProvenance = asRecord(promptOne.generationProvenance)
+    const manifest = {
+      manifestVersion: 'shared-runner-manifest-v1',
+      completionBoundary: 'teacher_authority_g2_g5_and_communication_projection',
+      normalizedRunIdentity: run.normalizedRunIdentity,
+      machineVersion: run.machineVersion,
+      machineContractVersion: run.machineContractVersion,
+      pipelineRunId: run.id,
+      attemptNumber: run.attemptNumber,
+      transcriptId: run.transcriptId,
+      sourceFileId: run.transcript.sourceFileId,
+      sourceContentHash: createHash('sha256').update(run.transcript.content).digest('hex'),
+      triggerOrigins,
+      providerProvenance: {
+        provider: generationProvenance.provider ?? null,
+        model: generationProvenance.model ?? null,
+        promptVersion: generationProvenance.promptVersion ?? null,
+        requestId: generationProvenance.requestId ?? null,
+        artifactId: generationProvenance.artifactId ?? null,
+        responseStatus: generationProvenance.responseStatus ?? null,
+        validationStatus: generationProvenance.validationStatus ?? null,
+      },
+      teacherAuthority: {
+        validationTaskId: task.id,
+        reviewerId: reviewer.id,
+        reviewerRole: reviewer.role,
+        decision: task.decision,
+        decisionTimestamp: task.reviewedAt.toISOString(),
+        authorityPayloadHash,
+      },
+      canonicalization: {
+        canonicalRecordId,
+        canonicalVersion: canonicalization.canonicalVersion,
+        canonicalHash: canonicalization.canonicalHash,
+        provenanceId: canonicalization.id,
+      },
+      verification: {
+        verificationId: verification.id,
+        status: verification.verificationStatus,
+      },
+      projections: {
+        portfolio: {
+          projectionId: portfolioProjection.projectionId,
+          projectionHash: portfolioProjection.projectionHash,
+          status: portfolioProjection.projectionStatus,
+        },
+        learningIntelligence: {
+          projectionId: learningIntelligenceProjection.projectionId,
+          projectionHash: learningIntelligenceProjection.projectionHash,
+          status: learningIntelligenceProjection.projectionStatus,
+        },
+      },
+      communicationProjection: {
+        classReportId: publishedReport.reportId,
+        classReportStatus: publishedReport.documentStatus,
+        classReportImplementationStatus: publishedReport.implementationStatus,
+        portfolioApplyStatus: products.portfolioApplyStatus,
+        portfolioVersion: products.portfolioVersion,
+      },
+    }
+
+    await prisma.pipelineEvent.upsert({
+      where: {
+        pipelineRunId_eventType_aggregateId: {
+          pipelineRunId: run.id,
+          eventType: 'TeacherAuthorityDecisionConsumed',
+          aggregateId: task.id,
+        },
+      },
+      update: {
+        payload: {
+          validationTaskId: task.id,
+          reviewerId: reviewer.id,
+          reviewerRole: reviewer.role,
+          authorityPayloadHash,
+          canonicalRecordId,
+          classReportId: publishedReport.reportId,
+        },
+      },
+      create: {
+        pipelineRunId: run.id,
+        eventType: 'TeacherAuthorityDecisionConsumed',
+        aggregateType: 'ValidationTask',
+        aggregateId: task.id,
+        payload: {
+          validationTaskId: task.id,
+          reviewerId: reviewer.id,
+          reviewerRole: reviewer.role,
+          authorityPayloadHash,
+          canonicalRecordId,
+          classReportId: publishedReport.reportId,
+        },
+      },
+    })
+    // Persist the completed manifest last: after this transaction succeeds,
+    // the run is complete and there are no further finalizer writes to fail. 
+    await persistLearningMachineManifest({
+      pipelineRunId: run.id,
+      manifest,
+      status: 'completed',
+      completed: true,
+    })
+
+    return {
+      pipelineRunId: run.id,
+      status: 'completed',
+      duplicate: false,
+      validationTaskId: task.id,
+      report: products.report,
+      coaching: products.coaching,
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Shared Teacher Authority finalization failed'
+    // Only the holder of this exact lease may mark the run failed. JSONB
+    // equality includes the unique token, so a stale worker cannot overwrite
+    // a newer claimant even if both updates occur within the same millisecond.
+    await prisma.$executeRaw`
+      UPDATE "pipeline_runs"
+      SET "status" = 'failed',
+          "currentStage" = 'communication_projection',
+          "resumePoint" = 'communication_projection',
+          "finalManifest" = NULL,
+          "errorCode" = 'TEACHER_AUTHORITY_FINALIZATION_FAILED',
+          "errorMessage" = ${message},
+          "completedAt" = NULL,
+          "updatedAt" = CURRENT_TIMESTAMP
+      WHERE "id" = ${run.id}
+        AND "status" = 'finalizing'
+        AND "finalManifest" = ${JSON.stringify(finalizationLease)}::jsonb
+    `
+    throw error
   }
 }
 

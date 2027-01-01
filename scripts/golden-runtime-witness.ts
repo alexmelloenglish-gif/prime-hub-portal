@@ -330,6 +330,8 @@ const [
   { runG3RuntimeProof },
   { runG4RuntimeProof },
   { runG5RuntimeProof },
+  { recordTeacherAuthorityDecision },
+  { finalizeSharedLearningMachineAfterTeacherAuthority },
 ] = await Promise.all([
   import('../lib/learning-machine/shared-runner.ts'),
   import('../lib/prisma.ts'),
@@ -338,6 +340,8 @@ const [
   import('../lib/g3-runtime-proof.ts'),
   import('../lib/g4-runtime-proof.ts'),
   import('../lib/g5-runtime-proof.ts'),
+  import('../lib/teacher-authority-decision.ts'),
+  import('../lib/pipeline/run.ts'),
 ])
 
 const prisma = getPrismaClient()
@@ -397,7 +401,15 @@ const runBeforeApproval = await prisma.pipelineRun.findUnique({
 assert.ok(runBeforeApproval)
 assert.equal(runBeforeApproval.executionMode, 'shared_learning_machine')
 assert.equal(runBeforeApproval.resumePoint, 'awaiting_teacher_authority')
+assert.equal(runBeforeApproval.authorityStatus, 'non_authoritative')
+assert.equal(runBeforeApproval.completedAt, null)
 assert.equal(runBeforeApproval.reviewTasks.length, 0, 'Shared runner must not expose a duplicate ReviewTask authority surface')
+const classReportsBeforeApproval = await prisma.classReportProjection.findMany({
+  where: { pipelineRunId: first.pipelineRunId },
+})
+assert.equal(classReportsBeforeApproval.length, 1)
+assert.equal(classReportsBeforeApproval[0].documentStatus, 'draft')
+assert.equal(classReportsBeforeApproval[0].implementationStatus, 'not_proven')
 
 const authorityTaskBeforeApproval = await prisma.validationTask.findUnique({
   where: { id: first.validationTaskId },
@@ -412,16 +424,32 @@ assert.ok(authorityTaskBeforeApproval.evidence && typeof authorityTaskBeforeAppr
 assert.ok(authorityTaskBeforeApproval.evidence.authorityPayloadHash)
 
 const reviewedAt = new Date(FIXED_TIME)
-const authorityTask = await prisma.validationTask.update({
-  where: { id: authorityTaskBeforeApproval.id },
-  data: {
-    status: 'approved',
-    decision: 'approved',
-    reviewerId: teacher.id,
-    reviewedAt,
-    reason: 'Golden runtime witness: explicit isolated Teacher Intelligence authority approval.',
+const authorityDecision = await recordTeacherAuthorityDecision({
+  taskId: authorityTaskBeforeApproval.id,
+  reviewerId: teacher.id,
+  decision: 'approved',
+  decidedAt: reviewedAt,
+  reason: 'Golden runtime witness: explicit isolated Teacher Intelligence authority approval.',
+})
+assert.equal(authorityDecision.idempotentReplay, false)
+const authorityReplay = await recordTeacherAuthorityDecision({
+  taskId: authorityTaskBeforeApproval.id,
+  reviewerId: teacher.id,
+  decision: 'approved',
+  decidedAt: reviewedAt,
+  reason: 'Golden runtime witness: explicit isolated Teacher Intelligence authority approval.',
+})
+assert.equal(authorityReplay.idempotentReplay, true)
+const authorityTask = authorityDecision.task
+const authorityEvents = await prisma.pipelineEvent.findMany({
+  where: {
+    pipelineRunId: first.pipelineRunId,
+    eventType: 'TeacherAuthorityDecisionRecorded',
+    aggregateId: authorityTask.id,
   },
 })
+assert.equal(authorityEvents.length, 1)
+assert.equal(authorityEvents[0].payload.authorityPayloadHash, authorityTaskBeforeApproval.evidence.authorityPayloadHash)
 assert.equal(authorityTask.reviewerId, teacher.id)
 assert.equal(authorityTask.status, 'approved')
 assert.equal(authorityTask.decision, 'approved')
@@ -440,14 +468,126 @@ assert.equal(g4.projectionStatus, 'VERIFIED')
 const g5 = await runG5RuntimeProof(authorityTask.id)
 assert.equal(g5.projectionStatus, 'VERIFIED')
 
+const expiredLeaseMarker = {
+  kind: 'prime_teacher_authority_finalization_lease_v1',
+  token: 'synthetic-expired-finalization-lease',
+  acquiredAt: '2026-11-06T03:00:00.000Z',
+  expiresAt: '2026-11-06T03:10:00.000Z',
+}
+await prisma.pipelineRun.update({
+  where: { id: first.pipelineRunId },
+  data: {
+    status: 'finalizing',
+    currentStage: 'communication_projection',
+    resumePoint: 'communication_projection',
+    finalManifest: expiredLeaseMarker,
+    completedAt: null,
+  },
+})
+
+let staleLeaseReclaimed = false
+let releaseCommunicationProjection!: () => void
+let markCommunicationProjectionStarted!: () => void
+const communicationProjectionStarted = new Promise<void>((resolve) => {
+  markCommunicationProjectionStarted = resolve
+})
+const communicationProjectionRelease = new Promise<void>((resolve) => {
+  releaseCommunicationProjection = resolve
+})
+const firstFinalizationAttempt = finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+  afterCommunicationProjection: async () => {
+    const activeLeaseRun = await prisma.pipelineRun.findUniqueOrThrow({
+      where: { id: first.pipelineRunId },
+    })
+    const activeLease = activeLeaseRun.finalManifest as Record<string, unknown> | null
+    staleLeaseReclaimed = Boolean(
+      activeLease
+      && activeLease.kind === 'prime_teacher_authority_finalization_lease_v1'
+      && activeLease.token !== expiredLeaseMarker.token,
+    )
+    assert.equal(staleLeaseReclaimed, true, 'An expired finalization lease must be atomically reclaimed before publication.')
+    markCommunicationProjectionStarted()
+    await communicationProjectionRelease
+    throw new Error('Synthetic forced communication-projection failure')
+  },
+})
+await communicationProjectionStarted
+
+// While the first finalizer owns the conditional claim, a concurrent caller
+// must observe finalizing and return duplicate without publishing a second time.
+const concurrentFinalization = await finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+})
+assert.equal(concurrentFinalization.status, 'finalizing')
+assert.equal(concurrentFinalization.duplicate, true)
+releaseCommunicationProjection()
+
+let forcedCommunicationFailure: Error | null = null
+try {
+  await firstFinalizationAttempt
+} catch (error) {
+  forcedCommunicationFailure = error instanceof Error ? error : new Error(String(error))
+}
+assert.match(forcedCommunicationFailure?.message ?? '', /Synthetic forced communication-projection failure/)
+
+const failedFinalizationRun = await prisma.pipelineRun.findUniqueOrThrow({
+  where: { id: first.pipelineRunId },
+})
+assert.equal(failedFinalizationRun.status, 'failed')
+assert.equal(failedFinalizationRun.resumePoint, 'communication_projection')
+assert.equal(failedFinalizationRun.errorCode, 'TEACHER_AUTHORITY_FINALIZATION_FAILED')
+const publishedClassReportCountAfterFailure = await prisma.classReportProjection.count({
+  where: { pipelineRunId: first.pipelineRunId },
+})
+assert.equal(
+  publishedClassReportCountAfterFailure,
+  1,
+  'The forced post-publication failure must preserve the already-published Class Report for idempotent recovery',
+)
+
+// Retry the same approved human decision after G5 is already VERIFIED. The
+// finalizer must reclaim the failed communication boundary and publish once.
+const finalization = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: authorityTask.id })
+assert.equal(finalization.status, 'completed')
+assert.equal(finalization.duplicate, false)
+const finalizationReplay = await finalizeSharedLearningMachineAfterTeacherAuthority({ validationTaskId: authorityTask.id })
+assert.equal(finalizationReplay.status, 'completed')
+assert.equal(finalizationReplay.duplicate, true)
+
+// Backward-compatibility recovery: older code could leave a run finalizing
+// without a lease marker. Simulate that durable legacy row after the new
+// lease path has completed, then prove the 35-minute stale cutoff reclaims it.
+const legacyStaleUpdatedAt = new Date(Date.now() - 36 * 60 * 1000)
+await prisma.$executeRaw`
+  UPDATE "pipeline_runs"
+  SET "status" = 'finalizing',
+      "currentStage" = 'communication_projection',
+      "resumePoint" = 'communication_projection',
+      "finalManifest" = NULL,
+      "updatedAt" = ${legacyStaleUpdatedAt}
+  WHERE "id" = ${first.pipelineRunId}
+`
+const legacyStaleFinalization = await finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+})
+assert.equal(legacyStaleFinalization.status, 'completed')
+assert.equal(legacyStaleFinalization.duplicate, false)
+const legacyStaleFinalizationReplay = await finalizeSharedLearningMachineAfterTeacherAuthority({
+  validationTaskId: authorityTask.id,
+})
+assert.equal(legacyStaleFinalizationReplay.status, 'completed')
+assert.equal(legacyStaleFinalizationReplay.duplicate, true)
+
 const run = await prisma.pipelineRun.findUnique({
   where: { id: first.pipelineRunId },
   include: { reviewTasks: true, transcript: true },
 })
 assert.ok(run)
-assert.equal(run.status, 'awaiting_teacher_authority')
-assert.equal(run.authorityStatus, 'non_authoritative')
-assert.equal(run.completedAt, null)
+assert.equal(run.status, 'completed')
+assert.equal(run.authorityStatus, 'teacher_authorized')
+assert.ok(run.completedAt)
+assert.ok(run.finalManifest)
 assert.equal(run.reviewTasks.length, 0)
 
 const canonicalRecords = await prisma.canonicalLearningRecord.findMany({
@@ -480,13 +620,13 @@ const classReports = await prisma.classReportProjection.findMany({
   where: { pipelineRunId: run.id },
 })
 assert.equal(classReports.length, 1)
-assert.equal(classReports[0].documentStatus, 'draft')
-assert.equal(classReports[0].implementationStatus, 'not_proven')
+assert.equal(classReports[0].documentStatus, 'published')
+assert.equal(classReports[0].implementationStatus, 'proven')
 
 const publicationEvents = await prisma.pipelineEvent.findMany({
   where: { pipelineRunId: run.id, eventType: 'ClassReportProjectionPublished' },
 })
-assert.equal(publicationEvents.length, 0, 'Canonical authority must not auto-publish the legacy Class Report')
+assert.equal(publicationEvents.length, 1, 'Approved Teacher Authority must publish the Class Report exactly once')
 
 // A wholly synthetic read-model baseline. The runtime witness must never
 // borrow a real learner profile or repository Firestore export.
@@ -687,12 +827,46 @@ const evidence = {
     finalManifestPresent: Boolean(run.finalManifest),
   },
   teacherAuthority: {
-    decisionPath: 'synthetic_direct_disposable_database_fixture',
+    decisionPath: 'record_teacher_authority_decision_service',
     authenticatedTeacherSession: false,
+    reviewerRole: teacher.role,
+    authorityScope: 'lesson_canonicalization',
     validationTaskRef: safeRef(authorityTask.id),
+    status: authorityTask.status,
+    decision: authorityTask.decision,
     reviewerRef: safeRef(authorityTask.reviewerId),
     reviewedAt: authorityTask.reviewedAt?.toISOString(),
     approvalHash: authorityTask.evidence.authorityPayloadHash,
+  },
+  traceability: {
+    sourceRef: safeRef(SOURCE_FILE_ID),
+    pipelineRunRef: safeRef(run.id),
+    normalizedRunIdentityRef: safeRef(run.normalizedRunIdentity),
+    providerRequestRef: safeRef(generationProvenance.requestId),
+    promptArtifactRef: safeRef(generationProvenance.artifactId),
+    teacherDecisionTaskRef: safeRef(authorityTask.id),
+    canonicalRecordRef: safeRef(canonical.canonicalRecordId),
+  },
+  completion: {
+    status: finalization.status,
+    duplicateReplay: finalizationReplay.duplicate,
+    finalManifestPresent: Boolean(run.finalManifest),
+    classReportStatus: classReports[0].documentStatus,
+    classReportImplementationStatus: classReports[0].implementationStatus,
+  },
+  communicationRecovery: {
+    staleLeaseReclaimed,
+    legacyStaleLeaseReclaimed: legacyStaleFinalization.status === 'completed' && !legacyStaleFinalization.duplicate,
+    legacyStaleLeaseReplayDuplicate: legacyStaleFinalizationReplay.duplicate,
+    forcedPostPublicationFailure: Boolean(forcedCommunicationFailure),
+    concurrentFinalizerReturnedDuplicate: concurrentFinalization.duplicate,
+    concurrentFinalizerObservedStatus: concurrentFinalization.status,
+    failedRunStatus: failedFinalizationRun.status,
+    failedRunResumePoint: failedFinalizationRun.resumePoint,
+    publishedClassReportPreservedCount: publishedClassReportCountAfterFailure,
+    recoveryStatus: finalization.status,
+    idempotentReplay: finalizationReplay.duplicate,
+    finalPublicationEventCount: publicationEvents.length,
   },
   canonical: {
     canonicalRecordRef: safeRef(canonical.canonicalRecordId),
