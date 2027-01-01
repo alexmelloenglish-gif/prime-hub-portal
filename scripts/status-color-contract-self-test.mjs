@@ -45,8 +45,8 @@ assert.ok(editedConfirmedBlock.includes('blue-'), 'Teacher Edited & Confirmed mu
 
 // Teacher Authority is still represented by the canonical contract and in teacher-facing
 // intelligence surfaces. It must NOT appear as positive validation badges on student cards.
-assert.doesNotMatch(studentPrimitives, /pedagogicalAuthorityStatusClass\\('TEACHER_CONFIRMED'\\)/)
-assert.doesNotMatch(studentPrimitives, /'teacher-validated':\\s*'Teacher confirmed'/)
+assert.doesNotMatch(studentPrimitives, /pedagogicalAuthorityStatusClass\('TEACHER_CONFIRMED'\)/)
+assert.doesNotMatch(studentPrimitives, /'teacher-validated':\s*'Teacher confirmed'/)
 assert.match(studentPrimitives, /status !== 'not-available'/)
 assert.match(studentPrimitives, /Not available/)
 
@@ -64,6 +64,6 @@ assert.match(validation, /text-blue-700/)
 // Separate semantic systems remain intact.
 assert.match(progressBadge, /Strong: 'border-emerald/)
 assert.match(progressBadge, /Improving: 'border-blue/)
-assert.match(intelligenceBadge, /VERIFIED: \\{ icon: CheckCircle2, className: 'border-emerald/)
+assert.match(intelligenceBadge, /VERIFIED: \{ icon: CheckCircle2, className: 'border-emerald/)
 
 console.log('PRIME status color contract self-test: PASS')
