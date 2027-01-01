@@ -88,6 +88,46 @@ export async function recordTeacherAuthorityDecision(input: {
         && task.decision === input.decision
         && task.reviewerId === reviewer.id
       ) {
+        // Backfill/verify the immutable authority event for legacy approved
+        // tasks created before the event was written transactionally.
+        // The finalizer consumes this event as its durable approval witness.
+        if (task.entityType === 'PipelineRun' && task.reviewedAt) {
+          await tx.pipelineEvent.upsert({
+            where: {
+              pipelineRunId_eventType_aggregateId: {
+                pipelineRunId: task.entityId,
+                eventType: 'TeacherAuthorityDecisionRecorded',
+                aggregateId: task.id,
+              },
+            },
+            update: {
+              payload: {
+                validationTaskId: task.id,
+                reviewerId: reviewer.id,
+                reviewerRole: reviewer.role,
+                decision: input.decision,
+                decisionTimestamp: task.reviewedAt.toISOString(),
+                authorityPayloadHash: expectedHash,
+                reason: task.reason || null,
+              },
+            },
+            create: {
+              pipelineRunId: task.entityId,
+              eventType: 'TeacherAuthorityDecisionRecorded',
+              aggregateType: 'ValidationTask',
+              aggregateId: task.id,
+              payload: {
+                validationTaskId: task.id,
+                reviewerId: reviewer.id,
+                reviewerRole: reviewer.role,
+                decision: input.decision,
+                decisionTimestamp: task.reviewedAt.toISOString(),
+                authorityPayloadHash: expectedHash,
+                reason: task.reason || null,
+              },
+            },
+          })
+        }
         return { task, idempotentReplay: true, reviewerRole: reviewer.role }
       }
       throw new TeacherAuthorityDecisionError('TASK_ALREADY_DECIDED')
