@@ -1057,7 +1057,9 @@ export async function processLessonTranscript(
     }
   }
 
-  if (existing && existing.status !== 'failed') {
+  const isDraftGenerationResumeExisting =
+    existing?.status === 'not_proven' && existing.resumePoint === 'draft_generation'
+  if (existing && existing.status !== 'failed' && !isDraftGenerationResumeExisting) {
     await recordSharedTriggerIfNeeded(existing.id, executionOptions)
     return { pipelineRunId: existing.id, status: existing.status, duplicate: true }
   }
