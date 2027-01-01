@@ -17,7 +17,6 @@ export const metadata: Metadata = {
 }
 
 const gustavoJourneyPresentation: JourneyPresentationConfig = {
-  journeyHref: '/journey/gustavo-5-lessons-7q4m9/check-in',
   familyViewerLabel: 'Family Journey View • Carol & Guilherme',
   learnerName: 'Gustavo',
   selfReflectionTitle: 'Gustavo, o que VOCÊ acha da sua jornada?',

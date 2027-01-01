@@ -42,32 +42,21 @@ type Props = {
 
 const progressIcons = [MessageCircle, RefreshCw, Brain, CheckCircle2, Sparkles, Microscope]
 
-function statusLabel(status: string) {
-  const key = status.toLowerCase()
-  if (key.includes('strong')) return 'SUPER STRONG'
-  if (key.includes('improv') || key.includes('develop')) return 'GROWING'
-  if (key.includes('focus')) return 'NEXT MISSION'
-  return 'IN PROGRESS'
-}
-
 export function YoungLearnerJourneyDashboard({ student, publicMode = false, presentation }: Props) {
   const projection = student.canonicalProjection
   const firstName = student.studentName.split(' ')[0]
   const attended = student.attendanceOverview.filter((lesson) => lesson.status === 'present')
   const learnerName = presentation?.learnerName ?? firstName
   const journeyHref = presentation?.journeyHref
-  const evidence = presentation?.realEvidence ?? [
-    {
-      label: 'What changed',
-      statement: projection.whatChanged?.title ?? 'Sua jornada continua em movimento.',
-      detail: projection.whatChanged?.evidence ?? projection.whatChanged?.summary ?? 'Ainda não há uma evidência adicional registrada.',
-    },
-    ...student.progressTracker.slice(0, 2).map((item) => ({
-      label: item.title,
-      statement: item.status,
-      detail: item.insight,
-    })),
-  ]
+  const evidence = presentation?.realEvidence ?? student.classReports
+    .filter((report) => report.status === 'published' && report.contentStatus === 'published')
+    .slice(-3)
+    .reverse()
+    .map((report) => ({
+      label: report.date,
+      statement: report.title,
+      detail: report.summary,
+    }))
 
   return (
     <main className="min-h-screen bg-[#f7fbff] text-[#0b2c5c]">
@@ -204,8 +193,8 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eef7ff] text-[#0057b8]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-emerald-800">
-                      {statusLabel(item.status)}
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-slate-700">
+                      {item.status}
                     </span>
                   </div>
                   <h3 className="mt-4 text-lg font-black">{item.title}</h3>
@@ -255,13 +244,17 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
               </div>
             </div>
             <div className="mt-5 grid gap-3">
-              {evidence.map((item) => (
+              {evidence.length ? evidence.map((item) => (
                 <div key={`${item.label}-${item.statement}`} className="rounded-2xl bg-white p-4 shadow-sm">
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{item.label}</p>
                   <p className="mt-2 text-lg font-black text-[#0b2c5c]">{item.statement}</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{item.detail}</p>
                 </div>
-              ))}
+              )) : (
+                <p className="rounded-2xl bg-white p-4 text-sm leading-6 text-slate-600">
+                  Nenhum Class Report publicado está disponível para esta jornada.
+                </p>
+              )}
             </div>
           </article>
 

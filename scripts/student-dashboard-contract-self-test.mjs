@@ -8,6 +8,8 @@ const eduarda = JSON.parse(await readFile(new URL('data/students/eduarda-coelho-
 const gustavo = JSON.parse(await readFile(new URL('data/students/carolvdrummond-gmail-com.firestore.json', root), 'utf8'))
 const louise = JSON.parse(await readFile(new URL('data/students/louise-d-silva-nogueira.firestore.json', root), 'utf8'))
 const dashboardSource = await readFile(new URL('app/dashboard/page.tsx', root), 'utf8')
+const journeyComponentSource = await readFile(new URL('components/dashboard/young-learner-journey-dashboard.tsx', root), 'utf8')
+const familyJourneyPageSource = await readFile(new URL('app/journey/gustavo-5-lessons-7q4m9/page.tsx', root), 'utf8')
 const displayBudgetSource = await readFile(new URL('lib/dashboard-display-budget.ts', root), 'utf8')
 const primitiveSource = await readFile(new URL('components/dashboard/student-dashboard-primitives.tsx', root), 'utf8')
 const progressStateSource = await readFile(new URL('lib/progress-states.ts', root), 'utf8')
@@ -200,3 +202,10 @@ console.log('Student Dashboard Presentation Contract v1 self-test passed: NOW/RE
 
 const claudioMission = JSON.parse(await readFile(new URL('data/students/claudio-bit-gmail-com.firestore.json', root), 'utf8'))
 assert.equal(claudioMission.canonicalProjection.nextAction.destination, '/dashboard/action?studentEmail=claudio.bit%40gmail.com', 'Cláudio next action must stay inside the portal mission workspace')
+assert.ok(journeyComponentSource.includes("report.status === 'published' && report.contentStatus === 'published'"), 'Generic family journey evidence must come only from published Class Reports')
+assert.ok(!journeyComponentSource.includes('function statusLabel'), 'Journey status must not be translated into a stronger evaluative label')
+assert.ok(journeyComponentSource.includes('{item.status}'), 'Journey must display the recorded status without amplification')
+assert.ok(journeyComponentSource.includes('Nenhum Class Report publicado está disponível'), 'Journey must show a truthful empty state when no published report exists')
+assert.ok(!familyJourneyPageSource.includes('journeyHref:'), 'Family-only route must not expose the learner self-check-in CTA')
+assert.ok(!familyJourneyPageSource.includes('/journey/gustavo-5-lessons-7q4m9/check-in'), 'Family-only route must not link to learner self-perception check-in')
+
