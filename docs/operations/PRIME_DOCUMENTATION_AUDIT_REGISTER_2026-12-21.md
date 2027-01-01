@@ -530,3 +530,11 @@ This register remains the documentation-audit queue; the new checklist is the PR
 
 ### 2027-01-01 — PR #170 22-path map complete
 - PR #170's 22 changed paths were individually classified and assigned destinations in the Closure Ledger and active Recovery Checklist. No file delta is left unassigned. Whole PR remains CLOSED / UNMERGED / DO NOT INTEGRATE; selected README and WIF wording corrections are being recovered in existing docs PR #256, while manual writers and external resources remain untouched. This closes the file-mapping review finding, not broader D1–D3 documentation audit work.
+
+
+### 2027-01-01 — 10-open-PR recovery execution
+- The ten PRs open at mission entry now have explicit dispositions: #244/#246/#247/#250/#253 CLOSED/DEFERRED without merge; #169/#108/#110/#111/#256 remain OPEN on current main-based branches.
+- Final exact heads, check states, archive refs, review blockers and guardrails are documented in the Return Point, Closure Ledger, Handoff and Recovery Checklist.
+- #170's original 22-file patch has a complete 22/22 disposition map in the Closure Ledger/checklist; whole historical PR remains DO NOT INTEGRATE, while useful documentation changes were selectively recovered.
+- #111 production-only audit zero is recorded separately from the full install's development-inclusive warnings. The newest ledger commit requires exact-head CI re-read.
+- This closes the PR mission's delta-mapping scope only; D1–D3 documentation audit statuses and orphan-branch census remain separate and OPEN as applicable.
