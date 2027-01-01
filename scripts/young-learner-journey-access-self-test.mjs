@@ -15,6 +15,7 @@ assert.ok(!route.includes('gustavoProfile'), 'Family Journey must not load a lea
 assert.ok(checkInRoute.includes('accountIdentityFromSession(session.user)'), 'Check-in must resolve the authenticated account id, not trust a submitted email')
 assert.ok(checkInRoute.includes("requestedStudentId: 'stu_4c4da6c04ac4'"), 'Check-in must bind the requested learner to the canonical Gustavo studentId')
 assert.ok(checkInRoute.includes("learnerAccess.status !== 'AUTHORIZED'"), 'Check-in must fail closed without an active account-to-learner relation')
+assert.ok(checkInRoute.includes("learnerAccess.relation.relationType !== 'LEARNER_SELF'"), 'Self-perception writes must only accept the learner-self relation, not responsible-adult access')
 assert.ok(checkInRoute.indexOf('resolveAuthorizedLearnerRelation') < checkInRoute.indexOf('prisma.pipelineEvent.create'), 'Check-in must authorize the account-to-learner relation before persisting self-perception')
 assert.ok(component.includes('JourneyPresentationConfig'), 'Reusable journey component must retain the neutral presentation contract')
 for (const forbidden of ['Gustavo', 'Carol', 'Guilherme', 'w-[58%]']) {
