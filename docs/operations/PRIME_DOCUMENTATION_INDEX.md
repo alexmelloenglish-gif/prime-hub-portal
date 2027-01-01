@@ -121,3 +121,12 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 - Ler depois do ponto único, Audit Register, índice e Closure Ledger; usar como checklist executável para a fila de PRs. Não substitui esses controles e não autoriza merge/deploy/Production/Neon writes, migrations, triggers, retries ou unfreeze.
 - `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` permanece como snapshot/predecessor histórico. O novo checklist é a fotografia viva e a fila de execução atual; não renomear nem apagar o documento histórico.
 - Cada PR/delta só pode avançar quando o destino do seu conteúdo estiver explicitado por PR/commit/path/blob/teste. CLOSED/UNMERGED nunca é motivo suficiente para descartar o patch.
+
+
+
+
+## 2027-01-01 — live PR recovery execution references
+- Current Return Point, Closure Ledger, Agent Handoff and Recovery Checklist contain the 2027-01-01 execution checkpoint.
+- Original 17-PR queue: 10 merged, 3 closed/unmerged with no-whole-PR integration dispositions, 4 open, based on individual live GitHub reads.
+- The checkpoint records #232 exact-blob absorption, #169 selective rebase and exact-head CI-in-progress state, plus the first batch of unreferenced branch dispositions.
+- This does not close documentation audit D1–D3 and does not replace the specialized PR42 matrix or Audit Register.
