@@ -151,3 +151,12 @@
 - Por conflito com escopo Preview-only, não executei SQL/SELECT nem li linhas/contagens atuais. Não alterei a integração nem acessei o Neon Production `holy-block-04720208`.
 - Baseline apenas histórica (~07:35Z): run `cmychlrek00017dfx9rv1tm9m` `failed`/`draft_generation`/`MODEL_PROVIDER_FAILED`; contagens users=1, transcripts=1, pipeline_runs=1, evidence_candidates=4, learning_signal_proposals=4, teacher_insight_proposals=1, validation_tasks=0, class_report_projections=1. Não chamar atual.
 - Próximo passo: aguardar confirmação do proprietário sobre leitura deste `main` como Preview apesar da integração marcada Production, ou corrigir a separação/mapeamento. Até lá, sem consulta atual de baseline e sem Retry.
+
+
+## 2027-01-01 — EM-01 / READ-BACK NEON AUTORIZADO E CONCLUÍDO
+
+- Proprietário autorizou às 05:00 -03 consulta read-only estrita no projeto `proud-butterfly-58812359`, branch `br-soft-violet-bl2nozxp`/`main`, DB `neondb`: metadados do run sintético e contagens agregadas; sem conteúdo de aluno, escrita ou acesso ao Neon Production.
+- Uma única instrução `SELECT` no SQL Editor concluiu às 05:01 -03: `Connected (1 query)`, 544 ms, 1 row. Endpoint estava `INACTIVE` antes; consulta pode ter ativado compute. Nenhuma configuração ou dado foi alterado.
+- Run `cmychlrek00017dfx9rv1tm9m`: `failed` / `draft_generation` / `MODEL_PROVIDER_FAILED`, `updatedAt=2027-01-01T07:15:01.924`, `completedAt=null`.
+- Contagens atuais: `users=1, transcripts=1, pipeline_runs=1, evidence_candidates=4, learning_signal_proposals=4, teacher_insight_proposals=1, validation_tasks=0, class_report_projections=1` — baseline igual ao read-back histórico. Nenhum conteúdo de aluno/evento/projeção foi lido.
+- Vercel `dpl_89KCpc734qRdCyMjacbbQkXyf2Tg` para commit `6c36160` foi confirmado `READY`. Nenhum Retry, alteração de código/env/config ou alteração de quality gate. EM-01 segue bloqueado até prova de endpoint/credencial Manus acessível ao runtime Preview; antes de eventual Retry, fazer novo baseline imediatamente anterior e no máximo um clique na fixture sintética.

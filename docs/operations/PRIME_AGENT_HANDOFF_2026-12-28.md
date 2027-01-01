@@ -256,3 +256,12 @@ Não usar categorias vagas como “parcialmente analisada”. Uma PR só sai da 
 - Como isso conflita com tratar `main` como Preview isolado, nenhum SQL/SELECT nem leitura de linhas foi executado. Neon Production `holy-block-04720208` não foi acessado; integração não foi alterada.
 - O único baseline permanece histórico (~07:35Z): run `cmychlrek00017dfx9rv1tm9m` `failed`/`draft_generation`/`MODEL_PROVIDER_FAILED`; contagens `1,1,1,4,4,1,0,1` para users, transcripts, pipeline_runs, evidence_candidates, learning_signal_proposals, teacher_insight_proposals, validation_tasks e class_report_projections. Não reportar isso como read-back atual.
 - Bloqueio: aguardar confirmação do proprietário sobre se esta branch pode ser lida como Preview ou corrigir a separação/mapeamento Vercel–Neon. Sem essa resolução, não consultar baseline atual nem executar Retry.
+
+
+## 2027-01-01 — EM-01 / READ-BACK NEON APÓS AUTORIZAÇÃO EXPRESSA
+
+- Às 05:00 -03, proprietário autorizou a opção 2 para ler somente `neondb` no projeto `proud-butterfly-58812359`, branch `br-soft-violet-bl2nozxp` (`main`): metadados do run sintético e contagens agregadas, sem conteúdo de aluno, sem escrita e sem acessar Neon Production.
+- Às 05:01 -03, uma única query `SELECT` no Neon SQL Editor completou em 544 ms (`Connected`, 1 query, 1 row). A Overview mostrava endpoint inativo antes da consulta; ela pode ter ativado o compute. Nenhuma configuração foi alterada.
+- Read-back atual do run `cmychlrek00017dfx9rv1tm9m`: `failed`, `draft_generation`, `MODEL_PROVIDER_FAILED`, `updatedAt=2027-01-01T07:15:01.924`, `completedAt=null`. Contagens: users=1, transcripts=1, pipeline_runs=1, evidence_candidates=4, learning_signal_proposals=4, teacher_insight_proposals=1, validation_tasks=0, class_report_projections=1; correspondem ao baseline histórico anterior.
+- Nenhum conteúdo de aluno, payload de evento, projeção detalhada ou registro individual foi lido. Nenhum Process/Retry ocorreu. O deployment `6c36160` havia sido confirmado `READY`; nenhum deploy/configuração/env/código foi alterado por este read-back.
+- O mapeamento da integração Vercel ainda apresenta `main` como Production branch, mas o proprietário autorizou esta leitura da branch específica como Preview isolado. Retry segue bloqueado pela falta de prova de endpoint/credencial Manus utilizável pelo runtime Preview e pelos demais gates temporais. Próximo teste exige read-back Neon imediatamente anterior e no máximo um clique sintético.
