@@ -524,3 +524,9 @@ This register remains the documentation-audit queue; the new checklist is the PR
 - #110 rebased from `9568d98188836502db3e4562f49d70fa6f553a88` to `0ffc2f8945bade4f9b35d7114b810ebee0b0de29`, 26 files, 1 ahead / 0 behind; old head archived at `archive/pr110-pre-main-sync-2027-01-01`.
 - #108 rebased from `39b69e72d5e337656a1f864bde972e0313c9990f` to `d2ca5032fc989a4f6e202e1357a9793f6f93ae60`, 10 files, 1 ahead / 0 behind; old head archived at `archive/pr108-pre-main-sync-2027-01-01`.
 - At checkpoint, all new exact-head GitHub Actions workflows were in progress/queued; Vercel Preview Comments was SUCCESS for each. No old-SHA result reused, no review/merge/bypass. All three remain open.
+
+
+
+
+### 2027-01-01 — PR #170 22-path map complete
+- PR #170's 22 changed paths were individually classified and assigned destinations in the Closure Ledger and active Recovery Checklist. No file delta is left unassigned. Whole PR remains CLOSED / UNMERGED / DO NOT INTEGRATE; selected README and WIF wording corrections are being recovered in existing docs PR #256, while manual writers and external resources remain untouched. This closes the file-mapping review finding, not broader D1–D3 documentation audit work.
