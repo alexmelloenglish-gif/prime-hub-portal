@@ -396,7 +396,7 @@ export async function listDriveTranscriptSourceQueue(limit = 30): Promise<DriveT
       pipelineRuns: {
         orderBy: { attemptNumber: 'desc' },
         take: 1,
-        select: { id: true, status: true },
+        select: { id: true, status: true, resumePoint: true },
       },
     },
   })
@@ -408,6 +408,7 @@ export async function listDriveTranscriptSourceQueue(limit = 30): Promise<DriveT
     const disposition = resolveExistingDriveTranscriptDisposition({
       transcriptExists: Boolean(transcript),
       latestRunStatus: latestRun?.status,
+      latestResumePoint: latestRun?.resumePoint,
     })
     const state: DriveTranscriptSourceQueueItem['state'] =
       disposition === 'retry_failed_run'
