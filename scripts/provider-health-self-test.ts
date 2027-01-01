@@ -44,7 +44,9 @@ async function main() {
       fetchImpl: async (input, init) => {
         const url = String(input)
         requests.push({ url, init })
-        return new Response('{}', { status: 200 })
+        return url.includes('openai.invalid.test')
+          ? new Response(JSON.stringify({ data: [{ id: 'gpt-5.6' }] }), { status: 200 })
+          : new Response('{}', { status: 200 })
       },
     })
     assert.equal(healthy.overallStatus, 'healthy', 'Unconfigured provider slots must not degrade the configured healthy pool')
@@ -58,6 +60,19 @@ async function main() {
     assert.equal((requests[0].init?.headers as Record<string, string>)['x-goog-api-key'], 'synthetic-gemini-key')
     assert.equal((requests[1].init?.headers as Record<string, string>).Authorization, 'Bearer synthetic-openai-key')
     assert.equal(JSON.stringify(healthy).includes('synthetic-gemini-key'), false, 'Health reports must never expose provider credentials')
+
+
+    process.env.PRIME_OPENAI_MODEL = 'model-not-in-catalog'
+    const unavailableOpenAiModel = await checkProviderHealth({
+      fetchImpl: async (input) => String(input).includes('openai.invalid.test')
+        ? new Response(JSON.stringify({ data: [{ id: 'gpt-5.6' }] }), { status: 200 })
+        : new Response('{}', { status: 200 }),
+    })
+    assert.equal(unavailableOpenAiModel.providers.find((provider) => provider.provider === 'openai')?.status, 'unhealthy')
+    assert.equal(unavailableOpenAiModel.providers.find((provider) => provider.provider === 'openai')?.errorCode, 'model_not_available')
+    assert.equal(unavailableOpenAiModel.overallStatus, 'degraded', 'A model absent from the provider catalog must not report a healthy pool')
+
+    process.env.PRIME_OPENAI_MODEL = 'gpt-5.6'
 
     process.env.PERPLEXITY_API_KEY = 'synthetic-perplexity-key'
     process.env.PRIME_PERPLEXITY_BASE_URL = 'https://perplexity.invalid.test/router/v1'
