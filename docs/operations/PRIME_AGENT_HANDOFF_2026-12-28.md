@@ -825,3 +825,35 @@ Original 17-PR queue remains **10 INTEGRATED + 3 DO NOT INTEGRATE + 4 OPEN**. #2
 - Remaining deterministic witnesses: rejected-interpretation propagation; correction/version/derived projection; late-arriving lesson chronology; stale proposal reconciliation; planned-vs-completed activity; independent Teacher/Learner/Family projections; persisted awareness lifecycle; communication/canonical-state isolation; Next verification transport and audience badge language.
 - Preserve current Eduarda and Louise JSON records; no reprocessing, replacement or status promotion.
 - PR #42 recovery is a separate requirement track, not part of the original 17-PR count. Do not create a new PR while the four original PRs remain unresolved.
+
+
+
+## 2027-01-01 — EXECUTION SUPERVISOR #2 — LIVE RECONCILIATION / SELECTIVE RECOVERY
+
+**Live main at checkpoint:** `0229da14dba9764a6bc1edd7224ef2e9b16157b6`. The 17 original PRs were individually read from GitHub: **10 MERGED** (#243, #235, #233, #232, #231, #229, #227, #223, #221, #178); **3 CLOSED / UNMERGED** (#228, #170, #109); **4 OPEN / UNMERGED** (#169, #111, #110, #108). Auxiliary PR #256 is not part of the 17.
+
+### Verified delta work
+- **#232 — ABSORBED.** Branch `recovery/pr-232-preserve-drive-source-main-2026-12-27`, head `16047570afce023f3715578dda1266812315ac78`. Its `lib/drive-reconciliation.ts` blob exactly matches current main: `528e169a22f5720ba2f833a9009476a706982d0e`. No cherry-pick/reapplication is needed.
+- **#169 — selectively rebased onto current main.** Old head `f1c747ea49b55b72bd7b20759e812d2c0a389f00` preserved at `archive/pr169-pre-main-sync-2027-01-01`. New head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, parent current main, 1 ahead / 0 behind, exactly two changed files. Read-back confirms provenance-safe admin wording and negative self-test assertion. Exact-head check state at checkpoint: Coordination Runtime Witness IN_PROGRESS; Golden Runtime Witness IN_PROGRESS; Student Dashboard Contract IN_PROGRESS; Vercel Preview Comments SUCCESS. No review recorded; PR remains OPEN / UNMERGED. Do not transfer old-SHA CI.
+- **#169 acceptance boundary:** wording/data-availability correction does not prove real authenticated learner runtime, current Neon state, or Production behavior. Await exact-head checks and human review.
+
+### Branch crosswalk — current batch
+- `recovery/pr-232-preserve-drive-source-main-2026-12-27`: ABSORBED (exact blob match).
+- `obs/coordination-dispatch-logging-2026-12-27`: PENDING_SECURITY_REVIEW; unique route logging currently records raw exception messages. Do not integrate before safe error-code redaction and payload review.
+- `fix/issue-58-dependency-audit`: DO NOT INTEGRATE as written; push-triggered workflows grant `contents: write`, run `npm audit fix`, allow `npm ci || npm install`, and auto-commit/push dependency changes.
+- `arch/remove-firebase-admin`: DO NOT INTEGRATE as a whole; six commits / 493 behind main, historical Lot H/dependency work, package and lockfile differ from current main. Preserve source history.
+- `docs/pr42-status-reconciliation-2026-12-23`: PENDING_SEMANTIC_CROSSWALK; dated snapshot 2026-12-23 and 141 commits behind. Compare unique requirement evidence against the current PR42 matrix before adoption.
+- `feat/teacher-intelligence-eduarda-v2-candidate`: PRESERVED_NOT_INTEGRATED / LEARNER_DATA_PROTECTED. No rewrite, promotion, exposure or merge without teacher-authority and source-lineage review.
+- `docs/perplexity-complaint`: PRESERVED_OUTSIDE_PRODUCT_SCOPE; do not merge complaint/support material into PRIME product runtime.
+- `railway-migration`: DO NOT INTEGRATE; unapproved hosting/platform migration and administrator-level PowerShell command center, unrelated to current Vercel architecture.
+- `landing-asset-audit`: PENDING_ASSET_PROVENANCE; three unreferenced `tmp/` assets require source/rights/destination validation. No deletion.
+- No branches deleted. GitHub API cannot reveal uncommitted local working-tree changes.
+
+### Next executable actions
+1. Finish #169 exact-head checks and obtain human review; no bypass.
+2. Continue exact-head diff/review/dependency analysis for #111, #110 and #108.
+3. Finish remaining no-PR branch crosswalks, especially safe logging, PR42 requirements, asset provenance and protected learner artifacts.
+4. Update counts only from live API results.
+
+### Guardrails
+`PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data writes, Drive operations, triggers, retries, ingestion, deployment or unfreeze. REC-00B unchanged; no bypass used.
