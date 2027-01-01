@@ -1,0 +1,26 @@
+{
+  "fixtureVersion": "prime-synthetic-fixture.v1",
+  "synthetic": true,
+  "neverProduction": true,
+  "environment": "preview",
+  "createdFor": "EM-01 first manual Process proof in isolated Vercel Preview (Neon proud-butterfly-58812359)",
+  "studentId": "PRIME-SYNTHETIC-EM01",
+  "studentName": "Synthetic Student EM-01",
+  "canonicalEmail": "prime-synthetic-em01@synthetic.invalid",
+  "emailAliases": [
+    "prime-synthetic-em01@synthetic.invalid"
+  ],
+  "fixtureMarker": "[PRIME EM-01 — SYNTHETIC TEST — NOT A REAL STUDENT]",
+  "sourceNameMarker": "PRIME EM-01 SYNTHETIC",
+  "manualIngestionModes": [
+    "manual-drive-source-v1",
+    "manual-synthetic-fixture-v1"
+  ],
+  "rules": [
+    "Accepted only when VERCEL_ENV === 'preview'",
+    "Accepted only through the manual dashboard Process path (admin session + Preview guard)",
+    "Rejected by automatic ingestion, cron reconciliation, webhook and retry paths",
+    "Never added to data/students/student-core-registry.json",
+    "Stops at awaiting_teacher_authority with a ValidationTask; never publishes canonical projections"
+  ]
+}

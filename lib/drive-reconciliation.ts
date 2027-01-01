@@ -5,6 +5,12 @@ import studentRegistry from '@/data/students/student-core-registry.json'
 import { getPrismaClient } from '@/lib/prisma'
 import { resolveExistingDriveTranscriptDisposition } from '@/lib/pipeline/retry-eligibility'
 import { extractGoogleDocsTranscript, type GoogleDocsTranscriptExtraction } from '@/lib/google-docs-transcript-extraction'
+import {
+  SYNTHETIC_INGESTION_MODE,
+  resolveSyntheticFixtureIdentity,
+  syntheticFixtureProvenance,
+  type SyntheticFixtureStudent,
+} from '@/lib/synthetic-fixture'
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3'
 const DOCS_API = 'https://docs.googleapis.com/v1'
@@ -290,15 +296,18 @@ async function exportGoogleDoc(auth: ReturnType<typeof getDriveAuth>, fileId: st
   }
 }
 
+type ResolvedDriveIdentity = RegistryStudent | SyntheticFixtureStudent
+
 function buildPayload(
   file: DriveFile,
   transcript: string,
   triage: TriageResult,
   extraction: GoogleDocsTranscriptExtraction,
   ingestionMode = 'drive-reconciliation-cron-v2',
+  syntheticStudent?: SyntheticFixtureStudent | null,
 ) {
-  if (!triage.student) throw new Error('identity_not_resolved')
-  const student = triage.student
+  const student: ResolvedDriveIdentity | undefined = syntheticStudent || triage.student
+  if (!student) throw new Error('identity_not_resolved')
   const sourceHash = sha256(transcript)
   const lessonId = `lesson_${sha256(`${student.studentId}|${file.id}`).slice(0, 16)}`
   const classDate = extractDate(file.name) || file.modifiedTime?.slice(0, 10)
@@ -335,10 +344,11 @@ function buildPayload(
       sourceTabId: extraction.sourceTabId,
       sourceTabTitle: extraction.sourceTabTitle,
       notesExcludedFromEvidence: extraction.extractionMode === 'google_docs_transcript_tab_v1',
-      triageStatus: triage.status,
+      triageStatus: syntheticStudent ? 'synthetic_fixture' : triage.status,
       identityVerified: true,
-      identityMatches: triage.identityMatches,
+      identityMatches: syntheticStudent ? [syntheticStudent.studentId] : triage.identityMatches,
       attendanceAuthority: 'not_established_by_transcript',
+      ...(syntheticStudent ? syntheticFixtureProvenance() : {}),
     },
   }
 }
@@ -429,6 +439,22 @@ export async function prepareDriveTranscriptPayload(
 
   const extraction = await exportGoogleDoc(auth, file.id)
   const transcript = extraction.text
+  const ingestionMode = options.ingestionMode || 'manual-drive-source-v1'
+
+  // EM-01 synthetic fixture: a marked source resolves ONLY to the synthetic
+  // identity, and only in Preview through a manual ingestion mode. A marked
+  // source that fails any fixture condition throws here and never falls
+  // through to real-student classification. Unmarked sources are untouched.
+  const syntheticStudent = resolveSyntheticFixtureIdentity({
+    fileName: file.name,
+    transcript,
+    ingestionMode,
+    realStudents: studentRegistry.students,
+  })
+  if (syntheticStudent) {
+    return buildPayload(file, transcript, classifyTranscript(file, transcript), extraction, SYNTHETIC_INGESTION_MODE, syntheticStudent)
+  }
+
   const triage = classifyTranscript(file, transcript)
   if (triage.status !== 'usable_transcript') {
     throw new Error(`drive_transcript_${triage.status}`)
@@ -439,7 +465,7 @@ export async function prepareDriveTranscriptPayload(
     transcript,
     triage,
     extraction,
-    options.ingestionMode || 'manual-drive-source-v1',
+    ingestionMode,
   )
 }
 

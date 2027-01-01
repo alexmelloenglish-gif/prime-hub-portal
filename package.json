@@ -38,6 +38,7 @@
     "young-learner-access:self-test": "node scripts/young-learner-access-self-test.mjs",
     "shared-learning-machine:self-test": "node scripts/shared-learning-machine-self-test.mjs && node --experimental-strip-types scripts/shared-learning-machine-behavioral-self-test.mjs",
     "drive-transcript:self-test": "node --experimental-strip-types scripts/drive-transcript-tab-self-test.mjs",
+    "synthetic-fixture-em01:self-test": "node --experimental-strip-types scripts/synthetic-fixture-em01-self-test.mjs",
     "status-color:self-test": "node scripts/status-color-contract-self-test.mjs",
     "model-provider:self-test": "node scripts/model-provider-pool-self-test.mjs",
     "privacy:inventory": "node scripts/privacy-inventory.mjs",
