@@ -142,3 +142,12 @@
 - Neon: nenhum servidor Neon disponível nesta sessão. `prisma-postgres` é outro serviço e não foi usado. Último read-back (~07:35Z) é histórico, run `cmychlrek00017dfx9rv1tm9m` `failed`/`draft_generation`/`MODEL_PROVIDER_FAILED`; não serve como baseline pré-Retry.
 - Resultado: sem endpoint/credencial Manus comprovados no runtime Vercel e sem read-back Neon atual. Nenhum código/env/deploy manual alterado; nenhum Process/Retry; nenhum read/write Neon. Gemini permanece, gates intactos, Gustavo/Laura e Production intocados.
 - Bloqueado até o proprietário provisionar endpoint+credencial Manus suportados via fluxo seguro Preview e restabelecer Neon Preview read-only. Depois: env/target confirmados sem mostrar valores, Preview READY, baseline Neon imediatamente antes e no máximo um Retry na fixture Doc `1w6z3YfqMOhe9mSG42eQoZYj54Mg1yokgE2R6st7XDBE`, seguido de read-back completo. Status: `BLOCKED / NOT CLOSED`.
+
+
+## 2027-01-01 — EM-01 / 6c36160 READY; NEON main MAPEADA COMO PRODUCTION (SEM SQL)
+
+- Vercel: `dpl_89KCpc734qRdCyMjacbbQkXyf2Tg` `READY`, SHA `6c36160c17a6eecdb32d02c07c400dd1809322e2`, branch autorizada.
+- Neon Console (My Browser): projeto Preview nomeado `prime-hub-preview-isolated`, ID `proud-butterfly-58812359`; branch `main`, ID `br-soft-violet-bl2nozxp`; DB `neondb`. Overview mostra `Production`, vínculo com o último Vercel Production deployment e `ENDPOINT INACTIVE`. Settings Neon–Vercel mostra Production branch=`main`; preview branches são criadas automaticamente. URLs: `https://console.neon.tech/app/projects/proud-butterfly-58812359/branches/br-soft-violet-bl2nozxp` e `https://console.neon.tech/app/projects/proud-butterfly-58812359/settings/vercel`.
+- Por conflito com escopo Preview-only, não executei SQL/SELECT nem li linhas/contagens atuais. Não alterei a integração nem acessei o Neon Production `holy-block-04720208`.
+- Baseline apenas histórica (~07:35Z): run `cmychlrek00017dfx9rv1tm9m` `failed`/`draft_generation`/`MODEL_PROVIDER_FAILED`; contagens users=1, transcripts=1, pipeline_runs=1, evidence_candidates=4, learning_signal_proposals=4, teacher_insight_proposals=1, validation_tasks=0, class_report_projections=1. Não chamar atual.
+- Próximo passo: aguardar confirmação do proprietário sobre leitura deste `main` como Preview apesar da integração marcada Production, ou corrigir a separação/mapeamento. Até lá, sem consulta atual de baseline e sem Retry.
