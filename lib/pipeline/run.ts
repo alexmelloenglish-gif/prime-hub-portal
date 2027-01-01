@@ -218,26 +218,39 @@ async function persistQualityGateRejection(runId: string, stage: string, assessm
 async function persistPromptOne(runId: string, transcriptId: string, promptOne: PromptOneOutput): Promise<number> {
   const prisma = getPrismaClient()
   return prisma.$transaction(async (tx) => {
-    // The model may emit `candidate_id` instead of the canonical
-    // `evidence_candidate_id` (observed in the EM-01 synthetic run, where all
-    // four candidates carried only `candidate_id`). Derive the key defensively
-    // so the upsert never receives `candidateKey: undefined`; fall back to a
-    // stable index-based key when the model provides neither field.
+    // The model may emit aliases instead of the canonical contract fields
+    // (observed in the EM-01 synthetic runs: candidates carry `candidate_id`
+    // and no `evidence_type`; signals carry `signal_proposal_id`, `rationale`
+    // and `evidence_references`; insights carry `summary`/`details` and
+    // `related_evidence_references`). Normalize defensively so no required
+    // column ever receives `undefined`; fall back to stable index-based keys
+    // and neutral defaults when the model provides neither field.
+    const asStringArray = (value: unknown): string[] =>
+      Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
     const normalizedCandidates = promptOne.evidence_candidates.map((candidate, index) => {
-      const raw = candidate as EvidenceCandidateOutput & { candidate_id?: unknown }
+      const raw = candidate as EvidenceCandidateOutput & {
+        candidate_id?: unknown
+        category?: unknown
+        type?: unknown
+      }
       const candidateKey =
         asOptionalString(raw.evidence_candidate_id) ||
         asOptionalString(raw.candidate_id) ||
         `evidence-candidate-${index + 1}`
-      return { candidate, candidateKey }
+      const category =
+        asOptionalString(raw.evidence_type) ||
+        asOptionalString(raw.category) ||
+        asOptionalString(raw.type) ||
+        'unspecified'
+      return { candidate, candidateKey, category }
     })
-    for (const { candidate, candidateKey } of normalizedCandidates) {
+    for (const { candidate, candidateKey, category } of normalizedCandidates) {
       await tx.evidenceCandidate.upsert({
         where: { pipelineRunId_candidateKey: { pipelineRunId: runId, candidateKey } },
         update: {
           sourceSpan: candidate.source_span,
           observation: candidate.content,
-          category: candidate.evidence_type,
+          category,
           state: candidate.candidate_status,
           requiresReview: candidate.requires_human_review,
         },
@@ -247,39 +260,81 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
           candidateKey,
           sourceSpan: candidate.source_span,
           observation: candidate.content,
-          category: candidate.evidence_type,
+          category,
           state: candidate.candidate_status,
           requiresReview: candidate.requires_human_review,
         },
       })
     }
-    for (const signal of promptOne.learning_signal_proposals) {
+    const normalizedSignals = promptOne.learning_signal_proposals.map((signal, index) => {
+      const raw = signal as typeof signal & {
+        signal_proposal_id?: unknown
+        rationale?: unknown
+        evidence_references?: unknown
+        target_skill?: unknown
+        competency_area?: unknown
+      }
+      const canonicalIds = asStringArray(raw.evidence_reference_ids)
+      const signalText =
+        asOptionalString(raw.signal) ||
+        asOptionalString(raw.target_skill) ||
+        asOptionalString(raw.competency_area) ||
+        ''
+      return {
+        signal,
+        signalText,
+        proposalKey:
+          asOptionalString(raw.proposal_id) ||
+          asOptionalString(raw.signal_proposal_id) ||
+          `learning-signal-${index + 1}`,
+        rationale: asOptionalString(raw.detection_rationale) || asOptionalString(raw.rationale) || '',
+        evidenceIds: canonicalIds.length ? canonicalIds : asStringArray(raw.evidence_references),
+      }
+    })
+    for (const { signal, signalText, proposalKey, rationale, evidenceIds } of normalizedSignals) {
       await tx.learningSignalProposal.upsert({
-        where: { pipelineRunId_proposalKey: { pipelineRunId: runId, proposalKey: signal.proposal_id } },
+        where: { pipelineRunId_proposalKey: { pipelineRunId: runId, proposalKey } },
         update: {
-          signal: signal.signal,
-          rationale: signal.detection_rationale,
-          evidenceIds: signal.evidence_reference_ids,
+          signal: signalText,
+          rationale,
+          evidenceIds,
           proposedState: signal.candidate_status,
           requiresReview: signal.requires_human_review,
         },
         create: {
           pipelineRunId: runId,
-          proposalKey: signal.proposal_id,
-          signal: signal.signal,
-          rationale: signal.detection_rationale,
-          evidenceIds: signal.evidence_reference_ids,
+          proposalKey,
+          signal: signalText,
+          rationale,
+          evidenceIds,
           proposedState: signal.candidate_status,
           requiresReview: signal.requires_human_review,
         },
       })
     }
-    for (const insight of promptOne.teacher_insight_proposals) {
+    const normalizedInsights = promptOne.teacher_insight_proposals.map((insight) => {
+      const raw = insight as typeof insight & {
+        summary?: unknown
+        details?: unknown
+        related_evidence_references?: unknown
+      }
+      const text =
+        asOptionalString(raw.insight) ||
+        [asOptionalString(raw.summary), asOptionalString(raw.details)].filter(Boolean).join(' \u2014 ') ||
+        ''
+      const canonicalIds = asStringArray(raw.evidence_reference_ids)
+      return {
+        insight,
+        text,
+        evidenceIds: canonicalIds.length ? canonicalIds : asStringArray(raw.related_evidence_references),
+      }
+    })
+    for (const { insight, text, evidenceIds } of normalizedInsights) {
       await tx.teacherInsightProposal.upsert({
         where: { pipelineRunId: runId },
         update: {
-          text: insight.insight,
-          evidenceIds: insight.evidence_reference_ids,
+          text,
+          evidenceIds,
           signalIds: [],
           authorType: insight.author_type,
           isOfficial: false,
@@ -288,8 +343,8 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
         },
         create: {
           pipelineRunId: runId,
-          text: insight.insight,
-          evidenceIds: insight.evidence_reference_ids,
+          text,
+          evidenceIds,
           signalIds: [],
           authorType: insight.author_type,
           isOfficial: false,
