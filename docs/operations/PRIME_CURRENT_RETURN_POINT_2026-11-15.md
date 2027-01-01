@@ -1,6 +1,25 @@
 # PRIME Digital Hub — ponto único de retomada
 
-## 2026-12-28 — LIVE STATE / RECUPERAÇÃO DAS 17 PRs / MAIN db12b716aa1da7641a869b529e954761c4111484
+## 2027-01-01 — LIVE OPEN-PR RECOVERY SUPERVISOR
+
+**Live repository baseline:** `main = 0229da14dba9764a6bc1edd7224ef2e9b16157b6`. This is the current GitHub main read-back; older dated snapshots below remain historical evidence only.
+
+### Mission stock — 10 PRs open at mission entry
+- **5 closed / deferred, no merge:** #244 (stale lockfile rebase removed the current Golden DB-guard script; invalid candidate preserved), #246 (Google Auth major migration), #247 (Recharts major migration), #250 (Lucide major migration), #253 (Vercel OIDC major migration). Source heads and the failed #244 attempt remain in separate archive refs. No dependency update from these PRs was placed on main.
+- **5 remain open:** #169, #108, #111, #110 and auxiliary documentation PR #256. All remain unmerged and require human review; no admin bypass was used.
+- #169 — head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, 1 ahead / 0 behind, 2 files, exact-head checks 4/4 SUCCESS. No submitted human review.
+- #108 — head `d2ca5032fc989a4f6e202e1357a9793f6f93ae60`, 1 ahead / 0 behind, 10 files, exact-head Actions 5/5 SUCCESS plus Vercel Preview Comments SUCCESS. It is still DRAFT; no Preview deployment/served SHA or operational acceptance has been proven.
+- #111 — head `97bcf5e4d8307e58861f744d2f9b213b3f5d42ea`, 2 ahead / 0 behind, 8 files. Exact-head workflows 5/5 SUCCESS; production-only npm audit reports **0 advisories** after updating `@grpc/grpc-js` to 1.14.6. The full install still prints development-inclusive advisories; do not call the full dependency tree clean.
+- #110 — head `d087879ccb39488dc5d7b91b42d329439ed5572d`, 3 ahead / 0 behind, 26 files. Exact-head Golden Runtime, Coordination Runtime and Student Dashboard workflows are rerunning after two targeted fixes (idempotent approval-event backfill and truthful finalization redirect). Await their completed results and a fresh review; previous-head CI does not certify this new SHA.
+- #256 — current docs branch head `c95dde2531d0c9ec301c86f8d0e5b55aa2a5592f` before this review-fix update; 8 documentation files, exact-head checks 4/4 SUCCESS. Documentation review findings are being resolved in this branch; it is not merged.
+
+### Prioritized action
+Finish the exact-head checks and automated review on #110; read back the final dependency ledger and exact audit artifact on #111; resolve the documentation findings in #256; then obtain owner/human review on #169 and #108. Do not merge or use REC-00B admin bypass without explicit owner authorization. Do not infer Preview/runtime or Production acceptance from Vercel Preview Comments.
+
+### Guardrails
+`PIPELINE_AUTOMATION_FROZEN=true` remains. No Production/Neon/Firestore writes, schema migrations, learner-data writes, Drive changes, triggers, retries, ingestion, deploys or unfreeze were performed in this mission.
+
+## 2026-12-28 — HISTORICAL SNAPSHOT / SUPERSEDED BY LIVE 2027-01-01 CHECKPOINT
 
 - Snapshot live: main = db12b716aa1da7641a869b529e954761c4111484. Da fila original de 17: 9 MERGED (#243, #235, #233, #232, #231, #229, #227, #223, #221); 1 CLOSED/UNMERGED — DO NOT INTEGRATE (#170); 7 OPEN (#228, #178, #169, #111, #110, #109, #108).
 - #170: evento de fechamento em 28/12 17:18:31Z, actor GitHub alexmelloenglish-gif; comentário registra DO NOT INTEGRATE (superseded), com archive SHA f2aae0ba.... Ação de fechamento não foi executada por esta sessão. Detalhes e motivos no log abaixo.
