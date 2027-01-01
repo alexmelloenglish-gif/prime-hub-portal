@@ -242,13 +242,25 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
         asOptionalString(raw.category) ||
         asOptionalString(raw.type) ||
         'unspecified'
-      return { candidate, candidateKey, category }
+      // `source_span` may arrive as an object ({ speaker, excerpt|text }) while
+      // the column is String?; serialize objects so Prisma never rejects them.
+      const sourceSpan = (() => {
+        const value: unknown = raw.source_span
+        if (typeof value === 'string') return value
+        if (value && typeof value === 'object') {
+          const span = value as { speaker?: unknown; excerpt?: unknown; text?: unknown }
+          const parts = [asOptionalString(span.speaker), asOptionalString(span.excerpt) || asOptionalString(span.text)].filter(Boolean)
+          return parts.length ? parts.join(': ') : JSON.stringify(value)
+        }
+        return undefined
+      })()
+      return { candidate, candidateKey, category, sourceSpan }
     })
-    for (const { candidate, candidateKey, category } of normalizedCandidates) {
+    for (const { candidate, candidateKey, category, sourceSpan } of normalizedCandidates) {
       await tx.evidenceCandidate.upsert({
         where: { pipelineRunId_candidateKey: { pipelineRunId: runId, candidateKey } },
         update: {
-          sourceSpan: candidate.source_span,
+          sourceSpan,
           observation: candidate.content,
           category,
           state: candidate.candidate_status,
@@ -258,7 +270,7 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
           pipelineRunId: runId,
           transcriptId,
           candidateKey,
-          sourceSpan: candidate.source_span,
+          sourceSpan,
           observation: candidate.content,
           category,
           state: candidate.candidate_status,
@@ -316,11 +328,15 @@ async function persistPromptOne(runId: string, transcriptId: string, promptOne: 
       const raw = insight as typeof insight & {
         summary?: unknown
         details?: unknown
+        title?: unknown
+        content?: unknown
         related_evidence_references?: unknown
       }
       const text =
         asOptionalString(raw.insight) ||
+        asOptionalString(raw.content) ||
         [asOptionalString(raw.summary), asOptionalString(raw.details)].filter(Boolean).join(' \u2014 ') ||
+        asOptionalString(raw.title) ||
         ''
       const canonicalIds = asStringArray(raw.evidence_reference_ids)
       return {
