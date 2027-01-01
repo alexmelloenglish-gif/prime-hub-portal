@@ -137,3 +137,10 @@ Esta passada foi baseada em leitura dos cabeçalhos/trechos operacionais e busca
 ## 2027-01-01 — Issue 58 branch synchronization
 - #108, #110 and #111 have been selectively rebased onto current main with original heads archived. Their exact new SHAs, changed-file counts and exact-head CI-in-progress state are recorded in the Return Point, Closure Ledger, Handoff and Recovery Checklist.
 - Rebase is not integration. All three PRs remain open/unmerged pending exact-head CI, artifact review and human approval.
+
+
+
+
+## 2027-01-01 — PR #170 delta map
+- See the 22-path itemized disposition appended to `PRIME_EXECUTION_CLOSURE_LEDGER.md` and mirrored in `PRIME_PR_RECOVERY_EXECUTION_CHECKLIST_2026-12-26.md`.
+- Whole PR #170 remains DO NOT INTEGRATE. Dashboard runtime removal is already in #230; mixed availability semantics supersede its UI changes; its README/WIF scope clarifications are selectively recovered in #256; manual writers and current dependencies remain preserved.
