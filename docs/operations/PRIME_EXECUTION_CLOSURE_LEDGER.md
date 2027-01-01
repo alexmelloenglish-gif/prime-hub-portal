@@ -2211,3 +2211,33 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - No human APPROVED review is recorded. REC-00B remains active; no bypass was used or authorized for #108. Do not merge until the required human approval is recorded and the final exact-head checks are re-read. Owner authorization to validate/merge is not an approval event and does not itself bypass the ruleset.
 - Operational acceptance remains separate: real authenticated learner/guardian session, Production relation verification, GL-003, Gustavo historical-source witness and any live provider/Meet evidence remain NOT VERIFIED. `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, learner-data changes, migrations, Drive operations, deployment promotion, triggers, retries or unfreeze.
 - This synchronization changes the PR branch head. The above CI and Vercel results apply only to `52d0268be83a629e9d7f32e6395454526e135b25`; all required checks must rerun on the new documentation commit before merge consideration.
+
+
+## 2027-01-01 — FINAL LIVE READ-BACK: ORIGINAL 10-PR EXECUTION MISSION
+
+**Authoritative GitHub main:** `8cf4ec819a7f15fb31c418271e01364f9ee733d6` (commit timestamp 2027-01-01T08:19:28Z). This supersedes all earlier snapshots in this document that describe #108/#110 as open or pending.
+
+### PR dispositions verified directly from GitHub
+- **#169 — CLOSED / MERGED**, merge commit `65a0a408b69940235f3330477bcccb3dfb4d58e6`; exact-head Actions: 3/3 SUCCESS.
+- **#111 — CLOSED / MERGED**, merge commit `9214faf5102d639799ff9978b67e24b7336ba51e`; exact-head Actions: 5/5 SUCCESS.
+- **#256 — CLOSED / MERGED**, merge commit `76c768b901109e0e1c8edf38ae0d7ebcb511e132`; exact-head Actions: 3/3 SUCCESS.
+- **#110 — CLOSED / MERGED**, merge commit `e55ad5128cc4caf72a0b3cc3e52b22be5b1853c5`; exact-head Actions: 5/5 SUCCESS.
+- **#108 — CLOSED / MERGED**, merge commit `8cf4ec819a7f15fb31c418271e01364f9ee733d6`; exact-head Actions: 6/6 SUCCESS. Merge is a code/CI milestone only; operational acceptance remains OPEN / NOT VERIFIED for real authenticated learner/guardian session, Production relation, GL-003, historical-source witness and provider/Meet live evidence.
+
+### Dependabot dispositions — all five CLOSED / UNMERGED / DO NOT INTEGRATE AS WHOLE PR
+- **#244:** stale lockfile candidate invalidated because rebasing it removed the current Golden DB-guard script. Preserve the source and failed attempt; do not reintroduce the old lockfile.
+- **#246:** Google Auth 10.6.2 → 11.4.1 is a major-version change; defer pending a dedicated compatibility/security migration and exact-head CI.
+- **#247:** Recharts 2.x → 3.11.3 is a major-version change; defer pending chart API migration and visual/regression coverage.
+- **#250:** Lucide React 0.x → 1.96.0 is a major-version change; defer pending import/API compatibility checks and exact-head CI.
+- **#253:** Vercel OIDC 4.0.8 → 6.0.8 is a major-version change; defer pending OIDC/WIF compatibility validation and exact-head CI.
+- None of these five dependency deltas was integrated into `main`. Their branches/source commits remain historical evidence; do not treat closure as proof that the dependency upgrade was implemented.
+
+### Final counts for this 10-PR mission
+- 5 merged: #169, #111, #256, #110, #108.
+- 5 closed unmerged / deferred: #244, #246, #247, #250, #253.
+- 0 open among these ten PRs.
+- Main push workflows on `8cf4ec819a7f15fb31c418271e01364f9ee733d6`: Student Dashboard Contract, Dependency Audit Report and PRIME Engine Dependency Audit — all completed SUCCESS.
+- Repository-wide open-PR status is a separate inventory and must not be inferred from this 10-PR mission count.
+
+### Safety and closure boundary
+`PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data changes, Drive processing, triggers, retries, deployment promotion or unfreeze were performed by this read-back. The PR #108 operational acceptance work remains OPEN even though its PR is merged. Historical recovery outside this 10-PR mission, including the 58 closed-without-merge inventory and PR #42 provenance, is not declared complete.
