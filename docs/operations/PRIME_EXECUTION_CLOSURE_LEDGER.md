@@ -2281,3 +2281,18 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 **Operational boundary:** Issue #112 remains authoritative. Automatic freeze remains true. No merge, deployment, migration, secret/token provisioning, Production/Neon/Firestore write, learner-data write, live Drive read or Machine trigger occurred. No PR was created by this reconciliation.
 
 **Disposition:** PENDING — preserve candidate branch; do not rebase/merge blindly. Next action is 20-path semantic reconciliation, then exact current HEAD read-back and focused self-test + TypeScript + build on that SHA.
+
+
+### 2027-01-01 — Implementation disposition for deferred PRs #244/#246/#247/#250/#253
+
+| PR | Delta | Classification | Implementation result | Required evidence before incorporation |
+|---|---|---|---|---|
+| #244 | sharp 0.35.5→0.35.6; autoprefixer ^10.4.16→^10.7.1 | PATCH/MINOR | PENDING — not applied | Fresh lockfile generated against current main; verify Golden DB guard script; npm install, tests and build |
+| #246 | google-auth-library 10.6.2→11.4.1 | MAJOR | PENDING — not applied | Audit all auth/Drive/Firestore call sites; API compatibility + integration tests; fresh lockfile |
+| #247 | recharts ^2.10.3→^3.11.3 | MAJOR | PENDING — not applied | Chart migration audit, TypeScript/build, dashboard visual regression |
+| #250 | lucide-react ^0.344.0→^1.96.0 | MAJOR | PENDING — not applied | Icon imports/API audit, TypeScript/build, dashboard visual regression |
+| #253 | @vercel/oidc 4.0.8→6.0.8 | MAJOR | PENDING — not applied | OIDC consumer audit; move verifyVercelOidcToken to @vercel/oidc-verify if used; Node 22 and auth tests |
+
+**Reason for non-application:** current GitHub connector path can inspect and edit repository files but does not provide a trustworthy npm lockfile regeneration or local test/build execution environment in this operation. Historical Dependabot lockfiles target older main SHAs and include unrelated transitive graph changes. Applying them wholesale could overwrite current dependency resolutions or regress the Golden DB guard. Therefore no package.json/package-lock.json mutation was made and no PR was created.
+
+**Execution order:** #244 first as isolated patch/minor candidate; then #246, #247, #250 and #253 as separate major-version migrations. Each needs its own fresh lockfile, focused tests and build before incorporation. Do not batch these five upgrades.
