@@ -3132,3 +3132,18 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 ### Single next action
 
 Perform a **20-path, file-by-file semantic reconciliation** of `feat/manual-learning-machine-dashboard-button` against current main, beginning with the manual route/action/page/freeze and then the shared runner/source-adapter/prompt/retry/test/workflow deltas. Preserve each unique change and assign it an evidence-backed destination before synchronization. Only then obtain the exact current branch HEAD and run focused teacher-intelligence/manual-trigger self-test, TypeScript and build on that exact SHA. Keep automation frozen and do not open a PR while the existing queue rule applies.
+
+
+## 2027-01-01 — Five deferred Dependabot deltas: implementation disposition
+
+Audited closed-unmerged PRs #244, #246, #247, #250 and #253 against the current main dependency manifest. All five PRs are closed and unmerged. **No dependency delta is integrated by this entry**; the exact lockfile regeneration and compatibility test environment are not available through the current GitHub connector workflow, so applying stale PR lockfiles would be unsafe.
+
+- **#244 (sharp 0.35.5→0.35.6; autoprefixer ^10.4.16→^10.7.1):** patch/minor candidate. Potentially lowest-risk delta, but still requires lockfile regeneration from current main and Golden DB-guard preservation check. Do not copy its historical lockfile wholesale.
+- **#246 (google-auth-library 10.6.2→11.4.1):** major. Requires audit of direct/transitive API use, Node 22 compatibility, auth/Drive/Firestore integration tests, then regenerated lockfile.
+- **#247 (recharts ^2.10.3→^3.11.3):** major. Requires chart API and rendering migration audit, TypeScript/build, dashboard visual/regression checks.
+- **#250 (lucide-react ^0.344.0→^1.96.0):** major. Requires import/export and icon-name API audit, TypeScript/build and dashboard rendering checks.
+- **#253 (@vercel/oidc 4.0.8→6.0.8):** major. Requires auditing every OIDC import/call site. PR release notes explicitly move `verifyVercelOidcToken` out of `@vercel/oidc` into `@vercel/oidc-verify`; Node >=22 requirement is compatible with the repo engine but does not establish API compatibility. Do not bump without adapting and testing consumers.
+
+Current main manifest remains at the prior versions: sharp 0.35.5, autoprefixer ^10.4.16, google-auth-library 10.6.2, recharts ^2.10.3, lucide-react ^0.344.0, @vercel/oidc 4.0.8. The PRs' historical lockfiles are based on older main SHAs and include unrelated transitive graph changes. No merge, cherry-pick, package edit, lockfile edit or deployment was performed.
+
+**Next execution:** process one dependency family per isolated branch from current main; start with #244 only after generating a fresh lockfile and verifying the Golden DB guard, then handle each major separately with call-site migration and targeted tests. Do not batch all five upgrades.
