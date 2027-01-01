@@ -3067,3 +3067,13 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 
 ### Safety and closure boundary
 `PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data changes, Drive processing, triggers, retries, deployment promotion or unfreeze were performed by this read-back. The PR #108 operational acceptance work remains OPEN even though its PR is merged. Historical recovery outside this 10-PR mission, including the 58 closed-without-merge inventory and PR #42 provenance, is not declared complete.
+
+
+## 2027-01-01 — FOLLOW-UP READ-BACK: DOCUMENTATION CHECKPOINT CI
+
+- Current documentation checkpoint at time of this read-back: `755704bd5e71a5ec85a9e95d6e70ca4a4cb3b545`.
+- GitHub Actions for push event on that exact SHA: **Dependency Audit Report — COMPLETED / SUCCESS** (run 53112749252); **Student Dashboard Contract — COMPLETED / SUCCESS** (run 53112749264). These are 2 successful workflow runs; do not inflate the count or claim other workflows ran on this SHA.
+- The prior Vercel status for this checkpoint was **FAILURE: deployment rate limited; retry in 24 hours**. No successful Vercel deployment, Preview URL, Production alias, or served SHA has been verified. GitHub Actions success does not resolve the Vercel deployment block.
+- The three canonical documents (this Return Point, Agent Handoff, and Execution Closure Ledger) are synchronized with this read-back. The subsequent documentation-only commits created by this synchronization require their own fresh CI read-back; results from the parent SHA are not transferable.
+- Still not complete: full historical recovery/reconciliation of the 58 closed-without-merge PRs; complete named 77-PR checklist and evidence-backed per-PR INTEGRATE / DO NOT INTEGRATE decisions; PR #42 provenance/content recovery and disposition; verification of orphan branches and lost work; PR #108 operational acceptance evidence; successful Vercel deployment validation. No broad historical closure is claimed.
+- Safety boundary unchanged: `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data changes, deployment promotion, retries, triggers, or unfreeze authorized/performed by this read-back.
