@@ -2994,3 +2994,18 @@ Both merge responses returned `merged: true`; subsequent GitHub pull-request rea
 
 ### Safety and operational boundary
 `PIPELINE_AUTOMATION_FROZEN=true`. These merges did not authorize Production/Neon/Firestore writes, migrations, learner-data writes, Drive operations, ingestion, triggers, retries, deployment promotion or unfreeze. REC-00B remains active. The bypass is an owner-authorized review-gate exception for the named PRs, not a general policy change.
+
+
+## 2027-01-01 — FINAL POST-MERGE READ-BACK (PR #256)
+
+**PR #256 — MERGED (squash).** Source head: `767d322f41327075a15ee293dd78426daeeff643`. Merge commit: `76c768b901109e0e1c8edf38ae0d7ebcb511e132`. GitHub returned `merged: true`; subsequent PR read-back must remain CLOSED / MERGED. The final documentation commit carried the #169/#111 merge record, the PR #170 22-path destination reconciliation, README/WIF clarifications, and the historical Issue 58 evidence retained from merged #111.
+
+### Final original 10-PR recovery count
+- **3 MERGED:** #169 (`65a0a408b69940235f3330477bcccb3dfb4d58e6`), #111 (`9214faf5102d639799ff9978b67e24b7336ba51e`), #256 (`76c768b901109e0e1c8edf38ae0d7ebcb511e132`).
+- **2 OPEN / NOT MERGED:** #108 (DRAFT; P1 operational-documentation and P2 OpenAI configured-model review findings remain unresolved; not authorized for bypass), and #110 (latest Vercel deployment status FAILURE; not authorized for bypass).
+- **5 CLOSED / DEFERRED / NOT MERGED:** #244, #246, #247, #250 and #253, with the preservation/archive decisions recorded above.
+
+The owner-approved REC-00B bypass was used only for #169, #111 and #256. The ruleset itself remains active and unchanged. On the rebased final PR #256 head, Coordination Runtime Witness, Golden Runtime Witness and Student Dashboard Contract all completed SUCCESS; the PR had zero unresolved review threads, no merge conflict, and was one commit ahead / zero behind `main` before merge. Vercel status was still pending and Vercel's authenticated connector could not inspect a deployment for this SHA because the required team scope was not authorized and no project link was found; **no Preview/served-SHA validation is claimed**. This was a documentation-only PR; Vercel was not a required REC-00B status rule.
+
+### Final safety boundary
+`PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data mutations, Drive processing, ingestion, triggers, retries, deployment promotion or unfreeze were performed or authorized by these merges. No bypass authorization extends to #108 or #110.
