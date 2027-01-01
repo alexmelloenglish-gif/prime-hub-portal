@@ -1009,3 +1009,12 @@ Issue #112 permanece OPEN, Gates A/B/C BLOCKED / NOT STARTED; Production deploym
 - **Estado do Ledger:** REC-02 manifest/toolchain `MERGED`; remediação transitiva `IMPLEMENTED / CI_PARTIAL / BLOCKED_BY_RESIDUAL_HIGH_FINDINGS`; não declarar REC-02 global `CLOSED` enquanto a lane #237 e os advisories residuais não tiverem decisão e prova próprias.
 - **Próxima ação:** reconciliar a #237 com a main pós-merge, reexecutar/levar read-back dos gates no novo base e decidir os findings restantes por advisory, consumidor e compatibilidade. Revisão humana continua necessária para a lane transitiva; não é substituto para o bloqueio técnico do audit.
 - `npm audit fix --force` permanece proibido; nenhum Production write, Neon, migration, DDL, learner-data write ou unfreeze foi realizado.
+
+### 2027-01-01 — entrega registrada: decisão sobre Firebase Admin
+
+- **`@vercel/oidc`:** integração ativa em `lib/drive-reconciliation.ts`; não remover. O pacote sustenta a autenticação federada Vercel/Google para leitura Drive/Docs.
+- **`firebase-admin`:** pode ser aposentado, mas somente em uma mudança coordenada. Consumidores identificados: `lib/student-data.ts`, `lib/firebase-admin.ts`, `app/api/admin/firestore-auth-check/route.ts` e `scripts/upsert-student-firestore.mjs`.
+- **Escopo da remoção:** editar `package.json`, regenerar `package-lock.json`, retirar o caminho Firestore e tipos SDK de `lib/student-data.ts`, remover o adaptador `lib/firebase-admin.ts`, aposentar o script writer, remover ou tornar estática a rota diagnóstica, atualizar os self-tests, `.env.example` e `README.md` e marcar as instruções WIF/Firebase como históricas. Preservar snapshots `.firestore.json` e documentos históricos.
+- **Não fazer:** não usar `npm audit fix --force`, não remover snapshots por nome, não alterar Firebase remoto, não apagar secrets em Vercel e não executar writes em Production/Neon.
+- **Estado da lane:** a branch `recovery/rec-02-transitive-overrides-2026-12-26` está em `50b6a57f6cdc61189340b3b366f5dc7e0b2d5f59`, divergente da `main` (`8 ahead / 120 behind`); PR #237 está `CLOSED / DRAFT / DIRTY`, sem merge. Uma nova branch baseada na `main` atual é necessária.
+- **Classificação:** análise concluída; implementação da remoção Firebase ainda não iniciada; REC-02 continua não encerrada globalmente enquanto a nova lane não passar nos gates.
