@@ -52,8 +52,9 @@ function providerEndpoint(provider: ProviderId): { url: string; init: RequestIni
 
   if (provider === 'perplexity') {
     const apiKey = process.env.PERPLEXITY_API_KEY
+    const model = process.env.PRIME_PERPLEXITY_MODEL
     const baseUrl = (process.env.PRIME_PERPLEXITY_BASE_URL || 'https://api.perplexity.ai/router/v1').replace(/\/$/, '')
-    if (!apiKey) return null
+    if (!apiKey || !model) return null
     return {
       url: `${baseUrl}/models`,
       init: { method: 'GET', headers: { Authorization: `Bearer ${apiKey}` }, cache: 'no-store' },
@@ -61,8 +62,9 @@ function providerEndpoint(provider: ProviderId): { url: string; init: RequestIni
   }
 
   const apiKey = process.env.PRIME_META_API_KEY
+  const model = process.env.PRIME_META_MODEL
   const baseUrl = process.env.PRIME_META_BASE_URL?.replace(/\/$/, '')
-  if (!apiKey || !baseUrl) return null
+  if (!apiKey || !baseUrl || !model) return null
   return {
     url: `${baseUrl}/models`,
     init: { method: 'GET', headers: { Authorization: `Bearer ${apiKey}` }, cache: 'no-store' },
