@@ -1071,3 +1071,18 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - The three canonical documents (this Return Point, Agent Handoff, and Execution Closure Ledger) are synchronized with this read-back. The subsequent documentation-only commits created by this synchronization require their own fresh CI read-back; results from the parent SHA are not transferable.
 - Still not complete: full historical recovery/reconciliation of the 58 closed-without-merge PRs; complete named 77-PR checklist and evidence-backed per-PR INTEGRATE / DO NOT INTEGRATE decisions; PR #42 provenance/content recovery and disposition; verification of orphan branches and lost work; PR #108 operational acceptance evidence; successful Vercel deployment validation. No broad historical closure is claimed.
 - Safety boundary unchanged: `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data changes, deployment promotion, retries, triggers, or unfreeze authorized/performed by this read-back.
+
+
+## 2027-01-01 — MANUAL LEARNING MACHINE CONSOLIDATION HANDOFF
+
+This handoff is subordinate to the single current return point. It records the latest chat-to-repository reconciliation, not a second operational authority.
+
+- Main read-back: `dc456cea4406748bc894d91d251b727fc76f2e00`.
+- Existing feature branch: `feat/manual-learning-machine-dashboard-button`; compare is diverged, 51 ahead / 26 behind, merge base `00bbd10e412ad43c088464f906092231f5dae1b7`. Exact current branch HEAD SHA was not established. Historical `bbf44a6` is not current-head proof.
+- Candidate has 20 changed paths, including dashboard/admin route/action, pipeline freeze, Drive reconciliation, shared pipeline runner/prompts/retry, fixtures, package and workflow changes, and documentation. Do not treat it as a narrow UI patch or blindly rebase/merge.
+- Current main still hides/rejects manual execution under `PIPELINE_AUTOMATION_FROZEN=true`. The automatic ingest route remains frozen and uses the shared runner with automatic origin.
+- Candidate uses the canonical Drive preparer and shared runner with manual origin, but it is Preview-only via `VERCEL_ENV === 'preview'`; it does not satisfy the requested Production manual action. No real persisted run or Teacher Authority witness exists.
+- Historical #193 one-shot authorization proposal is closed and was not copied.
+- No exact-head test evidence for the current candidate; historical bbf44a6 had no workflow runs. No Production deployment, live Drive read, migration, secret provisioning, learner write or Machine trigger occurred.
+- PR incorporation: named 10-PR mission = 5 merged (#169/#111/#256/#110/#108), 5 deferred unmerged (#244/#246/#247/#250/#253). Do not generalize this to repository-wide queue closure. Preserve closed PR deltas and assign ABSORBED / RECOVERED / DO NOT INTEGRATE / DUPLICATE-SUPERSEDED / PENDING with path/commit/test evidence.
+- Next action: reconcile all 20 changed paths against current main file-by-file, preserve provenance and isolate the manual dashboard contract; then establish exact branch HEAD and run focused self-test, TypeScript and build. No new PR while the no-new-PR rule remains. Issue #112 still governs operational release; no Production action is authorized by this handoff.
