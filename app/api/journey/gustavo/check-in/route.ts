@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       account,
       requestedStudentId: 'stu_4c4da6c04ac4',
     })
-    if (learnerAccess.status !== 'AUTHORIZED') {
+    if (learnerAccess.status !== 'AUTHORIZED' || learnerAccess.relation.relationType !== 'LEARNER_SELF') {
       return NextResponse.json({ ok: false, error: 'authorized_learner_relation_required' }, { status: 403 })
     }
 
