@@ -1,5 +1,20 @@
 # PRIME Digital Hub — ponto único de retomada
 
+
+> **CURRENT STATUS OVERRIDE — 2027-01-01**
+>
+> - Main baseline used for this consolidated read-through: `dc456cea4406748bc894d91d251b727fc76f2e00`. The detailed consolidated gap register is appended at the end of this file; older opening snapshots below are historical unless explicitly revalidated.
+> - Ten-PR mission: **5 merged** (#169, #111, #110, #108, #256) + **5 closed/deferred without merge** (#244, #246, #247, #250, #253). This mission is closed; it is not the whole historical PR recovery.
+> - Original 17-PR queue: **14 merged + 3 closed without merge** (#170, #109, #228), based on the recorded 10 integrated + 3 closed + 4 subsequently merged. #256 is auxiliary and outside that 17.
+> - Repository-wide: the last full inventory recorded **82 unmerged = 24 open + 58 closed without merge on 2026-12-26**. No fresh repository-wide recount is claimed here; do not use the older 77 checklist as the current denominator.
+> - Still open: full 58-PR content recovery and current PR recount; orphan/no-PR branch census; remaining PR #42 Golden Witness/Family Awareness/Portfolio requirements; Issue #112 Production acceptance; four unrecovered migration sources and Prisma/Neon schema drift; D2/D3 documentation audit; REC-04 policy approval and remaining REC lanes; Vercel Production/served-SHA verification.
+> - Preview Google login was reported successful by the owner, but Process click and G7 Neon Preview persistence were not executed. No real Machine-to-Production witness is claimed.
+> - On main SHA `dc456cea`, GitHub Actions Dependency Audit Report and Student Dashboard Contract passed; Vercel status failed due deployment rate limit. This does not prove a deployment.
+> - `PIPELINE_AUTOMATION_FROZEN=true` remains. No Production writes, migrations, learner-data changes, triggers, retries, ingestion or unfreeze.
+>
+> **Next source of detail:** section “2027-01-01 — CONSOLIDATED RETURN-POINT READ-THROUGH / UNRESOLVED WORK REGISTER” at the end of this file.
+
+
 ## 2027-01-01 — LIVE OPEN-PR RECOVERY SUPERVISOR
 
 **Live repository baseline:** `main = 0229da14dba9764a6bc1edd7224ef2e9b16157b6`. This is the current GitHub main read-back; older dated snapshots below remain historical evidence only.
