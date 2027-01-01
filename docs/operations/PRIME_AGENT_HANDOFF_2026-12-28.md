@@ -898,3 +898,9 @@ Archive refs:
 - #108: `archive/pr108-pre-main-sync-2027-01-01`
 
 These are rebases, not integrations. No old-SHA CI was reused. All three PRs remain OPEN / UNMERGED; no human approval or merge was recorded. Wait for every new exact-head check to complete, inspect artifacts/annotations, and obtain the required human review. No bypass.
+
+
+
+
+### PR #170 — 22-path map complete
+- #170 is CLOSED / UNMERGED and remains DO NOT INTEGRATE as a whole. Its 22 changed paths now have explicit destinations in the Closure Ledger and Recovery Checklist. Do not repeat this inventory or import the stale lockfile/runbook package. The useful README/WIF scope corrections are selectively recovered in the current docs PR #256; manual writer scripts and Firebase SDK maintenance path remain preserved. #230 already absorbed the dashboard runtime removal; #178/main supersedes older availability code.
