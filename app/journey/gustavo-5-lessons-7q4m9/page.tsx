@@ -17,6 +17,9 @@ export const metadata: Metadata = {
 }
 
 const gustavoJourneyPresentation: JourneyPresentationConfig = {
+  journeyHref: '/journey/gustavo-5-lessons-7q4m9/check-in',
+  journeyActionLabel: 'CHECK-IN DO ALUNO',
+  journeyActionNote: 'A autoavaliação deve ser respondida pelo próprio aluno, usando a conta dele.',
   familyViewerLabel: 'Family Journey View • Carol & Guilherme',
   learnerName: 'Gustavo',
   selfReflectionTitle: 'Gustavo, o que VOCÊ acha da sua jornada?',

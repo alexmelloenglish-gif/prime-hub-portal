@@ -206,6 +206,9 @@ assert.ok(journeyComponentSource.includes("report.status === 'published' && repo
 assert.ok(!journeyComponentSource.includes('function statusLabel'), 'Journey status must not be translated into a stronger evaluative label')
 assert.ok(journeyComponentSource.includes('{item.status}'), 'Journey must display the recorded status without amplification')
 assert.ok(journeyComponentSource.includes('Nenhum Class Report publicado está disponível'), 'Journey must show a truthful empty state when no published report exists')
-assert.ok(!familyJourneyPageSource.includes('journeyHref:'), 'Family-only route must not expose the learner self-check-in CTA')
-assert.ok(!familyJourneyPageSource.includes('/journey/gustavo-5-lessons-7q4m9/check-in'), 'Family-only route must not link to learner self-perception check-in')
+assert.ok(familyJourneyPageSource.includes("journeyHref: '/journey/gustavo-5-lessons-7q4m9/check-in'"), 'Family Journey must preserve the dedicated Check-In link')
+assert.ok(familyJourneyPageSource.includes("journeyActionLabel: 'CHECK-IN DO ALUNO'"), 'Family Journey must identify the CTA as learner-only')
+assert.ok(familyJourneyPageSource.includes('journeyActionNote:'), 'Family Journey must explain that only the learner may answer')
+assert.ok(journeyComponentSource.includes('journeyActionLabel'), 'Shared journey component must support a presentation-specific learner-only CTA label')
+assert.ok(journeyComponentSource.includes('journeyActionNote'), 'Shared journey component must support the learner-only Check-In note')
 

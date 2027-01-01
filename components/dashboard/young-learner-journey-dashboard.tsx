@@ -24,6 +24,8 @@ export type JourneyEvidence = {
 
 export type JourneyPresentationConfig = {
   journeyHref?: string
+  journeyActionLabel?: string
+  journeyActionNote?: string
   familyViewerLabel?: string
   learnerName?: string
   realEvidence?: JourneyEvidence[]
@@ -101,9 +103,12 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                     className="inline-flex items-center gap-2 rounded-2xl bg-[#e60023] px-5 py-3 text-sm font-black text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5"
                   >
                     <Sparkles className="h-4 w-4" />
-                    FAZER MEU CHECK-IN
+                    {presentation?.journeyActionLabel ?? 'FAZER MEU CHECK-IN'}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
+                ) : null}
+                {journeyHref && presentation?.journeyActionNote ? (
+                  <p className="max-w-xl self-center text-xs leading-5 text-slate-600">{presentation.journeyActionNote}</p>
                 ) : null}
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-[#0b2c5c] shadow-sm">
                   <CalendarDays className="h-4 w-4 text-[#0057b8]" />
@@ -303,7 +308,7 @@ export function YoungLearnerJourneyDashboard({ student, publicMode = false, pres
                 href={journeyHref}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0b2c5c] px-6 py-4 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5"
               >
-                MY ENGLISH JOURNEY
+                {presentation?.journeyActionLabel ?? 'MY ENGLISH JOURNEY'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : null}
