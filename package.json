@@ -43,7 +43,8 @@
     "privacy:inventory": "node scripts/privacy-inventory.mjs",
     "privacy:inventory:self-test": "node scripts/privacy-inventory-self-test.mjs",
     "runtime-witness:db-guard:self-test": "node scripts/runtime-witness-database-guard-self-test.mjs",
-    "audit:prime-engine": "node scripts/audit-prime-engine.mjs"
+    "audit:prime-engine": "node scripts/audit-prime-engine.mjs",
+    "legacy-intelligence-schema:self-test": "node scripts/legacy-intelligence-schema-self-test.mjs"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",
