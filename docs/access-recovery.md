@@ -1,5 +1,7 @@
 # PRIME Digital Hub — Durable Access and Recovery Runbook
 
+> **HISTORICAL / NOT AN EXECUTABLE RECOVERY PROCEDURE (2027-01-01).** This runbook describes former Firestore student-profile storage and includes a Google Cloud REST writer, `scripts/upsert-students-gcloud.mjs`, that can mutate Production Firestore documents. The script remains in the repository but is outside REC-02 and has NOT been authorized, run, or retired by this change. Do not execute it or any Firestore publication/credential steps from this document. REC-02 removes the Firebase Admin SDK dependency and its legacy Node writer only; it does not delete Firestore data, revoke IAM, remove cloud resources, or retire the separate gcloud REST writer. Preserve shared WIF resources used by Drive/Docs. For current state and authority, consult the latest PRIME_CURRENT_RETURN_POINT and Issue #112.
+
 ## Purpose
 
 This runbook prevents the project from depending on one browser session, one remembered password, or one unpublished Firebase credential. It covers the human administrator, the Google Cloud project, Firestore, the Vercel deployment, and the Google Meet/Drive transcript pipeline.
