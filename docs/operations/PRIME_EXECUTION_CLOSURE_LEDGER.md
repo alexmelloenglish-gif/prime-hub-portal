@@ -2025,3 +2025,44 @@ These are rebases, not integrations. No old-SHA CI was reused. All three PRs rem
 | 22 | `scripts/upsert-students-gcloud.mjs` | REJECT DELETION / KEEP | Current main retains the manual GCloud writer for controlled maintenance. Not a dashboard runtime path; do not run or remove it as part of this PR recovery. |
 
 **Closure:** 22/22 changed paths assigned; 1 source file removal already absorbed by #230; two documentation corrections selectively recovered in #256; UI/data/status/test deltas superseded by #178/#230 current main; truncated runbooks and obsolete package changes rejected; manual writer deletion rejected; historical audit preserved as historical. No branch, archive ref, student artifact, external Firebase resource or credential was deleted or changed. The whole #170 PR remains CLOSED / UNMERGED and is not integrated.
+
+
+
+## 2027-01-01 — FINAL STATUS OF THE 10-OPEN-PR RECOVERY MISSION
+
+**Live `main`:** `0229da14dba9764a6bc1edd7224ef2e9b16157b6`. All ten PRs open at mission entry now have individual dispositions. The active stock is five open; five Dependency PRs are closed/deferred without merge.
+
+### Ten PRs — final mission disposition
+
+| PR | Final state | Current exact head / preserved source | Evidence and disposition |
+|---|---|---|---|
+| #244 | CLOSED / DEFERRED — DO NOT INTEGRATE AS SUBMITTED | Original `fda9593259f98a8219abdd56e8ee56a0b3f056eb`; invalid attempt archived at `archive/pr244-invalid-rebase-attempt-2027-01-01` | Stale package-lock transplant removed current main's `runtime-witness:db-guard:self-test`; Golden Runtime failed. Original branch restored and archived. No dependency changes to main. |
+| #246 | CLOSED / DEFERRED — DO NOT INTEGRATE AS SUBMITTED | Archive `archive/pr246-deferred-major-google-auth-2027-01-01` | Google Auth 10→11 major migration; dedicated auth/OAuth/Preview compatibility witness required. |
+| #247 | CLOSED / DEFERRED — DO NOT INTEGRATE AS SUBMITTED | Archive `archive/pr247-deferred-major-recharts-2027-01-01` | Recharts 2→3 major migration; dedicated chart/API/visual regression required. |
+| #250 | CLOSED / DEFERRED — DO NOT INTEGRATE AS SUBMITTED | Archive `archive/pr250-deferred-major-lucide-2027-01-01` | Lucide 0.x→1.x major migration; current icon imports and visual coverage require dedicated compatibility work. |
+| #253 | CLOSED / DEFERRED — DO NOT INTEGRATE AS SUBMITTED | Archive `archive/pr253-deferred-major-vercel-oidc-2027-01-01` | Vercel OIDC 4→6 major auth/runtime migration; callback, Google sign-in and WIF Preview witness required. |
+| #169 | OPEN / CI-VERIFIED / HUMAN REVIEW PENDING | `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5` | 1 ahead / 0 behind; 2 files; 4/4 checks SUCCESS. Prior head archived. No human review; no linked Vercel Preview deployment. |
+| #108 | OPEN / DRAFT / CI-VERIFIED / OPERATIONAL ACCEPTANCE PENDING | `d2ca5032fc989a4f6e202e1357a9793f6f93ae60` | 1 ahead / 0 behind; 10 files; 5 Actions SUCCESS plus Vercel Preview Comments SUCCESS. DRAFT intentionally retained. No actual Preview deployment, served SHA, authenticated learner/Production witness or operational closure. |
+| #110 | OPEN / CI-VERIFIED / HUMAN REVIEW PENDING | `d087879ccb39488dc5d7b91b42d329439ed5572d` | 3 ahead / 0 behind; 26 files; Golden Runtime, Coordination Runtime, Student Dashboard Contract and Dependency Audit Report SUCCESS. Eight automated review threads were individually replied to and resolved against exact-head source evidence. Vercel deployment unavailable/not linked; no human approval. Codex review service setup failed on retry; no bot approval claimed. |
+| #111 | OPEN / PRODUCTION AUDIT ZERO / FINAL HEAD CHECKS PENDING | `4b3f2af5847da096e2a22ab18fce96076f354553` | 3 ahead / 0 behind; 8 files. On preceding code SHA `97bcf5e4d8307e58861f744d2f9b213b3f5d42ea`, production audit zero after @grpc/grpc-js 1.14.6; on ledger-bearing SHA `5d15f89555c0cbdeef09df7442bd8b34e4792d80`, 5/5 Actions SUCCESS and artifact `18387866229`. The newest commit `4b3f2af` only appends that exact artifact record, so its own exact-head checks must complete before closure. |
+| #256 | OPEN / DOCS CI-VERIFIED / HUMAN REVIEW PENDING | `29f630c605b03c531b2b754e1f6335f866e88743` | 18 ahead / 0 behind; 10 docs files; 4/4 checks SUCCESS. Six inline review findings resolved with evidence. #170 22-path map completed; README and WIF scope corrected; live Return Point/Handoff synchronized. Its next docs commit will require fresh exact-head checks. |
+
+### Recovery work that is complete
+- Original heads for #169, #108, #110, #111 and #256 were archived before selective rebase/ref updates. #244's invalid transplant was separately preserved, then active branch restored to original head.
+- All active branches are based on current main and show zero behind at their recorded heads.
+- #110's eight review findings were answered/resolved. Current code has: safe retry conflict 409, DB baseline before DB tests, finalizer lease expiry/reclaim, TeacherAuthority event backfill on idempotent replay, and correct Next.js redirect handling.
+- #111's first candidate exposed two LOW production advisories through @grpc/grpc-js 1.14.5. The existing override/lockfile was updated to 1.14.6; exact main-based production-only audit then returned zero advisories. Full npm install still reported 7 dev-inclusive advisories (6 moderate, 1 high); this is not a zero-vulnerability full install claim.
+- #170's 22/22 changed paths have explicit destinations in the Closure Ledger and Recovery Checklist. Whole old bundle is DO NOT INTEGRATE; two useful doc clarifications were recovered; #230 absorbed the Firebase runtime removal; manual Firestore/GCloud writers remain preserved.
+- #256 corrected legacy README and WIF claims: Firebase Admin/Firestore no longer serve the dashboard, but Drive/Docs OIDC→WIF remains preserved.
+- #232 Drive source-preservation delta was confirmed byte-identical on current main.
+
+### Remaining release gates (not silently waived)
+- No submitted human review on any of the five still-open PRs. Do not merge until human/owner review is complete. No bypass has been used.
+- No Vercel Preview deployment/served SHA is linked to the five current PR commits in the Vercel connector; Vercel Preview Comments SUCCESS is not a deploy.
+- #108 remains DRAFT and operational acceptance pending.
+- #111's newest ledger-bearing exact SHA `4b3f2af` needs a new round of checks.
+- #256's next documentation head needs a new round of checks.
+- No Production runtime, live learner, Google OAuth session, Neon write, migration, or real Drive processing was executed by this recovery.
+
+### Safety
+`PIPELINE_AUTOMATION_FROZEN=true`. No Production/Neon/Firestore writes, migrations, learner-data writes, Drive operations, triggers, retries, ingestion, deployment or unfreeze. REC-00B unchanged; no bypass.
