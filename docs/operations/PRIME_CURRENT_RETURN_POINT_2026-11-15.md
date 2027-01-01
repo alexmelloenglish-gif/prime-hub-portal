@@ -3077,3 +3077,58 @@ The owner-approved REC-00B bypass was used only for #169, #111 and #256. The rul
 - The three canonical documents (this Return Point, Agent Handoff, and Execution Closure Ledger) are synchronized with this read-back. The subsequent documentation-only commits created by this synchronization require their own fresh CI read-back; results from the parent SHA are not transferable.
 - Still not complete: full historical recovery/reconciliation of the 58 closed-without-merge PRs; complete named 77-PR checklist and evidence-backed per-PR INTEGRATE / DO NOT INTEGRATE decisions; PR #42 provenance/content recovery and disposition; verification of orphan branches and lost work; PR #108 operational acceptance evidence; successful Vercel deployment validation. No broad historical closure is claimed.
 - Safety boundary unchanged: `PIPELINE_AUTOMATION_FROZEN=true`; no Production/Neon/Firestore writes, migrations, learner-data changes, deployment promotion, retries, triggers, or unfreeze authorized/performed by this read-back.
+
+
+## 2027-01-01 — MANUAL LEARNING MACHINE / REPOSITORY RECONCILIATION (CHAT + LIVE READ-BACK)
+
+**Documentation-only consolidation branch:** `docs/manual-learning-machine-consolidation-2027-01-01`  
+**Branch base:** `dc456cea4406748bc894d91d251b727fc76f2e00` (GitHub compare read-back: current `main` at time of consolidation).  
+**No PR created. No code, workflow, schema, secret, Production, learner-data or runtime mutation performed.**
+
+### Corrected live repository facts
+
+- Current main read-back from GitHub compare: `dc456cea4406748bc894d91d251b727fc76f2e00`. The older first-line snapshot in this document says `0229da14dba9764a6bc1edd7224ef2e9b16157b6`; that embedded value is stale and must not be used as the current main SHA.
+- Existing candidate branch: `feat/manual-learning-machine-dashboard-button`.
+- Current compare `main...`candidate: **DIVERGED, 51 commits ahead / 26 behind**, merge base `00bbd10e412ad43c088464f906092231f5dae1b7`.
+- The earlier 28/12 record (#8160007567) said 9 ahead / 10 behind. That comparison is superseded by this live compare.
+- The old candidate SHA `bbf44a6448b5d855334f43d61943dbfdcb8b5cdd` is historical evidence only. The current branch HEAD SHA was not returned by the branch comparison; do not call bbf44a6 the current HEAD or transfer old checks to the current branch.
+- Current branch comparison reports 20 changed paths: `.github/workflows/golden-runtime-witness.yml`; `app/api/admin/learning-machine/run/route.ts`; `app/dashboard/admin/intelligence/machine/actions.ts`; `app/dashboard/admin/intelligence/machine/page.tsx`; `data/test-fixtures/synthetic-student-fixture.json`; `docs/operations/PRIME_AGENT_HANDOFF_2026-12-28.md`; `docs/operations/PRIME_CURRENT_RETURN_POINT_2026-11-15.md`; `docs/operations/PRIME_EXECUTION_CLOSURE_LEDGER.md`; `em01-process-checkpoint.md`; `fixtures/synthetic/em01-synthetic-transcript.txt`; `lib/drive-reconciliation.ts`; `lib/pipeline-freeze.ts`; `lib/pipeline/prompts.ts`; `lib/pipeline/retry-eligibility.ts`; `lib/pipeline/run.ts`; `lib/synthetic-fixture.ts`; `package.json`; `scripts/shared-learning-machine-behavioral-self-test.mjs`; `scripts/synthetic-fixture-em01-self-test.mjs`; `scripts/teacher-intelligence-self-test.mjs`.
+- This is not a narrow six-file dashboard-only delta. The prompt/run/retry/source-adapter/package/fixture/workflow changes require independent semantic review and explicit destinations. Do not rebase or merge the entire branch blindly.
+
+### Manual Learning Machine: code read-back on current main
+
+- Main `app/dashboard/admin/intelligence/machine/page.tsx` hides Process/Retry controls while `PIPELINE_AUTOMATION_FROZEN=true`.
+- Main `app/dashboard/admin/intelligence/machine/actions.ts` rejects manual execution when the global freeze is true.
+- Main `app/api/admin/learning-machine/run/route.ts` checks origin, authenticated admin session and then returns HTTP 503 on the global freeze before reading `sourceFileId`, preparing the Drive source or invoking the runner.
+- Main `lib/pipeline-freeze.ts` sets `PIPELINE_AUTOMATION_FROZEN = true`.
+- Main `app/api/pipeline/ingest/route.ts` independently preserves the freeze check and calls the shared runner with `triggerOrigin: 'automatic'`.
+- Therefore **main does not currently deliver a working manual Process button** while the freeze is active.
+
+### Manual candidate: current branch read-back
+
+- Candidate manual API and server action use admin authentication, same-origin protection on the API route, canonical `sourceFileId`, `prepareDriveTranscriptPayload(... ingestionMode: 'manual-drive-source-v1')`, and `executeSharedLearningMachine(... triggerOrigin: 'manual')`.
+- Candidate automatic `/api/pipeline/ingest` continues to check `PIPELINE_AUTOMATION_FROZEN` and uses `triggerOrigin: 'automatic'`; the global freeze remains true.
+- Candidate `lib/pipeline-freeze.ts` adds `isManualLearningMachineAllowedInCurrentEnvironment()`, which returns true only for `VERCEL_ENV === 'preview'`. The candidate UI explicitly says manual execution is Preview-only and disables it elsewhere.
+- This is **not** the requested Production manual contract and is not equivalent to “manual bypasses only the automatic-ingestion freeze.” It introduces a separate Preview-only environment gate. The candidate must not be described as Production-ready.
+- The candidate server action redirects to the returned ValidationTask when available, otherwise to the PipelineRun detail. This is the intended dashboard surfacing path, but no real persisted run or candidate-specific Teacher Authority task has been witnessed.
+- The source preparation and shared runner are reused; no second runner/provider/source adapter is evidenced in the inspected paths.
+- PR #193 is CLOSED. Its one-shot authorization proposal was not copied. Do not add a separate token/queue/runner merely to revive that stale proposal.
+
+### Validation and runtime evidence
+
+- Historical SHA `bbf44a6448b5d855334f43d61943dbfdcb8b5cdd`: prior workflow lookup returned no exact-head push or pull_request runs. This is NOT a passing CI result.
+- Current candidate branch HEAD was not established by this read-back; focused self-test, TypeScript and build on the current exact candidate HEAD are therefore **NOT VERIFIED**.
+- No current Preview/Production deployment, served SHA, live Drive read, transcript ID, pipelineRunId, provider attempt, stage artifact, deterministic gate result, persisted ValidationTask or Teacher Authority dashboard witness is established by this consolidation.
+- No Production deployment, migration, secret/token provisioning, learner-data write, live Machine trigger, retry, or global unfreeze occurred.
+
+### PR / incorporation ledger correction
+
+- The original 10-PR recovery mission is documented as 5 merged (#169, #111, #256, #110, #108) and 5 closed unmerged/deferred (#244, #246, #247, #250, #253). This is only that named 10-PR set, not a repository-wide open-PR count.
+- #244 is not safe to reintroduce as a whole lockfile candidate because its rebase removed the Golden DB-guard script. #246 Google Auth, #247 Recharts, #250 Lucide and #253 Vercel OIDC are major-version migrations deferred for dedicated compatibility work. Preserve their source branches/commits as provenance; do not equate closure with integration.
+- The repository-wide PR queue and historical 58 closed-without-merge recovery remain separate work. Do not infer their completion from the 10-PR disposition.
+- The existing candidate branch is preserved and remains unmerged. No duplicate branch for the feature and no new PR were created. The documentation consolidation itself is isolated on this documentation branch pending normal review/integration.
+- Issue #112 remains the operational acceptance authority. Gates A/B/C and real authenticated operational acceptance remain separate from synthetic CI. Its release controls do not authorize Production data mutation, migration, credential provisioning, deployment, merge or live source trigger by this record.
+
+### Single next action
+
+Perform a **20-path, file-by-file semantic reconciliation** of `feat/manual-learning-machine-dashboard-button` against current main, beginning with the manual route/action/page/freeze and then the shared runner/source-adapter/prompt/retry/test/workflow deltas. Preserve each unique change and assign it an evidence-backed destination before synchronization. Only then obtain the exact current branch HEAD and run focused teacher-intelligence/manual-trigger self-test, TypeScript and build on that exact SHA. Keep automation frozen and do not open a PR while the existing queue rule applies.
