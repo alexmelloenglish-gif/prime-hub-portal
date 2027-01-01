@@ -66,7 +66,7 @@ A checklist histórica `PRIME_77_UNMERGED_PR_REVIEW_CHECKLIST_2026-12-23.md` per
 | #111 | OPEN | Preservar suíte de regressão adicional e consolidar com #110 sem duplicar witnesses. Cada assertion deve mapear a um critério de aceitação. |
 | #168 | OPEN | Duplicada/sucedida pela família #177/#195. Preservar a intenção de remediação; não aplicar lockfile/base antiga. |
 | #169 | OPEN | Não mergear head antigo. Preservar a análise de remoção Firebase do runtime de dashboard; linha sucessora #178/#197/#230, com manutenção e dependência necessárias preservadas. |
-| #170 | OPEN | Preservar a distinção current/historical snapshot e os casos de disponibilidade; parte está absorvida em #178/#230, mas mixed e proveniência ainda precisam de reconciliação. |
+| #170 | CLOSED / UNMERGED — DO NOT INTEGRATE AS A WHOLE | 22/22 file deltas mapped in the 2027-01-01 Ledger appendix: #230 absorbed Firebase runtime removal; #178 supersedes availability semantics; two doc corrections selectively recovered in #256; manual writers retained; stale lockfile/runbook deletions rejected. Source branch preserved. |
 | #171 | OPEN | Preservar somente fatos únicos de reconciliação da Issue #58; o checkpoint é antigo e não substitui o ponto único. |
 | #176 | OPEN | Não reaplicar o pacote. #222 absorveu os guards de freeze; preservar o delta exclusivo de contagem de relatórios publicados em `lib/admin-dashboard.ts` e corrigi-lo em trilha estreita com teste. |
 | #177 | OPEN | Duplicata da #168 nos três arquivos comparados; preservar apenas como evidência de duplicidade. A linha de segurança mais recente é #195, rebaseada e validada, sem merge cego. |
@@ -1711,3 +1711,35 @@ Archive refs:
 - #108: `archive/pr108-pre-main-sync-2027-01-01`
 
 These are rebases, not integrations. No old-SHA CI was reused. All three PRs remain OPEN / UNMERGED; no human approval or merge was recorded. Wait for every new exact-head check to complete, inspect artifacts/annotations, and obtain the required human review. No bypass.
+
+
+## 2027-01-01 — PR #170 COMPLETE 22-PATH DELTA RECONCILIATION
+
+**PR:** #170, CLOSED / UNMERGED; original head `f2aae0ba323085199f4d0c0af9b988a96aabbb4e`; source preserved at `archive/pr170-superseded-by-current-dashboard-state-2026-12-28`. Decision: **DO NOT INTEGRATE as a whole**. All 22 changed paths are now assigned a disposition and destination. This is not a claim that every old line is still needed.
+
+| # | PR #170 path | Disposition | Destination / evidence |
+|---:|---|---|---|
+| 1 | `.env.example` | DO NOT ADOPT credential/config deletion | Current main retains Firebase variables for the separately preserved manual-maintenance scripts; they are not dashboard runtime dependencies. |
+| 2 | `README.md` | SELECTIVE RECOVERY | The inaccurate Firestore-dashboard statements were corrected in the existing #256 branch (blob `a7dae660863541221009e5ec233c6e1881c9ab4d`, commit `2c8085602a11af7dc2f7a065bf9c7efbfbc5d0b9`). Historical seeding instructions are explicitly labeled non-runtime/reference only. |
+| 3 | `app/api/admin/firestore-auth-check/route.ts` | KEEP COMPATIBILITY TOMBSTONE | Current main keeps the authenticated diagnostic endpoint at HTTP 410; do not delete the safe tombstone or re-enable Firestore. |
+| 4 | `app/dashboard/admin/page.tsx` | SUPERSEDED | Current main (#178 lineage) distinguishes current/mixed/historical/unavailable and uses published vs historical report counts; PR #170's current/historical-only display is incomplete. |
+| 5 | `app/dashboard/layout.tsx` | SUPERSEDED | Current main still mounts `DataAvailabilityNotice` (blob `a515886d6d6d4d42234e44ec876d0602169af938`) with the current status contract. |
+| 6 | `components/dashboard/data-availability-notice.tsx` | SUPERSEDED | Current main blob `796766915b65da9b8ca0506ed8ceed58b61890cb` adds a dedicated mixed-state explanation; do not replace with the older two-state notice. |
+| 7 | `docs/PRIME_PRODUCTION_OPERATIONS_RUNBOOK.md` | DO NOT INTEGRATE TRUNCATED REWRITE | PR #170 removes 489 lines and substitutes an 84-line summary. Preserve the current main runbook and its operating history; do not adopt the reduced file as a replacement. |
+| 8 | `docs/access-recovery.md` | DO NOT INTEGRATE TRUNCATED REWRITE | PR #170 removes 103 lines. Keep the current main recovery content and the specialized current access/Neon/Drive runbooks; historical Firestore references are not authority to change external infrastructure. |
+| 9 | `docs/audits/FIREBASE-REMOVAL-V2-VALIDATION-2026-11-10.md` | HISTORICAL EVIDENCE ONLY | Unique audit is retained on the archived PR #170 source. Its Nov 10 base/branch results are not current-main, Preview, Production or runtime proof; no need to duplicate it as an active audit. |
+| 10 | `docs/vercel-gcp-wif-setup.md` | SELECTIVE RECOVERY; PRESERVE ACTIVE WIF | The Firebase-dashboard scope is now explicitly historical while the Drive/Docs OIDC→WIF path is preserved (blob `f690886cda8c768c196e3fd222dff95c1c61a4cd`, commit `7ffb5d6caf458e18ef05480494f8e5f4cb41956f`). Do not replace this file with the PR's 13-line removal note or delete WIF resources. |
+| 11 | `lib/admin-dashboard.ts` | SUPERSEDED | Current main blob `a1c877a433500bbd75ea94ffc7036fc6950c71f0` has mixed-state classification, separate published/historical counts and unavailable handling. |
+| 12 | `lib/firebase-admin.ts` | ABSORBED | File is absent on current main following the dashboard runtime removal in PR #230; no second deletion needed. |
+| 13 | `lib/student-data-status.ts` | SUPERSEDED | Current main blob `bb499e99c1c2fb39ba2724da95225419d32a7344` includes mixed status and published-report provenance, beyond PR #170's three-state implementation. |
+| 14 | `lib/student-data.ts` | PARTIALLY ABSORBED / REMAINDER SUPERSEDED | The Firebase Admin dashboard read path is already gone via #230. Current main's published-run lineage filtering and status bridge are newer; do not copy the old wholesale rewrite. |
+| 15 | `package-lock.json` | DO NOT INTEGRATE | PR #170 removes Firebase Admin and Prisma CLI dependency lineage. Current main retains `firebase-admin@14.7.0` for manual maintenance and Prisma CLI `5.22.0`; the old lockfile is not a safe current-main lockfile. |
+| 16 | `package.json` | DO NOT INTEGRATE | Preserve the current explicit Prisma CLI and Firebase Admin dependency used by the retained manual maintenance scripts; the dashboard runtime removal does not authorize deleting the SDK/project. |
+| 17 | `scripts/canonical-dashboard-projection-self-test.mjs` | SUPERSEDED | Current main has a newer dashboard/projection contract; do not import an old test-loader change without a failing current test. |
+| 18 | `scripts/golden-runtime-witness.ts` | NO FUNCTIONAL PATCH REQUIRED | The three environment cleanup deletions do not recover a missing dashboard behavior; keep the current Golden witness and validate it on its exact SHA. |
+| 19 | `scripts/student-dashboard-contract-self-test.mjs` | SUPERSEDED | Current main contains a stronger contract and exact-head checks; do not replace it with the older assertions. |
+| 20 | `scripts/student-data-availability-self-test.mjs` | SUPERSEDED | Current main test covers mixed data, published-report/run provenance and negative cases; PR #170's six assertions are a narrower predecessor. |
+| 21 | `scripts/upsert-student-firestore.mjs` | REJECT DELETION / KEEP | Current main retains the manual writer for controlled maintenance. Not a dashboard runtime path; do not run or remove it as part of this PR recovery. |
+| 22 | `scripts/upsert-students-gcloud.mjs` | REJECT DELETION / KEEP | Current main retains the manual GCloud writer for controlled maintenance. Not a dashboard runtime path; do not run or remove it as part of this PR recovery. |
+
+**Closure:** 22/22 changed paths assigned; 1 source file removal already absorbed by #230; two documentation corrections selectively recovered in #256; UI/data/status/test deltas superseded by #178/#230 current main; truncated runbooks and obsolete package changes rejected; manual writer deletion rejected; historical audit preserved as historical. No branch, archive ref, student artifact, external Firebase resource or credential was deleted or changed. The whole #170 PR remains CLOSED / UNMERGED and is not integrated.
