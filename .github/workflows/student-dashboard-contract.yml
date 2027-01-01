@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Provider health contract and synthetic runtime self-test
+        run: npm run model-provider:self-test
+
       - name: TypeScript gate
         run: npx tsc --noEmit
 
