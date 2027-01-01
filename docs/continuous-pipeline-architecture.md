@@ -1,5 +1,7 @@
 # PRIME Digital Hub — Continuous Transcript-to-Dashboard Architecture
 
+> **HISTORICAL / SUPERSEDED ARCHITECTURE (2027-01-01).** This proposed baseline describes Firestore as an active student-profile/dashboard data source and must not be used as the current runtime contract. REC-02 retires Firebase Admin from the application runtime and removes the legacy Firestore writer; historical `.firestore.json` files remain fixtures only. Use the current PRIME return point and canonical contracts for the active PostgreSQL/Neon, Drive/Docs, teacher-review, and dashboard behavior. Do not execute Firestore setup or data-write steps from this proposal.
+
 **Document status:** Proposed implementation baseline  
 **Scope:** Google Meet transcript → canonical processing → human review → student dashboard  
 **Products:** Rafael’s existing dashboard remains the reference product; Louise is onboarded into the same product path.  
