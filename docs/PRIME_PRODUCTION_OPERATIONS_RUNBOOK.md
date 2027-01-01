@@ -1,5 +1,7 @@
 # PRIME Digital Hub — Production Operations and Recovery Runbook
 
+> **HISTORICAL / SUPERSEDED FOR FIREBASE DASHBOARD OPERATIONS (2027-01-01).** This 2026 runbook contains former Firestore/Firebase dashboard procedures, identifiers, service-account roles, environment-variable instructions, and acceptance checks. REC-02 retires Firebase Admin from the current application runtime and removes the legacy Firestore writer. Do not execute Firebase/Firestore setup, read/write, IAM, credential, or deployment steps in this document. Do not delete shared Google WIF resources: the separate Drive/Docs flow still uses WIF. For current application state and authorized operations, use the latest PRIME_CURRENT_RETURN_POINT and Issue #112 gates. This file is retained as historical incident/recovery provenance, not as current operational authority.
+
 **Document status:** Operational baseline and acceptance contract  
 **Version:** 1.0  
 **Date:** 2026-08-17  
