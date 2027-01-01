@@ -9,7 +9,7 @@
 
 ## Decisão de recuperação
 
-A PR #42 foi preservada como proveniência arquitetural. Os seis documentos históricos foram movidos, sem alteração de conteúdo, para [`docs/architecture/provenance/pr-42-2026-09-20/`](provenance/pr-42-2026-09-20/) **na branch `restore/pedagogical-guardrails-2026-12-23` da PR #223**. A pasta ainda não está na `main`, pois a PR #223 permanece aberta, Draft e sem merge. A UI/runtime histórica e os dois JSONs individuais não foram copiados.
+A PR #42 foi preservada como proveniência arquitetural. Os seis documentos históricos foram movidos sem alteração de conteúdo para docs/architecture/provenance/pr-42-2026-09-20/ e chegaram à main pelo merge da PR #223 em 28/12/2026 (merge commit 26a7e0cc595273c499a9a1715d924f62688ceda4). A UI/runtime histórica e os dois JSONs individuais não foram copiados.
 
 A `main` possui um contrato posterior, [`UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md`](UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-VNEXT_2026-12-21.md), que é a referência semântica atual. A presença de um conceito nesse contrato não prova que seu runtime esteja implementado. A classificação abaixo separa contrato, documentação, código e prova de execução.
 
@@ -38,8 +38,8 @@ A `main` possui um contrato posterior, [`UNIFIED-LESSON-AND-PORTFOLIO-CONTRACT-V
 | 7 | Autoridade de aprovação docente | Governance Canon, ADR-004 e contratos de review/canonicalização | Parcial | O fluxo de autoridade está documentado. A cadeia completa candidate→review→decision→canonicalization precisa de matriz própria e prova executável. |
 | 8 | Confirmação, publicação e comunicação separadas | Contrato atual e Family Journey/Awareness Contract | Presente na main | A separação está explicitamente registrada. A implementação de eventos de awareness não foi provada. |
 | 9 | Promoção longitudinal | Product Thesis, Learning Narrative Machine e contrato atual | Presente na main | As regras contra mastery por contagem e contra regressão inferida estão documentadas. |
-| 10 | Portfolio como arquivo + memória cumulativa | Portfolio v1.2 e contrato atual | Presente na main | A definição foi preservada e reafirmada no contrato de 21/12. |
-| 11 | Projeções por audiência | Class Report, Portfolio, Dashboard e Family Journey contracts | Parcial | As três audiências estão definidas. O componente compartilhado ainda contém conteúdo específico de Gustavo, segundo o ponto de retorno. |
+| 10 | Portfolio como arquivo + memória cumulativa | Portfolio v1.2 e contrato atual | Contrato presente; runtime não certificado | A definição está no contrato. A projeção canônica atual é por canonicalRecord/version; não foi encontrada uma memória cumulativa longitudinal que consolide o arquivo confirmado entre múltiplas aulas. |
+| 11 | Projeções por audiência | Class Report, Portfolio, Dashboard e Family Journey contracts | Parcial | A correção #227 foi mergeada e tornou a Young Learner Journey data-driven, removendo conteúdo nominal de Gustavo do layout compartilhado. A portabilidade independente Teacher/Learner/Family e a consistência end-to-end entre todas as projeções ainda não foram certificadas. |
 | 12 | Awareness Layer | Family Journey/Awareness Contract e Product Thesis, seção 18 | Parcial | O ciclo AVAILABLE→DELIVERED→VIEWED→ACKNOWLEDGED está especificado. A store/eventos de view e acknowledgement não foram comprovados. |
 | 13 | Diário e próxima aula | Contrato atual, Learning Narrative Machine e handoff histórico | Parcial | Tipos OBSERVED/HYPOTHESIS/PLANNED estão preservados no contrato. A promoção de atividade planejada para histórico requer teste. |
 | 14 | Golden Witness de Gustavo | Comparação histórica arquivada e referências na main | Histórico preservado | A comparação semântica de cinco aulas está preservada. Ela não certifica portabilidade independente nem runtime atual. |
@@ -133,7 +133,7 @@ Executado nesta recuperação:
 
 - nenhuma migration, escrita em Production, ingestão ou reprocessamento de aluno.
 
-Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixtures/testes determinísticos sobre os contratos e modelos que já existem, começando pela idempotência e pela separação da projeção de Gustavo. Essa próxima etapa deve atualizar o registro único e o Closure Ledger com commit, teste e read-back.
+Próximo passo delimitado: manter a evidência sintética já adicionada em #110 para o critério 1 (replay idempotente) e critério 7 (retomada da projeção de comunicação com a mesma aprovação), e converter os critérios 4, 5, 6, 8, 10, 13, 14 e 15 em fixtures/testes determinísticos. Em paralelo, recuperar seletivamente a memória cumulativa do Portfolio e o lifecycle persistido de Awareness. Cada etapa exige commit, teste exato e read-back no registro único e Closure Ledger.
 
 ## 7. Atualização de execução — 23/12/2026
 
@@ -144,13 +144,13 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 - Os seis blobs de destino foram lidos de volta e mantêm exatamente os mesmos blob SHAs das seis fontes. Os caminhos anteriores foram removidos somente da branch de recuperação.
 - Nenhum dos seis documentos foi incorporado à main. A documentação canônica de 21/12 continua sendo a referência atual.
 
-### Primeira correção funcional em andamento — PR #227
+### Primeira correção funcional — PR #227 (merged 28/12/2026)
 
 - PR #227: https://github.com/alexmelloenglish-gif/prime-hub-portal/pull/227
 - Branch: `fix/pr42-learner-journey-data-driven-2026-12-23`
 - Base: `5a2626109c615cb6e5679024e587552345e2662a`
 - Head registrado neste adendo: `189c35c98be1423d2dd0cd8f5eef836411246c22`
-- Estado: OPEN / DRAFT / UNMERGED.
+- Estado: CLOSED / MERGED em 28/12/2026; merge commit 652f96ae39066b12813c0813f9ec5f1e9f8b99f9.
 - A tela Young Learner passou a consumir os campos do learner recebido, sem nomes de familiares, rota de check-in, exemplos de fala ou percentual de progresso específicos de Gustavo codificados no layout.
 - A rota familiar deixou de carregar diretamente o JSON de Gustavo. Agora resolve a conta autenticada por `getStudentDashboardState(session.user)`, falha fechada sem acesso e confere o `studentId` canônico esperado.
 - A tela mantém modo familiar explícito, mas isso **não** certifica a existência de uma Family Journey independente de cinco seções nem seu lifecycle de awareness.
@@ -196,7 +196,7 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 
 3. **`components/dashboard/student-dashboard-primitives.tsx` — preservar proteções posteriores.** A main reintroduziu/expandiu `EvidenceStatus` para sinalizar indisponibilidade e aplica `learnerFacingText` e `learnerFacingNextAction`. A versão histórica removia os estados de evidência da UI. A decisão atual é manter a separação de estado/evidência e não restaurar a remoção; verificar que rótulos internos não vazem para a projeção learner/family.
 
-4. **`components/dashboard/young-learner-journey-dashboard.tsx` — problema concreto de generalização.** Na main, o componente contém o nome Gustavo na reflexão, a referência nominal “Carol & Guilherme” e a rota check-in de Gustavo. A versão histórica tinha melhoras parciais (nome dinâmico, contagem dinâmica, rota condicionada por `studentId`), mas ainda mantinha a rota e dados de Gustavo. A #227 é a correção seletiva: dados vêm do learner recebido, o layout compartilhado não contém nomes de familiares nem a rota específica, e a rota familiar usa o resolver existente de conta/perfil autorizado (`getStudentDashboardState`) e confere o `studentId` esperado. O CI do head atual passou; a revisão humana da autorização e o Preview continuam pendentes.
+4. **components/dashboard/young-learner-journey-dashboard.tsx — generalização corrigida por #227.** A PR #227 foi mergeada em 28/12/2026. A configuração da jornada agora deriva do learner recebido; o layout compartilhado não codifica nomes de Gustavo, Carol ou Guilherme, nem a rota específica de check-in. O self-test de apresentação e o gate de acesso foram incluídos na validação da PR. A rota familiar usa o resolver de conta/perfil autorizado e confere o studentId esperado. Isso resolve a regressão de hardcoding identificada na matriz; não certifica por si só o lifecycle persistido de Awareness nem a portabilidade independente de todas as projeções.
 
 5. **`data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json` — preservar dados e identidade atuais.** As duas versões contêm os mesmos sete IDs de aula, sete presenças e sete Class Reports. A PR histórica ajustou copy em português e status de alguns itens para `Growing`; a main atual acrescenta `learnerEmail`, `studentEmailOwnership`, `accountContactEmail`, `responsibleAdult` e `identityBoundary`, além de dois itens específicos de desempenho independente no tracker. Não há justificativa para substituir o arquivo atual. Qualquer alteração de copy deve manter os sete registros e a separação entre aprendiz e conta do responsável.
 
@@ -204,16 +204,16 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 
 ### Estado de execução da correção #227
 
-- PR #227: `fix/pr42-learner-journey-data-driven-2026-12-23`, aberta, Draft, sem merge.
-- Head observado nesta reconciliação: `189c35c98be1423d2dd0cd8f5eef836411246c22`.
-- Resultado do head `189c35c98be1423d2dd0cd8f5eef836411246c22`: Student Dashboard Contract PASS (TypeScript, contratos, teste da jornada, canonical strict, G6, Shared Learning Machine e Next build); Golden Runtime Witness PASS; Coordination Runtime Witness PASS. Vercel FAILURE por rate limit; Preview exato não verificado.
-- A mudança cobre a generalização do componente e o gate de autorização familiar. Não cobre os critérios Golden Witness restantes, persistência de Awareness, nem prova end-to-end de ingestão/idempotência.
+- PR #227: CLOSED / MERGED.
+- Head mergeado: a7806d3adf1471969112580550b5af8d877f036f; merge commit: 652f96ae39066b12813c0813f9ec5f1e9f8b99f9.
+- Quatro workflows exatos concluíram SUCCESS: Dependency Audit Report #52343793817, Coordination Runtime Witness #52343793925, Student Dashboard Contract #52343793930 e Golden Runtime Witness #52343793883.
+- A mudança data-driven da jornada e o gate de autorização familiar estão na main. O merge não prova uma Family Journey independente com lifecycle de Awareness, nem substitui a prova real de Production/Preview.
 
 ### Decisão
 
 - **Não restaurar** os seis arquivos históricos como snapshot.
 - **Preservar** a main nos caminhos de dashboard, primitives, identidade e dados dos alunos, salvo correções seletivas justificadas por teste.
-- **Corrigir** a generalização da Young Learner Journey por #227: CI passou; merge continua condicionado a revisão humana da autorização e a Preview exato.
+- **Corrigir** a generalização da Young Learner Journey por #227: IMPLEMENTADO E MERGEADO. A validação real de Production/Preview e a portabilidade completa por audiência continuam separadas.
 - **Revalidar** o transporte de `Next verification` e a linguagem de badges por audiência como itens explícitos, sem misturar com a mudança de dados.
 - A PR #42 permanece fonte histórica de requisitos e decisões, não uma release pendente para merge integral.
 
@@ -230,3 +230,52 @@ Próximo passo delimitado: converter os critérios 1, 4–8, 10, 13–15 em fixt
 - #230: nova candidata baseada na main atual acc5799..., 15 ahead/0 behind. A remoção Firebase do runtime é reaplicada sem trazer o histórico inteiro de #197; a dependência e o script de manutenção são preservados. No read-back, Coordination SUCCESS; Student Dashboard e Golden em andamento. CI exato incompleto e Preview não verificado.
 - #221 branch documental: diverged 175 ahead/175 behind de main; não integrar sem rebase/port revisável. A contagem 181 branches/33 sem PR é o último inventário completo anterior e não foi renovada nesta rodada.
 - Nenhuma escrita em main, Production, Neon ou dados de learners; nenhum merge/deploy/migration/retry/ingestion/Teacher Authority; PIPELINE_AUTOMATION_FROZEN=true. Fase 0 e Fase 1 permanecem abertas.
+
+
+## 2026-12-28 — PR #42 current-main recovery status
+
+> This appendix supersedes the older execution-state statements in Sections 6–8 below. The historical analysis and source hashes remain preserved; only current disposition and implementation status are refreshed.
+
+### PR #223 and PR #227 are now merged
+
+- **#223** merged 2026-12-28 17:05:59 UTC. PR head eae66c7d687fab5246627a730d5f6e5343561f6f; merge commit 26a7e0cc595273c499a9a1715d924f62688ceda4. The six historical PR #42 documents now reside in docs/architecture/provenance/pr-42-2026-09-20/ on current main. They are no longer only on the #223 branch.
+- **#227** merged 2026-12-28 17:09:41 UTC. PR head a7806d3adf1471969112580550b5af8d877f036f; merge commit 652f96ae39066b12813c0813f9ec5f1e9f8b99f9. The data-driven young-learner journey correction is now in main. The old hardcoded learner/family presentation is not to be restored.
+- Original PR #42 remains CLOSED / UNMERGED. Its entire September branch is not a release candidate and must not be merged wholesale.
+
+### Learner JSON preservation
+
+- data/students/eduarda-coelho-gabriel-hotmail-com.firestore.json and data/students/louise-d-silva-nogueira.firestore.json remain protected current-main records.
+- Do not copy the September snapshots over current records, do not reprocess learner data, and do not promote Louise from B1 toward B2 based on the historical PR.
+- Any future changes must be explicit, teacher-authorized and independently read back; this appendix makes no learner-data change.
+
+### Current implementation truth — contract is not runtime
+
+- The 21 December Unified Lesson & Portfolio Contract is the current semantic authority, but it does not itself prove the runtime bank exists.
+- **Portfolio = Lesson Archive + Cumulative Learning Memory** remains a requirement. The current G6 consumer is a single-record consumer of the latest VERIFIED G5 projection; it is not the cumulative Portfolio memory bank and does not satisfy longitudinal accumulation across canonical lesson records.
+- The Family Journey/Awareness contract explicitly states that a persisted awareness event store, authenticated view tracking, notification integration, teacher follow-up queue and independent-executor portability test are not asserted as implemented. The AVAILABLE/DELIVERED/VIEWED/ACKNOWLEDGED lifecycle remains unproven in runtime.
+- The #110 Golden witness now proves synthetic idempotent replay, Teacher Authority role/scope, concurrent finalizer exclusion, stale/legacy lease reclaim, post-publication communication recovery and a single published Class Report. It does not prove the full PR #42 Portfolio/Awareness contract or real Production execution.
+
+### Golden Witness acceptance criteria — refreshed disposition
+
+- **Synthetic evidence now present:** criterion 1 (same-run replay without duplicate rows) and criterion 7 (resume communication projection after post-publication failure using the same approved decision). Evidence is #110 head 9568d98188836502db3e4562f49d70fa6f553a88, Golden artifact #18079012441; Production remains untouched.
+- **Partially covered:** criterion 13 (G6 account-to-learner consumer path for a single learner relation, not independent Teacher/Learner/Family portability across all projections); criterion 15 (communication recovery/idempotency is tested, but full proof that all communication/awareness side effects cannot mutate canonical pedagogical state remains open).
+- **Still requires deterministic executable proof:** criterion 4 (rejected interpretation removes dependent proposals), 5 (corrected report creates version and refreshes derived projections), 6 (late-arriving old lesson preserves chronology), 8 (stale proposal reconciliation), 10 (planned activity is not promoted to completed without evidence), 14 (published-but-unseen remains unacknowledged with persisted awareness lifecycle).
+- Criteria 2, 3, 9, 11 and 12 remain semantic constraints; historical comparison or documentation is not a current runtime witness.
+
+### Remaining PR #42 recovery work — not discarded, not counted in the original 17
+
+1. Implement and test the append-only, versioned, idempotent Portfolio memory bank over confirmed lesson archive records; distinguish it from the G6 latest-G5 vertical slice.
+2. Add deterministic witnesses for chronology, corrections, stale proposal reconciliation and rejection propagation.
+3. Implement and prove persisted Awareness lifecycle events (view/acknowledgement) without allowing communication to mutate canonical learner state.
+4. Revalidate Next verification transport and audience-specific badge language without restoring the obsolete dashboard snapshot.
+5. Preserve the two current learner JSONs and their teacher-approved authority boundaries.
+
+No new PR is created by this appendix. The historical PR #42 remains a source of requirements and provenance; remaining implementation must be recovered selectively from current main after the current four-PR queue is stabilized.
+
+
+
+
+## 2027-01-01 — live recovery crosswalk addendum
+- PR #232's `lib/drive-reconciliation.ts` preservation delta is already present byte-for-byte in current main (blob `528e169a22f5720ba2f833a9009476a706982d0e`); classify the corresponding recovery branch ABSORBED, not pending.
+- PR #169 was selectively rebased on current main; exact head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, one commit ahead / zero behind, two files. Its exact-head checks were three IN_PROGRESS and one Vercel Preview Comments SUCCESS at checkpoint; no human review or merge.
+- Preserve learner-specific candidate artifacts. The 2026-12-23 PR42 status branch is historical and requires semantic comparison before adoption.

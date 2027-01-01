@@ -506,3 +506,13 @@ This register remains the documentation-audit queue; the new checklist is the PR
 - The 33 orphan branches and 18 workstreams are not semantically closed by inventory alone.
 - D1–D3 remain on their own audit statuses. This checklist does not mark the entire documentation audit complete.
 - No PR merge, code change, deploy, Production/Neon write, migration, learner data write, ingestion, retry or unfreeze was performed as part of this documentation update.
+
+
+
+
+### 2027-01-01 — recovery stock delta checkpoint
+- Live original 17 queue: 10 merged (#243, #235, #233, #232, #231, #229, #227, #223, #221, #178); 3 closed/unmerged (#228, #170, #109); 4 open (#169, #111, #110, #108). Each ID was individually queried from GitHub.
+- #232's unique `lib/drive-reconciliation.ts` delta is ABSORBED: source branch and current-main blob both `528e169a22f5720ba2f833a9009476a706982d0e`.
+- #169 old head archived at `archive/pr169-pre-main-sync-2027-01-01`; new head `33b14e0f94ea6bc787a58f3168c4ffe6ae2e22a5`, parent current main `0229da14dba9764a6bc1edd7224ef2e9b16157b6`, 1 ahead / 0 behind, two files. Exact-head checks: three IN_PROGRESS, Vercel Preview Comments SUCCESS; no human review and no merge.
+- Current branch crosswalk and evidence are recorded in the 2027-01-01 sections of the Return Point, Closure Ledger, Handoff and Recovery Checklist. D1–D3 documentation-audit statuses are not closed by this recovery work.
+- No branch deletion, bypass, Production/Neon write, migration, learner-data write, trigger, retry, ingestion or unfreeze.

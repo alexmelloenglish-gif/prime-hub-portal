@@ -3,7 +3,7 @@
 **Versão:** 1.0  
 **Criada:** 26 de dezembro de 2026  
 **Owner da política:** responsável humano pelo PRIME  
-**Status:** OWNER-DIRECTED / PR #235 OPEN / READY FOR REVIEW / UNMERGED; adoção na main depende do merge desta PR.  
+**Status:** INTEGRATED ON MAIN via PR #235; merge commit db12b716aa1da7641a869b529e954761c4111484 (2026-12-28). O texto normativo está na main; a atualização do log de execução/atribuição pós-merge segue em PR documental subsequente.  
 **Escopo:** todos os agentes de IA, agentes delegados, coding agents, automações de desenvolvimento e colaboradores que atuem no repositório PRIME Digital Hub.
 
 > **Regra central:** nenhum agente pode produzir velocidade à custa de perda de trabalho, quebra de proveniência, divergência entre agentes ou declaração de conclusão sem prova. O agente deve preservar, reconciliar, executar, validar e registrar.
