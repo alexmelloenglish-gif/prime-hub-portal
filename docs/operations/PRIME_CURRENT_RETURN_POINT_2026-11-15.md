@@ -2904,3 +2904,9 @@ Archive refs:
 - #108: `archive/pr108-pre-main-sync-2027-01-01`
 
 These are rebases, not integrations. No old-SHA CI was reused. All three PRs remain OPEN / UNMERGED; no human approval or merge was recorded. Wait for every new exact-head check to complete, inspect artifacts/annotations, and obtain the required human review. No bypass.
+
+
+
+
+### PR #170 — final per-file recovery decision
+- The original closed/unmerged PR has now received a 22/22 changed-path disposition in the Closure Ledger and the active Recovery Checklist. The whole historical PR remains DO NOT INTEGRATE; the dashboard-runtime removal was absorbed by #230, the newer mixed-status contract supersedes its UI/state/test code, README and WIF scope corrections were selectively recovered in this docs branch, and manual Firestore/GCloud writer scripts remain preserved. No Firebase external resource was changed.
